@@ -1,0 +1,196 @@
+{
+  "slug": "underline-animation",
+  "category": [
+    "reveal"
+  ],
+  "media": {
+    "kind": "video",
+    "src": "https://media.motionboard.app/hand-underline.mp4",
+    "poster": "https://media.motionboard.app/hand-underline.jpg",
+    "width": 1920,
+    "height": 1080,
+    "duration": 11
+  },
+  "data": {
+    "n": 61,
+    "cat": "C",
+    "star": false,
+    "video": "hand-underline",
+    "samples": [
+      {
+        "t": "Notion AI",
+        "id": "S92KX8-Hmlc",
+        "at": "0:02–0:05",
+        "s": 2
+      },
+      {
+        "t": "Claude Fable 5",
+        "id": "Y9Wz2PV404E",
+        "at": "0:04–0:07",
+        "s": 4
+      }
+    ],
+    "text": {
+      "en": {
+        "why": "The underline is a tapered filled shape revealed by a masked stroke, so both ends come to a point and the edge looks drawn by hand while the reveal is a plain stroke-dashoffset tween. The ease starts slowly and finishes fast (power2.in), the way a pen accelerates across a word, and a short second stroke under the first adds the uneven second pass. The headline is the only thing on the frame and sits at 150px, so the single orange accent has one place to land. The second beat changes the subject to a document. A toolbar pill shows the marker colour being picked, so the band that follows reads as a tool in use. The band sweeps left to right with a slanted front (the top edge leads the bottom by 12%), has torn edges and a multiply blend, so the text stays dark on top and the paper shows through like real ink. The two finished items are grey and struck through, which leaves the two open items as the only places the marker can land. Each sweep takes 0.6s and 0.72s, and a hold of about 0.7s after the second lets the whole line be read.",
+        "spec": [
+          [
+            "Timing",
+            "Film 11s. Headline words rise 0.3–1.6s (0.12s stagger, 0.95s each); underline draws 1.4–1.9s; second stroke 2.0–2.28s; subline 2.25–3.05s; headline group exits 4.0–4.5s; doc card rises 4.35–5.35s, toolbar pill at 4.75s, checklist rows from 4.7s (0.08s stagger); marker swatch presses 5.1s; band 1 sweeps 5.2–5.8s and band 2 5.95–6.67s; doc exits 7.35–7.8s; lockup starts 7.9s, settles by 8.8s and holds 2.2s to the end"
+          ],
+          [
+            "Easing",
+            "Headline words and lockup letters expo.out; underline power2.in (second stroke power1.in); subline and rows power3.out; marker sweeps power2.inOut; headline exit power3.in and doc exit power2.in; the camera drifts are linear (none)"
+          ],
+          [
+            "Camera",
+            "Flat locked frame with a slow constant push: 1.00→1.03x over 0–4.4s on the headline beat and 1.00→1.035x over 4.4–7.4s on the doc beat; the lockup does not move"
+          ],
+          [
+            "Subject",
+            "Headline Meet the new Margin at 150px, weight 700, letter-spacing -0.04em, on one line. The underline SVG sits under the word new, 110% of the word's width and 0.38em tall, viewBox 320x53 stretched to fit; the filled path is about 13px thick in the middle and pointed at both ends, revealed by a 40px mask stroke with pathLength 1 and dashoffset 1.02→0; a second sliver 0.28s long sits below it. Doc card 1260x760px, radius 26px, with an 84px title, a 28px meta line, a 26px uppercase label and four 90px rows of 44px text with 40px checkboxes (two done and struck through, two open). Marker band 400x60 viewBox, extends 16px left and 18px right of the text, two layers (#ffd500 at 78% and #ffc400 at 28%) with mix-blend-mode multiply and a clip-path polygon whose top edge leads by 12%. Toolbar pill 520x76px with three 30px swatches. Lockup: 150px rounded-square mark with an orange margin rule and a drawn white M, wordmark Margin 140px, tagline 40px"
+          ],
+          [
+            "Sync",
+            "The last headline word lands at about 1.6s while the underline is already drawing (from 1.4s); the subline arrives 0.35s after the underline ends; the swatch press at 5.1s comes 0.1s before band 1 starts; band 2 starts 0.15s after band 1 ends; the wordmark underline draws from 8.3s while the letters are still settling and the tagline follows at 8.35s"
+          ],
+          [
+            "Style",
+            "Paper <code>#eeede9</code> with a soft white centre, doc card <code>#fffefb</code>, ink <code>#17171c</code>, one accent orange <code>#ff5a2e</code> for the underline and the mark's rule, marker yellow <code>#ffd500</code> as a tool colour; Inter throughout (700 headline, 500 body); grain at 9% multiply and a vignette to 12% at the edges"
+          ]
+        ],
+        "prompt": "Build an 11-second, 1920x1080, 30 fps light product film called Hand-Drawn Underline for a fictional product, Margin (a notes and docs app). Background paper #eeede9 with a soft white glow in the centre, one accent orange #ff5a2e, ink #17171c, a marker yellow #ffd500 used only as a tool colour, font Inter. Add grain at 9% opacity with multiply blend and a vignette that reaches 12% at the edges. Use one paused GSAP timeline; keep every hidden start state as opacity 0 in CSS and tween to explicit end values. Beat 1: a one-line headline, Meet the new Margin, at 150px, weight 700, letter-spacing -0.04em, centred. Its words rise from 48px below with a 14px blur to sharp over 0.95s expo.out with a 0.12s stagger from 0.3s. Under the word new, place an SVG 110% of the word's width and 0.38em tall (viewBox 320x53, preserveAspectRatio none). Draw the underline as a tapered filled path, about 13px thick in the middle and pointed at both ends, with a slightly uneven centre line, and reveal it with a mask whose 40px stroke has pathLength 1 and stroke-dasharray 1 1: tween stroke-dashoffset from 1.02 to 0 over 0.5s with power2.in from 1.4s, so it starts slowly and finishes fast. Add a shorter second sliver below it, drawn 2.0–2.28s with power1.in. At 2.25s the subline Notes, docs and tasks in one quiet place. rises in over 0.8s (44px, weight 500, grey #5d5d66). Push the whole beat from 1.00 to 1.03x over 4.4s with no easing. From 4.0s the headline group lifts 70px, blurs 10px and fades over 0.5s power3.in. Beat 2: from 4.35s a document card (1260x760px, radius 26px, #fffefb, soft large shadow) rises from 130px below at 0.95 scale over 1.0s expo.out. Inside: a header strip with a breadcrumb Projects / Launch week and three avatars, an 84px title Launch week, a 28px meta line, a 26px uppercase label Checklist, and four 90px rows with 44px text and 40px checkboxes: Write the release notes and Update the pricing page (done, grey, struck through), Record the 30-second demo and Send the update to beta testers (open). Rows enter from 4.7s with a 0.08s stagger. A dark toolbar pill (520x76px) with three 30px swatches and the label Highlight appears above the card at 4.75s. The yellow swatch presses at 5.1s (scale 1.2 and back). Behind each open row's text put a marker band: a 400x60 SVG stretched to the text width plus 16px left and 18px right, two torn-edge layers (#ffd500 at 78% and #ffc400 at 28%), mix-blend-mode multiply, hidden by clip-path polygon(0% 0%, 0% 0%, 0% 100%, 0% 100%). Sweep it to polygon(0% 0%, 112% 0%, 100% 100%, 0% 100%) so the front edge is slanted: band 1 at 5.2s for 0.6s and band 2 at 5.95s for 0.72s, both power2.inOut. Drift the beat from 1.00 to 1.035x over 4.4–7.4s. The card and pill exit upward 7.35–7.8s with power2.in. Lockup from 7.9s: a 150px mark (ink rounded square, orange vertical rule drawn 8.0s, white M drawn 8.1s), the wordmark Margin at 140px weight 700 rising letter by letter (0.6s expo.out, 0.05s stagger from 7.95s), the hand underline drawing under it from 8.3s over 0.4s, and the tagline Notes with room to think. at 40px fading in at 8.35s. Everything is settled by 8.8s and holds still to 11s.",
+        "says": [
+          "A line is drawn by hand under one word of the headline",
+          "A yellow marker sweeps behind a checklist item",
+          "The underline and the highlighter are two ways of emphasising one thing on the page"
+        ],
+        "vs": [
+          [
+            "word-by-word-text-highlight",
+            "Word-by-Word Highlight changes the colour of each word in a still line from gray to white; here a stroke is drawn under one word and a marker band sweeps behind list items."
+          ],
+          [
+            "line-drawing-logo-animation",
+            "Plotter-Drawn Logo draws a whole logo with a pen under a macro camera; here the drawing is one short underline and a marker band on a flat page."
+          ]
+        ]
+      },
+      "zh": {
+        "why": "下划线是一个两端收尖的填充形状，用一根遮罩描边把它逐段显出来，所以笔画两头尖、边缘有手绘的不均匀，而动画本身只是一个 stroke-dashoffset 补间。缓动起步慢、收尾快（power2.in），像笔尖越过一个词时越划越快，下面再补一笔短的第二道，带出手写的反复。第一幕画面里只有标题，字号 150px，唯一的橙色强调色只有一个落点。第二幕主体换成文档，上方的工具条显示选中了荧光笔颜色，后面的色带就读成一次真实的工具操作。色带从左向右扫过，前沿是斜的（上沿比下沿领先 12%），边缘毛糙，用正片叠底混合，文字始终在上面保持深色，纸色透过来像真的墨迹。两条已完成的条目是灰色加删除线，只剩两条未完成的条目可以被标记。两次扫过分别用 0.6s 和 0.72s，第二次之后停约 0.7s，让整行读完。",
+        "spec": [
+          [
+            "时长",
+            "全片 11s。标题各词 0.3–1.6s 升起（间隔 0.12s，每个 0.95s）；下划线 1.4–1.9s 画出；第二笔 2.0–2.28s；副标题 2.25–3.05s；标题组 4.0–4.5s 离场；文档卡 4.35–5.35s 升起，工具条 4.75s，清单行 4.7s 起（间隔 0.08s）；荧光笔色块 5.1s 按下；色带 1 在 5.2–5.8s 扫过，色带 2 在 5.95–6.67s；文档 7.35–7.8s 离场；字标 7.9s 开始，8.8s 前到位，保持 2.2s 到片尾"
+          ],
+          [
+            "缓动",
+            "标题各词和字标字母 expo.out；下划线 power2.in（第二笔 power1.in）；副标题和清单行 power3.out；荧光笔扫过 power2.inOut；标题离场 power3.in，文档离场 power2.in；镜头漂移用线性（none）"
+          ],
+          [
+            "镜头",
+            "机位固定的平面构图，带缓慢的匀速推近：标题幕 0–4.4s 从 1.00 推到 1.03 倍，文档幕 4.4–7.4s 从 1.00 推到 1.035 倍；字标阶段不动"
+          ],
+          [
+            "主体",
+            "标题 Meet the new Margin，150px，字重 700，字距 -0.04em，单行。下划线 SVG 放在 new 下面，宽为该词的 110%、高 0.38em，viewBox 320x53 拉伸适配；填充形状中段约 13px 厚、两端收尖，由 40px 的遮罩描边显出，pathLength 为 1，dashoffset 1.02→0；下面再有一道 0.28s 的短第二笔。文档卡 1260x760px，圆角 26px，84px 标题、28px 说明行、26px 大写小标签、4 行高 90px 的清单（文字 44px，复选框 40px，两条已完成加删除线，两条未完成）。荧光笔色带 viewBox 400x60，比文字左伸 16px、右伸 18px，两层填充（#ffd500 78% 和 #ffc400 28%），mix-blend-mode multiply，clip-path 多边形上沿领先 12%。工具条 520x76px，3 个 30px 色块。字标：150px 圆角方块，橙色边线加一笔画出的白色 M，字标 Margin 140px，标语 40px"
+          ],
+          [
+            "同步",
+            "标题最后一个词 1.6s 左右落定时，下划线已经从 1.4s 开始画；副标题在下划线结束后 0.35s 出现；5.1s 色块按下，比色带 1 早 0.1s；色带 2 在色带 1 结束后 0.15s 开始；字标下划线 8.3s 起画，此时字母还在落定，标语 8.35s 跟上"
+          ],
+          [
+            "风格",
+            "纸色 <code>#eeede9</code>，中心略提亮，文档卡 <code>#fffefb</code>，墨色 <code>#17171c</code>，唯一强调色橙色 <code>#ff5a2e</code> 用于下划线和标志的边线，荧光黄 <code>#ffd500</code> 只作为工具颜色；全片 Inter（标题 700，正文 500）；颗粒 9% 正片叠底，暗角边缘 12%"
+          ]
+        ],
+        "prompt": "用「手绘下划线」做一支 11 秒、1920x1080、30fps 的浅色产品片，虚构产品 Margin（笔记和文档 App）。背景纸色 #eeede9，中心有一团柔和的白光，唯一强调色橙色 #ff5a2e，墨色 #17171c，荧光黄 #ffd500 只作为工具颜色，字体 Inter。加 9% 不透明度的颗粒（正片叠底）和边缘 12% 的暗角。用一条暂停的 GSAP 时间线；所有隐藏的起始状态在 CSS 里写成 opacity 0，补间一律写明终点值。第一幕：单行标题 Meet the new Margin，150px，字重 700，字距 -0.04em，居中。各词从下方 48px、14px 模糊的状态升起变清晰，0.95s expo.out，从 0.3s 起间隔 0.12s。在词 new 下面放一个 SVG，宽为该词的 110%、高 0.38em（viewBox 320x53，preserveAspectRatio none）。下划线画成一个两端收尖的填充路径，中段约 13px 厚，中心线略有起伏，用遮罩显出：遮罩里的描边 40px，pathLength 为 1，stroke-dasharray 为 1 1，从 1.4s 起用 0.5s、power2.in 把 stroke-dashoffset 从 1.02 补到 0，起笔慢、收笔快。下面再加一道更短的第二笔，2.0–2.28s，power1.in。2.25s 副标题 Notes, docs and tasks in one quiet place. 用 0.8s 升起（44px，字重 500，灰 #5d5d66）。整幕用 4.4s 从 1.00 匀速推到 1.03 倍。4.0s 起标题组用 0.5s（power3.in）上移 70px、模糊 10px 并淡出。第二幕：4.35s 起文档卡（1260x760px，圆角 26px，#fffefb，大而柔的阴影）从下方 130px、0.95 倍用 1.0s（expo.out）升起。卡片内：顶部一条带面包屑 Projects / Launch week 和三个头像的栏，84px 标题 Launch week，28px 说明行，26px 大写小标签 Checklist，以及 4 行高 90px 的清单，文字 44px，复选框 40px：Write the release notes 和 Update the pricing page（已完成，灰色加删除线），Record the 30-second demo 和 Send the update to beta testers（未完成）。清单行 4.7s 起依次进入，间隔 0.08s。4.75s 卡片上方出现一条深色工具条（520x76px），有 3 个 30px 色块和文字 Highlight；5.1s 黄色色块按下（缩到 1.2 倍再回弹）。在每条未完成清单的文字后面放一条荧光笔色带：400x60 的 SVG，拉伸到文字宽度并向左多 16px、向右多 18px，两层毛边填充（#ffd500 78% 和 #ffc400 28%），mix-blend-mode multiply，初始用 clip-path polygon(0% 0%, 0% 0%, 0% 100%, 0% 100%) 隐藏，再扫到 polygon(0% 0%, 112% 0%, 100% 100%, 0% 100%)，让前沿是斜的：色带 1 在 5.2s 开始用 0.6s，色带 2 在 5.95s 开始用 0.72s，都是 power2.inOut。这一幕用 4.4–7.4s 从 1.00 推到 1.035 倍。7.35–7.8s 卡片和工具条用 power2.in 向上离场。字标从 7.9s 开始：150px 标志（墨色圆角方块，8.0s 画出橙色竖线，8.1s 画出白色 M），字标 Margin 140px、字重 700，逐字母升起（0.6s expo.out，7.95s 起间隔 0.05s），手绘下划线 8.3s 起用 0.4s 在字标下画出，标语 Notes with room to think. 40px，8.35s 淡入。8.8s 前全部到位，保持不动到 11s。",
+        "says": [
+          "标题里的一个词下面被手画了一道线",
+          "一支黄色荧光笔扫过清单里的一条",
+          "下划线和荧光笔是强调同一件事的两种办法"
+        ],
+        "vs": [
+          [
+            "word-by-word-text-highlight",
+            "逐词高亮让静止的一行字逐词从灰变白；这支片子是在一个词下画线，再让荧光笔色带扫过清单条目。"
+          ],
+          [
+            "line-drawing-logo-animation",
+            "绘图仪描 Logo 用微距镜头跟着笔画完整个标志；这支片子只画一道短下划线，加一条扫过清单的荧光笔色带，镜头是平面的。"
+          ]
+        ]
+      }
+    }
+  },
+  "published": "2026-11-30",
+  "updated": "2026-11-30",
+  "en": {
+    "keyword": "Underline Animation",
+    "demand": {
+      "source": "dataforseo",
+      "note": "US monthly search volume 1300 for \"underline animation\" (DataForSEO keyword overview)",
+      "checked": "2026-11-26"
+    },
+    "title": "Underline Animation: Example and Code Recipe",
+    "description": "A hand-drawn underline draws under a headline word, then a marker band sweeps behind two checklist items. Make it with Claude Code or Codex.",
+    "lede": "The headline Meet the new Margin sits on paper and an orange hand-drawn underline draws under the word new. The film then moves to a document with a short checklist, where a yellow marker band sweeps behind one item and then a second, before the Margin lockup.",
+    "name": "Underline Animation",
+    "ownName": "Hand-Drawn Underline",
+    "body": [
+      {
+        "h2": "How to make an Underline Animation with Claude Code or Codex",
+        "body": "Draw the underline as a tapered filled path and reveal it with a mask, so the ends are pointed and the line looks drawn while the motion is still a stroke-dashoffset tween. On the headline Meet the new Margin (150px, weight 700) the words rise over 0.95s with expo.out from 0.3s. At 1.4s a mask stroke of 40px with pathLength 1 goes from dashoffset 1.02 to 0 over 0.5s with power2.in, so it starts slowly and finishes fast. A second, shorter sliver draws at 2.0s over 0.28s. The path is about 13px thick in the middle and sits 0.84em down from the top of the word.\n\nFor the marker, put a 400x60 SVG band behind the text of an open checklist row, with torn edges, two layers (#ffd500 at 78% and #ffc400 at 28%) and mix-blend-mode multiply. Hide it with a clip-path polygon and sweep it to polygon(0% 0%, 112% 0%, 100% 100%, 0% 100%), so the top edge leads the bottom by 12% and the front looks slanted. Band 1 sweeps at 5.2s over 0.6s and band 2 at 5.95s over 0.72s, both with power2.inOut. A toolbar pill with a yellow swatch appears at 4.75s and the swatch presses at 5.1s, just before the first sweep.\n\nPress the copy button to send this recipe to Claude Code or Codex, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the headline, the document card and both effects. Keep the lockup after the move: from 7.9s the Margin mark, the wordmark at 140px and the tagline settle by 8.8s and hold 2.2s. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
+      }
+    ],
+    "alt": "The headline Meet the new Margin on paper with an orange hand-drawn underline under the word new and a subline below.",
+    "faq": [
+      [
+        "What is an underline animation in a product film?",
+        "An underline animation draws a line under a word as the viewer watches, to point at the one word in a headline that carries the news. In this film the line is drawn in about 0.5s, and a marker band later does the same job on a checklist."
+      ],
+      [
+        "How do you make an underline look hand drawn?",
+        "Fill a tapered shape with pointed ends and an uneven centre line, then reveal it with a masked stroke using stroke-dashoffset instead of drawing the shape directly. Ease the reveal with power2.in so it starts slowly and finishes fast, and add a shorter second stroke below the first."
+      ],
+      [
+        "Is it free to use?",
+        "Yes. Motionboard is free and MIT licensed, so you can use and modify the recipes and the films they produce in personal and commercial projects. The licence asks only that copies of the recipe files keep the copyright notice."
+      ]
+    ]
+  },
+  "zh": {
+    "keyword": "下划线动画",
+    "demand": {
+      "source": "autocomplete",
+      "note": "Google autocomplete for \"下划线动画\" returned no suggestions",
+      "checked": "2026-11-30"
+    },
+    "title": "下划线动画：示例与代码配方",
+    "description": "标题里的一个词下面被手画出一道下划线，接着荧光笔色带依次扫过清单里的两条。用 Claude Code 或 Codex 按免费配方做出这个下划线动画。",
+    "lede": "标题 Meet the new Margin 放在纸色背景上，词 new 下面画出一道橙色手绘下划线；接着切到一份带短清单的文档，黄色荧光笔色带先扫过一条，再扫过第二条，最后是 Margin 字标。",
+    "name": "下划线动画",
+    "ownName": "手绘下划线",
+    "body": [
+      {
+        "h2": "用 Claude Code 或 Codex 做下划线动画",
+        "body": "把下划线画成一个两端收尖的填充路径，再用遮罩逐段显出，这样笔画两头尖、看起来是手画的，而动画本身仍然是一个 stroke-dashoffset 补间。标题 Meet the new Margin（150px，字重 700）各词从 0.3s 起用 0.95s 升起，缓动 expo.out。1.4s 起，一根 40px、pathLength 为 1 的遮罩描边用 0.5s、power2.in 从 dashoffset 1.02 补到 0，起笔慢、收笔快。2.0s 再画一道更短的第二笔，用 0.28s。路径中段约 13px 厚，位于该词顶部下方 0.84em 处。\n\n荧光笔做法是在一条未完成清单的文字后面放一个 400x60 的 SVG 色带，边缘毛糙，两层填充（#ffd500 78% 和 #ffc400 28%），mix-blend-mode 设为 multiply。用 clip-path 多边形把它藏起来，再扫到 polygon(0% 0%, 112% 0%, 100% 100%, 0% 100%)，上沿比下沿领先 12%，前沿看起来是斜的。色带 1 在 5.2s 开始扫 0.6s，色带 2 在 5.95s 开始扫 0.72s，都用 power2.inOut。4.75s 出现带黄色色块的工具条，5.1s 色块按下，正好在第一次扫过之前。\n\n点击复制按钮，把配方发给 Claude Code 或 Codex，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会做出标题、文档卡和这两个效果。字标放在动作之后：7.9s 起 Margin 标志、140px 的字标和标语在 8.8s 前到位，保持 2.2s。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
+      }
+    ],
+    "alt": "纸色背景上的标题 Meet the new Margin，词 new 下面有一道橙色手绘下划线，下方有一行副标题。",
+    "faq": [
+      [
+        "产品片里的下划线动画是什么？",
+        "下划线动画是让观众看着一条线被画在某个词下面，指出标题里承载新消息的那个词。这支片子里这道线用约 0.5s 画出，后面荧光笔色带在清单上起同样的作用。"
+      ],
+      [
+        "怎么让下划线看起来是手画的？",
+        "先做一个两端收尖、中心线略有起伏的填充形状，再用带 stroke-dashoffset 的遮罩描边把它显出来，不直接画形状本身。显出的缓动用 power2.in，起笔慢、收笔快，并在下面再补一道更短的第二笔。"
+      ],
+      [
+        "可以免费使用吗？",
+        "可以。Motionboard 免费，使用 MIT 许可证，你可以在个人和商业项目里使用、修改配方和它生成的视频。许可证只要求复制配方文件时保留版权声明。"
+      ]
+    ]
+  }
+}

@@ -1,0 +1,183 @@
+{
+  "slug": "title-sequence",
+  "category": [
+    "open"
+  ],
+  "media": {
+    "kind": "video",
+    "src": "https://media.motionboard.app/title-sequence.mp4",
+    "poster": "https://media.motionboard.app/title-sequence.jpg",
+    "width": 1920,
+    "height": 1080,
+    "duration": 10.8
+  },
+  "data": {
+    "n": 66,
+    "cat": "C",
+    "star": false,
+    "video": "title-sequence",
+    "samples": [],
+    "text": {
+      "en": {
+        "why": "Every card is its own clip with a hard start on a 0.4s beat, so the cut is the transition and nothing cross-fades. Each card has one shape move that lands first and one line of type that slides up from behind a mask 0.1–0.3s later: a bar sweep, a circle wipe, a diagonal wedge, a pole and a crossing bar, then a row of columns. The four credits are 72–220px, set in one family at two weights, so every line is readable on the frame where it lands. The three names on the wedge card come in on three beats and each one raises a paper bar in the black wedge on the same frame, so the cut rhythm is visible as well as heard. The palette is three flat colours, black ink, paper white and one orange-red, with no gradients or shadows, which is what makes it read as cut paper. The shot ends on a plain colour card before the title lockup, so the lockup lands on a clean frame and holds still for about 2.3s.",
+        "spec": [
+          [
+            "Timing",
+            "Film 10.8s on a 0.4s beat (150 BPM); cards start at 0, 1.6, 3.2, 5.2, 6.8 and 7.6s. Card A 0–1.6s: orange bar 0–0.5s, three paper bars 0.08–0.72s, Fieldnote 0.3–0.85s, presents 0.42–0.97s. Card B 1.6–3.2s: circle 1.6–2.25s, dot 1.9–2.35s, rule 1.6–2.0s, a release by 1.7–2.2s, the Fieldnote team 1.82–2.37s. Card C 3.2–5.2s: wedge 3.2–3.75s, stripe 3.27–3.82s, dot 3.45–3.9s, with 3.3–3.75s, names at 3.6, 4.0 and 4.4s (0.4s each) with a bar each (0.45s). Card D 5.2–6.8s: pole 5.2–5.7s, bar 5.3–5.8s, design by 5.35–5.8s, Anika Rao 5.45–6.0s, circle 5.65–6.1s. Columns 6.8–7.4s. Title 7.6–10.8s: mark 7.6–8.1s, letters from 7.65s (0.5s each, 0.03s apart), rule 7.95–8.45s, tagline 8.0–8.45s, then still to the end (about 2.3s)"
+          ],
+          [
+            "Easing",
+            "Card shapes, bars, columns and type slides use <code>expo.out</code>; the small dots and the mark's circle use back.out(1.8); the wedge and the paper stripe tween clip-path polygons; no linear motion"
+          ],
+          [
+            "Camera",
+            "Locked frame with no camera move. Each card is its own clip, so every cut is a hard cut; a shape starts at the first frame of its card and the type follows 0.1–0.3s later"
+          ],
+          [
+            "Subject",
+            "Card A: orange bar 1920x110px at y=700, paper bars 120, 28 and 28px wide at x=1480, 1640 and 1708, Fieldnote 190px weight 800, presents 100px weight 400 in orange. Card B: orange circle 800px (left 1200, top 380), black dot 170px, black rule 140x16px, a release by 80px weight 500, the Fieldnote team 112px weight 800. Card C: orange card, black wedge polygon(48% 0, 100% 0, 100% 100%, 66% 100%), paper stripe polygon(45% 0, 48% 0, 66% 100%, 63% 100%), three paper bars 100px wide and 520, 760 and 400px high, orange dot 130px, with 72px, names 112px (Maya Okafor, Daniel Reyes, Ines Laurent). Card D: paper pole 200px wide, orange bar 1100x36px at y=715, orange circle 200px, design by 72px, Anika Rao 220px. Columns: eight, 240px wide, alternating orange and black, rising from the bottom and the top. Title: black square mark 200px with an orange circle 76px and a paper bar 140x18px, wordmark Fieldnote 260px weight 800 with -0.04em tracking, orange rule 1070x14px, tagline Write down what you find. at 44px weight 500"
+          ],
+          [
+            "Sync",
+            "Every card starts on a beat; the three names land on 3.6, 4.0 and 4.4s and each raises its own paper bar in the wedge on the same frame; the columns are full before the cut at 7.6s; the mark, wordmark, rule and tagline are all settled by 8.45s, so the lockup holds still for about 2.3s"
+          ],
+          [
+            "Style",
+            "Ink <code>#0c0b0a</code>, paper <code>#efe9dc</code>, one accent orange-red <code>#ff4a1f</code>; Inter throughout, weights 400–800 with -0.035em tracking on the large lines; flat shapes with no gradients or shadows; a static paper grain at 14% opacity (multiply) over every card"
+          ]
+        ],
+        "prompt": "Build a 10.8-second, 1920x1080, 30 fps title sequence called Modernist Credit Sequence, in the style of 1950s–60s modernist film credits: flat cut-paper shapes, hard cuts on a steady beat, bold sans type. The fictional product is Fieldnote, a research notebook app. Use no real film's poster or credits. Palette: ink #0c0b0a, paper #efe9dc, one accent orange-red #ff4a1f, no gradients and no shadows; font Inter only. Use one paused GSAP timeline with no CSS animation, no requestAnimationFrame and no randomness. Make every card its own full-frame clip so the cut is a hard cut. Reveal type by sliding it up from yPercent 112 to 0 inside an overflow-hidden line box, 0.4–0.55s, expo.out; reveal shapes with scaleX or scaleY from an edge, or scale from the centre, 0.4–0.65s, expo.out; small dots use back.out(1.8). Beat is 0.4s, so cards start at 0, 1.6, 3.2, 5.2, 6.8 and 7.6s. Card A (0–1.6s, black): an orange bar 1920x110px at y=700 sweeps in from the left over 0.5s; three paper bars 120, 28 and 28px wide at x=1480, 1640 and 1708 drop from the top (0.5s, 0.07s apart, from 0.08s); Fieldnote at 190px weight 800 slides up at 0.3s and presents at 100px weight 400 in orange at 0.42s. Card B (1.6–3.2s, paper): an orange circle 800px (left 1200, top 380) grows from its centre over 0.65s; a black dot 170px pops at 1.9s; a black rule 140x16px draws at 1.6s; a release by (80px, weight 500) slides up at 1.7s and the Fieldnote team (112px, weight 800) at 1.82s. Card C (3.2–5.2s, orange): a black wedge, clip-path from a closed polygon at the right edge to polygon(48% 0, 100% 0, 100% 100%, 66% 100%), 0.55s from 3.2s, then a paper stripe polygon(45% 0, 48% 0, 66% 100%, 63% 100%) from 3.27s; with at 72px; the names Maya Okafor, Daniel Reyes and Ines Laurent at 112px slide up at 3.6, 4.0 and 4.4s, and each raises a paper bar 100px wide (520, 760 and 400px high) from the bottom of the wedge on the same frame. Card D (5.2–6.8s, black): a paper pole 200px wide drops from the top at 5.2s; an orange bar 1100x36px at y=715 sweeps in at 5.3s; an orange circle 200px pops on the pole at 5.65s; design by (72px, orange) and Anika Rao (220px, weight 800) slide up at 5.35 and 5.45s. Transition (6.8–7.6s): eight columns 240px wide, alternating orange and black, rise from the bottom and the top alternately, 0.35s each, 0.035s apart. Title (7.6–10.8s, paper): a black square mark 200px with an orange circle 76px and a paper bar 140x18px scales in at 7.6s; the wordmark Fieldnote at 260px, weight 800, tracking -0.04em, slides up letter by letter from 7.65s (0.03s apart); an orange rule 1070x14px draws at 7.95s; the tagline Write down what you find. at 44px slides up at 8.0s. Nothing moves after 8.45s. Add a static paper grain at 14% opacity over everything. Render an MP4 with HyperFrames.",
+        "says": [
+          "Flat shapes slide in and the card cuts on the beat, one credit per card",
+          "A circle wipes in, then a black wedge splits the frame and three names land on three beats",
+          "The credits cut to a row of colour columns and the title lands and holds still"
+        ],
+        "vs": [
+          [
+            "one-word-per-cut",
+            "One Word per Cut sets a single line one word per shot over product screens; Title Sequence cuts flat colour cards on a 0.4s beat, each with its own shape move, and ends on a title lockup."
+          ],
+          [
+            "logo-wordmark-reveal",
+            "Mark-to-Wordmark Unfold builds one lockup from a mark; Title Sequence spends 7.6s on credit cards before the lockup, and every card is a hard cut between flat shapes."
+          ]
+        ]
+      },
+      "zh": {
+        "why": "每张卡都是独立的片段，在 0.4s 的节拍上硬切开始，切就是转场，没有任何交叉淡化。每张卡有一个先到的形状动作，和 0.1–0.3s 之后从遮罩后面升起的一行字：横条扫入、圆形擦出、斜楔分屏、立柱加横条，最后是一排彩色列。四条字幕大小为 72–220px，只用一个字体族的两种字重，每一行在落下的那一帧就读得清。楔形卡上的三个名字落在三个节拍上，每个名字同一帧在黑楔里升起一根纸白色的条，节奏既听得见也看得见。配色是三种平涂颜色：黑墨、纸白和一个橙红，没有渐变和阴影，所以看起来像剪纸。片头字标之前是一张纯色卡，字标落在干净的画面上，并静止保持约 2.3s。",
+        "spec": [
+          [
+            "时长",
+            "全片 10.8s，节拍 0.4s（150 BPM）；卡片从 0、1.6、3.2、5.2、6.8、7.6s 开始。A 卡 0–1.6s：橙色横条 0–0.5s，三根纸白条 0.08–0.72s，Fieldnote 0.3–0.85s，presents 0.42–0.97s。B 卡 1.6–3.2s：圆 1.6–2.25s，圆点 1.9–2.35s，横线 1.6–2.0s，a release by 1.7–2.2s，the Fieldnote team 1.82–2.37s。C 卡 3.2–5.2s：楔形 3.2–3.75s，条纹 3.27–3.82s，圆点 3.45–3.9s，with 3.3–3.75s，三个名字落在 3.6、4.0、4.4s（各 0.4s），每个配一根条（0.45s）。D 卡 5.2–6.8s：立柱 5.2–5.7s，横条 5.3–5.8s，design by 5.35–5.8s，Anika Rao 5.45–6.0s，圆 5.65–6.1s。彩色列 6.8–7.4s。标题 7.6–10.8s：标志 7.6–8.1s，字母从 7.65s 起（各 0.5s，间隔 0.03s），橙色横线 7.95–8.45s，标语 8.0–8.45s，之后静止到片尾（约 2.3s）"
+          ],
+          [
+            "缓动",
+            "卡片形状、横条、彩色列和文字升起用 <code>expo.out</code>；小圆点和标志里的圆用 back.out(1.8)；楔形和纸白条纹补间 clip-path 多边形；没有线性运动"
+          ],
+          [
+            "镜头",
+            "画面固定，没有镜头运动。每张卡是独立片段，所以每次切换都是硬切；形状在卡片第一帧就开始，文字晚 0.1–0.3s 跟上"
+          ],
+          [
+            "主体",
+            "A 卡：橙色横条 1920x110px，位于 y=700；纸白条宽 120、28、28px，位于 x=1480、1640、1708；Fieldnote 190px、字重 800；presents 100px、字重 400、橙色。B 卡：橙色圆 800px（left 1200，top 380），黑点 170px，黑色横线 140x16px，a release by 80px、字重 500，the Fieldnote team 112px、字重 800。C 卡：橙色底，黑楔 polygon(48% 0, 100% 0, 100% 100%, 66% 100%)，纸白条纹 polygon(45% 0, 48% 0, 66% 100%, 63% 100%)，三根纸白条宽 100px、高 520、760、400px，橙色圆点 130px，with 72px，名字 112px（Maya Okafor、Daniel Reyes、Ines Laurent）。D 卡：纸白立柱宽 200px，橙色横条 1100x36px（y=715），橙色圆 200px，design by 72px，Anika Rao 220px。彩色列：8 根，宽 240px，橙黑相间，从下方和上方交替升起。标题：黑色方形标志 200px，里面一个 76px 橙色圆和一条 140x18px 纸白横条，字标 Fieldnote 260px、字重 800、字距 −0.04em，橙色横线 1070x14px，标语 Write down what you find. 44px、字重 500"
+          ],
+          [
+            "同步",
+            "每张卡都从节拍上开始；三个名字落在 3.6、4.0、4.4s，每个名字同一帧在楔形里升起一根自己的纸白条；彩色列在 7.6s 切换之前已经铺满；标志、字标、横线和标语在 8.45s 前全部到位，所以字标静止保持约 2.3s"
+          ],
+          [
+            "风格",
+            "黑墨 <code>#0c0b0a</code>，纸白 <code>#efe9dc</code>，一个强调色橙红 <code>#ff4a1f</code>；全程 Inter，字重 400–800，大字行字距 −0.035em；平涂形状，没有渐变和阴影；每张卡上叠一层静态纸张颗粒，不透明度 14%（multiply）"
+          ]
+        ],
+        "prompt": "用「片头动画（Title Sequence）」做一支 10.8 秒、1920x1080、30fps 的片头，风格参考 1950–60 年代现代主义电影字幕：平涂剪纸形状、稳定节拍上的硬切、粗体无衬线字。虚构产品 Fieldnote（研究笔记 App）。不使用任何真实电影的海报或字幕。配色：黑墨 #0c0b0a，纸白 #efe9dc，一个强调色橙红 #ff4a1f，没有渐变和阴影；只用 Inter。用一条暂停的 GSAP 时间线，不用 CSS 动画、不用 requestAnimationFrame、不用随机数。每张卡是独立的整屏片段，切换就是硬切。文字在 overflow 隐藏的行框里从 yPercent 112 升到 0，0.4–0.55s，expo.out；形状从一条边做 scaleX 或 scaleY，或从中心做 scale，0.4–0.65s，expo.out；小圆点用 back.out(1.8)。节拍 0.4s，所以卡片从 0、1.6、3.2、5.2、6.8、7.6s 开始。A 卡（0–1.6s，黑底）：橙色横条 1920x110px，位于 y=700，0.5s 从左扫入；三根纸白条宽 120、28、28px，位于 x=1480、1640、1708，从上方落下（0.5s，间隔 0.07s，从 0.08s 起）；Fieldnote 190px、字重 800，0.3s 升起；presents 100px、字重 400、橙色，0.42s 升起。B 卡（1.6–3.2s，纸白底）：橙色圆 800px（left 1200，top 380）用 0.65s 从中心长出；黑点 170px 在 1.9s 弹出；黑色横线 140x16px 在 1.6s 画出；a release by（80px，字重 500）1.7s 升起，the Fieldnote team（112px，字重 800）1.82s 升起。C 卡（3.2–5.2s，橙色底）：黑楔用 clip-path 从右边缘的闭合多边形补间到 polygon(48% 0, 100% 0, 100% 100%, 66% 100%)，从 3.2s 起 0.55s，接着纸白条纹 polygon(45% 0, 48% 0, 66% 100%, 63% 100%) 从 3.27s 起；with 72px；名字 Maya Okafor、Daniel Reyes、Ines Laurent 112px，在 3.6、4.0、4.4s 升起，每个名字同一帧在楔形底部升起一根宽 100px 的纸白条（高 520、760、400px）。D 卡（5.2–6.8s，黑底）：宽 200px 的纸白立柱 5.2s 从上方落下；橙色横条 1100x36px（y=715）5.3s 扫入；200px 橙色圆 5.65s 在立柱上弹出；design by（72px，橙色）和 Anika Rao（220px，字重 800）在 5.35s 和 5.45s 升起。过渡（6.8–7.6s）：8 根宽 240px 的列，橙黑相间，从下方和上方交替升起，每根 0.35s，间隔 0.035s。标题（7.6–10.8s，纸白底）：200px 黑色方形标志，里面一个 76px 橙色圆和一条 140x18px 纸白横条，7.6s 缩放进入；字标 Fieldnote 260px、字重 800、字距 −0.04em，从 7.65s 起逐字母升起（间隔 0.03s）；橙色横线 1070x14px 7.95s 画出；标语 Write down what you find. 44px，8.0s 升起。8.45s 之后没有任何运动。全片叠一层不透明度 14% 的静态纸张颗粒。用 HyperFrames 渲染成 MP4。",
+        "says": [
+          "平涂形状滑入，每张卡在节拍上硬切，一张卡一条字幕",
+          "圆形擦出之后黑色斜楔把画面分开，三个名字落在三个节拍上",
+          "字幕切到一排彩色列，然后标题落下并静止保持"
+        ],
+        "vs": [
+          [
+            "one-word-per-cut",
+            "一词一切把一句话拆成一词一镜，叠在产品界面上；片头动画在 0.4s 节拍上切平涂色卡，每张卡有自己的形状动作，最后落在标题字标上。"
+          ],
+          [
+            "logo-wordmark-reveal",
+            "标志到字标展开用一个标志长出一个字标；片头动画先用 7.6s 的字幕卡，再到字标，每张卡之间都是平涂形状的硬切。"
+          ]
+        ]
+      }
+    }
+  },
+  "published": "2026-11-30",
+  "updated": "2026-11-30",
+  "en": {
+    "keyword": "Title Sequence",
+    "demand": {
+      "source": "dataforseo",
+      "note": "US monthly search volume 880 for \"title sequence\" (DataForSEO keyword overview)",
+      "checked": "2026-11-26"
+    },
+    "title": "Title Sequence: Example and Code Recipe",
+    "description": "Flat cut-paper cards, bars, a circle and a wedge cut on the beat to four credits and a title, as in 1950s–60s film openings. Make it with Claude Code or Codex.",
+    "lede": "Black, paper and orange cards cut on a steady beat: an orange bar and paper bars carry Fieldnote presents, a circle carries a release by the Fieldnote team, a black wedge splits the frame for three names and a pole carries design by. Columns of colour fill the frame, then the Fieldnote title lands and holds still.",
+    "name": "Title Sequence",
+    "ownName": "Modernist Credit Sequence",
+    "body": [
+      {
+        "h2": "How to make a Title Sequence with Claude Code or Codex",
+        "body": "Pick a beat and start every card on a multiple of it. Here the beat is 0.4s (150 BPM), so the cards start at 0, 1.6, 3.2, 5.2, 6.8 and 7.6s. Make each card its own full-frame clip, so every cut is a hard cut with no cross-fade. Inside a card, move one shape first and slide the type up from behind a mask 0.1–0.3s later: an orange bar 1920x110px sweeps in over 0.5s, a circle 800px grows from its centre over 0.65s, a black wedge tweens a clip-path polygon to polygon(48% 0, 100% 0, 100% 100%, 66% 100%) over 0.55s. Use expo.out for all of it and back.out(1.8) for the small dots.\n\nKeep the type readable on the frame where it lands. Fieldnote is 190px, the Fieldnote team is 112px, the three names are 112px and Anika Rao is 220px, with the small lines (presents, a release by, with, design by) at 72–100px. Set the names on beats at 3.6, 4.0 and 4.4s and raise a paper bar 100px wide in the wedge on the same frame as each one. Fill the frame with eight columns 240px wide, alternating orange and black, from 6.8s.\n\nPress the copy button to send this recipe to Claude Code or Codex, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the cards and the timeline. Cut to paper at 7.6s, scale the 200px mark in, slide the 260px wordmark Fieldnote up letter by letter from 7.65s, draw the orange rule at 7.95s and the tagline at 8.0s, and leave everything still from 8.45s to the end. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
+      }
+    ],
+    "alt": "An orange card split by a black diagonal wedge, with the names Maya Okafor, Daniel Reyes and Ines Laurent in black type.",
+    "faq": [
+      [
+        "What is a title sequence?",
+        "A title sequence is the opening of a film or show that presents the title and the credits over designed graphics. This recipe recreates the flat cut-paper style of 1950s–60s modernist credit sequences: bars, a circle and an angular wedge on solid colour, with bold sans-serif type, cut on a steady beat. It uses no real film's poster or credits."
+      ],
+      [
+        "How do you cut shapes on the beat?",
+        "Choose a beat length, here 0.4s, and give every card a start time that is a multiple of it, so the cuts fall on 1.6, 3.2, 5.2, 6.8 and 7.6s. Make each card its own clip and start its shape on the first frame with expo.out over 0.4–0.65s. Start the type 0.1–0.3s after the shape, so the shape lands first and the text follows it."
+      ],
+      [
+        "Is it free to use?",
+        "Yes. Motionboard is free and MIT licensed, so you can use and modify the recipes and the films they produce in personal and commercial projects. The licence asks only that copies of the recipe files keep the copyright notice."
+      ]
+    ]
+  },
+  "zh": {
+    "keyword": "片头动画",
+    "demand": {
+      "source": "autocomplete",
+      "note": "Google autocomplete for \"片头动画\": 片头动画; 片头动画制作; 片头动画 ai; 片头动画 英文; logo 片头动画",
+      "checked": "2026-11-30"
+    },
+    "title": "片头动画：示例与代码配方",
+    "description": "平涂剪纸风的色卡、横条、圆和斜楔在节拍上硬切，依次带出四条字幕和标题字标。用 Claude Code 或 Codex 按免费配方做出这个片头动画。",
+    "lede": "黑、纸白、橙红三种颜色的卡片在稳定的节拍上硬切：橙色横条和纸白条带出 Fieldnote presents，圆带出 a release by the Fieldnote team，黑色斜楔把画面分开放三个名字，立柱带出 design by。一排排彩色列铺满画面，然后 Fieldnote 标题落下并静止。",
+    "name": "片头动画",
+    "ownName": "现代主义片头字幕卡",
+    "body": [
+      {
+        "h2": "用 Claude Code 或 Codex 做片头动画",
+        "body": "先选一个节拍，让每张卡都从它的整数倍开始。这里节拍是 0.4s（150 BPM），所以卡片从 0、1.6、3.2、5.2、6.8、7.6s 开始。每张卡是独立的整屏片段，每次切换都是硬切，没有交叉淡化。卡片里先动一个形状，0.1–0.3s 后文字从遮罩后面升起：1920x110px 的橙色横条用 0.5s 扫入，800px 的圆用 0.65s 从中心长出，黑楔用 0.55s 把 clip-path 多边形补间到 polygon(48% 0, 100% 0, 100% 100%, 66% 100%)。全部用 expo.out，小圆点用 back.out(1.8)。\n\n文字要在落下的那一帧就读得清。Fieldnote 190px，the Fieldnote team 112px，三个名字 112px，Anika Rao 220px，小行（presents、a release by、with、design by）72–100px。三个名字落在 3.6、4.0、4.4s 的节拍上，每个名字同一帧在楔形里升起一根宽 100px 的纸白条。从 6.8s 起用 8 根宽 240px、橙黑相间的列铺满画面。\n\n点击复制按钮，把配方发给 Claude Code 或 Codex，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会做出卡片和时间线。7.6s 切到纸白底，200px 的标志缩放进入，260px 的字标 Fieldnote 从 7.65s 起逐字母升起，7.95s 画出橙色横线，8.0s 升起标语，从 8.45s 到片尾全部静止。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
+      }
+    ],
+    "alt": "橙色卡片被一块黑色斜楔分开，左边是黑色的名字 Maya Okafor、Daniel Reyes 和 Ines Laurent，楔形里升起三根纸白条。",
+    "faq": [
+      [
+        "什么是片头动画？",
+        "片头动画是电影或节目开头，用设计过的图形呈现标题和字幕。这个配方复刻 1950–60 年代现代主义片头字幕的平涂剪纸风格：纯色底上的横条、圆和斜楔，配粗体无衬线字，在稳定的节拍上硬切。它没有使用任何真实电影的海报或字幕。"
+      ],
+      [
+        "怎样让形状在节拍上切换？",
+        "选一个节拍长度，这里是 0.4s，让每张卡的开始时间都是它的整数倍，切换就落在 1.6、3.2、5.2、6.8、7.6s。每张卡是独立的片段，形状在第一帧开始，用 expo.out 做 0.4–0.65s。文字比形状晚 0.1–0.3s 开始，形状先落下，文字随后跟上。"
+      ],
+      [
+        "可以免费使用吗？",
+        "可以。Motionboard 免费，使用 MIT 许可证，你可以在个人和商业项目里使用、修改配方和它生成的视频。许可证只要求复制配方文件时保留版权声明。"
+      ]
+    ]
+  }
+}

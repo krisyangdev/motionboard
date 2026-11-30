@@ -1,6 +1,6 @@
 # Motionboard recipes
 
-58 recipes, grouped by where they sit in a launch film. Each line: English name, slug (the file is `./<slug>.md`), what the shot does, film length. Each recipe page on https://motionboard.app shows the preview film next to the original.
+68 recipes, grouped by where they sit in a launch film. Each line: English name, slug (the file is `./<slug>.md`), what the shot does, film length. Each recipe page on https://motionboard.app shows the preview film next to the original.
 
 ## Opening
 
@@ -16,6 +16,8 @@
 - **One Word per Cut** `one-word-per-cut`: One line is split into one word per shot. Each word sits at the center of the frame over a different product screen, file-name captions follow, then the full line lands on a cream card before the wordmark. (10.8s)
 - **Lens Flare Effect** `lens-flare-effect`: A smartwatch on black. A long thin blue streak sweeps across the frame with a chain of chromatic ring and hexagon ghosts placed opposite the source along the line through the frame centre. The title Aster Series 2 rises, a smaller flare crosses it from right to left, and a short lockup closes the film. (10s)
 - **Star Wars Text Crawl** `star-wars-text-crawl`: A line of cool-blue text fades in and out on black, then a justified block of cream text with a kicker and a title recedes up a tilted plane over a starfield, the stars rise when the crawl ends, and the Kestrel lockup appears. (12s)
+- **Netflix Intro** `netflix-intro`: A violet letter K builds from three folded ribbon strokes. The camera dives into the stem, which splits into thin vertical strands of light that turn from violet to a full spectrum and streak across the frame. The strands lock into a colour bar, the camera pulls back to show the K again, and the Kite lockup holds at the end. (10.5s)
+- **Title Sequence** `title-sequence`: Black, paper and orange cards cut on a steady beat: an orange bar and paper bars carry Fieldnote presents, a circle carries a release by the Fieldnote team, a black wedge splits the frame for three names and a pole carries design by. Columns of colour fill the frame, then the Fieldnote title lands and holds still. (10.8s)
 
 ## Product reveal
 
@@ -31,6 +33,10 @@
 - **Count Up Animation** `count-up-animation`: One very large number rolls up digit by digit, fast at first and settling slowly on its target, with a small uppercase kicker above and a one-line label below. The same move then runs inside a dashboard card with a sparkline drawn in step, and last on a closing stat with a strip of ticks. (10s)
 - **Rack Focus** `rack-focus`: A large insight card sits sharp in the foreground with a blurred laptop behind it. Focus pulls to the laptop, the card softens and drifts away, a second card slides in from the right and takes focus back, and a last pull lands on the headline Every dollar, in focus. before the Corsa lockup. (10.6s)
 - **Exploded View Animation** `exploded-view-animation`: A phone's cover glass, display, frame, logic board, battery, wireless coil and back glass separate in the air one by one while three callouts name the glass, the chip and the battery. The top three layers fade, the camera dives into the board and pulls out, and the seven layers close from the back up into the whole phone beside the Arden One lockup. (11.8s)
+- **Crash Zoom** `crash-zoom`: A wide frame shows a laptop running a build with the line UP TO 18× FASTER BUILDS below it. The camera punches into the 18× in 0.4s and lands sharp with a shake on a 450px number and 41m 02s → 2m 17s, punches through it onto FASTER BUILDS, then crashes back out to the laptop, now showing Passed, before the Torrent lockup. (10.5s)
+- **Underline Animation** `underline-animation`: The headline Meet the new Margin sits on paper and an orange hand-drawn underline draws under the word new. The film then moves to a document with a short checklist, where a yellow marker band sweeps behind one item and then a second, before the Margin lockup. (11s)
+- **Skeleton Loading Animation** `skeleton-loading-animation`: A cursor opens the Updated menu on a sales dashboard and clicks Refresh now. The numbers, chart bars and list bars cross-fade to grey blocks in the same layout while a light band sweeps across them, then the new KPI values fade in, the chart bars grow from the baseline and the list bars grow from the left, before the Sable lockup. (10.8s)
+- **Dither Effect** `dither-effect`: Two image cards sit beside a prompt box. When Turn these images into halftone dots is sent, both images dissolve into coarse dots in four colours, and a second prompt brings back the full-colour pictures. A dithered mark then resolves into the Halo lockup. (11s)
 
 ## Features
 
@@ -52,6 +58,8 @@
 - **Light Beam Effect** `light-beam-effect`: Small laptops on black each throw a trapezoid beam of light with an app screen inside it. The beams swing, hand off, merge into one wide beam that carries a stat along its right edge, and the last laptop closes. (11s)
 - **Scrolling Text Animation** `scrolling-text-animation`: One dictated line scrolls sideways from slow to fast, the last m is held and zoomed into giant humps, then the whole line squeezes into a bar and blooms into a two-line message bubble while the camera pulls back to the chat window around it. (11s)
 - **Chat Animation** `chat-animation`: The camera sits close on a chat panel: a prompt is typed into the composer and sent, the bubble springs up, the AI shows Thinking… and runs three tool-call cards that spin and tick off, the reply streams in word by word, and the camera pulls back as a blank preview beside the chat fills with an invoicing dashboard before the Mosaic lockup. (10.5s)
+- **Phone Mockup Animation** `phone-mockup-animation`: The film opens on a keyboard close-up as Draft a reply to Maya is typed and each key lights up. One long pull-back reveals a phone standing on a flat apricot field while the sent bubble lifts, a reply streams in and a draft email card appears. The phone turns a few degrees, slides left and the Tern lockup lands. (10.6s)
+- **Lyrics Animation** `lyrics-animation`: Lyrics fill the right of the frame next to a Slow Tide album panel. One line is white while the lines around it are smaller, dim and slightly blurred; the stack scrolls up a line every 1.2 seconds and each word brightens as it is sung. Near the end a reaction button sends hearts up the right edge, then the screen clears for the Cadence lockup. (11s)
 
 ## Transitions
 
@@ -65,6 +73,7 @@
 - **Ripple Effect** `ripple-effect`: A headline sits inside a glowing spectral ring that ripples and sends out faint echoes. The ring contracts, then concentric rings expand from the centre and each one reveals the next scene, landing on the product. (10s)
 - **Light Leak Transition** `light-leak-transition`: A soft orange, amber and magenta glow drifts in from one side of the frame, peaks near white on the cut frame, and the next screen develops out of the overexposure. It happens twice, ending on the lockup. (10.4s)
 - **Smash Cut** `smash-cut`: A loud crowd scene full of beams and flashes hard-cuts in one frame to pure black, a white line types in word by word, and then green LEDs light between the lines while the sensor rises out of the dark and shrinks into the mark. (11s)
+- **Whip Pan Transition** `whip-pan-transition`: A blush laptop sits on a white seamless with Hello Wren on its screen. It whips out to the left in a horizontal smear while an indigo laptop with a different screen swings in from the right and lands. A second whip brings in a closed graphite lid seen from above, and a third brings in the Wren lockup. (10.6s)
 
 ## Ending
 
@@ -74,3 +83,4 @@
 - **Chromatic Aberration Text Effect** `chromatic-aberration-text-effect`: Some letters of a wordmark stretch horizontally with RGB ghosting, distort in steps, then snap back clean. (10.5s)
 - **Line Drawing Logo Animation** `line-drawing-logo-animation`: A low macro camera follows a plotter pen across paper: it draws a ring and a meridian, sketches each letter as a skeleton, a heavy pen fills them in, then the film cuts to the flat logo, which blurs while the date and URL type on below it. (11s)
 - **Blur Text Animation** `blur-text-animation`: Large words on a dark field resolve from heavy blur one at a time, each line blurs away word by word before the next arrives, the product screen behind sharpens with the line about focus, and the closing tagline sharpens before the product mark lands under it. (10.5s)
+- **Rolling Credits** `rolling-credits`: A column of credits rises on black: section headings with a short mint bar, each followed by role and name pairs split around a centre gutter. The roll runs at constant speed, slows to a stop, and the Release 3.0 line, the Juniper mark and the wordmark settle in the centre of the frame. (10.6s)

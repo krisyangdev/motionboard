@@ -1,0 +1,190 @@
+{
+  "slug": "skeleton-loading-animation",
+  "category": [
+    "reveal"
+  ],
+  "media": {
+    "kind": "video",
+    "src": "https://media.motionboard.app/skeleton-load.mp4",
+    "poster": "https://media.motionboard.app/skeleton-load.jpg",
+    "width": 1920,
+    "height": 1080,
+    "duration": 10.8
+  },
+  "data": {
+    "n": 65,
+    "cat": "B",
+    "star": false,
+    "video": "skeleton-load",
+    "samples": [
+      {
+        "t": "OpenAI",
+        "id": "OSHSopaYjTw",
+        "at": "1:01–1:04",
+        "s": 61
+      }
+    ],
+    "text": {
+      "en": {
+        "why": "The skeleton keeps the layout and removes only the data. The headline, card labels, chart titles, month names, axis labels and segment names stay on screen, and only the numbers, delta chips, chart bars and list bars turn into grey blocks at exactly the same positions, so the viewer knows where each value will return. One light band sweeps across all blocks at one global angle and one speed, so the page shimmers as a single surface and the load reads as in progress. The cause comes first: a cursor opens the Updated 9:41 AM menu and clicks Refresh now, the status button changes to a spinning Refreshing… and the cross-fade starts 0.13s after that, so the viewer links the click to the grey state. The camera pushes in to the menu so its 26px labels are readable, then pulls back to the whole page and drifts in slowly during the wait. The return runs in order of importance: KPI numbers fade in with new values, the chart bars grow from the baseline, then the segment bars grow from the left, each group starting about 0.5s after the one before, so the page rebuilds from the top down. The numbers change (net sales $5.43M to $5.87M), which shows the refresh did something. The page is warm off-white with ink text and one accent colour, orange-red #e4572e.",
+        "spec": [
+          [
+            "Timing",
+            "Film 10.8s. Page fades in 0–0.45s; cursor flies to the status button 0.3–1.25s; click at 1.2s; menu opens 1.28–1.56s; cursor to Refresh now 1.65–2.15s, row highlight 2.0s, click at 2.2s; menu closes 2.32–2.5s; button changes to Refreshing… 2.32–2.58s; data cross-fades to skeleton 2.45–3.05s (KPI cards at 2.45, 2.52 and 2.59s, chart at 2.6s, list at 2.75s, 0.3s each); shimmer runs 2.6–6.9s with a sweep every 1.1s; KPI numbers return 5.6, 5.72 and 5.84s (0.45s); chart bars grow 6.15–7.45s, 0.09s apart; list bars grow 6.6–7.75s, 0.1s apart; veil fades in 7.7–8.15s; lockup 7.85–8.6s and holds to the end"
+          ],
+          [
+            "Easing",
+            "Camera push and pull-back use power3.inOut; cursor x, menu open, bar growth and lockup rise use expo.out; cursor y, fades and cross-fades use power2.out; cursor release uses back.out(2); the camera drift, spinner rotation (1320° over 3.3s) and shimmer are linear"
+          ],
+          [
+            "Camera",
+            "Wide shot of the whole page, scale 1.0 centred (960, 540), drifting to 1.03 over 0–0.95s; push-in to scale 1.4 centred (1240, 386) over 0.95–2.0s so the menu and button fill the right half; pull-back to 1.0 over 2.35–3.35s; slow drift to scale 1.06 centred (960, 530) over 3.35–7.6s while the skeleton shimmers and the data returns; at 7.7–8.2s the page scales to 0.97 under the veil"
+          ],
+          [
+            "Subject",
+            "A sales dashboard called Sable. Top bar 76px with the mark, a breadcrumb, a 300x48px Updated 9:41 AM button and a Share button. Header Quarterly sales review at 80px. Three KPI cards 576x230px at y 252 (x 72, 672, 1272) with 88px values: Q3 net sales $5.43M to $5.87M, Orders shipped 479 to 512, Average order value $11,336 to $11,465. Bar chart card 1000x504px at (72, 506): axis $0–$2.5M at 120px per $1M, six 84px bars Apr–Sep, Q2 grey #d3c7b3 and Q3 orange #e4572e, Q3 months 1.68/1.79/1.96 to 1.79/1.94/2.14. Segment list card 752x504px at (1096, 506): five 20px bars at 680px per 2.4M, Industrial manufacturing $1.84M to $2.06M and four more rows. Menu 360px wide with three 60px rows at 26px. Skeleton blocks #ebe4d5 with radius 10–16px; chart columns 84px wide; shimmer band 340px wide, skewed 24°, white at 90% in the centre"
+          ],
+          [
+            "Sync",
+            "The status button starts turning to Refreshing… 0.12s after the click on Refresh now and the first KPI block goes grey 0.13s after that; the shimmer starts at 2.6s while the skeleton is still fading in; the KPI numbers, chart bars and list bars each start after the group above them has begun to appear; the status button returns to Updated 9:44 AM at 5.6–5.8s together with the first new number; the lockup starts after the last list value at 7.7s"
+          ],
+          [
+            "Style",
+            "Page <code>#f5f0e6</code>, cards <code>#fffdf9</code> with a 1px <code>#e6decf</code> line, ink <code>#1d1913</code>, one accent orange-red <code>#e4572e</code>; Inter throughout, title weight 700 with −0.04em tracking; 22px corner cards and 12–16px skeleton radii; static grain at 10% multiply and a vignette reaching 11% at the edges"
+          ]
+        ],
+        "prompt": "Build a 10.8-second, 1920x1080, 30 fps light product film called Skeleton Refresh for a fictional product, Sable (a sales analytics dashboard). Page #f5f0e6, cards #fffdf9 with a 1px #e6decf line, ink #1d1913, one accent orange-red #e4572e, font Inter. Draw one dashboard page in DOM: a 76px top bar with the Sable mark, a breadcrumb, a 300x48px button Updated 9:41 AM with a clock icon and a Share button; the header Quarterly sales review at 80px (weight 700, -0.04em); three KPI cards 576x230px at y 252 with x 72, 672 and 1272, each with a 24px label and an 88px value and a delta line (Q3 net sales $5.43M +20.4%, Orders shipped 479 +12.7%, Average order value $11,336 +6.8%); a bar chart card 1000x504px at (72, 506) with axis $0–$2.5M at 120px per $1M and six 84px bars Apr–Sep (Q2 grey #d3c7b3, Q3 orange) with value labels; a segment list card 752x504px at (1096, 506) with five 20px bars (Industrial manufacturing $1.84M and four more). Build every data value twice, an old and a new layer in the same position (net sales $5.87M +30.2%, 512 +20.5%, $11,465 +8.0%; Q3 bars 1.79, 1.94, 2.14; list values 2.06, 1.38, 1.12, 0.81, 0.50). Add skeleton blocks at the same positions as the data only (values, delta lines, chart bars, list values and bars) in #ebe4d5 with 10–16px radii; labels and titles stay. Keep one position-and-time driven function shimmer(t): a 340px band, linear gradient white 0 to 90% to 0, skewed 24 degrees, sweeping from x -380 to 2300 once every 1.1s from 2.6s to 6.9s; place the band inside every block at its global position (tx = bandX - (blockCentreY - 540) * tan 24deg - blockX - 170), and call it from a linear proxy tween's onUpdate with the timeline time. Put the page in a camera element and animate scale and x/y: 1.0 drifting to 1.03 over 0–0.95s; push to scale 1.4 centred (1240, 386) over 0.95–2.0s (power3.inOut); back to 1.0 over 2.35–3.35s; linear drift to 1.06 centred (960, 530) until 7.6s. Cursor: enters 0.3s, flies to the status button (1560, 44) by 1.15s (expo.out), presses at 1.2s (scale 0.86, release with back.out(2)); a menu 360px wide with three 60px rows at 26px (Refresh now with a refresh icon and ⌘R, Schedule refresh…, Export as PDF) opens 1.28–1.56s; the cursor moves to Refresh now (1480, 112) over 1.65–2.15s, the row highlights at 2.0s, click at 2.2s, menu closes 2.32s. The button swaps to Refreshing… with a rotating icon (1320 degrees over 3.3s, linear) 2.32–2.58s. Cross-fade old data to skeleton 2.45–3.05s: KPI cards at 2.45, 2.52, 2.59s, chart at 2.6s, list at 2.75s, 0.3s each. Return from 5.6s: the button turns to Updated 9:44 AM; KPI new values fade in at 5.6, 5.72, 5.84s (0.45s); chart bars scaleY 0 to 1 from the baseline at 6.15s with 0.09s stagger (0.85s expo.out) and labels fade in 0.55s after each bar starts; list bars scaleX 0 to 1 from the left at 6.6s with 0.1s stagger (0.75s expo.out) and values fade in 0.4s later. At 7.7s fade a #f5f0e6 veil to 1 over 0.45s while the page scales to 0.97, then rise the lockup: a 150px orange mark with three white bars at 7.85s (scale 0.8 to 1, expo.out), Sable at 164px weight 700 at 7.97s, and the tagline Your numbers, always current. at 44px at 8.1s; hold to 10.8s. Finish with static grain at 10% multiply and a vignette. Use one baseline gsap.set per element and .to() tweens with explicit end values, and put opacity 0 for hidden elements in CSS; no CSS animations, no Date, no Math.random.",
+        "says": [
+          "A dashboard goes grey with a shimmer after you click Refresh, then fills back in with new numbers",
+          "The page turns into placeholder blocks in the same layout while the data loads",
+          "The KPIs come back first, then the chart bars grow up from the baseline, then the list"
+        ],
+        "vs": [
+          [
+            "wireframe-re-layout",
+            "Wireframe Re-layout turns content into wireframes and moves the frames into a new layout; here the layout stays fixed, the data becomes grey blocks with a moving light band, and the same page is filled with new numbers."
+          ],
+          [
+            "count-up-animation",
+            "Count-up Animation rolls numbers up digit by digit on a live dashboard; here the numbers disappear behind a loading state first and return as a fade, and the motion that matters is the shimmer and the staggered refill."
+          ]
+        ]
+      },
+      "zh": {
+        "why": "骨架屏保留版面，只拿掉数据。标题、卡片标签、图表标题、月份、坐标轴和细分名称都留在画面上，只有数字、涨幅标签、图表柱和列表条换成灰色块，位置和原来完全一致，观众知道每个数据会回到哪里。一条亮带用同一个角度、同一个速度扫过所有灰块，整页像一张表面在闪，加载读起来是进行中。起因放在前面：光标打开“Updated 9:41 AM”菜单并点 Refresh now，状态按钮变成转动的 Refreshing…，再过 0.13s 才开始渐变成灰块，观众把点击和灰色状态连起来。镜头先推向菜单，让 26px 的菜单文字看得清，再拉回整页，等待期间缓慢推进。内容按重要性顺序回来：KPI 数字带新数值淡入，图表柱从基线长出，细分列表条再从左长出，每一组比前一组晚约 0.5s，页面自上而下重建。数字变了（净销售额 $5.43M 变成 $5.87M），说明刷新确实生效。页面是暖白底、墨色文字，只有一个强调色橙红 #e4572e。",
+        "spec": [
+          [
+            "时长",
+            "全片 10.8s。页面 0–0.45s 淡入；光标 0.3–1.25s 飞到状态按钮；1.2s 点击；菜单 1.28–1.56s 打开；光标 1.65–2.15s 移到 Refresh now，2.0s 行高亮，2.2s 点击；菜单 2.32–2.5s 收起；按钮 2.32–2.58s 变成 Refreshing…；数据 2.45–3.05s 渐变成骨架（KPI 卡 2.45、2.52、2.59s，图表 2.6s，列表 2.75s，每块 0.3s）；亮带 2.6–6.9s，每 1.1s 扫一次；KPI 数字 5.6、5.72、5.84s 回来（0.45s）；图表柱 6.15–7.45s 长出，间隔 0.09s；列表条 6.6–7.75s 长出，间隔 0.1s；遮罩 7.7–8.15s 淡入；字标 7.85–8.6s 出现并保持到片尾"
+          ],
+          [
+            "缓动",
+            "镜头推近和拉回用 power3.inOut；光标 x、菜单展开、柱条生长、字标升起用 expo.out；光标 y、淡入淡出和渐变用 power2.out；光标松开用 back.out(2)；镜头漂移、转圈（3.3s 转 1320°）和亮带都是线性"
+          ],
+          [
+            "镜头",
+            "整页广角，缩放 1.0，中心 (960, 540)，0–0.95s 漂到 1.03；0.95–2.0s 推到缩放 1.4、中心 (1240, 386)，菜单和按钮占满右半边；2.35–3.35s 拉回 1.0；3.35–7.6s 缓慢漂到缩放 1.06、中心 (960, 530)，期间骨架闪动、数据回来；7.7–8.2s 页面在遮罩下缩到 0.97"
+          ],
+          [
+            "主体",
+            "一个叫 Sable 的销售仪表盘。顶栏 76px，有标志、面包屑、300x48px 的 Updated 9:41 AM 按钮和 Share 按钮。标题 Quarterly sales review 80px。三张 KPI 卡 576x230px，y 252（x 72、672、1272），数值 88px：Q3 net sales $5.43M 变 $5.87M，Orders shipped 479 变 512，Average order value $11,336 变 $11,465。柱状图卡 1000x504px，位置 (72, 506)：坐标轴 $0–$2.5M，每 $1M 120px，Apr–Sep 六根 84px 柱，Q2 灰 #d3c7b3、Q3 橙 #e4572e，Q3 三个月 1.68/1.79/1.96 变 1.79/1.94/2.14。细分列表卡 752x504px，位置 (1096, 506)：五根 20px 条，每 2.4M 对应 680px，Industrial manufacturing $1.84M 变 $2.06M，另有四行。菜单宽 360px，三行各 60px，文字 26px。骨架块 #ebe4d5，圆角 10–16px，图表灰柱宽 84px；亮带宽 340px，倾斜 24°，中心白色 90%"
+          ],
+          [
+            "同步",
+            "点击 Refresh now 后 0.12s 按钮开始变成 Refreshing…，再过 0.13s 第一块 KPI 变灰；亮带 2.6s 开始，此时骨架还在淡入；KPI 数字、图表柱、列表条各自在上一组开始出现之后才开始；5.6–5.8s 状态按钮随第一个新数字回到 Updated 9:44 AM；7.7s 最后一个列表数值出现之后才开始字标"
+          ],
+          [
+            "风格",
+            "页面 <code>#f5f0e6</code>，卡片 <code>#fffdf9</code>，1px <code>#e6decf</code> 细边，墨色 <code>#1d1913</code>，唯一强调色橙红 <code>#e4572e</code>；全片 Inter，标题 700，字距 −0.04em；卡片 22px 圆角，骨架块 12–16px 圆角；静态颗粒 10% 正片叠底，暗角边缘 11%"
+          ]
+        ],
+        "prompt": "做一支 10.8 秒、1920x1080、30fps 的浅色产品片，叫“骨架屏刷新”，产品是虚构的销售分析仪表盘 Sable。页面 #f5f0e6，卡片 #fffdf9 加 1px #e6decf 细边，墨色 #1d1913，唯一强调色橙红 #e4572e，字体 Inter。用 DOM 画一页仪表盘：76px 顶栏，有 Sable 标志、面包屑、300x48px 的 Updated 9:41 AM 按钮（带时钟图标）和 Share 按钮；标题 Quarterly sales review，80px、700、字距 -0.04em；三张 KPI 卡 576x230px，y 252，x 为 72、672、1272，每张有 24px 标签、88px 数值和涨幅行（Q3 net sales $5.43M +20.4%，Orders shipped 479 +12.7%，Average order value $11,336 +6.8%）；柱状图卡 1000x504px，位置 (72, 506)，坐标轴 $0–$2.5M，每 $1M 120px，Apr–Sep 六根 84px 柱（Q2 灰 #d3c7b3，Q3 橙色）并带数值标签；细分列表卡 752x504px，位置 (1096, 506)，五根 20px 条（Industrial manufacturing $1.84M 等五行）。每个数据值做两份，新旧两层放在同一位置（净销售额 $5.87M +30.2%，512 +20.5%，$11,465 +8.0%；Q3 三根柱 1.79、1.94、2.14；列表数值 2.06、1.38、1.12、0.81、0.50）。骨架块只放在数据的位置（数值、涨幅行、图表柱、列表数值和条），颜色 #ebe4d5，圆角 10–16px，标签和标题保留。写一个只由时间决定的函数 shimmer(t)：340px 宽的亮带，线性渐变从透明到 90% 白再到透明，倾斜 24 度，2.6s 到 6.9s 之间每 1.1s 从 x -380 扫到 2300；亮带放在每个骨架块里并按全局位置换算（tx = bandX - (块中心 Y - 540) * tan 24° - 块 X - 170），用一个线性代理 tween 的 onUpdate 以时间线时间调用。页面放进摄像机元素，动画缩放和 x/y：0–0.95s 从 1.0 漂到 1.03；0.95–2.0s 推到缩放 1.4、中心 (1240, 386)（power3.inOut）；2.35–3.35s 回到 1.0；之后线性漂到缩放 1.06、中心 (960, 530)，持续到 7.6s。光标：0.3s 进入，1.15s 前飞到状态按钮 (1560, 44)（expo.out），1.2s 按下（缩放 0.86，松开用 back.out(2)）；一个 360px 宽的菜单，三行各 60px、文字 26px（Refresh now 带刷新图标和 ⌘R、Schedule refresh…、Export as PDF），1.28–1.56s 展开；光标 1.65–2.15s 移到 Refresh now (1480, 112)，2.0s 行高亮，2.2s 点击，2.32s 菜单收起。按钮在 2.32–2.58s 换成带旋转图标的 Refreshing…（3.3s 转 1320 度，线性）。2.45–3.05s 旧数据渐变成骨架：KPI 卡 2.45、2.52、2.59s，图表 2.6s，列表 2.75s，每块 0.3s。5.6s 开始回来：按钮变成 Updated 9:44 AM；KPI 新值 5.6、5.72、5.84s 淡入（0.45s）；图表柱从基线 scaleY 0 到 1，6.15s 起每根晚 0.09s（0.85s expo.out），每根开始 0.55s 后数值标签淡入；列表条从左 scaleX 0 到 1，6.6s 起每行晚 0.1s（0.75s expo.out），0.4s 后数值淡入。7.7s 用 0.45s 把 #f5f0e6 遮罩淡到 1，同时页面缩到 0.97，然后升起字标：7.85s 一个 150px 橙色标志，里面三根白色柱条（缩放 0.8 到 1，expo.out），7.97s Sable 164px、700，8.1s 标语 Your numbers, always current. 44px；保持到 10.8s。最后加 10% 正片叠底的静态颗粒和暗角。每个元素只在 0 秒做一次 gsap.set 基线，其余用带明确终值的 .to()，隐藏元素的 opacity 0 写进 CSS；不用 CSS 动画、Date 和 Math.random。",
+        "says": [
+          "点一下刷新，仪表盘变成闪动的灰块，再填回新数字",
+          "数据加载时，页面按原来的版面变成占位灰块",
+          "先是 KPI 数字回来，然后图表柱从底部长出来，最后是列表"
+        ],
+        "vs": [
+          [
+            "wireframe-re-layout",
+            "线框重排把内容变成线框并把框移到新版面；这里版面不变，数据变成带流动亮带的灰块，然后同一页换上新数字。"
+          ],
+          [
+            "count-up-animation",
+            "数字滚动在实时仪表盘上让数字逐位滚上去；这里数字先消失在加载状态后面，再淡入回来，要看的是亮带闪动和分批重新填入。"
+          ]
+        ]
+      }
+    }
+  },
+  "published": "2026-11-30",
+  "updated": "2026-11-30",
+  "en": {
+    "keyword": "Skeleton Loading Animation",
+    "demand": {
+      "source": "dataforseo",
+      "note": "US monthly search volume 880 for \"skeleton loader\" and 50 for \"skeleton loading\" (DataForSEO keyword overview)",
+      "checked": "2026-11-26"
+    },
+    "title": "Skeleton Loading Animation: Example and Code Recipe",
+    "description": "A dashboard refresh turns its numbers and charts into grey blocks with a moving shimmer, then fills back in. Make it with Claude Code or Codex.",
+    "lede": "A cursor opens the Updated menu on a sales dashboard and clicks Refresh now. The numbers, chart bars and list bars cross-fade to grey blocks in the same layout while a light band sweeps across them, then the new KPI values fade in, the chart bars grow from the baseline and the list bars grow from the left, before the Sable lockup.",
+    "name": "Skeleton Loading Animation",
+    "ownName": "Skeleton Refresh",
+    "body": [
+      {
+        "h2": "How to make a Skeleton Loading Animation with Claude Code or Codex",
+        "body": "Keep the layout and replace only the data. Build every number, delta chip, chart bar and list bar twice in the same position, an old layer and a new layer, and draw grey blocks (#ebe4d5, radius 10–16px) over the data positions only, so labels and titles stay on screen. Start with the cause: a cursor clicks the Updated 9:41 AM button at 1.2s, opens a 360px menu with 26px rows and clicks Refresh now at 2.2s; the button turns to Refreshing… with a spinner at 2.32s. Cross-fade the data to blocks over 0.3s each from 2.45s, KPI cards at 2.45, 2.52 and 2.59s, the chart at 2.6s and the list at 2.75s.\n\nDraw the shimmer from the timeline time. One band 340px wide, skewed 24°, white at 90% in the centre, sweeps from x −380 to 2300 once every 1.1s between 2.6s and 6.9s. Put a copy inside every block and offset it by the block position so the angle and speed are shared across the page. Push the camera in to scale 1.4 on the menu over 0.95–2.0s, pull back to 1.0 over 2.35–3.35s and drift to 1.06 until 7.6s.\n\nBring the content back in order: KPI values fade in 0.45s at 5.6, 5.72 and 5.84s with new numbers ($5.43M to $5.87M), chart bars grow from the baseline over 0.85s with expo.out from 6.15s, 0.09s apart, then list bars grow from the left over 0.75s from 6.6s, 0.1s apart. Press the copy button to send this recipe to Claude Code or Codex, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the dashboard and the shimmer function. Fade a #f5f0e6 veil in at 7.7s and start the lockup at 7.85s with the orange mark, the word Sable and the tagline Your numbers, always current. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
+      }
+    ],
+    "alt": "A sales dashboard with new KPI values, chart bars nearly grown and a list still shown as grey placeholder bars.",
+    "faq": [
+      [
+        "What is a skeleton loading animation?",
+        "A skeleton screen shows grey blocks in the shape of the content while data loads, so the page keeps its layout and the viewer sees where each value will appear. A light band sweeping across the blocks, called a shimmer, tells the viewer that loading is in progress."
+      ],
+      [
+        "How do you make the shimmer look like one surface?",
+        "Use one band for the whole page and compute each block's offset from its position: translate by the band x minus the block x, and shift by the block's vertical distance times tan 24° so the angle is shared. Sweep once every 1.1s at constant speed, and draw it from the timeline time in an onUpdate callback so every render gives the same frame."
+      ],
+      [
+        "Is it free to use?",
+        "Yes. Motionboard is free and MIT licensed, so you can use and modify the recipes and the films they produce in personal and commercial projects. The licence asks only that copies of the recipe files keep the copyright notice."
+      ]
+    ]
+  },
+  "zh": {
+    "keyword": "骨架屏动画",
+    "demand": {
+      "source": "autocomplete",
+      "note": "Google autocomplete for \"骨架屏\": 骨架屏; 骨架屏是什么; 骨架屏加载; 骨架屏动效; 骨架屏动画; 骨架屏设计",
+      "checked": "2026-11-30"
+    },
+    "title": "骨架屏动画：示例与代码配方",
+    "description": "点击刷新后，仪表盘的数字和图表变成带流动亮带的灰色占位块，再分批填回新数据。用 Claude Code 或 Codex 按免费配方做出这个骨架屏动画。",
+    "lede": "光标在销售仪表盘上打开更新菜单，点击 Refresh now。数字、图表柱和列表条按原版面渐变成灰块，一条亮带从上面扫过；然后新的 KPI 数值淡入，图表柱从基线长出，列表条从左边长出，最后是 Sable 字标。",
+    "name": "骨架屏动画",
+    "ownName": "骨架屏刷新",
+    "body": [
+      {
+        "h2": "用 Claude Code 或 Codex 做骨架屏动画",
+        "body": "保留版面，只替换数据。每个数字、涨幅标签、图表柱和列表条各做两份放在同一位置，一份旧的一份新的，只在数据位置上盖灰块（#ebe4d5，圆角 10–16px），标签和标题留在画面上。先交代起因：1.2s 光标点击 Updated 9:41 AM 按钮，打开 360px 宽、行文字 26px 的菜单，2.2s 点 Refresh now；2.32s 按钮变成带转圈的 Refreshing…。数据从 2.45s 开始渐变成灰块，每块 0.3s：KPI 卡 2.45、2.52、2.59s，图表 2.6s，列表 2.75s。\n\n亮带由时间线时间画出。一条 340px 宽、倾斜 24°、中心白色 90% 的亮带，在 2.6–6.9s 之间每 1.1s 从 x −380 扫到 2300 一次。每个灰块里放一份副本，按块的位置做偏移，让整页共用同一个角度和速度。镜头 0.95–2.0s 推到缩放 1.4 对准菜单，2.35–3.35s 拉回 1.0，再漂到 1.06，持续到 7.6s。\n\n内容按顺序回来：KPI 数值 5.6、5.72、5.84s 带新数字淡入 0.45s（$5.43M 变 $5.87M），图表柱从 6.15s 起从基线用 expo.out 长 0.85s，每根相隔 0.09s，列表条从 6.6s 起从左长 0.75s，每行相隔 0.1s。点击复制按钮，把配方发给 Claude Code 或 Codex，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会做出仪表盘和亮带函数。7.7s 淡入 #f5f0e6 遮罩，7.85s 开始字标：橙色方块、Sable 文字和标语 Your numbers, always current.。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
+      }
+    ],
+    "alt": "销售仪表盘上 KPI 已显示新数值，图表柱接近长满，下方列表仍是灰色占位条。",
+    "faq": [
+      [
+        "什么是骨架屏动画？",
+        "骨架屏在数据加载时按内容的形状显示灰色块，页面保持原来的版面，观众能看到每个数据会出现在哪里。一条亮带扫过灰块叫闪动，提示加载正在进行。"
+      ],
+      [
+        "怎样让亮带看起来是扫过整页的一条光？",
+        "整页只用一条亮带，按每个灰块的位置算偏移：平移量是亮带 x 减去块的 x，再按块的纵向距离乘 tan 24° 补偿，让所有块共用同一个角度。每 1.1s 匀速扫一次，并在 onUpdate 里按时间线时间绘制，保证每次渲染得到同一帧。"
+      ],
+      [
+        "可以免费使用吗？",
+        "可以。Motionboard 免费，使用 MIT 许可证，你可以在个人和商业项目里使用、修改配方和它生成的视频。许可证只要求复制配方文件时保留版权声明。"
+      ]
+    ]
+  }
+}

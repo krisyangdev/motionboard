@@ -1,0 +1,190 @@
+{
+  "slug": "lyrics-animation",
+  "category": [
+    "feature"
+  ],
+  "media": {
+    "kind": "video",
+    "src": "https://media.motionboard.app/lyrics-focus.mp4",
+    "poster": "https://media.motionboard.app/lyrics-focus.jpg",
+    "width": 1920,
+    "height": 1080,
+    "duration": 11
+  },
+  "data": {
+    "n": 63,
+    "cat": "C",
+    "star": false,
+    "video": "lyrics-focus",
+    "samples": [
+      {
+        "t": "Apple TV 4K",
+        "id": "bNdmGYamiWM",
+        "at": "0:41–0:44",
+        "s": 41
+      }
+    ],
+    "text": {
+      "en": {
+        "why": "Only one line is bright at a time and it stays at one spot on the frame, so the eye never has to search for the place to read. The other lines sit at 88% scale and 35% opacity, and the lines further away fade to 22%, 12%, 7% and 4% and pick up a light blur, so the stack reads as depth around the sung line. Each step moves the whole stack up by one line pitch with one eased move, so the line coming up and the line leaving travel together and the active line arrives at the same spot every time. Inside the active line the words start at 45% and brighten one by one, spaced by word length, so the viewer sees the song position inside the sentence as well as which line is current. The steps land on a steady 1.2s beat and the ambient glow pulses on the same beat, which gives the screen a pulse without any extra motion. The reaction button, the count and the hearts come late and stay at the right edge, away from the lyric text, and they fade completely before the lockup so the last frame is only the mark, the name and the tagline. The film has one accent colour, coral #ff5b79, used for the live pill, the hearts, the album art and the glow.",
+        "spec": [
+          [
+            "Timing",
+            "Film 11s. Player column, LIVE LYRICS pill and lyric pane fade in 0.05–0.85s; the first active line, Rain taps on the glass, fills word by word 0.75–1.6s; five scroll steps start at 1.6, 2.8, 4.0, 5.2 and 6.4s (1.2s apart), each 0.5s; the newly active line starts filling 0.34s after each step starts and takes about 0.9s; the reaction button is pressed at 5.05s, 18 hearts start 5.1–6.0s and each lives 1.3–1.5s; lyrics, player and hearts fade out 7.5–7.85s; lockup mark 7.9s, wordmark 8.0s, tagline 8.2s, settled at 8.8s and held to 11s"
+          ],
+          [
+            "Easing",
+            "Line scroll, line scale, opacity and blur use power3.inOut over 0.5s; word fill uses power1.out over 0.22s; panel and lockup entrances use expo.out; hearts rise with power1.out, sway and rotate with sine.inOut, pop in with back.out(1.8) and fade with power1.in; button press uses power2.out down and back.out(2.2) up; glow pulse uses sine.inOut; exits use power2.in; the progress bar and time label are linear"
+          ],
+          [
+            "Camera",
+            "Locked camera, no zoom or pan. The active line holds one spot at y 540px while the stack of lines moves 150px per step past it. The ambient glow box (2320x1480px, larger than the frame) drifts 70px left and 40px down over the whole film, with sine.inOut"
+          ],
+          [
+            "Subject",
+            "Lyric pane 1100x840px at (720, 120) with a top and bottom fade mask (16%); 10 original lines in Inter 700 at 82px, letter-spacing −0.025em, one line per 150px, left aligned, at most 23 characters. Active line scale 1 and white; other lines scale 0.88 from the left edge; opacity 35% at distance 1, then 22%, 12%, 7%, 4%; blur 0px up to distance 1, then 1.6px, 4px, 6px. Unsung words 45% opacity, sung words 100%. Player column: album art 420x420px at (140, 190) with 26px corners, title Slow Tide at 52px, artist Marlowe Reyes at 32px, a 420x6px progress bar and 26px times starting at 1:12 of 3:41. LIVE LYRICS pill at 26px with four moving bars. Reaction button 100px at (1650, 850) with a 26px count starting at 2,418 and gaining 3 per heart; hearts 36–66px in four tints of coral"
+          ],
+          [
+            "Sync",
+            "Each scroll step lands on the 1.2s beat and the glow pulses (0.8→1 opacity over 0.3s and back) on the same beat; word fills start when the move is almost done, 0.34s after the step starts, so the line is in place before it lights up; the last line is fully sung at about 7.5s, the same moment the fade-out starts; the heart count rises as each heart spawns, 5.1–6.0s, right after the button press at 5.05s"
+          ],
+          [
+            "Style",
+            "Background <code>#09090b</code>, one accent coral <code>#ff5b79</code>, text <code>#f4f4f6</code>; Inter throughout, weights 500–700; soft coral glow behind the album art; grain at 7% opacity and a vignette reaching 55% at the edges; lockup is a coral rounded-square mark with four dark bars, Cadence at 156px and a 42px tagline"
+          ]
+        ],
+        "prompt": "Build an 11-second, 1920x1080, 30 fps dark product film called Lyrics Animation for a fictional product, Cadence (a music app with live lyrics). Background #09090b, text #f4f4f6, one accent color coral #ff5b79, font Inter. Left column: album art 420x420px with 26px corners at (140, 190), the title Slow Tide at 52px, the artist Marlowe Reyes at 32px, a 420x6px progress bar and 26px times that run from 1:12 of 3:41 (compute them from timeline time). Above the lyrics at (720, 78) a LIVE LYRICS pill, 26px, weight 700, coral, with four small bars whose heights move with a sine of time. The lyric pane is 1100x840px at (720, 120) with a mask that fades the top and bottom 16%. Write 10 original lines of at most 23 characters, never real song lyrics, set in Inter 700 at 82px, letter-spacing −0.025em, left aligned, one line per 150px, each line wrapped word by word in spans. The active line is the third one (index 2) and sits at y 540px. State by distance d from the active line: the active line is scale 1, opacity 1; every other line is scale 0.88 with transform-origin left, opacity 35% at distance 1, then 22%, 12%, 7%, 4%, and blur 0px up to distance 1, then 1.6px, 4px, 6px. Unsung words sit at 45% opacity, sung words at 100%. Fill the first line word by word over 0.75–1.6s: each word goes to 100% over 0.22s with power1.out, started at a time weighted by word length plus one. Then run five scroll steps at 1.6, 2.8, 4.0, 5.2 and 6.4s, each 0.5s with power3.inOut: move the whole stack up 150px and tween every line to its new distance state in the same step; the new active line fills 0.34s after the step starts, spread over 0.66s. Pulse the soft coral background glow (a radial-gradient box larger than the frame, 2320x1480px, drifting 70px left and 40px down over the film with sine.inOut) from opacity 0.8 to 1 and back over 0.6s on every step. At 5.05s press a 100px reaction button at (1650, 850): scale 0.86 over 0.12s, back to 1 with back.out(2.2), a coral ring that grows to 2.1x and fades. Launch 18 coral heart SVGs, 36–66px, spawned at 5.1–6.0s from the button with a seeded random generator, each living 1.3–1.5s: pop in with back.out(1.8), rise 380–800px with power1.out, drift between −80px and +170px sideways and rotate up to 26 degrees with sine.inOut, fade over the last 0.6s. A count under the button starts at 2,418 and gains 3 per heart. At 7.5s fade the lyrics, player, pill, button and hearts out over 0.35s so nothing remains. Then the lockup: 108px coral rounded-square mark with four dark bars at 7.9s, Cadence at 156px weight 700 at 8.0s and the tagline Every word, right on the beat. at 42px at 8.2s, each rising with expo.out, settled by 8.8s and held to 11s. Finish with 7% grain and a vignette. Drive everything from one paused GSAP timeline; no CSS animations, no Date, no Math.random.",
+        "says": [
+          "Song lyrics scrolling line by line with the current line bright and the rest dim",
+          "The words of the current line light up one at a time as they are sung",
+          "Hearts float up from a reaction button over a lyrics screen"
+        ],
+        "vs": [
+          [
+            "word-by-word-text-highlight",
+            "Word-by-Word Text Highlight brightens the words of one still paragraph; in Lyrics Animation the lines also scroll up one step at a time and the unsung lines around the active one are scaled down, dimmed and blurred."
+          ],
+          [
+            "scrolling-text-animation",
+            "Scrolling Text Animation moves one line sideways at changing speeds; in Lyrics Animation a stack of lines moves up in equal 150px steps on a steady 1.2s beat and the sung line stays at one spot."
+          ]
+        ]
+      },
+      "zh": {
+        "why": "同一时间只有一行是亮的，并且它始终停在画面的同一个位置，眼睛不用找该读哪里。其余行缩到 88% 并降到 35% 不透明度，更远的行依次降到 22%、12%、7%、4% 并带轻微虚化，整叠歌词围着正在唱的那一行形成景深。每一步用一次缓动把整叠歌词上移一行，进来的行和离开的行一起移动，所以每次到位的都是同一个位置。正在唱的那一行里，字从 45% 亮度开始，按字长间隔逐个变亮，观众既知道是哪一行，也看到歌唱进行到句子的哪里。每一步落在稳定的 1.2s 节拍上，背景光晕也在同一个节拍上脉冲一次，不用额外的动作就让画面有节奏感。反应按钮、计数和爱心出现得晚，放在右侧边缘，避开歌词文字，并且在字标出现前完全淡出，所以最后一帧只剩标志、名称和标语。全片只有一个强调色珊瑚红 #ff5b79，用在 LIVE LYRICS 标签、爱心、专辑封面和光晕上。",
+        "spec": [
+          [
+            "时长",
+            "全片 11s。播放器栏、LIVE LYRICS 标签和歌词区 0.05–0.85s 淡入；第一行 Rain taps on the glass 在 0.75–1.6s 逐字点亮；5 次滚动分别从 1.6、2.8、4.0、5.2、6.4s 开始（间隔 1.2s），每次 0.5s；新的当前行在每次滚动开始后 0.34s 开始点亮，约 0.9s 唱完；5.05s 按下反应按钮，18 个爱心在 5.1–6.0s 依次出发，每个存活 1.3–1.5s；歌词、播放器和爱心 7.5–7.85s 淡出；字标方块 7.9s、字标 8.0s、标语 8.2s，8.8s 到位并保持到 11s"
+          ],
+          [
+            "缓动",
+            "歌词滚动、行缩放、不透明度和虚化用 power3.inOut，0.5s；字的点亮用 power1.out，0.22s；面板和字标入场用 expo.out；爱心上升用 power1.out，摆动和旋转用 sine.inOut，弹出用 back.out(1.8)，淡出用 power1.in；按钮按下用 power2.out，回弹用 back.out(2.2)；光晕脉冲用 sine.inOut；退场用 power2.in；进度条和时间线性"
+          ],
+          [
+            "镜头",
+            "机位固定，不推拉不平移。当前行始终停在 y 540px，整叠歌词每步移动 150px 经过它。背景光晕的盒子（2320x1480px，比画面大）全片向左漂 70px、向下漂 40px，缓动 sine.inOut"
+          ],
+          [
+            "主体",
+            "歌词区 1100x840px，位于 (720, 120)，上下各 16% 的渐隐遮罩；10 行原创歌词，Inter 700，82px，字距 −0.025em，每行 150px，左对齐，最多 23 个字符。当前行缩放 1、纯白；其余行从左边缘缩到 0.88；距离 1 的行不透明度 35%，更远依次 22%、12%、7%、4%；距离 1 以内不虚化，更远依次 1.6px、4px、6px。未唱的字 45% 不透明度，唱过的字 100%。播放器栏：专辑封面 420x420px，位于 (140, 190)，圆角 26px；歌名 Slow Tide 52px，歌手 Marlowe Reyes 32px；420x6px 进度条，26px 时间，从 3:41 里的 1:12 开始走。LIVE LYRICS 标签 26px，带四根跳动的竖条。反应按钮直径 100px，位于 (1650, 850)，旁边 26px 的计数从 2,418 开始，每个爱心加 3；爱心 36–66px，四种珊瑚色调"
+          ],
+          [
+            "同步",
+            "每次滚动落在 1.2s 的节拍上，光晕在同一个节拍上脉冲（不透明度 0.8→1，0.3s，再回落）；字的点亮在移动接近结束时开始，也就是滚动开始后 0.34s，所以那一行先到位再亮；最后一行大约 7.5s 唱完，正好是淡出开始的时刻；爱心数量随每个爱心出发上升（5.1–6.0s），紧跟 5.05s 的按钮按下"
+          ],
+          [
+            "风格",
+            "背景 <code>#09090b</code>，唯一强调色珊瑚红 <code>#ff5b79</code>，文字 <code>#f4f4f6</code>；全片 Inter，字重 500–700；专辑封面后面有柔和的珊瑚色光晕；颗粒 7% 不透明度，暗角边缘 55%；字标是珊瑚红圆角方块加四根深色竖条，Cadence 156px，标语 42px"
+          ]
+        ],
+        "prompt": "用「歌词动画（Lyrics Animation）」做一支 11 秒、1920x1080、30fps 的深色产品片，虚构产品 Cadence（带实时歌词的音乐 App）。背景 #09090b，文字 #f4f4f6，唯一强调色珊瑚红 #ff5b79，字体 Inter。左栏：420x420px、圆角 26px 的专辑封面，位于 (140, 190)；歌名 Slow Tide 52px；歌手 Marlowe Reyes 32px；420x6px 的进度条和 26px 的时间，从 3:41 里的 1:12 开始走（根据时间线时间计算）。歌词上方 (720, 78) 放一个 LIVE LYRICS 标签，26px、字重 700、珊瑚红，旁边四根小竖条，高度随时间的正弦跳动。歌词区 1100x840px，位于 (720, 120)，上下各 16% 用遮罩渐隐。自己写 10 行不超过 23 个字符的原创歌词，不要用真实歌词，Inter 700、82px、字距 −0.025em、左对齐、每行占 150px，每行按词拆成 span。当前行是第三行（索引 2），停在 y 540px。每行的状态由它和当前行的距离 d 决定：当前行缩放 1、不透明度 1；其余行缩放 0.88（transform-origin 在左边），距离 1 的行不透明度 35%，更远依次 22%、12%、7%、4%，距离 1 以内不虚化，更远依次 1.6px、4px、6px。未唱的字 45% 不透明度，唱过的字 100%。第一行在 0.75–1.6s 逐字点亮：每个字用 power1.out 在 0.22s 内到 100%，起点按字长加一加权分布。然后在 1.6、2.8、4.0、5.2、6.4s 做五次滚动，每次 0.5s、power3.inOut：整叠歌词上移 150px，每一行在同一步里补间到新的距离状态；新的当前行在滚动开始后 0.34s 开始点亮，分布在 0.66s 内。背景放一团柔和的珊瑚色光晕（径向渐变盒子，2320x1480px，比画面大，全片用 sine.inOut 向左漂 70px、向下漂 40px），每一步让它的不透明度从 0.8 到 1 再回落，用时 0.6s。5.05s 按下 (1650, 850) 处直径 100px 的反应按钮：0.12s 缩到 0.86，再用 back.out(2.2) 回到 1，同时一圈珊瑚色圆环放大到 2.1 倍并淡出。用带种子的随机数在 5.1–6.0s 从按钮发出 18 个珊瑚色爱心 SVG，36–66px，每个存活 1.3–1.5s：用 back.out(1.8) 弹出，用 power1.out 上升 380–800px，用 sine.inOut 横向漂移 −80px 到 +170px 并最多旋转 26 度，最后 0.6s 淡出。按钮下方的计数从 2,418 开始，每个爱心加 3。7.5s 用 0.35s 把歌词、播放器、标签、按钮和爱心全部淡出，画面清空。随后是字标：7.9s 108px 的珊瑚红圆角方块加四根深色竖条，8.0s Cadence 156px 字重 700，8.2s 标语 Every word, right on the beat. 42px，都用 expo.out 升起，8.8s 到位并保持到 11s。最后加 7% 颗粒和暗角。歌词只写英文，每行都要是原创的短句，最长的两行（23 个字符）放进 1100px 宽的歌词区后不能换行；所有位置和数值按上面的像素值写死，不要用相对单位。全部由一条暂停的 GSAP 时间线驱动，不用 CSS 动画、Date 和 Math.random。",
+        "says": [
+          "歌词一行一行向上滚，正在唱的那一行最亮，其余的变暗",
+          "当前这一行的字随着歌唱一个个亮起来",
+          "点一下反应按钮，爱心从歌词界面上飘起来"
+        ],
+        "vs": [
+          [
+            "word-by-word-text-highlight",
+            "逐词高亮是一段不动的文字里的字逐个变亮；歌词动画里整叠歌词还会一行一行向上滚动，当前行周围没唱的行缩小、变暗、变虚。"
+          ],
+          [
+            "scrolling-text-animation",
+            "滚动文字动画把一行字横向移动，速度从慢到快；歌词动画是一叠歌词按 1.2s 的稳定节拍以 150px 为单位逐行上移，唱到的那一行始终停在同一个位置。"
+          ]
+        ]
+      }
+    }
+  },
+  "published": "2026-11-30",
+  "updated": "2026-11-30",
+  "en": {
+    "keyword": "Lyrics Animation",
+    "demand": {
+      "source": "dataforseo",
+      "note": "US monthly search volume 1300 for \"lyrics animation\" (DataForSEO keyword overview)",
+      "checked": "2026-11-26"
+    },
+    "title": "Lyrics Animation: Example and Code Recipe",
+    "description": "Karaoke lyrics scroll one line at a time: the sung line is bright, the rest dim and blur, and words light up as sung. Make it with Claude Code or Codex.",
+    "lede": "Lyrics fill the right of the frame next to a Slow Tide album panel. One line is white while the lines around it are smaller, dim and slightly blurred; the stack scrolls up a line every 1.2 seconds and each word brightens as it is sung. Near the end a reaction button sends hearts up the right edge, then the screen clears for the Cadence lockup.",
+    "name": "Lyrics Animation",
+    "ownName": "Live Lyrics Scroll",
+    "body": [
+      {
+        "h2": "How to make a Live Lyrics Scroll with Claude Code or Codex",
+        "body": "Fix the active line at y 540px and move the stack of lines past it. Set every other line to scale 0.88 from the left edge and 35% opacity, then 22%, 12%, 7% and 4% with 1.6–6px of blur as the distance grows, and give the active line scale 1 and white. Scroll with five steps at 1.6, 2.8, 4.0, 5.2 and 6.4s, each 0.5s with power3.inOut and 150px of travel, tweening every line to its new distance state in the same step. Wrap each line in word spans that sit at 45% opacity and brighten to 100% over 0.22s with power1.out, starting 0.34s after each step so the line has arrived before it lights up.\n\nGive the screen what a music app would show: a 420x420px album cover, a title, an artist, a progress bar and times that run from 1:12 of 3:41, and a LIVE LYRICS pill with moving bars. Write your own lyrics of at most 23 characters per line at 82px weight 700, never a real song. Pulse the ambient glow on the same 1.2s beat. At 5.05s press a 100px reaction button and send 18 hearts of 36–66px up the right edge with power1.out, sideways drift of −80 to +170px and a fade over the last 0.6s. Fade the screen out completely at 7.5–7.85s, then show the mark, Cadence at 156px and the tagline from 7.9s to 8.8s.\n\nPress the copy button to send this recipe to Claude Code or Codex, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the lyric stack, the player column and the hearts from the prompt. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
+      }
+    ],
+    "alt": "Karaoke lyrics on black: the line \"Your hands know the way\" in white between dim lines, a now-playing panel at left.",
+    "faq": [
+      [
+        "How do karaoke lyrics scroll in a product film?",
+        "The active line stays at one position on the frame and the whole stack of lines moves up by one line pitch each step, with one eased move per line (about 0.5s, power3.inOut). The active line is full size and white; the other lines are scaled to about 0.88 and dimmed to 35% or less, so the focus stays on one line."
+      ],
+      [
+        "How do you make the words light up as they are sung?",
+        "Wrap each word of the line in a span at 45% opacity and tween it to 100% over about 0.22s with power1.out. Space the start times by word length across about 0.9s, and start 0.34s after the scroll step so the line has arrived before the first word lights up."
+      ],
+      [
+        "Is it free to use?",
+        "Yes. Motionboard is free and MIT licensed, so you can use and modify the recipes and the films they produce in personal and commercial projects. The licence asks only that copies of the recipe files keep the copyright notice."
+      ]
+    ]
+  },
+  "zh": {
+    "keyword": "歌词动画",
+    "demand": {
+      "source": "autocomplete",
+      "note": "Google autocomplete for \"歌词动画\": 歌词动画; ae 歌词动画; mv 歌词动画; capcut 歌词动画; canva 歌词动画",
+      "checked": "2026-11-30"
+    },
+    "title": "歌词动画：示例与代码配方",
+    "description": "卡拉 OK 式歌词每 1.2 秒向上滚动一行，正在唱的那一行最亮，其余行变暗变虚，字随歌唱逐个点亮。用 Claude Code 或 Codex 按免费配方做出歌词动画。",
+    "lede": "画面右侧是大字歌词，左侧是 Slow Tide 的专辑播放面板。当前行是纯白，周围的行更小、更暗、略带虚化；整叠歌词每 1.2 秒向上滚一行，唱到的字逐个变亮。接近结尾时，反应按钮放出爱心沿右侧边缘飘起，画面清空后出现 Cadence 字标。",
+    "name": "歌词动画",
+    "ownName": "滚动歌词",
+    "body": [
+      {
+        "h2": "用 Claude Code 或 Codex 做滚动歌词",
+        "body": "把当前行固定在 y 540px，让整叠歌词从它旁边移过。其余每一行从左边缘缩到 0.88、不透明度 35%，距离越远依次降到 22%、12%、7%、4%，并加 1.6–6px 的虚化；当前行缩放 1、纯白。用五次滚动，分别在 1.6、2.8、4.0、5.2、6.4s，每次 0.5s、power3.inOut、位移 150px，同一步里把每一行补间到新的距离状态。每行拆成按词的 span，初始 45% 不透明度，用 power1.out 在 0.22s 内亮到 100%，从每次滚动开始后 0.34s 起，让这一行先到位再亮。\n\n再把音乐 App 该有的界面补齐：420x420px 的专辑封面、歌名、歌手、进度条和从 3:41 里的 1:12 开始走的时间，以及带跳动竖条的 LIVE LYRICS 标签。歌词自己写，每行最多 23 个字符，82px、字重 700，不要用真实歌曲。光晕也按同一个 1.2s 节拍脉冲。5.05s 按下 100px 的反应按钮，从右侧边缘放出 18 个 36–66px 的爱心，用 power1.out 上升，横向漂移 −80 到 +170px，最后 0.6s 淡出。7.5–7.85s 把整个界面完全淡出，然后在 7.9–8.8s 显示标志、156px 的 Cadence 和标语。\n\n点击复制按钮，把配方发给 Claude Code 或 Codex，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会按提示词做出歌词叠、播放器栏和爱心。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
+      }
+    ],
+    "alt": "黑色背景上的卡拉 OK 歌词，Your hands know the way 一行是亮白色，上下的行更暗，左侧是带专辑封面的 Slow Tide 播放面板。",
+    "faq": [
+      [
+        "产品片里的卡拉 OK 歌词是怎么滚动的？",
+        "当前行始终停在画面的同一个位置，整叠歌词每一步上移一行的距离，每行一次缓动（约 0.5s，power3.inOut）。当前行是完整大小的纯白，其余行缩放到约 0.88，不透明度降到 35% 或更低，所以视线只落在一行上。"
+      ],
+      [
+        "怎样让字随着歌唱逐个点亮？",
+        "把这一行的每个字包进一个 span，初始 45% 不透明度，用 power1.out 在约 0.22s 内补间到 100%。起点按字长在大约 0.9s 内错开，并且在滚动开始后 0.34s 才开始，让这一行先到位再亮第一个字。"
+      ],
+      [
+        "可以免费使用吗？",
+        "可以。Motionboard 免费，使用 MIT 许可证，你可以在个人和商业项目里使用、修改配方和它生成的视频。许可证只要求复制配方文件时保留版权声明。"
+      ]
+    ]
+  }
+}

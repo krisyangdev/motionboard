@@ -2,7 +2,7 @@
 
 # Motionboard
 
-用 Claude Code 或 Codex 做宣传片和动效：免费的 HyperFrames skill，58 个镜头配方（匹配剪辑转场、Logo 动画、动态文字排版、液态玻璃效果、打字机动画等），每个都拆自苹果、Linear、Figma 等公司的宣传片，用代码复刻。
+用 Claude Code 或 Codex 做宣传片和动效：免费的 HyperFrames skill，68 个镜头配方（匹配剪辑转场、Logo 动画、动态文字排版、液态玻璃效果、打字机动画等），每个都拆自苹果、Linear、Figma 等公司的宣传片，用代码复刻。
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Claude Code skill](https://img.shields.io/badge/Claude%20Code-skill-d97757)](#安装)
@@ -12,7 +12,7 @@
 
 [![Motionboard 宣传片，由六个配方拼成](assets/readme/film.gif)](https://motionboard.app/zh/)
 
-对 Agent 说「给我的产品做一支宣传片」「在这两个界面之间加一个匹配剪辑」或「给我们的 Logo 做个出场动画」，它会用代码做出镜头并渲染成 MP4，也可以把动效移植到你的网站。Motionboard 把真实的宣传片拆成 58 个镜头。每个镜头都用代码复刻成约 10 秒的 [HyperFrames](https://github.com/heygen-com/hyperframes) 短片（HTML 加 GSAP，渲染成视频），网站上每个配方都把原片和复刻并排放在一起。这个 skill 让你的 Agent 掌握全部 58 个配方，可以只做一个镜头，也可以为你的产品规划并做出完整的宣传片。
+对 Agent 说「给我的产品做一支宣传片」「在这两个界面之间加一个匹配剪辑」或「给我们的 Logo 做个出场动画」，它会用代码做出镜头并渲染成 MP4，也可以把动效移植到你的网站。Motionboard 把真实的宣传片拆成 68 个镜头。每个镜头都用代码复刻成约 10 秒的 [HyperFrames](https://github.com/heygen-com/hyperframes) 短片（HTML 加 GSAP，渲染成视频），网站上每个配方都把原片和复刻并排放在一起。这个 skill 让你的 Agent 掌握全部 68 个配方，可以只做一个镜头，也可以为你的产品规划并做出完整的宣传片。
 
 [![Motionboard 宣传片，用 Motionboard 技能做成](https://media.motionboard.app/launch-motionboard-motionboard.jpg)](https://media.motionboard.app/launch-motionboard-motionboard.mp4)
 
@@ -58,11 +58,11 @@ ln -s ~/motionboard/skills/motionboard ~/.codex/skills/motionboard
 
 ## 配方
 
-58 个配方，按它们在宣传片中的位置分组。
+68 个配方，按它们在宣传片中的位置分组。
 
 <!-- recipes:start -->
 
-### 开场 (12)
+### 开场 (14)
 
 | 配方 | 镜头 |
 | --- | --- |
@@ -78,8 +78,10 @@ ln -s ~/motionboard/skills/motionboard ~/.codex/skills/motionboard
 | [一词一切文字动画](https://motionboard.app/zh/recipes/one-word-per-cut/) | 一句话按一词一镜头拆开，词固定在画面正中，背后每次换一屏产品界面，随后接一组文件名字幕，整句落到米色卡片上，再出字标。 |
 | [镜头光晕效果](https://motionboard.app/zh/recipes/lens-flare-effect/) | 一只暗场里的智能手表，一道细长的蓝色横向光晕从画面左外扫到右外，沿光源与画面中心的连线反向排开一串带色散边的圆环和六边形鬼影；随后标题 Aster Series 2 升起，一道更小的光晕从右向左掠过，最后收成一个小字标。 |
 | [星战片头字幕滚动](https://motionboard.app/zh/recipes/star-wars-text-crawl/) | 黑场里一行冷蓝的开场句淡入淡出，接着一块带小标和标题的两端对齐文字沿倾斜平面在星空上向远处退去，字幕滚完后星星上升，出现 Kestrel 标识。 |
+| [Netflix 片头](https://motionboard.app/zh/recipes/netflix-intro/) | 一个紫色的字母 K 由三条折叠丝带笔画搭起来。镜头冲进竖干，竖干裂成细长的竖向光带，颜色从紫色变到全光谱并划过画面。光带锁成一条色条，镜头拉回，再次显出 K，最后 Kite 字标版面停住。 |
+| [片头动画](https://motionboard.app/zh/recipes/title-sequence/) | 黑、纸白、橙红三种颜色的卡片在稳定的节拍上硬切：橙色横条和纸白条带出 Fieldnote presents，圆带出 a release by the Fieldnote team，黑色斜楔把画面分开放三个名字，立柱带出 design by。一排排彩色列铺满画面，然后 Fieldnote 标题落下并静止。 |
 
-### 产品亮相 (12)
+### 产品亮相 (16)
 
 | 配方 | 镜头 |
 | --- | --- |
@@ -95,8 +97,12 @@ ln -s ~/motionboard/skills/motionboard ~/.codex/skills/motionboard
 | [数字滚动动画](https://motionboard.app/zh/recipes/count-up-animation/) | 一个很大的数字一位一位向上滚，开头很快，最后慢慢落在目标数上，上面是小字大写的前缀，下面是一行说明；之后同一个手法出现在仪表盘主卡里，折线随数字同步画出，最后是带刻度条的稳定性数字。 |
 | [拉焦效果](https://motionboard.app/zh/recipes/rack-focus/) | 前景一张洞察卡片很大、很清楚，后面的笔记本虚成一团；焦点拉到笔记本，卡片虚开并漂出画面，界面变清楚；第二张审批卡片从右侧滑入拉回前景；最后拉焦到标题 Every dollar, in focus.，接着是 Corsa 字标。 |
 | [爆炸图动画](https://motionboard.app/zh/recipes/exploded-view-animation/) | 手机的盖板、显示屏、中框、主板、电池、无线充电线圈和后盖依次在空中分开，三条引线标出盖板、芯片和电池；盖板、显示屏和中框淡出后镜头冲进主板，再拉出，七层从后往前合拢成整机，左侧出现 Arden One 字标。 |
+| [急推镜头](https://motionboard.app/zh/recipes/crash-zoom/) | 广角画面里一台笔记本在跑构建，下方是 UP TO 18× FASTER BUILDS。镜头用 0.4s 冲向 18×，落在 450px 的数字和 41m 02s → 2m 17s 上，带一次抖动；接着穿过它落到 FASTER BUILDS，再急拉回笔记本，屏幕已经显示 Passed，最后是 Torrent 字标。 |
+| [下划线动画](https://motionboard.app/zh/recipes/underline-animation/) | 标题 Meet the new Margin 放在纸色背景上，词 new 下面画出一道橙色手绘下划线；接着切到一份带短清单的文档，黄色荧光笔色带先扫过一条，再扫过第二条，最后是 Margin 字标。 |
+| [骨架屏动画](https://motionboard.app/zh/recipes/skeleton-loading-animation/) | 光标在销售仪表盘上打开更新菜单，点击 Refresh now。数字、图表柱和列表条按原版面渐变成灰块，一条亮带从上面扫过；然后新的 KPI 数值淡入，图表柱从基线长出，列表条从左边长出，最后是 Sable 字标。 |
+| [半色调效果](https://motionboard.app/zh/recipes/dither-effect/) | 两张图片卡片放在输入框旁边。发送 Turn these images into halftone dots 后，两张图片溶解成四种颜色的粗网点，第二条提示词又把全彩图片还原回来，最后一个抖动状态的字标图形还原成 Halo 的字标。 |
 
-### 功能展示 (18)
+### 功能展示 (20)
 
 | 配方 | 镜头 |
 | --- | --- |
@@ -118,8 +124,10 @@ ln -s ~/motionboard/skills/motionboard ~/.codex/skills/motionboard
 | [光束效果](https://motionboard.app/zh/recipes/light-beam-effect/) | 几台笔记本在黑场里各自向外投出一束梯形光，光束里是它的 App 界面，光束摆动、交接，最后收成一束宽光，参数文字沿右侧斜边展开，笔记本合上。 |
 | [滚动文字动画](https://motionboard.app/zh/recipes/scrolling-text-animation/) | 一整行口述文字从慢到快横向滚过画面，句尾的 m 被拖长并推近成巨大字形，整行随后压成一条竖线，展开成一个两行的短消息气泡，镜头拉远露出它所在的聊天窗口。 |
 | [聊天对话动画](https://motionboard.app/zh/recipes/chat-animation/) | 镜头贴近对话栏：输入框里逐字打出 Make an invoicing dashboard for my freelance studio，发送后气泡弹出，AI 显示 Thinking…，三张工具卡依次转圈并打钩，回复逐词流出，同时镜头拉远，右边的预览从空白变成发票仪表盘，最后是 Mosaic 字标。 |
+| [手机样机动画](https://motionboard.app/zh/recipes/phone-mockup-animation/) | 开场是键盘特写，Draft a reply to Maya 一个字母一个字母被打出来，按键随之亮起。一次长拉远露出立在杏色底上的手机，发出的气泡升起，回复逐行出现，一张邮件草稿卡片落下。手机转了几度、滑向左侧，最后是 Tern 字标。 |
+| [歌词动画](https://motionboard.app/zh/recipes/lyrics-animation/) | 画面右侧是大字歌词，左侧是 Slow Tide 的专辑播放面板。当前行是纯白，周围的行更小、更暗、略带虚化；整叠歌词每 1.2 秒向上滚一行，唱到的字逐个变亮。接近结尾时，反应按钮放出爱心沿右侧边缘飘起，画面清空后出现 Cadence 字标。 |
 
-### 转场 (10)
+### 转场 (11)
 
 | 配方 | 镜头 |
 | --- | --- |
@@ -133,8 +141,9 @@ ln -s ~/motionboard/skills/motionboard ~/.codex/skills/motionboard
 | [波纹效果](https://motionboard.app/zh/recipes/ripple-effect/) | 标题停在一个发光的彩色环里，环轻轻起伏并向外放出几圈回波，接着环收缩，一圈圈同心环从中心向外展开，每个圈里露出下一个场景，最后落在产品上。 |
 | [漏光转场](https://motionboard.app/zh/recipes/light-leak-transition/) | 一团橙、琥珀、洋红的柔光从画面一侧飘进来，在切点那一帧亮到近乎纯白，下一个界面从过曝里显影出来，连着两次，最后落到字标。 |
 | [Smash Cut 硬切](https://motionboard.app/zh/recipes/smash-cut/) | 一个满是人群、光束和闪光的嘈杂画面，在一帧里硬切到纯黑，一行白字逐词打出来，随后绿色 LED 在字之间亮起，传感器浮出并缩成标志。 |
+| [甩镜转场](https://motionboard.app/zh/recipes/whip-pan-transition/) | 白色无缝背景上，一台粉橘色笔记本的屏幕上写着 Hello Wren。它向左甩出，拖成一道水平的影子，屏幕不同的靛蓝色笔记本从右边甩进来并落定。第二次甩镜带来从上方看的合上的石墨色盖板，第三次带来 Wren 字标。 |
 
-### 结尾 (6)
+### 结尾 (7)
 
 | 配方 | 镜头 |
 | --- | --- |
@@ -144,6 +153,7 @@ ln -s ~/motionboard/skills/motionboard ~/.codex/skills/motionboard
 | [色散文字效果](https://motionboard.app/zh/recipes/chromatic-aberration-text-effect/) | 字标局部字母被横向拉长并分出 RGB 重影，阶跃式扭曲后回正。 |
 | [线条绘制 logo 动画](https://motionboard.app/zh/recipes/line-drawing-logo-animation/) | 低角度微距镜头在纸面上跟着绘图笔移动：先画圆环和经线，再画出每个字母的骨架，粗笔描实后硬切到正面标志，标志虚化，日期和网址逐字打出。 |
 | [模糊文字动画](https://motionboard.app/zh/recipes/blur-text-animation/) | 黑场上的大字逐词从重度模糊里变清楚，一行逐词虚化散去，下一行接着出现，背后虚化的写作应用界面随着「对焦」一句变清楚，最后标语变清楚，产品标志落在它下面。 |
+| [片尾字幕](https://motionboard.app/zh/recipes/rolling-credits/) | 黑底上一整列字幕向上升起：分组标题下带一小段薄荷绿横条，每组后面是在中缝两侧分开的职位和名字。字幕匀速滚动，随后减速停下，Release 3.0 一行、Juniper 符号和字标停在画面正中。 |
 
 <!-- recipes:end -->
 

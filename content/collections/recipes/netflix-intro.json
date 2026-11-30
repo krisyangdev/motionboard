@@ -1,0 +1,191 @@
+{
+  "slug": "netflix-intro",
+  "category": [
+    "open"
+  ],
+  "media": {
+    "kind": "video",
+    "src": "https://media.motionboard.app/ribbon-intro.mp4",
+    "poster": "https://media.motionboard.app/ribbon-intro.jpg",
+    "width": 1920,
+    "height": 1080,
+    "duration": 10.5
+  },
+  "data": {
+    "n": 62,
+    "cat": "C",
+    "star": false,
+    "video": "ribbon-intro",
+    "samples": [
+      {
+        "t": "Netflix",
+        "id": "GV3HUDMQ-F8",
+        "at": "0:00–0:04",
+        "s": 0,
+        "link": true
+      }
+    ],
+    "text": {
+      "en": {
+        "why": "The mark is its own tunnel. The K is made of ribbon strokes, so the dive has a surface to fall into: the camera scales into the stem until the stem is the whole frame, and the thin strands that appear are the stem's own fill coming apart. A dive on a flat logo would have nothing to split. The strands carry the film's only colour change, violet to a full spectrum, and the change starts 0.15s before the dive lands, so the eye is already looking at colour when the camera stops. The spectrum stays readable because the strands are painted opaque over each other with a narrow glow and a thin hot core, and 40–50% of the frame stays dark between them; strands that add up to white would turn the middle of the film into a flat wash. Light streaks cross at 1200–4000px/s so the screen keeps moving while the strands travel. The 64 strands then slide into 64 equal bars, a clean colour bar that reads as a pause, and the white flash lands on the frame where the pull-back starts. The pull-back shows that the bar was the stem all along, and arm and leg appear in the same colours before the whole mark cools to violet. That gives the lockup one brand colour, a violet K, and the spectrum belongs only to the dive.",
+        "spec": [
+          [
+            "Timing",
+            "Film 10.5s. Stem rises 0.35–1.25s, arm unfolds 1.05–1.9s, leg unfolds 1.55–2.3s; light sheen crosses the K 2.3–3.1s; dive into the stem 3.0–4.5s; the stem fill breaks into strands 3.65–4.35s; violet turns to full spectrum 4.35–5.6s; strands streak and travel 4.4–6.4s; strands lock into a colour bar 6.4–7.0s with a white flash at 6.95–7.4s; pull-back to the K 7.0–7.85s; spectrum cools to violet 7.55–8.05s; wordmark 7.7–8.15s, tagline and spectrum rule 7.85–8.3s; lockup holds 8.3–10.5s with one soft sheen over the K at 8.6–9.5s"
+          ],
+          [
+            "Easing",
+            "Stroke rise and unfold use expo.out; the 3D yaw uses expo.out; the dive is a cubic in-out (power3.inOut) on the logarithm of the zoom; the colour change and strand travel use power2.inOut; the lock into the colour bar uses power3.inOut; the pull-back is a quartic out (power4.out) on the logarithm of the zoom; the sheens and the cooling use power2.inOut; wordmark and tagline use power3.out for opacity and expo.out for the slide; the light streaks move linearly"
+          ],
+          [
+            "Camera",
+            "Locked camera until 3.0s with a slow push from 0.9x to 1.0x over 0.2–3.0s. The K starts yawed 0.7 rad (about 40°) with 1400px perspective and levels out by 2.6s. The dive scales 1x to 16.4x over 3.0–4.5s toward a point in the middle of the stem, panning in screen-linear steps so the point stays on its line to the frame centre. The camera holds at 16.4x from 4.5s to 7.0s, then pulls back to 0.54x over 7.0–7.85s and lands with the K centre at x=718px so the wordmark fits to its right"
+          ],
+          [
+            "Subject",
+            "A K of three ribbon strokes in a 440x560 box: stem 120px wide, arm and leg each about 115–120px wide, each stroke with a lit face and a darker fold face split at 58% of its width. Inside the stem, 64 main strands and 24 extra strands, 4–40px wide at 16.4x (0.2–2% of the stem width, extras 30% thinner), and 28 light streaks 2–5.5px wide and 220–740px long moving 1200–4000px/s. The colour bar is 64 contiguous bars of about 31px. Wordmark Kite at 232px, tagline Everything worth watching. at 44px, a 200x6px spectrum rule"
+          ],
+          [
+            "Sync",
+            "Strands start to fade in at 3.65s, about 2.5x into the dive, and the stem is full of them when the dive lands at 4.5s; the colour change starts 0.15s before the landing. Streaks enter at 4.6–5.2s and leave at 6.2–6.8s. The flash peaks at 7.05s on the frame where the pull-back begins, so the cut from bar to K reads as one move. The cooling to violet starts at 7.55s while the pull-back is still settling, and the wordmark starts at 7.7s"
+          ],
+          [
+            "Style",
+            "Background <code>#050507</code>, one brand colour violet <code>#6a4bff</code> (strokes in <code>#8466ff</code> to <code>#27187a</code>) and a spectrum from hue 262° down to -38° at 94% saturation and 55% lightness used only inside the dive; Inter 800 for the wordmark, tagline <code>#bdb7dd</code>; strands painted opaque over each other with a narrow additive glow at 16% opacity and a thin hot core on peaking strands; grain at 7% opacity, a vignette reaching 50% at the edges and a violet bloom at 13–16%"
+          ]
+        ],
+        "prompt": "Build a 10.5-second, 1920x1080, 30 fps dark intro called Ribbon Intro for a fictional streaming app, Kite. Background #050507, brand colour violet #6a4bff, font Inter. Draw everything on one canvas 2D element redrawn by a single render(t) driven by one linear proxy tween from 0 to 10.5s, with a seeded mulberry32 PRNG and no CSS animations. The mark is a letter K built from three ribbon strokes in a 440x560 box, each a parallelogram with a lit face and a darker fold face split at 58% of its width: stem x -200..-80, y -280..280; arm from (-80,40)-(40,40) up to (120,-280)-(240,-280); leg from (-52,0)-(62,0) down to (96,280)-(210,280). Tones: stem #8466ff #6244f2 #3b25ab #27187a, arm lighter, leg darker, with a dark shade where each stroke starts. Timeline: stem rises 0.35–1.25s, arm unfolds 1.05–1.9s, leg unfolds 1.55–2.3s (expo.out, revealed along each stroke's length). Yaw the K 0.7 rad to 0 over 0.1–2.6s with 1400px perspective, push the camera 0.9x to 1.0x over 0.2–3.0s, cross the K with a light sheen 2.3–3.1s. Dive 3.0–4.5s: zoom 1x to 16.4x with a power3.inOut on the logarithm of the zoom, panning toward the middle of the stem so the stem is 1968px wide, the full frame, at the end. Inside the stem, draw 64 vertical strands (plus 24 extra strands 30% thinner) in screen space inside the stem rectangle, widths 4–40px at 16.4x, each with its own depth, shimmer phase and vertical fade at both ends. Fade the strands in 3.65–4.35s as the violet fill fades out. Shift the hue from violet 258° to a spectrum from 262° down to -38° over 4.35–5.6s (saturation 94%, lightness 55%). Over 4.4–6.4s travel each strand sideways with a parallax offset of (depth − 0.9) × 0.9 stem widths, wrapped, and spread them 30%; shimmer opacity with a sine per strand; add 28 light streaks, 2–5.5px wide and 220–740px long, moving 1200–4000px/s, from 4.6–5.2s to 6.2–6.8s. Never let strands add up to white: paint a narrow additive glow (2.2x width, 16% opacity) first, then paint every strand opaque in normal compositing so a strand on top hides the one below, then a thin core of 16% of the strand width on peaking strands. Keep 40–50% of the frame dark between strands. Lock into a colour bar over 6.4–7.0s (power3.inOut): 64 contiguous bars of about 31px in spectrum order, with a 28% white flash at 6.95–7.4s. Pull back 7.0–7.85s from 16.4x to 0.54x (power4.out on the logarithm of the zoom) so the K centre lands at x=718px; arm and leg carry the same spectrum strips. Cool the spectrum to the violet folded K over 7.55–8.05s. Lockup: wordmark Kite in Inter 800 at 232px, left at x=901px, fading and sliding 60px in 7.7–8.15s; a 200x6px spectrum rule and the tagline Everything worth watching. at 44px in #bdb7dd at 7.85–8.3s. Hold still 8.3–10.5s apart from one soft sheen over the K at 8.6–9.5s. Finish with 7% grain, a vignette reaching 50% at the edges and a violet bloom behind the mark. Use your own product's mark split into two or three strokes; do not copy any real brand's mark.",
+        "says": [
+          "The logo gets bigger until the camera is inside one stroke of it",
+          "One stripe of the logo breaks into hundreds of thin coloured light lines",
+          "The coloured lines settle into a bar and the camera pulls back to show the logo again"
+        ],
+        "vs": [
+          [
+            "3d-ribbon-text-animation",
+            "3D Ribbon Text uses ribbons as a band that wipes across a title and opens onto a product screen; here the ribbons are the inside of a logo stroke, and the film ends on the logo."
+          ],
+          [
+            "logo-wordmark-reveal",
+            "Logo Wordmark Reveal moves a mark into the letters of a name; in this film the mark is entered by the camera, breaks into light strands and is reassembled by a pull-back before the name appears."
+          ]
+        ]
+      },
+      "zh": {
+        "why": "标志自己就是隧道。K 由丝带笔画组成，所以冲进去时有一个可以扎进去的表面：镜头一直放大到竖干铺满整个画面，后面出现的细光带就是竖干自己的填充裂开。平面的标志没有东西可以裂。光带承担全片唯一的颜色变化，从紫色到全光谱，而且这个变化比冲进落定早 0.15s 开始，镜头停下来时观众已经在看颜色。光谱能看清，是因为光带彼此不透明叠放，只加一层窄辉光和一条细亮芯，光带之间始终有 40–50% 的画面是暗的；光带叠加成白色会把全片中段变成一片灰白。光线条以 1200–4000px/s 划过，让光带平移时屏幕一直在动。随后 64 条光带滑成 64 条等宽竖条，成为一条干净的色条，读起来是一次停顿，白闪落在拉回开始的那一帧。拉回让人看出色条一直是竖干，上臂和下腿以同样的颜色出现，然后整个标志冷却成紫色。这样字标版面只有一个品牌色，紫色的 K，光谱只属于冲进的这一段。",
+        "spec": [
+          [
+            "时长",
+            "全片 10.5s。竖干 0.35–1.25s 升起，上臂 1.05–1.9s 展开，下腿 1.55–2.3s 展开；2.3–3.1s 一道光泽扫过 K；3.0–4.5s 冲进竖干；3.65–4.35s 竖干的填充裂成光带；4.35–5.6s 紫色变成全光谱；4.4–6.4s 光带拉丝并平移；6.4–7.0s 光带锁成色条，6.95–7.4s 有一次白闪；7.0–7.85s 拉回显出 K；7.55–8.05s 光谱冷却回紫色；字标 7.7–8.15s，标语和光谱线 7.85–8.3s；字标版面 8.3–10.5s 保持，8.6–9.5s 有一道柔和的光泽扫过 K"
+          ],
+          [
+            "缓动",
+            "笔画升起和展开用 expo.out；三维偏转用 expo.out；冲进用立方的缓入缓出（power3.inOut），按缩放的对数插值；颜色变化和光带平移用 power2.inOut；锁成色条用 power3.inOut；拉回用四次方缓出（power4.out），也按缩放的对数插值；两道光泽和冷却用 power2.inOut；字标和标语的透明度用 power3.out，位移用 expo.out；光线条线性移动"
+          ],
+          [
+            "镜头",
+            "3.0s 之前机位不动，0.2–3.0s 从 0.9 倍缓缓推到 1.0 倍。K 开始时偏转 0.7 弧度（约 40°），透视距离 1400px，2.6s 前摆正。冲进用 3.0–4.5s 把缩放从 1 倍推到 16.4 倍，目标是竖干中段的一个点，平移按屏幕线性走，让这个点始终在到画面中心的直线上。4.5s 到 7.0s 机位停在 16.4 倍，然后用 7.0–7.85s 拉回到 0.54 倍，落点让 K 的中心在 x=718px，字标放在它右边"
+          ],
+          [
+            "主体",
+            "K 由三条丝带笔画组成，外框 440x560：竖干宽 120px，上臂和下腿各约 115–120px 宽，每条笔画在 58% 宽处分成亮面和较暗的折面。竖干里有 64 条主光带和 24 条额外光带，在 16.4 倍时宽 4–40px（竖干宽度的 0.2–2%，额外光带再细 30%），另有 28 条光线条，宽 2–5.5px，长 220–740px，速度 1200–4000px/s。色条是 64 条相接的竖条，每条约 31px。字标 Kite 232px，标语 Everything worth watching. 44px，一条 200x6px 的光谱线"
+          ],
+          [
+            "同步",
+            "3.65s 光带开始淡入，此时冲进约到 2.5 倍，4.5s 冲进落定时竖干里已经满是光带；颜色变化比落定早 0.15s 开始。光线条 4.6–5.2s 进入，6.2–6.8s 离开。白闪在 7.05s 达到峰值，正好是拉回开始的那一帧，所以从色条到 K 读成一个动作。冷却回紫色在 7.55s 开始，此时拉回还在收尾，字标 7.7s 开始出现"
+          ],
+          [
+            "风格",
+            "背景 <code>#050507</code>，唯一品牌色紫 <code>#6a4bff</code>（笔画用 <code>#8466ff</code> 到 <code>#27187a</code>），冲进段里才用光谱，色相从 262° 走到 -38°，饱和度 94%、亮度 55%；字标 Inter 800，标语 <code>#bdb7dd</code>；光带彼此不透明叠放，只加一层窄的、16% 不透明度的叠加辉光，峰值光带中心有一条细亮芯；颗粒 7% 不透明度，暗角边缘 50%，紫色光晕 13–16%"
+          ]
+        ],
+        "prompt": "用「丝带冲进片头（Ribbon Intro）」做一支 10.5 秒、1920x1080、30fps 的深色片头，虚构产品 Kite（视频流媒体 App）。背景 #050507，品牌色紫 #6a4bff，字体 Inter。全部画在一个 canvas 2D 上，由一个 render(t) 重绘，由一个 0 到 10.5s 的线性代理 tween 驱动，随机数用固定种子的 mulberry32，不用 CSS 动画。标志是字母 K，由三条丝带笔画组成，外框 440x560，每条是一个平行四边形，在 58% 宽处分成亮面和较暗的折面：竖干 x -200..-80、y -280..280；上臂从 (-80,40)-(40,40) 到 (120,-280)-(240,-280)；下腿从 (-52,0)-(62,0) 到 (96,280)-(210,280)。色调：竖干 #8466ff #6244f2 #3b25ab #27187a，上臂更亮，下腿更暗，每条笔画起点处加一层暗色渐变。时间线：竖干 0.35–1.25s 升起，上臂 1.05–1.9s 展开，下腿 1.55–2.3s 展开（expo.out，沿笔画长度方向显露）。K 的偏转用 0.1–2.6s 从 0.7 弧度回到 0，透视距离 1400px，机位 0.2–3.0s 从 0.9 倍推到 1.0 倍，2.3–3.1s 有一道光泽扫过 K。3.0–4.5s 冲进：缩放从 1 倍到 16.4 倍，对缩放的对数用 power3.inOut，镜头对准竖干中段，结束时竖干宽 1968px，铺满画面。竖干里在屏幕空间、竖干矩形内画 64 条竖向光带（另加 24 条细 30% 的额外光带），16.4 倍时宽 4–40px，每条有自己的深度、闪烁相位和上下两端的淡出。3.65–4.35s 光带淡入，同时紫色填充淡出。4.35–5.6s 色相从紫 258° 变到光谱，从 262° 走到 -38°（饱和度 94%，亮度 55%）。4.4–6.4s 每条光带按视差横向平移，偏移量 =（深度 − 0.9）× 0.9 个竖干宽度，循环取模，整体再放大 30%；每条光带的透明度按正弦闪烁；再加 28 条光线条，宽 2–5.5px，长 220–740px，速度 1200–4000px/s，4.6–5.2s 进入，6.2–6.8s 离开。不要让光带叠加成白色：先画一层窄的叠加辉光（宽度 2.2 倍，16% 不透明度），再按普通合成把每条光带不透明地画上去，让上面的光带遮住下面的，峰值光带再画一条宽度 16% 的细亮芯。让画面保持 40–50% 的暗区。6.4–7.0s（power3.inOut）锁成色条：64 条相接的竖条，每条约 31px，按光谱顺序排列，6.95–7.4s 有一次 28% 的白闪。7.0–7.85s 从 16.4 倍拉回到 0.54 倍（对缩放的对数用 power4.out），让 K 的中心落在 x=718px；上臂和下腿使用同样的光谱竖条。7.55–8.05s 光谱冷却成紫色的折叠丝带 K。字标版面：字标 Kite 用 Inter 800、232px，左边在 x=901px，7.7–8.15s 淡入并右移 60px 到位；7.85–8.3s 出现一条 200x6px 的光谱线和 44px、#bdb7dd 的标语 Everything worth watching.。8.3–10.5s 保持不动，只在 8.6–9.5s 有一道柔和的光泽扫过 K。最后加 7% 颗粒、边缘 50% 的暗角和标志后的紫色光晕。请把自己产品的标志拆成两三条笔画来做，不要复制任何真实品牌的标志。",
+        "says": [
+          "标志越放越大，镜头钻进了标志的一道笔画里",
+          "标志的一道竖条裂成几百条细细的彩色光线",
+          "彩色光线收成一条色条，镜头拉远又变回标志"
+        ],
+        "vs": [
+          [
+            "3d-ribbon-text-animation",
+            "3D 丝带文字让丝带成为扫过标题的一条色带，再打开露出产品界面；这支片子里丝带是标志笔画的内部，片子结束在标志上。"
+          ],
+          [
+            "logo-wordmark-reveal",
+            "标志与字标展开把一个标志移成名字的字母；这支片子里镜头钻进标志，标志裂成光带，再由拉回重新拼成标志，然后才出现名字。"
+          ]
+        ]
+      }
+    }
+  },
+  "published": "2026-11-30",
+  "updated": "2026-11-30",
+  "en": {
+    "keyword": "Netflix Intro",
+    "demand": {
+      "source": "dataforseo",
+      "note": "US monthly search volume 1300 for \"netflix intro\" (DataForSEO keyword overview)",
+      "checked": "2026-11-26"
+    },
+    "title": "Netflix Intro: Example and Code Recipe",
+    "description": "A logo of ribbon strokes: the camera dives into one stroke, it splits into spectrum light strands, then the logo returns. Make it with Claude Code or Codex.",
+    "lede": "A violet letter K builds from three folded ribbon strokes. The camera dives into the stem, which splits into thin vertical strands of light that turn from violet to a full spectrum and streak across the frame. The strands lock into a colour bar, the camera pulls back to show the K again, and the Kite lockup holds at the end.",
+    "name": "Netflix Intro",
+    "ownName": "Ribbon Intro",
+    "body": [
+      {
+        "h2": "How to make a Netflix Intro with Claude Code or Codex",
+        "body": "Draw the mark as three ribbon strokes with a lit face and a darker fold face split at 58% of the width: stem 120px wide, arm and leg at about 115–120px, in a 440x560 box. Build it 0.35–2.3s with expo.out, yaw it 0.7 rad to 0 with 1400px perspective, then dive 3.0–4.5s from 1x to 16.4x with power3.inOut on the logarithm of the zoom, toward the middle of the stem, so the stem fills the 1920px frame (1968px wide). Draw 64 strands plus 24 thinner extras inside the stem in screen space, 4–40px wide, fading in at 3.65–4.35s while the violet fill fades out. Move the hue from 258° to a spectrum from 262° down to -38° over 4.35–5.6s.\n\nStrands that sum to white wash the frame out, so paint a narrow additive glow (2.2x width, 16% opacity) first, then every strand opaque in normal compositing, then a thin core of 16% of the strand width on the peaking ones. Keep 40–50% of the frame dark between strands. From 4.4–6.4s travel the strands with a parallax offset of (depth − 0.9) × 0.9 stem widths, add 28 streaks moving 1200–4000px/s, and at 6.4–7.0s slide the strands into 64 contiguous bars of about 31px with a 28% white flash at 6.95s. Pull back 7.0–7.85s to 0.54x with power4.out on the logarithm of the zoom, so the bar turns out to be the K stem, and cool the spectrum to violet at 7.55–8.05s.\n\nPress the copy button to send this recipe to Claude Code or Codex, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the K, the strands and the camera maths. Start the Kite wordmark at 7.7s (Inter 800, 232px) with a tagline at 7.85s and hold the lockup from 8.3s to 10.5s. Replace the K with your own mark split into two or three strokes. The film uses no Netflix mark and no sound from it, and Netflix is a trademark of its owner. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
+      }
+    ],
+    "alt": "Thin vertical strands of light in every colour of the spectrum with dark gaps between them, filling a black frame.",
+    "faq": [
+      [
+        "What is a Netflix-style intro?",
+        "A mark built from thick ribbon strokes, a camera dive into one stroke, thin vertical strands of coloured light inside it, and a pull-back that returns to the mark. This film uses that technique with our own fictional K mark for Kite. It uses no Netflix mark, and Netflix is a trademark of its owner."
+      ],
+      [
+        "How do you keep the colourful strands from washing out to white?",
+        "Do not add the strands together. Paint a narrow additive glow (2.2x width, 16% opacity) first, then paint each strand opaque in normal compositing so the strand on top hides the one below, and give only the peaking strands a thin core of 16% of their width. Keep 40–50% of the frame dark, with strands 4–40px wide."
+      ],
+      [
+        "Is it free to use?",
+        "Yes. Motionboard is free and MIT licensed, so you can use and modify the recipes and the films they produce in personal and commercial projects. The licence asks only that copies of the recipe files keep the copyright notice."
+      ]
+    ]
+  },
+  "zh": {
+    "keyword": "Netflix 片头",
+    "demand": {
+      "source": "autocomplete",
+      "note": "Google autocomplete for \"netflix片头\": netflix片头素材; netflix 片头; netflix 片头音效",
+      "checked": "2026-11-30"
+    },
+    "title": "Netflix 片头：示例与代码配方",
+    "description": "标志由丝带笔画组成：镜头冲进一道笔画，它裂成光谱光带，再回到标志。用 Claude Code 或 Codex 按免费配方做出这种片头。",
+    "lede": "一个紫色的字母 K 由三条折叠丝带笔画搭起来。镜头冲进竖干，竖干裂成细长的竖向光带，颜色从紫色变到全光谱并划过画面。光带锁成一条色条，镜头拉回，再次显出 K，最后 Kite 字标版面停住。",
+    "name": "Netflix 片头",
+    "ownName": "丝带冲进片头",
+    "body": [
+      {
+        "h2": "用 Claude Code 或 Codex 做 Netflix 片头",
+        "body": "把标志画成三条丝带笔画，每条在 58% 宽处分成亮面和较暗的折面：竖干宽 120px，上臂和下腿约 115–120px，外框 440x560。0.35–2.3s 用 expo.out 搭起来，把偏转从 0.7 弧度（透视距离 1400px）回到 0，然后用 3.0–4.5s 冲进：缩放从 1 倍到 16.4 倍，对缩放的对数用 power3.inOut，镜头对准竖干中段，让竖干铺满 1920px 的画面（竖干宽 1968px）。在竖干里按屏幕空间画 64 条光带和 24 条更细的额外光带，宽 4–40px，3.65–4.35s 淡入，同时紫色填充淡出。4.35–5.6s 色相从 258° 变到光谱，从 262° 走到 -38°。\n\n光带叠加成白色会把画面洗掉，所以先画一层窄的叠加辉光（宽度 2.2 倍，16% 不透明度），再按普通合成把每条光带不透明地画上去，峰值光带再加一条宽度 16% 的细亮芯。让画面保持 40–50% 的暗区。4.4–6.4s 让光带按（深度 − 0.9）× 0.9 个竖干宽度做视差平移，再加 28 条速度 1200–4000px/s 的光线条，6.4–7.0s 让光带滑成 64 条相接的竖条，每条约 31px，6.95s 配一次 28% 的白闪。7.0–7.85s 拉回到 0.54 倍（对缩放的对数用 power4.out），这时才看出色条是 K 的竖干，7.55–8.05s 把光谱冷却成紫色。\n\n点击复制按钮，把配方发给 Claude Code 或 Codex，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会做出 K、光带和镜头计算。7.7s 开始 Kite 字标（Inter 800，232px），7.85s 出标语，字标版面 8.3s 到 10.5s 保持。把 K 换成你自己的标志，拆成两三条笔画。这支片子没有用 Netflix 的标志，也没有用它的声音，Netflix 是其所有者的商标。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
+      }
+    ],
+    "alt": "黑色画面里布满光谱各色的细长竖向光带，光带之间留着暗缝。",
+    "faq": [
+      [
+        "Netflix 风格的片头是什么？",
+        "标志由粗丝带笔画组成，镜头冲进其中一条笔画，里面是细长的彩色竖向光带，最后拉回到标志。这支片子用的是这种技法，标志是我们虚构的 Kite 的 K，没有用 Netflix 的标志，Netflix 是其所有者的商标。"
+      ],
+      [
+        "怎样不让彩色光带叠成一片白？",
+        "不要把光带相加。先画一层窄的叠加辉光（宽度 2.2 倍，16% 不透明度），再按普通合成把每条光带不透明地画上去，让上面的光带遮住下面的，只给峰值光带一条宽度 16% 的细亮芯。让画面保持 40–50% 的暗区，光带宽 4–40px。"
+      ],
+      [
+        "可以免费使用吗？",
+        "可以。Motionboard 免费，使用 MIT 许可证，你可以在个人和商业项目里使用、修改配方和它生成的视频。许可证只要求复制配方文件时保留版权声明。"
+      ]
+    ]
+  }
+}

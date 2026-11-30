@@ -1,0 +1,190 @@
+{
+  "slug": "crash-zoom",
+  "category": [
+    "reveal"
+  ],
+  "media": {
+    "kind": "video",
+    "src": "https://media.motionboard.app/crash-zoom.mp4",
+    "poster": "https://media.motionboard.app/crash-zoom.jpg",
+    "width": 1920,
+    "height": 1080,
+    "duration": 10.5
+  },
+  "data": {
+    "n": 60,
+    "cat": "A",
+    "star": false,
+    "video": "crash-zoom",
+    "samples": [
+      {
+        "t": "Apple MacBook Pro M6",
+        "id": "xWfNhWn88Bc",
+        "at": "0:19–0:21",
+        "s": 19
+      }
+    ],
+    "text": {
+      "en": {
+        "why": "The move has three parts and all three have to be on screen: speed, blur and a hard landing. Each crash lasts 0.40s and is split at 68%: the first 0.27s is a power4.inOut punch that reaches 104.5% of the target, and the last 0.13s settles back to 100%, so the frame arrives with a small overshoot. The blur is built from seven trailing copies of the layer, each lagging the main layer by 0.055 of the move, plus a CSS blur that peaks mid-move, so the streak follows the real path of the zoom and collapses to a sharp frame the moment the motion stops. A 5-frame camera shake starts on the arrival frame and sells the impact. Each zoom lands on something the eye is already reading: the 18× in the stat line scales ×3 from its own position and a 450px copy takes over on the same path, so there is no jump. Every landing holds 1.2–1.3s so the number and the words can be read. The wide frame is calm on purpose, with a slow 3% drift and a build filling, because the first punch only reads against stillness. The crash out blurs one zoom: only the words get trailing copies and the wide frame blurs in underneath. One accent, cyan #38d4ff, on a near-black frame.",
+        "spec": [
+          [
+            "Timing",
+            "Film 10.5s. Laptop rises 0.1–1.1s; stat line appears 0.55–1.65s; six pipeline stages fill 0.8–2.35s; crash 1 2.50–2.90s (0.40s, arrival at 2.77s) and a hold on 18× to 3.95s (1.2s); crash 2 3.95–4.35s (arrival at 4.22s) and a hold on FASTER BUILDS to 5.50s (1.3s); crash 3, the crash out, 5.50–5.90s (arrival at 5.77s); the wide frame holds to 7.1s and fades 7.1–7.5s; lockup 7.25–8.3s, then still to the end (2.2s)"
+          ],
+          [
+            "Easing",
+            "Each crash is one progress value u from 0 to 1 over 0.40s: power4.inOut over the first 68% (0.27s) up to 104.5% of the move, then a smoothstep back to 100% over the last 32% (0.13s). Trailing copy k uses the same curve at u − k × 0.055, so the copies trail the main layer and merge at the landing. Fades inside a move use smoothstep; text fade-ins after a landing use power2.out (0.45–0.5s); the laptop rise, stat line and lockup use expo.out; the wide-frame drift is sine.inOut; the shake is linear, one frame per step"
+          ],
+          [
+            "Camera",
+            "Locked camera with three zoom cuts. Crash 1: the wide layer scales 1→3 about the 18×, and the 450px land layer scales 0.333→1 from the position of the 18×, so both share one path; the wide layer fades out over 45–90% of the move and the land layer fades in over 0–35%. Crash 2: land 1 scales 1→3.6 and fades over 30–80% while the words scale 0.38→1 and fade in over 5–45%. Crash 3: the words scale 1→0.36 and fade over 0–60% with trailing copies; the wide frame scales 1.6→1 underneath with no copies and fades in over 20–80%. Blur: seven copies at opacity 0.50 falling to 0.07, multiplied by sin of the first 78% of the move, plus a CSS blur peaking at 16px (18px on land 1 in crash 2). Shake after each landing: five 1/30s steps at (−18, 11) −0.4°, (14, −9) 0.32°, (−8, 6) −0.16°, (3, −2) 0.05°, then (0, 0)"
+          ],
+          [
+            "Subject",
+            "A silver-grey laptop drawn in CSS and scaled 1.2x about its top centre: lid 960x624px, screen 917x581px, base 1248px wide. The screen shows a Torrent build pipeline with six stages (Checkout 4s, Install 18s, Lint & types 9s, Test 52s, Build 38s, Deploy preview 16s) with progress bars, a status chip (Running, later Passed) and a Build time card with a bar chart of eight builds, seven grey and the newest in the accent. Stat line under the laptop: UP TO (40px, letter spacing 0.2em), 18× (150px, Inter 800) and FASTER BUILDS (96px, Inter 800), 34px apart. Land 1: UP TO 46px, 18× 450px, 41m 02s → 2m 17s at 64px and a 30px caption. Land 2: FASTER and BUILDS at 300px on two 258px lines, BUILDS in the accent with a soft glow, and a 36px line below"
+          ],
+          [
+            "Sync",
+            "Each landing and its shake start on the same frame (2.77s, 4.22s, 5.77s). After landing 1 the glow starts at 2.62s, then UP TO at 2.95s, the 41m 02s → 2m 17s line at 3.08s and the caption at 3.22s, so the number is read first and its proof second. The status chip, the build-time number and the last stage change while the wide frame is hidden (4.5–4.7s), so the second visit shows the finished build: Passed, 2m 17s, ↓ 94%. 41m 02s divided by 2m 17s is 18, the number in the stat line"
+          ],
+          [
+            "Style",
+            "Background <code>#09090b</code>, one accent cyan <code>#38d4ff</code>, Inter throughout (weights 600–800); the number and the words use a white gradient (18× from white to #a6ebff, words from white to #9a9aa6); a soft cyan glow behind each landing and behind the laptop; grain at 7% opacity and a vignette reaching 60% at the edges"
+          ]
+        ],
+        "prompt": "Build a 10.5-second, 1920x1080, 30 fps dark product film called Crash Zoom Landing for a fictional product, Torrent (a build and CI tool). Background #09090b, one accent color cyan #38d4ff, font Inter (weights 600–800). The film has three full-frame layers on one GSAP timeline: a wide frame W, a land layer L1 and a land layer L2. W is a CSS laptop (lid 800x520px, screen 764x484px, base 1040x24px, all scaled 1.2x about the top centre, so the lid is 960x624px) showing a Torrent pipeline with six stages (Checkout 4s, Install 18s, Lint & types 9s, Test 52s, Build 38s, Deploy preview 16s) whose progress bars fill from 0.8 to 2.35s, a Running chip and a Build time card with a small bar chart. Under the laptop sits the stat line UP TO (40px) 18× (150px, Inter 800) FASTER BUILDS (96px). L1 holds UP TO (46px), 18× at 450px, 41m 02s → 2m 17s at 64px and a 30px caption. L2 holds FASTER and BUILDS at 300px on two lines, BUILDS in the accent, and a 36px line under them.\n\nZoom blur: give every layer seven trailing copies (clone the layer's innerHTML into seven absolutely positioned divs behind it and re-copy on each update). Drive each crash with one proxy tween whose progress u goes 0 to 1 over 0.40s with ease none and whose onUpdate computes everything: e(u) = 1.045 × power4.inOut(u / 0.68) for u < 0.68, then 1.045 settling to 1 with a smoothstep over the rest. A layer's transform is translate(x, y) scale(s) about the frame centre, interpolated by e between its start and end pose. Copy k (1 to 7) uses e(u − k × 0.055), so the copies trail the main layer and merge when the motion stops. Copy opacity is 0.5 × (1 − (k − 1) / 7) × sin(π × min(u / 0.78, 1)). Add a CSS blur on the layer of 16px × sin(...)^1.2 and switch the filter off below 0.2px.\n\nCrashes: crash 1 at 2.50s, W scales 1 → 3 about the 18× while L1 scales 1/3 → 1 from the position of the 18×; W fades out over 45–90% of the move and L1 fades in over 0–35%. Crash 2 at 3.95s, L1 scales 1 → 3.6 and fades over 30–80% while L2 scales 0.38 → 1 and fades in over 5–45%. Crash 3 at 5.50s (the crash out), L2 scales 1 → 0.36 with copies and fades over 0–60%, and W scales 1.6 → 1 underneath with its own 14px blur and no copies, fading in over 20–80%. After each arrival (68% of the move) shake the layers in five 1/30s linear steps: (−18, 11) −0.4°, (14, −9) 0.32°, (−8, 6) −0.16°, (3, −2) 0.05°, (0, 0). Hold each landing 1.2s or more. Switch the chip to Passed and the number to 2m 17s while W is hidden (4.5–4.7s). From 7.1s fade W out and build the lockup: three cyan chevrons, Torrent (150px, Inter 700) and Builds that land before you blink. (38px), settled by 8.3s and still to the end. Add 7% grain and a vignette. Use no CSS animations, no random and no Date; every value comes from the timeline.",
+        "says": [
+          "The frame punches in on the number in a few frames and lands sharp with a shake",
+          "The camera smashes through the number and arrives on the next words",
+          "A fast zoom with a streaked blur, then it snaps back out to the wide shot"
+        ],
+        "vs": [
+          [
+            "dolly-zoom-effect",
+            "Dolly Zoom backs the camera away while the lens zooms in, so the subject keeps its size and the space behind it changes shape; Crash Zoom changes the framing itself in 0.40s, with trailing blur copies and a shake, and lands on a new subject."
+          ],
+          [
+            "zoom-to-cursor",
+            "Zoom to Cursor pushes to a UI element in 0.4–0.8s and holds for a click or an input before pulling back; Crash Zoom punches through numbers and words with a streaked blur and a camera shake, and each landing is a new layer."
+          ]
+        ]
+      },
+      "zh": {
+        "why": "这个镜头由三部分组成，缺一不可：速度、虚化和落点。每次急推 0.40s，在 68% 处分成两段：前 0.27s 是 power4.inOut 的冲刺，冲到目标的 104.5%，后 0.13s 回落到 100%，所以画面落下时有一点过冲。虚化由七个拖尾副本叠成，每个副本比主图层晚 0.055 个进度，再加一层在运动中点最强的 CSS 模糊，拖影沿着真实的推进路径走，运动一停就收成一帧清晰的画面。落点帧开始的 5 帧镜头抖动让冲击感更实。每次推进都落在眼睛已经在读的东西上：统计行里的 18× 从自己的位置放大 ×3，一份 450px 的大字沿同一条路径接替它，所以看不到跳变。每个落点停留 1.2–1.3s，让数字和文字读得完。广角画面故意保持平静，只有 3% 的缓慢漂移和一条在跑的构建，因为第一次冲刺只有对着静止才读得出来。急拉退出时只让文字带拖尾副本，广角画面在下面慢慢虚化进来，中点处只有一次虚化的推拉。全片只用一个强调色青色 #38d4ff，放在近黑的画面上。",
+        "spec": [
+          [
+            "时长",
+            "全片 10.5s。笔记本 0.1–1.1s 升起；统计行 0.55–1.65s 出现；六个流水线阶段 0.8–2.35s 填满；急推 1 在 2.50–2.90s（0.40s，2.77s 到位），停在 18× 上到 3.95s（1.2s）；急推 2 在 3.95–4.35s（4.22s 到位），停在 FASTER BUILDS 上到 5.50s（1.3s）；急推 3，也就是急拉退出，5.50–5.90s（5.77s 到位）；广角画面保持到 7.1s，7.1–7.5s 淡出；字标 7.25–8.3s 出现，之后静止到片尾（2.2s）"
+          ],
+          [
+            "缓动",
+            "每次急推是一个 0 到 1 的进度值 u，用时 0.40s：前 68%（0.27s）用 power4.inOut 冲到该段的 104.5%，后 32%（0.13s）用 smoothstep 回落到 100%。第 k 个拖尾副本用同一条曲线，取 u − k × 0.055，所以副本跟在主图层后面，落点处合在一起。推进内部的淡入淡出用 smoothstep；落点之后的文字淡入用 power2.out（0.45–0.5s）；笔记本升起、统计行和字标用 expo.out；广角漂移用 sine.inOut；抖动线性，每步一帧"
+          ],
+          [
+            "镜头",
+            "机位不动，三次推拉切换。急推 1：广角图层以 18× 为中心从 1 放大到 3，450px 的落点图层从 18× 所在位置由 0.333 放大到 1，两者走同一条路径；广角图层在 45–90% 淡出，落点图层在 0–35% 淡入。急推 2：落点 1 从 1 放大到 3.6，在 30–80% 淡出，文字从 0.38 放大到 1，在 5–45% 淡入。急推 3：文字从 1 缩到 0.36，在 0–60% 淡出，带拖尾副本；广角画面从 1.6 缩回 1，在文字下面，没有副本，在 20–80% 淡入。虚化：七个副本不透明度 0.50 逐个降到 0.07，再乘以推进前 78% 的正弦，加上中点最强 16px（急推 2 里落点 1 为 18px）的 CSS 模糊。每次落点后的抖动：5 步，每步 1/30s，位移 (−18, 11) −0.4°、(14, −9) 0.32°、(−8, 6) −0.16°、(3, −2) 0.05°、再回到 (0, 0)"
+          ],
+          [
+            "主体",
+            "CSS 画出的银灰色笔记本，以上沿中心放大 1.2 倍：盖板 960x624px，屏幕 917x581px，底边宽 1248px。屏幕里是 Torrent 的构建流水线：六个阶段（Checkout 4s、Install 18s、Lint & types 9s、Test 52s、Build 38s、Deploy preview 16s）带进度条，状态标签（Running，之后变 Passed），以及一张带八根柱子的 Build time 卡片，七根灰色，最新一次用强调色。笔记本下方的统计行：UP TO（40px，字距 0.2em）、18×（150px，Inter 800）、FASTER BUILDS（96px，Inter 800），间距 34px。落点 1：UP TO 46px，18× 450px，41m 02s → 2m 17s 64px，30px 说明。落点 2：FASTER 和 BUILDS 300px 分两行，行高 258px，BUILDS 用强调色加柔和辉光，下面一行 36px"
+          ],
+          [
+            "同步",
+            "每次落点和它的抖动在同一帧开始（2.77s、4.22s、5.77s）。落点 1 之后辉光 2.62s 起亮，UP TO 2.95s，41m 02s → 2m 17s 一行 3.08s，说明 3.22s，先读到数字，再读到证据。状态标签、构建时间数字和最后一个阶段在广角画面隐藏时（4.5–4.7s）改变，所以第二次回到广角时看到的是完成的构建：Passed，2m 17s，↓ 94%。41m 02s 除以 2m 17s 等于 18，正是统计行里的数字"
+          ],
+          [
+            "风格",
+            "背景 <code>#09090b</code>，唯一强调色青色 <code>#38d4ff</code>，全片 Inter（字重 600–800）；数字和文字用白色渐变（18× 从白到 #a6ebff，文字从白到 #9a9aa6）；每个落点和笔记本后面有一团柔和的青色辉光；颗粒 7% 不透明度，暗角边缘 60%"
+          ]
+        ],
+        "prompt": "用「急推镜头（Crash Zoom）」做一支 10.5 秒、1920x1080、30fps 的深色产品片，名为 Crash Zoom Landing，虚构产品 Torrent（构建和 CI 工具）。背景 #09090b，唯一强调色青色 #38d4ff，字体 Inter（字重 600–800）。全片在一条 GSAP 时间线上，有三个全屏图层：广角画面 W、落点图层 L1 和落点图层 L2。W 是一台 CSS 笔记本（盖板 800x520px，屏幕 764x484px，底边 1040x24px，整体以上沿中心放大 1.2 倍，盖板变成 960x624px），屏幕里是 Torrent 的流水线：六个阶段（Checkout 4s、Install 18s、Lint & types 9s、Test 52s、Build 38s、Deploy preview 16s），进度条 0.8–2.35s 填满，另有 Running 标签和一张带小柱状图的 Build time 卡片。笔记本下面是统计行 UP TO（40px）18×（150px，Inter 800）FASTER BUILDS（96px）。L1 放 UP TO（46px）、450px 的 18×、64px 的 41m 02s → 2m 17s 和一行 30px 的说明。L2 放 300px 分两行的 FASTER 和 BUILDS，BUILDS 用强调色，下面一行 36px 的文字。\n\n推进虚化：给每个图层做七个拖尾副本（把图层的 innerHTML 复制进七个绝对定位、放在它后面的 div，每次更新时重新复制）。每次急推用一个代理 tween 驱动，进度 u 在 0.40s 内从 0 走到 1，ease 为 none，所有状态都在 onUpdate 里算：u < 0.68 时 e(u) = 1.045 × power4.inOut(u / 0.68)，之后用 smoothstep 从 1.045 回落到 1。图层的 transform 是以画面中心为原点的 translate(x, y) scale(s)，按 e 在起止姿态之间插值。第 k 个副本（1 到 7）用 e(u − k × 0.055)，所以副本跟在主图层后面，运动一停就合在一起。副本不透明度是 0.5 × (1 − (k − 1) / 7) × sin(π × min(u / 0.78, 1))。再给图层加 16px × sin(...)^1.2 的 CSS 模糊，低于 0.2px 时关掉滤镜。\n\n三次急推：急推 1 在 2.50s，W 以 18× 为中心从 1 放大到 3，L1 从 18× 所在位置由 1/3 放大到 1；W 在 45–90% 淡出，L1 在 0–35% 淡入。急推 2 在 3.95s，L1 从 1 放大到 3.6，在 30–80% 淡出，L2 从 0.38 放大到 1，在 5–45% 淡入。急推 3 在 5.50s（急拉退出），L2 从 1 缩到 0.36，带副本，在 0–60% 淡出；W 从 1.6 缩回 1，在文字下面，自带 14px 模糊，没有副本，在 20–80% 淡入。每次到位后（推进的 68% 处）让图层抖动，5 步线性，每步 1/30s：(−18, 11) −0.4°、(14, −9) 0.32°、(−8, 6) −0.16°、(3, −2) 0.05°、(0, 0)。每个落点停留 1.2s 以上。W 隐藏时（4.5–4.7s）把标签改成 Passed、数字改成 2m 17s。7.1s 起 W 淡出，做字标：三个青色箭头、Torrent（150px，Inter 700）和 Builds that land before you blink.（38px），8.3s 前完成，之后静止到片尾。再加 7% 颗粒和暗角。不用 CSS 动画、不用随机数和 Date，所有取值都来自时间线。",
+        "says": [
+          "画面几帧内冲向数字，落下时清晰，还带一点抖动",
+          "镜头一下子穿过这个数字，落到下一组文字上",
+          "拖着一道虚影的快速推进，然后一下子拉回广角"
+        ],
+        "vs": [
+          [
+            "dolly-zoom-effect",
+            "滑动变焦是机位后退、镜头同时拉近，主体大小不变而背后的空间变形；急推镜头在 0.40s 内直接改变取景，带拖尾虚化和镜头抖动，落在新的主体上。"
+          ],
+          [
+            "zoom-to-cursor",
+            "缩放到光标是用 0.4–0.8s 推到一个界面元素，停住等一次点击或输入再拉回；急推镜头带着拖影虚化和抖动穿过数字和文字，每个落点都是一个新图层。"
+          ]
+        ]
+      }
+    }
+  },
+  "published": "2026-11-30",
+  "updated": "2026-11-30",
+  "en": {
+    "keyword": "Crash Zoom",
+    "demand": {
+      "source": "dataforseo",
+      "note": "US monthly search volume 1300 for \"crash zoom\" (DataForSEO keyword overview)",
+      "checked": "2026-11-26"
+    },
+    "title": "Crash Zoom: Example and Code Recipe",
+    "description": "A crash zoom: fast punch-ins with trailing blur copies and a camera shake, landing on 18× and FASTER BUILDS. Make it with Claude Code or Codex.",
+    "lede": "A wide frame shows a laptop running a build with the line UP TO 18× FASTER BUILDS below it. The camera punches into the 18× in 0.4s and lands sharp with a shake on a 450px number and 41m 02s → 2m 17s, punches through it onto FASTER BUILDS, then crashes back out to the laptop, now showing Passed, before the Torrent lockup.",
+    "name": "Crash Zoom",
+    "ownName": "Crash Zoom Landing",
+    "body": [
+      {
+        "h2": "How to make a Crash Zoom with Claude Code or Codex",
+        "body": "Give the film three full-frame layers, a wide frame and two landing layers, and drive each crash with one progress value u that runs 0 to 1 over 0.40s. Ease it by hand: power4.inOut over the first 68% (0.27s) up to 104.5% of the move, then a smoothstep back to 100% over the last 0.13s, so the frame lands with a small overshoot. Build the zoom blur from seven trailing copies of the layer, copy k drawn at u − k × 0.055 with opacity 0.50 falling to 0.07, plus a CSS blur that peaks at 16px mid-move. The copies merge when the motion stops, so the landing is sharp.\n\nMatch the layers so each zoom lands on something already on screen. In crash 1 at 2.50s the 150px 18× in the stat line scales ×3 about itself while a 450px 18× scales from 0.333 to 1 from the same position, and the wide layer fades out as the land layer fades in. Crash 2 at 3.95s pushes land 1 to 3.6x while FASTER BUILDS (300px, two lines) scales 0.38 to 1. Crash 3 at 5.50s is a crash out: the words scale to 0.36 with copies, and the wide frame scales 1.6 to 1 underneath with its own 14px blur and no copies, so the middle of the move reads as one blurred zoom. After each arrival run five 1/30s shake steps (−18, 11) −0.4° down to (3, −2) 0.05°, and hold each landing 1.2–1.3s.\n\nPress the copy button to send this recipe to Claude Code or Codex, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the laptop and its Torrent build pipeline, the three layers and the blur copies. Keep the wide frame calm (a 3% drift and six stages filling from 0.8s) so the first punch reads against stillness, and change the status to Passed while it is hidden. From 7.1s fade the wide frame out and build the lockup: three cyan chevrons sliding in from the left at 7.3s, the word Torrent at 7.45s and the line Builds that land before you blink. at 7.75s, still from 8.3s to the end. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
+      }
+    ],
+    "alt": "A huge 18× on black with UP TO above it and 41m 02s → 2m 17s below, lit by a soft cyan glow.",
+    "faq": [
+      [
+        "What is a crash zoom in a product film?",
+        "A crash zoom is a very fast punch-in, here 0.27s plus a 0.13s settle, with strong zoom motion blur and a small camera shake on arrival. It jumps the viewer from a wide shot to one number or word, so the number reads as an impact."
+      ],
+      [
+        "How do you build zoom motion blur in HTML and CSS?",
+        "Stack seven copies of the layer behind it, each drawn at the zoom progress from a few frames earlier (a lag of 0.055 of the move per copy) with falling opacity, and add a CSS blur of about 16px that peaks mid-move. The copies trail the main layer and merge at the landing, so the frame ends sharp."
+      ],
+      [
+        "Is it free to use?",
+        "Yes. Motionboard is free and MIT licensed, so you can use and modify the recipes and the films they produce in personal and commercial projects. The licence asks only that copies of the recipe files keep the copyright notice."
+      ]
+    ]
+  },
+  "zh": {
+    "keyword": "急推镜头",
+    "demand": {
+      "source": "autocomplete",
+      "note": "Google autocomplete for \"急推镜头\" returned no suggestions",
+      "checked": "2026-11-30"
+    },
+    "title": "急推镜头：示例与代码配方",
+    "description": "极速推进镜头：画面几帧内冲向 18× 和 FASTER BUILDS，带拖影虚化和镜头抖动。用 Claude Code 或 Codex 按免费配方做出这个急推镜头。",
+    "lede": "广角画面里一台笔记本在跑构建，下方是 UP TO 18× FASTER BUILDS。镜头用 0.4s 冲向 18×，落在 450px 的数字和 41m 02s → 2m 17s 上，带一次抖动；接着穿过它落到 FASTER BUILDS，再急拉回笔记本，屏幕已经显示 Passed，最后是 Torrent 字标。",
+    "name": "急推镜头",
+    "ownName": "急推落点",
+    "body": [
+      {
+        "h2": "用 Claude Code 或 Codex 做急推镜头",
+        "body": "给影片三个全屏图层：一个广角画面和两个落点图层，每次急推用一个 0 到 1 的进度值 u 驱动，用时 0.40s。缓动自己写：前 68%（0.27s）用 power4.inOut 冲到该段的 104.5%，后 0.13s 用 smoothstep 回落到 100%，所以画面落下时有一点过冲。推进虚化用七个拖尾副本叠成，第 k 个副本画在 u − k × 0.055 处，不透明度从 0.50 逐个降到 0.07，再加一层中点最强 16px 的 CSS 模糊。运动一停副本就合在一起，落点是清晰的。\n\n让图层对得上，每次推进都落在屏幕上已有的东西上。2.50s 的急推 1，统计行里 150px 的 18× 以自己为中心放大 ×3，同时一个 450px 的 18× 从同一位置由 0.333 放大到 1，广角图层淡出，落点图层淡入。3.95s 的急推 2 把落点 1 推到 3.6 倍，FASTER BUILDS（300px，两行）从 0.38 放大到 1。5.50s 的急推 3 是急拉退出：文字带副本缩到 0.36，广角画面在下面从 1.6 缩回 1，自带 14px 模糊、没有副本，所以中点读成一次虚化的推拉。每次到位后跑 5 步、每步 1/30s 的抖动，从 (−18, 11) −0.4° 到 (3, −2) 0.05°，每个落点停留 1.2–1.3s。\n\n点击复制按钮，把配方发给 Claude Code 或 Codex，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会做出笔记本和 Torrent 的构建流水线、三个图层和虚化副本。广角画面要保持平静（3% 漂移，六个阶段从 0.8s 开始填满），让第一次冲刺对着静止才读得出来，并在它隐藏时把状态改成 Passed。7.1s 起广角画面淡出，做字标：三个青色箭头 7.3s 从左侧滑入，Torrent 字样 7.45s 出现，标语 Builds that land before you blink. 7.75s 淡入，8.3s 起静止到片尾。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
+      }
+    ],
+    "alt": "黑色画面上一个巨大的 18×，上方是 UP TO，下方是 41m 02s → 2m 17s，周围有柔和的青色辉光。",
+    "faq": [
+      [
+        "产品片里的急推镜头是什么？",
+        "急推镜头是一次非常快的推进，这里是 0.27s 的冲刺加 0.13s 的回落，带明显的推进虚化，到位时有一点镜头抖动。它把观众从广角一下子带到一个数字或一个词上，让数字读起来像一次冲击。"
+      ],
+      [
+        "怎样用 HTML 和 CSS 做推进虚化？",
+        "在图层后面叠七个副本，每个副本画在几帧之前的推进进度上（每个副本滞后 0.055 个进度），不透明度逐个降低，再加一层中点最强、约 16px 的 CSS 模糊。副本跟在主图层后面，落点处合在一起，所以画面最后是清晰的。"
+      ],
+      [
+        "可以免费使用吗？",
+        "可以。Motionboard 免费，使用 MIT 许可证，你可以在个人和商业项目里使用、修改配方和它生成的视频。许可证只要求复制配方文件时保留版权声明。"
+      ]
+    ]
+  }
+}
