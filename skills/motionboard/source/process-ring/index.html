@@ -190,12 +190,12 @@
       const CX = 960, CY = 540, R = 320, TAU = Math.PI * 2, Q = Math.PI / 2;
 
       // step arrivals (dot lands on the node), hold on each card, travel per leg
-      const A = [0.4, 2.25, 4.1, 5.95];
-      const HOLD = 1.2, LEG = 0.65;
-      const LS = A.map((a) => a + HOLD);       // leg starts: 1.6, 3.45, 5.3, 7.15
-      const LE = LS.map((s) => s + LEG);       // leg ends:   2.25, 4.1, 5.95, 7.8
+      const A = [0.3, 2.2, 4.1, 6.0];
+      const HOLD = 1.45, LEG = 0.45;
+      const LS = A.map((a) => a + HOLD);       // leg starts: 1.75, 3.65, 5.55, 7.45
+      const LE = LS.map((s) => s + LEG);       // leg ends:   2.2, 4.1, 6.0, 7.9
       const RIPPLES = [A[0], A[1], A[2], A[3], LE[3]];
-      const DONE0 = 7.5, DONE1 = 7.9;
+      const DONE0 = 7.6, DONE1 = 8.0;
 
       const clamp = (x) => Math.max(0, Math.min(1, x));
       const eIO = (p) => (p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2);
@@ -365,8 +365,9 @@
         const c = "#c" + i;
         tl.to(c, { opacity: 1, duration: 0.16, ease: "power1.out" }, P[i]);
         tl.to(c, { scale: 1, duration: 0.42, ease: "expo.out" }, P[i]);
-        tl.to(c + " .st", { opacity: 1, y: 0, duration: 0.28, ease: "power2.out", stagger: 0.055 }, P[i] + 0.14);
-        tl.to(c, { opacity: 0, scale: 0.6, duration: 0.26, ease: "power2.in" }, LS[i]);
+        tl.to(c + " .st", { opacity: 1, y: 0, duration: 0.24, ease: "power2.out", stagger: 0.045 }, P[i] + 0.1);
+        // the card stays readable into the first part of the leg, then collapses as the dot moves on
+        tl.to(c, { opacity: 0, scale: 0.6, duration: 0.24, ease: "power2.in" }, LS[i] + 0.25);
       }
       // draft: body lines type in
       tl.to("#c0 .ln", { clipPath: "inset(0% 0% 0% 0%)", duration: 0.32, ease: "power1.inOut", stagger: 0.22 }, P[0] + 0.3);
