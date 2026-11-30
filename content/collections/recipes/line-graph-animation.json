@@ -1,0 +1,190 @@
+{
+  "slug": "line-graph-animation",
+  "category": [
+    "feature"
+  ],
+  "media": {
+    "kind": "video",
+    "src": "https://media.motionboard.app/bar-to-line.mp4",
+    "poster": "https://media.motionboard.app/bar-to-line.jpg",
+    "width": 1920,
+    "height": 1080,
+    "duration": 11
+  },
+  "data": {
+    "n": 76,
+    "cat": "B",
+    "star": false,
+    "video": "bar-to-line",
+    "samples": [
+      {
+        "t": "OpenAI",
+        "id": "OSHSopaYjTw",
+        "at": "0:48–0:51",
+        "s": 48
+      }
+    ],
+    "text": {
+      "en": {
+        "why": "The same twelve values stay on screen for the whole move, so the viewer watches one chart change type instead of reading a second chart. Each bar shrinks toward its own top until it is a dot, which puts every dot exactly where the line will pass; the line then joins points the eye has already read. One eased progress value drives the stroke, the area fill and the pen, so the gradient never runs ahead of the line, and each dot pulses as the pen reaches it, so the stroke seems to pick the dots up. The headline number arrives after the line stops: a dark bubble over the last point with $184.2k at 78px counting up, then the +38% chip. It is the largest element on the frame and the only dark one on a white card, so the eye lands on it. One accent, blue #3b5bfd, marks the line, the dots and the latest bar; the earlier bars are a pale tint of the same blue. The finished chart holds about 1.25s before the card clears, and the lockup follows on clean paper.",
+        "spec": [
+          [
+            "Timing",
+            "Film 11s. Card rises 0.1–1.1s; title 0.4s, range pill 0.5s; gridlines draw from 0.55s (0.9s each, 0.06s stagger), y labels from 0.65s, month labels from 0.85s; 12 bars grow from 1.25s, 0.065s apart, 0.95s each (last done at about 3.0s); hold 0.5s; bars shrink to dots from 3.5s, 0.035s apart, 0.8s each (done at 4.7s); pen and line appear at 4.5s and draw 4.5–5.9s (1.4s); pen fades 5.95–6.3s; last dot grows and a ring expands from 5.85s; value bubble pops at 5.95s (0.65s), the number counts 6.0–6.75s, the +38% chip pops at 6.55s (0.55s); card leaves 7.2–7.7s; lockup mark 7.85s (0.8s), wordmark 8.0s (0.9s), tagline 8.35s (0.8s), held still to 11s"
+          ],
+          [
+            "Easing",
+            "Card rise and lockup <code>expo.out</code>; gridlines and bar growth power3.out; bar-to-dot morph power3.inOut; line, area and pen share one power2.inOut progress; bubble back.out(1.5), chip back.out(1.8); value count power3.out; card exit power2.in; the slow card drift is linear (none)"
+          ],
+          [
+            "Camera",
+            "Flat, straight-on framing; the whole card drifts from scale 1 to 1.03 over 0.2–7.6s in a linear move, so the chart is never fully still"
+          ],
+          [
+            "Subject",
+            "Card 1500x870px, white, corner radius 32px, at left 210px and top 105px; plot area 1300x540px at (140, 200) inside it, scale $0–$240k with gridlines every $60k and 28px axis labels; 12 slots of 108.33px, bars 60px wide with height = value / 240 × 540, values in $k: 96, 103, 101, 114, 122, 119, 133, 146, 151, 163, 171, 184.2; bars a pale tint <code>#c9d2fb</code>, December solid accent; dots 26px with a 5px white ring; line 7px with round caps through the dot centres (Catmull-Rom to cubic Bézier); area gradient from 30% to 2% accent; pen a 10px white dot with a 5px accent stroke; value bubble 500x112px, radius 26px, text 78px/800, chip 32px/700"
+          ],
+          [
+            "Sync",
+            "The line, the area clip and the pen come from one progress value on the same frame; each dot scales up to 1.5x while the pen is within 150px past it; the last dot grows to 1.3x and its ring starts at 5.85s, 0.1s before the bubble; the number reaches 184.2 at 6.75s, 0.2s after the chip appears"
+          ],
+          [
+            "Style",
+            "Paper <code>#eceef1</code> with a soft radial lift, ink <code>#14161a</code>, one accent <code>#3b5bfd</code>, chip green <code>#4ade80</code>; Inter throughout, title 48px/700, wordmark 150px/700, tagline 40px; light vignette and 6% multiply grain"
+          ]
+        ],
+        "prompt": "Build an 11-second, 1920x1080, 30 fps light product film called Bars to Line for a fictional product, Ledger (a revenue analytics dashboard). Background paper #eceef1 with a soft radial lift in the centre, ink #14161a, one accent blue #3b5bfd, font Inter. Use HTML and one paused GSAP timeline; every change comes from the timeline, with no CSS animations. Hide everything that appears later in CSS (opacity 0) and tween to explicit end values.\n\nChart card: 1500x870 px, white, radius 32 px, soft shadow, at left 210 and top 105. Title Monthly recurring revenue (48 px, 700) top left and a Jan – Dec 2025 pill (26 px) top right. Plot area 1300x540 px at (140, 200) inside the card, scale $0–$240k with gridlines every $60k (28 px grey labels on the left) and twelve month labels Jan–Dec (28 px) under the baseline. Values in $k: 96, 103, 101, 114, 122, 119, 133, 146, 151, 163, 171, 184.2. Slot width 108.33 px; bars 60 px wide, height = value / 240 × 540, pale tint #c9d2fb, December solid #3b5bfd.\n\nTimeline: the card rises 0.1–1.1 s (y 70 to 0, scale 0.97 to 1, expo.out). Title at 0.4 s, pill at 0.5 s. Gridlines draw left to right from 0.55 s (0.9 s power3.out, 0.06 s stagger), y labels fade in from 0.65 s, month labels from 0.85 s. Bars grow from the baseline from 1.25 s, 0.065 s apart, each 0.95 s power3.out; hold 0.5 s. At 3.5 s every bar shrinks to a 26 px dot centred on its own top (0.8 s power3.inOut, 0.035 s stagger): height to 26, bottom to bar height minus 13, width to 26, all four radii to 13, colour to #3b5bfd, and a 5 px white ring grows around it.\n\nBuild the line as one SVG path through the dot centres (Catmull-Rom converted to cubic Béziers), 7 px, round caps, stroke-dasharray equal to the path length, plus an area path under it filled with a vertical gradient of the accent from 30% to 2% opacity and clipped by a rect that follows the pen. Hide the line, the area and the pen in CSS and show them at 4.5 s. From 4.5 to 5.9 s one proxy tween (power2.inOut) sets the dash offset, the clip width and the pen position from getPointAtLength; the pen is a 10 px white dot with a 5 px accent stroke. In the same update scale each dot up to 1.5x while the pen is within 150 px past it. The pen fades at 5.95 s (0.35 s).\n\nFrom 5.85 s the December dot grows to 1.3x and a 60 px accent ring expands to 2.6x while fading (0.9 s). At 5.95 s a dark bubble (500x112 px, #14161a, radius 26 px, a rotated 26 px square as the pointer) pops in above the December point with back.out(1.5) over 0.65 s. Its text $184.2k (78 px, 800, tabular numerals) counts up from 0 over 0.75 s from 6.0 s (power3.out); a +38% chip (32 px, 700, #4ade80 on 16% green) pops in at 6.55 s. The card drifts from scale 1 to 1.03 linearly over 0.2–7.6 s and fades up and out at 7.2 s (0.5 s power2.in).\n\nLockup from 7.85 s on clean paper: a 150 px accent tile (radius 36 px) pops in over 0.8 s (expo.out), a white ascending polyline with an end dot draws inside it from 8.0 s (0.7 s), the word Ledger (Inter 700, 150 px) rises from a mask at 8.0 s (0.9 s expo.out) and the tagline Revenue, clear at a glance. (40 px grey) fades up at 8.35 s. Hold still to 11 s. Add a light vignette and 6% multiply film grain.",
+        "says": [
+          "Bars shrink into dots and a line draws through them",
+          "The bar chart turns into a line graph with a filled area",
+          "A big revenue number pops out at the end of the line"
+        ],
+        "vs": [
+          [
+            "count-up-animation",
+            "Count Up Animation rolls digits to a target number; here the numbers are bar heights that change into a line, and only the last value counts up."
+          ],
+          [
+            "morph-transition",
+            "Morph Transition turns one element into the next to avoid cuts; here one chart keeps its twelve values and changes from bars to dots to a drawn line."
+          ]
+        ]
+      },
+      "zh": {
+        "why": "十二个数值在整个变形过程里一直在画面上，观众看到的是同一张图换了类型，不用再读第二张图。每根柱子向自己的顶端收缩成一个点，点正好落在折线要经过的位置，折线再把观众已经读过的点连起来。一个缓动进度值同时驱动线条、面积填充和笔尖，渐变不会跑到线前面，笔尖到达每个点时这个点放大一下，线条像是把点一个个拾起来。主数字在线画完以后才出现：最后一个点上方一个深色气泡，$184.2k 用 78px 往上数，再弹出 +38% 标签。它是画面里最大的元素，也是白色卡片上唯一的深色块，视线自然落在这里。只用一个强调色蓝 #3b5bfd，标出折线、圆点和最新一根柱子，之前的柱子是同一个蓝的浅色。画完的图表保持约 1.25s 后卡片才离开，然后字标落在干净的纸色背景上。",
+        "spec": [
+          [
+            "时长",
+            "全片 11s。卡片 0.1–1.1s 升起；标题 0.4s、日期胶囊 0.5s；网格线 0.55s 起逐条画出（每条 0.9s，间隔 0.06s），y 轴标签 0.65s 起，月份标签 0.85s 起；12 根柱子 1.25s 起生长，间隔 0.065s，每根 0.95s（约 3.0s 全部到位）；保持 0.5s；柱子 3.5s 起收缩成点，间隔 0.035s，每根 0.8s（4.7s 完成）；笔尖和折线 4.5s 出现，4.5–5.9s 画完（1.4s）；笔尖 5.95–6.3s 淡出；最后一个点 5.85s 起放大并扩出光环；数值气泡 5.95s 弹出（0.65s），数字 6.0–6.75s 滚动，+38% 标签 6.55s 弹出（0.55s）；卡片 7.2–7.7s 离开；字标图形 7.85s（0.8s），字标文字 8.0s（0.9s），标语 8.35s（0.8s），静止保持到 11s"
+          ],
+          [
+            "缓动",
+            "卡片升起和字标用 <code>expo.out</code>；网格线和柱子生长用 power3.out；柱变点用 power3.inOut；折线、面积和笔尖共用一个 power2.inOut 进度；气泡 back.out(1.5)，标签 back.out(1.8)；数字滚动 power3.out；卡片离开 power2.in；卡片的缓慢漂移是线性（none）"
+          ],
+          [
+            "镜头",
+            "平视、不动机位；整张卡片在 0.2–7.6s 内从 1 倍线性漂移到 1.03 倍，图表从不完全静止"
+          ],
+          [
+            "主体",
+            "卡片 1500x870px，白色，圆角 32px，左 210px、上 105px；内部绘图区 1300x540px，位于 (140, 200)，刻度 $0–$240k，每 $60k 一条网格线，轴标签 28px；12 个槽位每个 108.33px，柱宽 60px，高度 = 数值 / 240 × 540，数值（千美元）：96、103、101、114、122、119、133、146、151、163、171、184.2；柱子是浅色 <code>#c9d2fb</code>，12 月是实心强调色；圆点 26px，外圈 5px 白环；折线 7px、圆头，穿过圆点中心（Catmull-Rom 转三次贝塞尔）；面积渐变从 30% 到 2% 的强调色；笔尖是 10px 白点加 5px 强调色描边；数值气泡 500x112px，圆角 26px，文字 78px/800，标签 32px/700"
+          ],
+          [
+            "同步",
+            "折线、面积裁切和笔尖来自同一个进度值，在同一帧更新；笔尖越过每个点 150px 以内时该点放大到 1.5 倍；最后一个点 5.85s 放大到 1.3 倍并扩出光环，比气泡早 0.1s；数字 6.75s 数到 184.2，比标签出现晚 0.2s"
+          ],
+          [
+            "风格",
+            "纸色 <code>#eceef1</code> 加柔和的径向提亮，墨色 <code>#14161a</code>，唯一强调色 <code>#3b5bfd</code>，标签绿 <code>#4ade80</code>；全片 Inter，标题 48px/700，字标文字 150px/700，标语 40px；轻微暗角和 6% 的正片叠底颗粒"
+          ]
+        ],
+        "prompt": "用「柱变折线（Bars to Line）」做一支 11 秒、1920x1080、30fps 的浅色产品片，虚构产品 Ledger（营收分析仪表盘）。背景纸色 #eceef1，中心有一点径向提亮，墨色 #14161a，唯一强调色蓝 #3b5bfd，字体 Inter。用 HTML 和一条暂停的 GSAP 时间线，所有变化都来自时间线，不用 CSS 动画。后面才出现的元素在 CSS 里先设为隐藏（opacity 0），再用 tween 补间到明确的终值。\n\n图表卡片：1500x870 px，白色，圆角 32 px，柔和阴影，left 210、top 105。左上标题 Monthly recurring revenue（48 px，700），右上日期胶囊 Jan – Dec 2025（26 px）。卡片内绘图区 1300x540 px，位于 (140, 200)，刻度 $0–$240k，每 $60k 一条网格线（左侧 28 px 灰色标签），基线下方十二个月份标签 Jan–Dec（28 px）。数值（千美元）：96、103、101、114、122、119、133、146、151、163、171、184.2。每个槽位宽 108.33 px，柱宽 60 px，高度 = 数值 / 240 × 540，浅色 #c9d2fb，12 月为实心 #3b5bfd。\n\n时间线：卡片 0.1–1.1 s 升起（y 70 到 0，scale 0.97 到 1，expo.out）。标题 0.4 s，胶囊 0.5 s。网格线从 0.55 s 起从左向右画出（0.9 s，power3.out，间隔 0.06 s），y 轴标签 0.65 s 起淡入，月份标签 0.85 s 起淡入。柱子 1.25 s 起从基线生长，间隔 0.065 s，每根 0.95 s power3.out；保持 0.5 s。3.5 s 起每根柱子收缩成以自己顶端为中心的 26 px 圆点（0.8 s power3.inOut，间隔 0.035 s）：height 到 26，bottom 到柱高减 13，width 到 26，四个圆角都到 13，颜色到 #3b5bfd，周围长出 5 px 白色外圈。\n\n折线用一条 SVG 路径穿过各圆点中心（Catmull-Rom 转三次贝塞尔），7 px，圆头，stroke-dasharray 等于路径长度；折线下方再画一条面积路径，填充强调色从 30% 到 2% 透明度的垂直渐变，由一个跟随笔尖的矩形裁切。折线、面积和笔尖在 CSS 里先隐藏，4.5 s 显示。4.5 到 5.9 s 用一个代理 tween（power2.inOut）同时设置 dash 偏移、裁切宽度和用 getPointAtLength 得到的笔尖位置；笔尖是 10 px 白点加 5 px 强调色描边。同一次更新里，笔尖越过某个点 150 px 以内时把该点放大到 1.5 倍。笔尖 5.95 s 淡出（0.35 s）。\n\n12 月的点 5.85 s 起放大到 1.3 倍，同时一个 60 px 的强调色光环边放大到 2.6 倍边淡出（0.9 s）。5.95 s 在 12 月的点上方弹出深色气泡（500x112 px，#14161a，圆角 26 px，用旋转 26 px 的方块做小尖角），back.out(1.5)，0.65 s。气泡里的 $184.2k（78 px，800，等宽数字）从 6.0 s 起用 0.75 s 从 0 数到目标（power3.out）；+38% 标签（32 px，700，#4ade80 配 16% 绿底）6.55 s 弹出。卡片在 0.2–7.6 s 内线性从 1 倍漂移到 1.03 倍，7.2 s 向上淡出（0.5 s power2.in）。\n\n字标从 7.85 s 起落在干净的纸色背景上：150 px 强调色方块（圆角 36 px）用 0.8 s 弹出（expo.out），里面用 0.7 s 从 8.0 s 起画出一条白色上升折线和端点，Ledger 一词（Inter 700，150 px）8.0 s 从遮罩里升起（0.9 s expo.out），标语 Revenue, clear at a glance.（40 px 灰色）8.35 s 淡入上移。静止保持到 11 s。再加轻微暗角和 6% 的正片叠底胶片颗粒。",
+        "says": [
+          "柱子缩成点，然后一条线从点中间穿过",
+          "柱状图变成带渐变填充的折线图",
+          "折线画到头，一个大大的营收数字弹出来"
+        ],
+        "vs": [
+          [
+            "count-up-animation",
+            "数字滚动让数字位逐位滚到目标值；柱变折线里变化的是柱高，柱子变成折线，只有最后一个值在滚动。"
+          ],
+          [
+            "morph-transition",
+            "形变转场用一个元素变成下一个元素来避开剪辑点；这里同一张图表保留十二个数值，从柱子变成圆点再变成画出的折线。"
+          ]
+        ]
+      }
+    }
+  },
+  "published": "2026-12-01",
+  "updated": "2026-12-01",
+  "en": {
+    "keyword": "Line Graph Animation",
+    "demand": {
+      "source": "dataforseo",
+      "note": "US monthly search volume 390 for \"graph animation\" and 110 for \"line graph\" (DataForSEO keyword overview)",
+      "checked": "2026-11-26"
+    },
+    "title": "Line Graph Animation: Example and Code Recipe",
+    "description": "A bar chart whose bars shrink to dots, then a line draws through them with an area fill and a final value label. Make it with Claude Code or Codex.",
+    "lede": "A white revenue chart grows twelve bars from the baseline. Each bar shrinks to a dot at its top, a line draws left to right through the dots with a soft fill behind the pen, and a bubble over the last point counts up to $184.2k with a +38% chip.",
+    "name": "Line Graph Animation",
+    "ownName": "Bars to Line",
+    "body": [
+      {
+        "h2": "How to make a Line Graph Animation with Claude Code or Codex",
+        "body": "Keep one set of twelve values for the whole move. The 1500x870px card holds a 1300x540px plot with a $0–$240k scale; each bar is 60px wide and value / 240 × 540px high. Bars grow from 1.25s, 0.065s apart, 0.95s each with power3.out. At 3.5s every bar shrinks to a 26px dot centred on its own top over 0.8s with power3.inOut: height to 26px, bottom to the bar height minus 13px, all four radii to 13px, colour to the accent #3b5bfd, and a 5px white ring around it.\n\nDraw the line as one SVG path through the dot centres, 7px with round caps, using stroke-dasharray equal to the path length. From 4.5s to 5.9s one proxy tween with power2.inOut sets the dash offset, the clip width of a gradient area under the line (30% to 2% accent) and the position of a 10px pen dot, all from the same progress value. Scale each dot up to 1.5x while the pen is within 150px past it. Hide the line, the area and the pen in CSS until 4.5s, because a round cap paints a dot at the path start even at full dash offset.\n\nPress the copy button to send this recipe to Claude Code or Codex, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the card, the axes and the path. At 5.95s a dark 500x112px bubble pops over the last point with back.out(1.5), $184.2k counts up at 78px from 6.0s to 6.75s and a +38% chip lands at 6.55s. The card clears at 7.2s and the lockup holds from 8.35s. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
+      }
+    ],
+    "alt": "A white revenue chart with a blue line over twelve months ending in a $184.2k bubble and a +38% chip.",
+    "faq": [
+      [
+        "What is a line graph animation in a product film?",
+        "A line graph animation draws a data line across a chart, usually left to right, so the viewer watches the trend form. In this film the chart starts as bars, the bars become dots, and the line draws through the dots, so the same twelve values show up in three forms."
+      ],
+      [
+        "How do you turn bars into a line?",
+        "Shrink each bar toward its own top until it is a dot, so the dot ends up on the value. Then draw one SVG path through the dot centres with stroke-dashoffset. Drive the stroke, the area fill and the pen from one eased progress value so they never drift apart."
+      ],
+      [
+        "Is it free to use?",
+        "Yes. Motionboard is free and MIT licensed, so you can use and modify the recipes and the films they produce in personal and commercial projects. The licence asks only that copies of the recipe files keep the copyright notice."
+      ]
+    ]
+  },
+  "zh": {
+    "keyword": "折线图动画",
+    "demand": {
+      "source": "autocomplete",
+      "note": "Google autocomplete for \"折线图动画\": ppt 折线图动画",
+      "checked": "2026-12-01"
+    },
+    "title": "折线图动画：示例与代码配方",
+    "description": "柱状图的柱子缩成圆点，一条折线从点中间画过，带渐变面积和最后的数值标签。用 Claude Code 或 Codex 按免费配方做出这个折线图动画。",
+    "lede": "白色营收图表里十二根柱子从基线长出。每根柱子在顶端缩成一个点，一条折线从左到右穿过各点，笔尖后面有柔和的填充，最后一个点上方的气泡数到 $184.2k，旁边弹出 +38% 标签。",
+    "name": "折线图动画",
+    "ownName": "柱变折线",
+    "body": [
+      {
+        "h2": "用 Claude Code 或 Codex 做折线图动画",
+        "body": "整个变形过程只用同一组十二个数值。1500x870px 的卡片里有一块 1300x540px 的绘图区，刻度 $0–$240k，每根柱子宽 60px，高 数值 / 240 × 540px。柱子 1.25s 起生长，间隔 0.065s，每根 0.95s，缓动 power3.out。3.5s 每根柱子用 0.8s、power3.inOut 收缩成以自己顶端为中心的 26px 圆点：height 到 26px，bottom 到柱高减 13px，四个圆角都到 13px，颜色到强调色 #3b5bfd，外面再有一圈 5px 白环。\n\n折线是一条穿过各圆点中心的 SVG 路径，7px，圆头，stroke-dasharray 等于路径长度。4.5s 到 5.9s 用一个 power2.inOut 的代理 tween，从同一个进度值同时设置 dash 偏移、折线下渐变面积（强调色 30% 到 2%）的裁切宽度和 10px 笔尖的位置。笔尖越过某个点 150px 以内时把该点放大到 1.5 倍。折线、面积和笔尖在 CSS 里先隐藏到 4.5s，因为圆头线帽即使 dash 偏移是满的，也会在路径起点画出一个点。\n\n点击复制按钮，把配方发给 Claude Code 或 Codex，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会做出卡片、坐标轴和路径。5.95s 一个 500x112px 的深色气泡用 back.out(1.5) 弹在最后一个点上方，$184.2k 用 78px 从 6.0s 数到 6.75s，+38% 标签 6.55s 落下。卡片 7.2s 离开，字标从 8.35s 起保持。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
+      }
+    ],
+    "alt": "白色营收图表，十二个月的蓝色折线终点是 $184.2k 气泡和 +38% 标签。",
+    "faq": [
+      [
+        "产品片里的折线图动画是什么？",
+        "折线图动画把数据线画在图表上，通常从左到右，让观众看着趋势形成。这支片子里图表先是柱状图，柱子变成圆点，再由折线穿过圆点，同一组十二个数值以三种形态出现。"
+      ],
+      [
+        "怎么把柱状图变成折线图？",
+        "让每根柱子向自己的顶端收缩成一个点，点就落在数值上。再用 stroke-dashoffset 画一条穿过各点中心的 SVG 路径。线条、面积填充和笔尖由同一个缓动进度值驱动，它们就不会错开。"
+      ],
+      [
+        "可以免费使用吗？",
+        "可以。Motionboard 免费，使用 MIT 许可证，你可以在个人和商业项目里使用、修改配方和它生成的视频。许可证只要求复制配方文件时保留版权声明。"
+      ]
+    ]
+  }
+}

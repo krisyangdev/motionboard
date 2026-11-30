@@ -1,0 +1,196 @@
+{
+  "slug": "process-animation",
+  "category": [
+    "bridge"
+  ],
+  "media": {
+    "kind": "video",
+    "src": "https://media.motionboard.app/process-ring.mp4",
+    "poster": "https://media.motionboard.app/process-ring.jpg",
+    "width": 1920,
+    "height": 1080,
+    "duration": 11
+  },
+  "data": {
+    "n": 73,
+    "cat": "B",
+    "star": false,
+    "video": "process-ring",
+    "samples": [
+      {
+        "t": "Webflow Campaigns",
+        "id": "MWbSTVGM-Ws",
+        "at": "0:11–0:23",
+        "s": 11
+      },
+      {
+        "t": "Webflow Campaigns",
+        "id": "MWbSTVGM-Ws",
+        "at": "1:12–1:14",
+        "s": 72
+      }
+    ],
+    "text": {
+      "en": {
+        "why": "The ring gives the film one fixed route, so the viewer always knows where the story is: one dot, four stops, a clockwise order. Each step label sits outside its stop and lights up when the dot lands, and the card that pops out sits in the next clockwise corner, so the four cards fill the four quadrants without touching the ring or each other. A card carries one idea in real content: a draft email, an audience built from filter chips, a scheduled send, an open rate. The dot's short comet trail is the arc between the dot and the position it held 0.12s earlier, so it stretches in the middle of a leg and is gone on arrival, which shows the easing with no extra motion. Every card collapses as the dot leaves, so only one UI is on screen at a time. The recap is the payoff: the ring closes in the accent colour #5a4df4 and all four labels turn the same colour before the lockup.",
+        "spec": [
+          [
+            "Timing",
+            "Film 11s. Ring draws on and labels fade in 0–0.45s; the dot lands on Draft at 0.4s, Segment 2.25s, Send 4.1s, Measure 5.95s; each card pops 0.1s before the dot lands and holds 1.2s from landing; legs 1.6–2.25s, 3.45–4.1s, 5.3–5.95s and 7.15–7.8s (0.65s each); every card collapses over 0.26s at the start of the next leg; draft body types in 0.6–1.14s; Segment count 2.45–3.2s; Send button pressed 4.62s; Measure count 6.05–6.85s with bars from 6.15s; ring completes 7.5–7.9s; ring group clears 8.1–8.4s; lockup 8.4–8.8s and held 2.2s to the end"
+          ],
+          [
+            "Easing",
+            "Legs and the ring completion ease in and out with a quad curve (2p² then 1−(2−2p)²/2, GSAP power1.inOut shape); card pop <code>expo.out</code> 0.42s with a 0.16s power1.out fade; collapse power2.in; card content power2.out; ring draw-on and the Segment count power2.out; open-rate count and ripples power3.out; bars back.out(1.5); button press power2.out then back.out(3); lockup expo.out"
+          ],
+          [
+            "Camera",
+            "Locked frame, no camera move. The whole ring group scales 1 to 1.03 at 7.8s (0.25s, power2.out), then to 0.96 while fading out over 8.1–8.4s (power2.in)"
+          ],
+          [
+            "Subject",
+            "Ring 640px across, centred at (960, 540), 4px stroke #cdd1dd; the travelled arc is a 6px line in the accent at 40%, and the completed ring is the accent, growing from 6px to 10px. Four 14px nodes at 12, 3, 6 and 9 o'clock (white with a grey outline) fill with the accent and a 5px white centre when the dot lands. The dot is 19px with a 7.5px white core and a 26px accent glow; its trail is 32 segments from 3px to 14px wide, rising from 0 to full opacity; a 4px ripple ring grows from 16px to 70px over 0.7s while fading from 50%. Labels 56px weight 700 with 30px numbers 01–04: Draft above the ring, Segment right of its node at x 1332, Send below, Measure left of its node. Cards are 480px wide, 26px radius, white with a 1px #e3e6ee border and a soft shadow: Draft top right (1330, 70), Segment bottom right (1330, 610), Send bottom left (110, 610), Measure top left (110, 70), each scaling from 0.6 at the corner nearest the ring. Draft: subject 34px, two 26px body lines, a 64px Shop the drop button. Segment: six 26px filter chips and a 76px count from 12,480 down to 8,420. Send: date and time fields and a 70px button that flips to a green Scheduled. Measure: 48.2% at 116px, a +6.1 pts chip and nine 34px bars"
+          ],
+          [
+            "Sync",
+            "The dot landing, the label lighting and the ripple share a frame at 0.4s, 2.25s, 4.1s and 5.95s (the label colour starts 0.05s early); the card pops 0.1s before the landing so it is rising as the dot settles; the Send button flips from Schedule send to Scheduled at 4.66s, on the press; the ring turns solid over 7.5–7.9s while the dot closes the loop at 7.8s, and the four labels turn the accent in order from 7.8s (0.05s apart)"
+          ],
+          [
+            "Style",
+            "Light paper <code>#eceef1</code> lifting to <code>#f7f8fa</code> at the centre; one accent <code>#5a4df4</code>, ink <code>#14151c</code>, green <code>#159a5b</code> only for the saved, live and scheduled states; Inter weights 500–800 with tabular numbers; a static grain at 5% opacity and a 7% vignette; no camera, no 3D"
+          ]
+        ],
+        "prompt": "Build an 11-second, 1920x1080, 30 fps light product film called Step Ring for a fictional product, Relay (an email campaign tool). Background paper #eceef1 with a soft radial lift to #f7f8fa at the centre, ink #14151c, one accent #5a4df4, green #159a5b only for saved, live and scheduled states, font Inter. Draw a canvas 2D ring 640px across centred at (960, 540) with a 4px #cdd1dd stroke. Four white 14px nodes with a grey outline sit at 12, 3, 6 and 9 o'clock, each with a 56px weight-700 label next to it and a 30px number: 01 Draft above the ring, 02 Segment right of its node, 03 Send below, 04 Measure left of its node. Labels start grey #a7acbb and turn ink when the dot lands. Redraw the canvas from the timeline time every frame: the dot angle follows a quad ease-in-out over each 90 degree leg, the trail is 32 segments of the arc between the dot and its angle 0.12s earlier (3px to 14px wide, opacity rising 0 to 1), the travelled arc is a 6px accent line at 40% and the dot is a 19px accent disc with a 7.5px white core and a 26px glow. At each landing a 4px accent ripple grows from 16px to 70px over 0.7s while fading from 50% and the node fills with the accent and a 5px white centre. Timeline: the ring draws on and the labels fade up 0–0.45s; the dot lands on step 1 at 0.4s, step 2 at 2.25s, step 3 at 4.1s and step 4 at 5.95s; each leg takes 0.65s (1.6–2.25, 3.45–4.1, 5.3–5.95, 7.15–7.8 back to the top). Each step has a 480px-wide white card, 26px radius, 1px #e3e6ee border and a soft shadow, placed in the next clockwise corner so none touches the ring: step 1 top right at (1330, 70), step 2 bottom right (1330, 610), step 3 bottom left (110, 610), step 4 top left (110, 70). A card pops 0.1s before the dot lands (scale 0.6 to 1 over 0.42s with expo.out from the corner nearest the ring, opacity 0.16s), its rows rise 12px with a 0.055s stagger, and it collapses to scale 0.6 over 0.26s (power2.in) when the next leg starts. Card 1 is a draft email: header with Saved chip, To Spring list · 12.4k, subject Spring drop is live at 34px, two body lines at 26px that type in with a clip from 0.6s, a 64px Shop the drop button. Card 2 is an audience: six 26px filter chips (Opened 30d, US only, Bought 2+ times, Mobile, Not unsubscribed, + Add) and a 76px count that falls from 12,480 to 8,420 over 2.45–3.2s. Card 3 is a schedule: Tue, Apr 14 and 9:00 AM fields and a 70px Schedule send button pressed at 4.62s (scale 0.95 then back.out) that flips to a green Scheduled. Card 4 is results: 48.2% at 116px counting up over 6.05–6.85s, a +6.1 pts chip and nine 34px bars growing from 6.15s. Recap: from 7.5 to 7.9s the whole ring turns solid accent and grows from 6px to 10px, every node fills, the four labels turn accent in order from 7.8s (0.05s apart) and the ring group scales to 1.03. Clear the group over 8.1–8.4s (scale 0.96 and fade), then the lockup rises 22px over 0.4s with expo.out from 8.4s: a 150px ring mark that draws its stroke with a dot at the top, the word Relay at 148px weight 700 and the tagline Email campaigns, start to finish. at 46px. Hold it still until 11s (2.2s). Add a static 5% grain and a 7% vignette. Use no CSS transforms on elements GSAP animates and no random values; one paused GSAP timeline drives everything.",
+        "says": [
+          "A dot travels a ring from step to step and a card pops out at each stop",
+          "The ring closes in one colour after the last step",
+          "Draft, segment, send, measure as four stops on a loop"
+        ],
+        "vs": [
+          [
+            "focus-hop",
+            "Focus Hop moves a highlight block cell by cell over one grid with the cursor; here a dot travels a fixed ring between four labelled steps and a different card opens at each one."
+          ],
+          [
+            "match-cut-transition",
+            "Match Cut Transition swaps one object for another at the same anchor so the gaze stays put; here the dot moves around the frame and each step brings its own card in a new corner."
+          ]
+        ]
+      },
+      "zh": {
+        "why": "圆环给整支片子一条固定路线，观众始终知道故事走到哪：一个圆点、四个站点、顺时针的顺序。每个步骤标签在站点外侧，圆点落下时变亮，弹出的卡片放在顺时针方向的下一个角落，所以四张卡片分占四个象限，不碰圆环也不互相遮挡。每张卡片只讲一件事，内容是真实的：一封草稿邮件、由筛选标签组成的受众、一次定时发送、一个打开率。圆点的短彗尾是圆点和它 0.12s 之前位置之间的那段弧，所以一段路程中间拉长、到站时消失，缓动本身就被看见，不需要额外的动作。圆点离开时卡片同时收起，画面上始终只有一个界面。收尾是回报：圆环用强调色 #5a4df4 合拢，四个标签同时变成这个颜色，然后进入字标。",
+        "spec": [
+          [
+            "时长",
+            "全片 11s。0–0.45s 圆环画出、标签淡入；圆点在 0.4s 落到 Draft，2.25s 落到 Segment，4.1s 落到 Send，5.95s 落到 Measure；每张卡片在圆点落下前 0.1s 弹出，落下后停留 1.2s；4 段路程 1.6–2.25s、3.45–4.1s、5.3–5.95s、7.15–7.8s（每段 0.65s）；下一段路程开始时每张卡片用 0.26s 收起；草稿正文 0.6–1.14s 逐行打出；Segment 计数 2.45–3.2s；Send 按钮 4.62s 按下；Measure 计数 6.05–6.85s，柱子从 6.15s 起；圆环 7.5–7.9s 合拢；圆环组 8.1–8.4s 清空；字标 8.4–8.8s，保持到片尾 2.2s"
+          ],
+          [
+            "缓动",
+            "路程和圆环合拢用二次曲线先慢后快再慢（2p²，再 1−(2−2p)²/2，对应 GSAP power1.inOut 的形状）；卡片弹出 <code>expo.out</code> 0.42s，另加 0.16s 的 power1.out 淡入；收起 power2.in；卡片内容 power2.out；圆环画出和 Segment 计数 power2.out；打开率计数和涟漪 power3.out；柱子 back.out(1.5)；按钮按下 power2.out 再 back.out(3)；字标 expo.out"
+          ],
+          [
+            "镜头",
+            "画面固定，没有镜头运动。整个圆环组在 7.8s 放大 1→1.03（0.25s，power2.out），再在 8.1–8.4s 缩到 0.96 并淡出（power2.in）"
+          ],
+          [
+            "主体",
+            "圆环直径 640px，中心 (960, 540)，描边 4px #cdd1dd；走过的弧是 6px 的强调色 40% 线，合拢后的圆环是强调色，线宽 6px 增到 10px。12、3、6、9 点方向各有一个 14px 的站点（白底灰边），圆点落下时填成强调色并带 5px 白色中心。圆点 19px，白色内核 7.5px，26px 强调色光晕；彗尾由 32 段组成，宽 3px 到 14px，不透明度从 0 升到满；4px 的涟漪圈 0.7s 内从 16px 扩到 70px，同时从 50% 淡出。标签 56px、字重 700，编号 01–04 为 30px：Draft 在圆环上方，Segment 在站点右侧 x 1332 起，Send 在下方，Measure 在站点左侧。卡片宽 480px，圆角 26px，白底，1px #e3e6ee 描边，柔和阴影：Draft 右上 (1330, 70)，Segment 右下 (1330, 610)，Send 左下 (110, 610)，Measure 左上 (110, 70)，各自从离圆环最近的角起从 0.6 倍放大。Draft：主题 34px，两行 26px 正文，64px 高的 Shop the drop 按钮。Segment：6 个 26px 筛选标签，76px 的计数从 12,480 降到 8,420。Send：日期和时间两栏，70px 高的按钮翻成绿色的 Scheduled。Measure：48.2% 116px，+6.1 pts 标签，9 根 34px 宽的柱子"
+          ],
+          [
+            "同步",
+            "圆点落下、标签变亮和涟漪在同一帧：0.4s、2.25s、4.1s、5.95s（标签颜色提前 0.05s 开始变）；卡片在落下前 0.1s 弹出，圆点停稳时卡片正在升起；Send 按钮在 4.66s 按下的瞬间从 Schedule send 翻成 Scheduled；7.5–7.9s 圆环变实，圆点在 7.8s 合上这一圈，四个标签从 7.8s 起依次变成强调色（间隔 0.05s）"
+          ],
+          [
+            "风格",
+            "浅色纸面 <code>#eceef1</code>，中心提亮到 <code>#f7f8fa</code>；唯一强调色 <code>#5a4df4</code>，文字 <code>#14151c</code>，绿色 <code>#159a5b</code> 只用在已保存、实时和已定时的状态；Inter 字重 500–800，等宽数字；5% 不透明度的静态颗粒和 7% 的暗角；没有镜头运动，没有 3D"
+          ]
+        ],
+        "prompt": "用「步骤环（Step Ring）」做一支 11 秒、1920x1080、30fps 的浅色产品片，虚构产品 Relay（邮件营销工具）。底色纸面 #eceef1，中心用径向渐变提亮到 #f7f8fa，文字 #14151c，唯一强调色 #5a4df4，绿色 #159a5b 只用在已保存、实时和已定时的状态，字体 Inter。用 canvas 2D 画一个直径 640px 的圆环，中心 (960, 540)，描边 4px #cdd1dd。12、3、6、9 点方向各有一个 14px 的白色站点（灰边），旁边是 56px、字重 700 的标签和 30px 的编号：01 Draft 在圆环上方，02 Segment 在站点右侧，03 Send 在下方，04 Measure 在站点左侧。标签初始是灰色 #a7acbb，圆点落下时变成文字色。每一帧都按时间线时间重画 canvas：圆点角度在每段 90° 路程上用二次曲线先慢后快再慢，彗尾是圆点和它 0.12s 之前角度之间的弧，分成 32 段（宽 3px 到 14px，不透明度从 0 升到 1），走过的弧是 6px 的强调色 40% 线，圆点是 19px 的强调色圆盘，带 7.5px 白色内核和 26px 光晕。每次落下时一个 4px 的强调色涟漪在 0.7s 内从 16px 扩到 70px 并从 50% 淡出，站点填成强调色并带 5px 白色中心。时间线：0–0.45s 圆环画出、标签淡入；圆点 0.4s 落到第 1 步，2.25s 第 2 步，4.1s 第 3 步，5.95s 第 4 步；每段路程 0.65s（1.6–2.25、3.45–4.1、5.3–5.95、7.15–7.8 回到顶部）。每一步有一张 480px 宽的白色卡片，圆角 26px，1px #e3e6ee 描边，柔和阴影，放在顺时针方向的下一个角落，都不碰圆环：第 1 步右上 (1330, 70)，第 2 步右下 (1330, 610)，第 3 步左下 (110, 610)，第 4 步左上 (110, 70)。卡片在圆点落下前 0.1s 弹出（从离圆环最近的角起，0.42s 内缩放 0.6→1，expo.out，透明度 0.16s），内部各行用 0.055s 的间隔上升 12px，下一段路程开始时用 0.26s（power2.in）缩到 0.6 收起。卡片 1 是草稿邮件：带 Saved 标签的标题栏、To Spring list · 12.4k、34px 的主题 Spring drop is live、两行 26px 正文从 0.6s 起用裁切逐行打出、64px 高的 Shop the drop 按钮。卡片 2 是受众：6 个 26px 的筛选标签（Opened 30d、US only、Bought 2+ times、Mobile、Not unsubscribed、+ Add），76px 的计数在 2.45–3.2s 从 12,480 降到 8,420。卡片 3 是定时发送：Tue, Apr 14 和 9:00 AM 两栏，70px 高的 Schedule send 按钮在 4.62s 被按下（缩放 0.95 再 back.out 回弹），翻成绿色的 Scheduled。卡片 4 是结果：48.2% 116px，在 6.05–6.85s 数字上升，加一个 +6.1 pts 标签和 9 根 34px 宽的柱子，从 6.15s 起长出。收尾：7.5–7.9s 整个圆环变成实心强调色，线宽从 6px 增到 10px，所有站点填满，四个标签从 7.8s 起依次变成强调色（间隔 0.05s），圆环组放大到 1.03。8.1–8.4s 清空圆环组（缩到 0.96 并淡出），然后 8.4s 字标用 0.4s、expo.out 上升 22px：150px 的圆环标志（描边画出，顶部带一个圆点）、148px 字重 700 的 Relay、46px 的标语 Email campaigns, start to finish.，一直静止到 11s（2.2s）。叠加 5% 的静态颗粒和 7% 的暗角。被 GSAP 动画的元素不要用 CSS transform，不要用随机数，全片由一条暂停的 GSAP 时间线驱动。",
+        "says": [
+          "一个圆点沿圆环一站一站地走，每站弹出一张卡片",
+          "最后一步之后圆环用同一个颜色合拢",
+          "草稿、筛选、发送、衡量，四个站点排成一圈"
+        ],
+        "vs": [
+          [
+            "focus-hop",
+            "焦点跳转动画让高亮块随光标在同一个网格里一格一停；流程动画里圆点沿固定的圆环在四个带标签的步骤之间走，每一步打开一张不同的卡片。"
+          ],
+          [
+            "match-cut-transition",
+            "匹配剪辑转场在同一个锚点把一个东西换成另一个，视线位置不动；流程动画里圆点在画面里移动，每一步在新的角落带来自己的卡片。"
+          ]
+        ]
+      }
+    }
+  },
+  "published": "2026-12-01",
+  "updated": "2026-12-01",
+  "en": {
+    "keyword": "Process Animation",
+    "demand": {
+      "source": "dataforseo",
+      "note": "US monthly search volume 480 for \"process animation\" (DataForSEO keyword overview)",
+      "checked": "2026-11-26"
+    },
+    "title": "Process Animation: Example and Code Recipe",
+    "description": "A dot travels a four-step ring while a UI card pops out at each stop, then the ring closes in the accent colour. Make it with Claude Code or Codex.",
+    "lede": "A large ring has four labels at its quarter points: Draft, Segment, Send and Measure. A dot with a short trail travels from step to step, and at each stop a card pops out: a draft email, an audience filter, a scheduled send, an open rate. After the last card the ring closes in the accent colour, then the Relay lockup.",
+    "name": "Process Animation",
+    "ownName": "Step Ring",
+    "body": [
+      {
+        "h2": "How to make a Process Animation with Claude Code or Codex",
+        "body": "Draw the ring and the dot on a canvas redrawn from the timeline time. The ring is 640px across with a 4px #cdd1dd stroke and four nodes at 12, 3, 6 and 9 o'clock. The dot lands on Draft at 0.4s, Segment at 2.25s, Send at 4.1s and Measure at 5.95s, and each 90° leg takes 0.65s with a quad ease-in-out. Make the trail from the dot's own history: draw the arc between the dot and the position it held 0.12s earlier in 32 segments from 3px to 14px wide, so the trail is long mid-leg and gone when the dot lands. At each landing, light the label, fill the node and fire a 0.7s ripple.\n\nPop one card per step. Each card is 480px wide and sits in the next clockwise corner (top right, bottom right, bottom left, top left), so it never touches the ring. It starts 0.1s before the dot lands, scales from 0.6 to 1 over 0.42s with expo.out from the corner nearest the ring, and collapses over 0.26s when the next leg starts. The four cards are a draft email whose body types in at 0.6s, an audience of six filter chips with a count falling from 12,480 to 8,420, a Schedule send button pressed at 4.62s that flips to Scheduled, and a 48.2% open rate counting up from 6.05s. Keep every card text at 26px or larger so it reads in a short hold.\n\nPress the copy button to send this recipe to Claude Code or Codex, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the canvas, the four cards and the timing. From 7.5s turn the whole ring solid accent #5a4df4, turn the four labels the same colour from 7.8s and clear the group by 8.4s. Rise the lockup at 8.4s with the ring mark, the word Relay and a tagline, and hold it for 2.2s. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
+      }
+    ],
+    "alt": "A ring of four steps with the dot at Measure and a results card reading 48.2% opened, up 6.1 points.",
+    "faq": [
+      [
+        "What is a process animation in a product film?",
+        "A process animation shows a product as an ordered set of steps. Here a dot travels a ring from one labelled step to the next and a card shows what happens at each step, so the viewer sees the whole workflow as one loop in under 8 seconds."
+      ],
+      [
+        "How do you keep the dot's motion smooth and in sync with the cards?",
+        "Compute everything from the timeline time. The dot angle uses a quad ease-in-out on each 90° leg of 0.65s, and the trail is the arc between the dot and its position 0.12s earlier, so it stretches mid-leg and vanishes on arrival. Light the label and fire the ripple on the landing frame and pop the card 0.1s before it."
+      ],
+      [
+        "Is it free to use?",
+        "Yes. Motionboard is free and MIT licensed, so you can use and modify the recipes and the films they produce in personal and commercial projects. The licence asks only that copies of the recipe files keep the copyright notice."
+      ]
+    ]
+  },
+  "zh": {
+    "keyword": "流程动画",
+    "demand": {
+      "source": "autocomplete",
+      "note": "Google autocomplete for \"流程动画\": 流程动画; ppt 流程动画",
+      "checked": "2026-12-01"
+    },
+    "title": "流程动画：示例与代码配方",
+    "description": "圆点沿四步圆环依次停靠，每一站弹出一张界面卡片，最后圆环用强调色合拢。用 Claude Code 或 Codex 按免费配方做出这个流程动画。",
+    "lede": "一个大圆环的四个方位各有一个标签：Draft、Segment、Send、Measure。带短尾巴的圆点一站一站地走，每到一站弹出一张卡片：草稿邮件、受众筛选、定时发送、打开率。最后一张卡片收起后圆环用强调色合拢，接着是 Relay 字标。",
+    "name": "流程动画",
+    "ownName": "步骤环",
+    "body": [
+      {
+        "h2": "用 Claude Code 或 Codex 做流程动画",
+        "body": "用 canvas 画圆环和圆点，每一帧按时间线时间重画。圆环直径 640px，描边 4px #cdd1dd，12、3、6、9 点方向各有一个站点。圆点 0.4s 落到 Draft，2.25s 落到 Segment，4.1s 落到 Send，5.95s 落到 Measure，每段 90° 路程 0.65s，用二次曲线先慢后快再慢。彗尾用圆点自己的历史位置来画：取圆点和它 0.12s 之前位置之间的弧，分成 32 段，宽 3px 到 14px，所以一段路程中间尾巴最长，圆点落下时尾巴消失。每次落下时，让标签变亮、站点填色，并放一个 0.7s 的涟漪。\n\n每一步弹出一张卡片。卡片宽 480px，放在顺时针方向的下一个角落（右上、右下、左下、左上），不碰圆环。卡片在圆点落下前 0.1s 开始，从离圆环最近的角起用 0.42s、expo.out 从 0.6 倍放大到 1，下一段路程开始时用 0.26s 收起。四张卡片依次是：0.6s 起正文逐行打出的草稿邮件，6 个筛选标签加一个从 12,480 降到 8,420 的计数，4.62s 被按下并翻成 Scheduled 的 Schedule send 按钮，以及 6.05s 起上升到 48.2% 的打开率。卡片上所有文字不小于 26px，停留很短也能读清。\n\n点击复制按钮把这份配方发给 Claude Code 或 Codex，也可以先安装一次 skill：npx skills add krisyangdev/motionboard。智能体会搭好 canvas、四张卡片和时间。7.5s 起把整个圆环变成实心强调色 #5a4df4，7.8s 起四个标签变成同一个颜色，8.4s 前清空这一组。8.4s 让字标上升，包含圆环标志、Relay 字样和一句标语，保持 2.2s。用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到你的网站。"
+      }
+    ],
+    "alt": "圆环上的四个步骤，圆点停在 Measure，旁边的结果卡片显示 48.2% 已打开，比上次高 6.1 个百分点。",
+    "faq": [
+      [
+        "产品片里的流程动画是什么？",
+        "流程动画把产品展示成一组有顺序的步骤。这支片子里圆点沿圆环从一个带标签的步骤走到下一个，每一步用一张卡片说明发生了什么，观众在不到 8 秒里把整个工作流看成一个循环。"
+      ],
+      [
+        "怎样让圆点的运动平滑，并和卡片同步？",
+        "一切都按时间线时间计算。圆点角度在每段 0.65s 的 90° 路程上用二次曲线先慢后快再慢，彗尾是圆点和它 0.12s 之前位置之间的弧，所以路程中间拉长、到站时消失。落下的那一帧让标签变亮、放出涟漪，卡片提前 0.1s 弹出。"
+      ],
+      [
+        "可以免费使用吗？",
+        "可以。Motionboard 免费，使用 MIT 许可证，你可以在个人和商业项目里使用、修改配方和它生成的视频。许可证只要求复制配方文件时保留版权声明。"
+      ]
+    ]
+  }
+}

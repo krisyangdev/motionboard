@@ -2,13 +2,13 @@
   "id": "logo-animation",
   "kind": "hub",
   "path": "/logo-animation/",
-  "updated": "2026-11-30",
+  "updated": "2026-12-01",
   "en": {
     "title": "Logo Animation Examples Made with Code",
-    "description": "Ten logo animation, intro and title recipes from launch films, including a title sequence and rolling credits. Each one is made with HyperFrames.",
+    "description": "Twelve logo animation, intro and title recipes from launch films, including an aurora background and rolling credits. Each one is made with HyperFrames.",
     "h1": "Logo animation examples from launch films",
-    "short": "10 logo reveals and title shots from real launch films. Open one and copy it to your agent.",
-    "lede": "A logo animation is the part of a launch film where a mark or wordmark appears, usually at the end. These ten recipes cover logo reveals, a ribbon logo intro, a title sequence and rolling credits. Each film runs 10 to 11 seconds at 1920x1080, is built in code with HyperFrames and is shown next to the original clip, with the timing and easing written out so you can reuse them for your own logo.",
+    "short": "12 logo reveals and title shots from real launch films. Open one and copy it to your agent.",
+    "lede": "A logo animation is the part of a launch film where a mark or wordmark appears, usually at the end. These twelve recipes cover logo reveals, a ribbon logo intro, an aurora background, a shooting star, a title sequence and rolling credits. Each film runs 10 to 11 seconds at 1920x1080, is built in code with HyperFrames and is shown next to the original clip, with the timing and easing written out so you can reuse them for your own logo.",
     "blocks": [
       {
         "t": "films",
@@ -22,7 +22,9 @@
           "line-drawing-logo-animation",
           "netflix-intro",
           "title-sequence",
-          "rolling-credits"
+          "rolling-credits",
+          "aurora-background",
+          "shooting-star-animation"
         ]
       },
       {
@@ -43,7 +45,7 @@
       },
       {
         "t": "h2",
-        "text": "The 7 logo animation recipes"
+        "text": "The 12 logo animation recipes"
       },
       {
         "t": "ul",
@@ -94,10 +96,10 @@
   },
   "zh": {
     "title": "Logo 动画与 Logo 揭示示例",
-    "description": "10 个 Logo 动画、片头和字幕配方，包括片头字幕序列和片尾滚动字幕，每个都是用 HyperFrames 写代码做出的短片，并与原片对照。",
+    "description": "12 个 Logo 动画、片头和字幕配方，包括极光背景、片头字幕序列和片尾滚动字幕，每个都是用 HyperFrames 写代码做出的短片，并与原片对照。",
     "h1": "发布片里的 Logo 动画示例",
-    "short": "10 个发布片 Logo 动画和片头片尾。点开一个，复制给你的 agent。",
-    "lede": "Logo 动画指发布片里符号或字标出场的那一段，通常放在片尾。这 10 个配方覆盖 Logo 揭示、彩带 Logo 片头、片头字幕和片尾滚动字幕，每个都是用 HyperFrames 写代码做出的 10 到 11 秒 1920x1080 短片，旁边附上原片，并写明时间和缓动参数，方便你套用到自己的 logo 上。",
+    "short": "12 个发布片 Logo 动画和片头片尾。点开一个，复制给你的 agent。",
+    "lede": "Logo 动画指发布片里符号或字标出场的那一段，通常放在片尾。这 12 个配方覆盖 Logo 揭示、彩带 Logo 片头、极光背景、流星动画、片头字幕和片尾滚动字幕，每个都是用 HyperFrames 写代码做出的 10 到 11 秒 1920x1080 短片，旁边附上原片，并写明时间和缓动参数，方便你套用到自己的 logo 上。",
     "blocks": [
       {
         "t": "films",
@@ -111,7 +113,9 @@
           "line-drawing-logo-animation",
           "netflix-intro",
           "title-sequence",
-          "rolling-credits"
+          "rolling-credits",
+          "aurora-background",
+          "shooting-star-animation"
         ]
       },
       {
@@ -132,7 +136,7 @@
       },
       {
         "t": "h2",
-        "text": "7 个 Logo 动画配方"
+        "text": "12 个 Logo 动画配方"
       },
       {
         "t": "ul",

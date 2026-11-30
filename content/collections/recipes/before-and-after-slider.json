@@ -1,0 +1,183 @@
+{
+  "slug": "before-and-after-slider",
+  "category": [
+    "reveal"
+  ],
+  "media": {
+    "kind": "video",
+    "src": "https://media.motionboard.app/before-after.mp4",
+    "poster": "https://media.motionboard.app/before-after.jpg",
+    "width": 1920,
+    "height": 1080,
+    "duration": 11
+  },
+  "data": {
+    "n": 79,
+    "cat": "B",
+    "star": false,
+    "video": "before-after",
+    "samples": [],
+    "text": {
+      "en": {
+        "why": "The divider is one object. The line, the round handle and the clip edge of the After layer all take the same x from tweens with the same duration and ease, and the cursor takes it too, so the thing the eye follows and the thing that changes never drift apart. Both versions are the same drawing with the same geometry, so the only difference between left and right is the grade, and the eye reads that difference as the product's work. The Before is grey, soft and noisy and the After has a saturated sky and sharp ridges, so the first half second of the sweep already shows a result. The sweep crosses the full width first so the viewer sees the whole After once, goes back part way to show the Before again, and settles in the middle, where both halves, both tags and the two result chips are in frame together. The cursor holds the handle for the whole move, which tells the viewer the slider can be dragged. The Original pill flips to Enhanced at the exact midpoint of the first sweep, so the label and the picture change at the same moment. The film has one accent, indigo #5a4df5, used for the After tag, the Enhanced pill, the chip ticks and the mark.",
+        "spec": [
+          [
+            "Timing",
+            "Film 11s. The frame settles 0–1.4s; the divider fades in 0.35–0.75s; the cursor appears at 0.6s (0.25s), reaches the handle by 1.4s (0.8s) and presses at 1.45s (0.08s); sweep to the right edge 1.55–3.15s (1.6s); hold 3.15–3.8s; back to x=330px 3.8–5.1s (1.3s); hold 5.1–5.35s; settle at x=780px 5.35–6.35s (1.0s); release at 6.4s (0.25s); cursor leaves 6.6–7.05s; chips at 6.45s and 6.65s (0.6s each); scene leaves 7.3–7.9s (0.6s); mark at 8.0s (0.6s), wordmark at 8.08s (0.6s), tagline at 8.2s (0.55s), held still 2.25s to the end"
+          ],
+          [
+            "Easing",
+            "Sweep to the right edge and back power2.inOut; settle in the middle power3.inOut; settle-in of the frame, chips, mark, wordmark and tagline <code>cubic-bezier(0.16,1,0.3,1)</code> (expo.out); cursor approach power3.out, cursor exit power2.in; release <code>back.out(2)</code>; scene exit power2.in; Original/Enhanced pill cross-fade power2.out (0.25s)"
+          ],
+          [
+            "Camera",
+            "Locked, flat frame. The only camera-like move is the frame settling from 1.035x to 1x over 0–1.4s, and the whole scene scaling to 0.965x while it fades 7.3–7.9s"
+          ],
+          [
+            "Subject",
+            "Image frame 1560x810px at (180px, 150px), radius 28px. Two SVG layers of one mountain lake at dusk (horizon at y=465px, sun glow at x=400px, far peak near x=1100px, three ridges from seeds 7, 19 and 41, 15 left and 9 right pines from seed 88, 48 ripples from seed 311). The After layer sits on top with <code>clip-path: inset(0px Rpx 0px 0px)</code>, where R = 1560 − x, and starts fully clipped (R=1560px). Divider line 6px wide, handle a 112px white circle with two 6px chevrons. Tags 56px high with 30px 600 text: Before top right, After top left. Header 52px high: 48px mark, Prism 34px 700, file name 26px, pill 264x52px. Chips 60px high, 28px 600: Noise −82% and Sky recovered, at left 220px, top 790px and 864px"
+          ],
+          [
+            "Sync",
+            "Divider, clip edge and cursor share one tween time and ease for every leg. The pill flips to Enhanced at 2.35s, the midpoint of the first sweep, when the divider is at x=780px. The After tag shows as the divider passes it. The handle is released at 6.4s, 0.05s after it settles, and the chips come in after the release (6.45s and 6.65s)"
+          ],
+          [
+            "Style",
+            "Paper <code>#eceef1</code> (radial <code>#f6f7f9</code> to <code>#e2e5ea</code>), ink <code>#0d0f14</code>, one accent indigo <code>#5a4df5</code>; Inter only. After sky <code>#161447</code>, <code>#43308a</code>, <code>#a4468f</code>, <code>#f0745c</code>, <code>#ffb26b</code> with 24 stars, rim light <code>#ffc58a</code> and a vignette; Before sky <code>#5a5c64</code> to <code>#a39b94</code>, blurred 1.7px, a <code>#b9b4ae</code> haze at 0.16 and a 0.75-opacity overlay grain (fractal noise 0.9, 2 octaves, saturation 0.25). Mark is a 150px indigo-gradient rounded square with a white prism and rays, wordmark Prism 150px 700, tagline Every photo, finished. at 48px 500; 0.05 grain and a light vignette"
+          ]
+        ],
+        "prompt": "Build an 11-second, 1920x1080, 30 fps light product film called Grade Slider: a before-and-after comparison slider over one photo, in the style of the standard web comparison widget. The fictional product is Prism, an AI photo editor. Background paper #eceef1 (radial #f6f7f9 to #e2e5ea), ink #0d0f14, one accent indigo #5a4df5, Inter only.\n\nPicture: draw one mountain lake at dusk twice as 1560x810 SVG (markup generated in JS with a seeded mulberry32 PRNG; no external images). Horizon y=465px, sun glow at x=400px, three ridges made by midpoint displacement (seeds 7, 19, 41; the far ridge has a peak near x=1100px, the mid ridge near x=820px), the ridges mirrored and blurred as a lake reflection, 48 horizontal ripple bars, sun streaks, a dark bank plus about 24 pines in the lower corners, clouds blurred 12px, three birds. Both versions use the same geometry. After: sky #161447, #43308a, #a4468f, #f0745c, #ffb26b, 24 stars, a thin rim light #ffc58a on the ridges, a vignette. Before: grey sky #5a5c64 to #a39b94, desaturated ridges and water, the whole drawing blurred 1.7px, a #b9b4ae haze at 0.16 opacity, and an overlay-blended fractal-noise layer (baseFrequency 0.9, 2 octaves, saturation 0.25, opacity 0.75).\n\nFrame: 1560x810px at (180px, 150px), radius 28px, overflow hidden, soft shadow. Before is the base layer; After sits on top with clip-path inset(0px 1560px 0px 0px) in CSS, so the film opens on the Before. Tags 56px high, 30px 600: Before top right (dark translucent), After top left (accent), each inside its own layer. Above the frame a 52px header: a 48px mark, Prism 34px 700, the file name dusk-lake.dng at 26px, and a 264x52px pill reading Original that cross-fades to Enhanced.\n\nDivider: a wrapper at the frame's top-left that GSAP moves in x, holding a 6px white line the full frame height and a 112px white circle handle with two 6px chevrons at mid-height. Every leg tweens three things with the same duration and ease: the divider x, the After layer clip-path inset(0px (1560 − x)px 0px 0px), and the cursor x (tip 16px right of and 20px below the handle centre). The frame settles from 1.035x to 1x over 0–1.4s (expo.out). The divider fades in at 0.35s; the cursor fades in at 0.6s and moves to the handle by 1.4s (power3.out), then presses at 1.45s (cursor scale 0.86, handle 0.92). Legs: 1.55–3.15s to x=1560 (power2.inOut); 3.8–5.1s to x=330 (power2.inOut); 5.35–6.35s to x=780 (power3.inOut). The pill flips to Enhanced at 2.35s over 0.25s. Release at 6.4s (back.out(2)); the cursor drifts 90px right and 80px down and fades 6.6–7.05s.\n\nChips: two 60px-high white pills with an indigo tick and 28px 600 text, Noise −82% and Sky recovered, at left 220px, top 790px and 864px, rising 18px and fading in over 0.6s (expo.out) at 6.45s and 6.65s. The whole scene scales to 0.965x and fades 7.3–7.9s (power2.in).\n\nLockup on the cleared paper, from 8.0s: a 150px indigo-gradient rounded-square mark with a white prism and rays (scale 0.82 to 1 over 0.6s), the wordmark Prism (150px, 700, tracking −0.045em, rising 22px from 8.08s over 0.6s) and the tagline Every photo, finished. (48px 500, the last word bold in #4a3fe0, rising 16px from 8.2s over 0.55s), all expo.out and held still to 11s. Add a 0.05 overlay grain and a light vignette.\n\nConstraints: deterministic, one paused GSAP timeline; hidden states in CSS; .to tweens with explicit end values; no CSS transform on GSAP-animated elements; no random, Date or requestAnimationFrame.",
+        "says": [
+          "A divider with a round handle sweeps across a photo and the sharp, colourful version appears behind it",
+          "The cursor holds the handle while it goes to the right edge, back left part way and then to the middle",
+          "Before and After tags and two result chips stay on the picture, then the Prism lockup appears"
+        ],
+        "vs": [
+          [
+            "locked-layout-reskin",
+            "Locked-Layout Reskin keeps the layout fixed and hard-cuts between colour schemes every 6–10 frames; here one picture is revealed by an eased divider that moves continuously, so both versions stay on screen together."
+          ],
+          [
+            "x-ray-effect",
+            "X-ray Dissolve cross-dissolves two versions of a device from one camera position; here a hard vertical edge moves across a single picture and the viewer compares the two grades side by side."
+          ]
+        ]
+      },
+      "zh": {
+        "why": "分隔线是一个整体。线、圆形手柄和“之后”图层的裁剪边用同样的时长和缓动取同一个 x，光标也一样，所以眼睛跟着的东西和画面变化的位置不会错开。两个版本是同一张图、同一套几何，左右只差调色，眼睛会把这个差别读成产品做的事。“之前”灰、软、有噪点，“之后”天空饱和、山脊清晰，扫动的前半秒就已经看到结果。第一次扫满整个宽度，让观众完整看一遍“之后”；再往回拉一段，重新露出“之前”；最后停在中间，两半画面、两个标签和两个结果标签同时在画面里。光标全程握着手柄，告诉观众这个滑块可以拖。“原图”胶囊在第一次扫动的正中点变成“已增强”，文字和画面在同一刻变化。全片只有一个强调色靛蓝 #5a4df5，用在“之后”标签、已增强胶囊、结果标签的勾和符号上。",
+        "spec": [
+          [
+            "时长",
+            "全片 11s。画框 0–1.4s 落定；分隔线 0.35–0.75s 淡入；光标 0.6s 出现（0.25s），1.4s 前到达手柄（0.8s），1.45s 按下（0.08s）；扫向右边缘 1.55–3.15s（1.6s）；停留 3.15–3.8s；回到 x=330px 3.8–5.1s（1.3s）；停留 5.1–5.35s；落在 x=780px 5.35–6.35s（1.0s）；6.4s 松开（0.25s）；光标 6.6–7.05s 离开；结果标签 6.45s 和 6.65s 出现（各 0.6s）；场景 7.3–7.9s 退场（0.6s）；符号 8.0s（0.6s），字标 8.08s（0.6s），标语 8.2s（0.55s），静止保持 2.25s 到片尾"
+          ],
+          [
+            "缓动",
+            "扫向右边缘和回拉 power2.inOut；落在中间 power3.inOut；画框落定、结果标签、符号、字标、标语 <code>cubic-bezier(0.16,1,0.3,1)</code>（expo.out）；光标接近 power3.out，离开 power2.in；松开 <code>back.out(2)</code>；场景退场 power2.in；“原图”与“已增强”胶囊交叉淡变 power2.out（0.25s）"
+          ],
+          [
+            "镜头",
+            "固定平面画面。唯一类似镜头的动作是画框 0–1.4s 从 1.035 倍落定到 1 倍，以及 7.3–7.9s 整个场景淡出时缩到 0.965 倍"
+          ],
+          [
+            "主体",
+            "图片画框 1560x810px，位置 (180px, 150px)，圆角 28px。同一幅黄昏山湖的两层 SVG（地平线 y=465px，日光晕在 x=400px，远峰在 x=1100px 附近，三层山脊种子 7、19、41，左侧 15 棵、右侧 9 棵松树种子 88，48 条涟漪种子 311）。“之后”图层在上面，<code>clip-path: inset(0px Rpx 0px 0px)</code>，R = 1560 − x，初始完全裁掉（R=1560px）。分隔线宽 6px，手柄是 112px 白色圆，里面两道 6px 人字箭头。标签高 56px，文字 30px 600：Before 在右上，After 在左上。顶栏高 52px：48px 符号、Prism 34px 700、文件名 26px、264x52px 胶囊。结果标签高 60px，28px 600：Noise −82% 和 Sky recovered，左 220px，顶 790px 和 864px"
+          ],
+          [
+            "同步",
+            "每一段扫动里，分隔线、裁剪边和光标用同一个时间和缓动。胶囊在 2.35s（第一次扫动的中点，分隔线在 x=780px）变成已增强。分隔线经过“之后”标签时标签露出。手柄落定后 0.05s（6.4s）松开，结果标签在松开之后出现（6.45s 和 6.65s）"
+          ],
+          [
+            "风格",
+            "纸色 <code>#eceef1</code>（径向 <code>#f6f7f9</code> 到 <code>#e2e5ea</code>），墨色 <code>#0d0f14</code>，唯一强调色靛蓝 <code>#5a4df5</code>，只用 Inter。“之后”天空 <code>#161447</code>、<code>#43308a</code>、<code>#a4468f</code>、<code>#f0745c</code>、<code>#ffb26b</code>，24 颗星、山脊边缘光 <code>#ffc58a</code> 和暗角；“之前”天空 <code>#5a5c64</code> 到 <code>#a39b94</code>，模糊 1.7px，叠 0.16 的 <code>#b9b4ae</code> 雾层和不透明度 0.75 的叠加噪点（分形噪声 0.9、2 个倍频、饱和度 0.25）。符号是 150px 靛蓝渐变圆角方块加白色棱镜和光线，字标 Prism 150px 700，标语 Every photo, finished. 48px 500；0.05 的颗粒和很淡的暗角"
+          ]
+        ],
+        "prompt": "用「调色对比滑块（Grade Slider）」做一支 11 秒、1920x1080、30fps 的浅色产品片：一张照片上的前后对比滑块，样式参照常见的网页对比组件。虚构产品 Prism（AI 修图应用）。背景纸色 #eceef1（径向 #f6f7f9 到 #e2e5ea），墨色 #0d0f14，唯一强调色靛蓝 #5a4df5，字体只用 Inter。\n\n画面：把同一幅黄昏山湖画两遍，各是一个 1560x810 的 SVG（在 JS 里用带种子的 mulberry32 生成标记，不用外部图片）。地平线 y=465px，日光晕在 x=400px，三层山脊用中点位移生成（种子 7、19、41；远峰在 x=1100px 附近，中景在 x=820px 附近），山脊镜像加模糊做湖面倒影，48 条水平涟漪，一列日光反射条，左右下角深色岸线加约 24 棵松树，几朵模糊 12px 的云，三只鸟。两个版本几何完全相同。“之后”：天空 #161447、#43308a、#a4468f、#f0745c、#ffb26b，24 颗星，山脊一圈 #ffc58a 细边缘光，暗角。“之前”：灰色天空 #5a5c64 到 #a39b94，山脊和水面去饱和，整幅模糊 1.7px，叠 0.16 不透明度的 #b9b4ae 雾层，再叠一层叠加混合的分形噪声（baseFrequency 0.9、2 个倍频、饱和度 0.25、不透明度 0.75）。\n\n画框：1560x810px，位置 (180px, 150px)，圆角 28px，overflow hidden，柔和阴影。“之前”是底层；“之后”层盖在上面，CSS 里初始 clip-path: inset(0px 1560px 0px 0px)，所以片子从“之前”开始。标签高 56px，文字 30px 600：Before 在右上（深色半透明），After 在左上（强调色），各放在自己的图层里，让裁剪自然带出。画框上方是 52px 的顶栏：48px 符号、Prism 34px 700、文件名 dusk-lake.dng 26px，以及一个 264x52px 的胶囊，显示 Original，再交叉淡变成带靛蓝勾的 Enhanced。\n\n分隔线：一个定位在画框左上角的包裹层，用 GSAP 移动它的 x，里面是一条贯穿画框高度的 6px 白线，和一个位于中部的 112px 白色圆形手柄，手柄里两道 6px 人字箭头。每一段扫动同时补间三样东西，时长和缓动相同：分隔线 x、“之后”图层的 clip-path inset(0px (1560 − x)px 0px 0px)、光标 x（光标尖端在手柄中心右 16px、下 20px）。画框 0–1.4s 从 1.035 倍落到 1 倍（expo.out）。分隔线 0.35s 淡入。光标 0.6s 淡入，1.4s 前移到手柄（power3.out），1.45s 按下（光标缩到 0.86，手柄 0.92）。扫动：1.55–3.15s 到 x=1560（power2.inOut）；3.8–5.1s 到 x=330（power2.inOut）；5.35–6.35s 到 x=780（power3.inOut）。胶囊 2.35s 起用 0.25s 变成 Enhanced。6.4s 松开（back.out(2)）；光标 6.6–7.05s 向右下漂移 90px 和 80px 并淡出。\n\n结果标签：两个 60px 高的白色胶囊，带靛蓝勾和 28px 600 的文字，Noise −82% 和 Sky recovered，左 220px，顶 790px 和 864px，6.45s 和 6.65s 各用 0.6s（expo.out）从下方 18px 升起并淡入。整个场景 7.3–7.9s 缩到 0.965 倍并淡出（power2.in）。\n\n落版：在清空的纸色背景上，8.0s 起：150px 靛蓝渐变圆角方块符号，里面是白色棱镜和光线（缩放 0.82 到 1，0.6s）；字标 Prism（150px、700、字距 −0.045em，8.08s 起 0.6s 上移 22px）；标语 Every photo, finished.（48px 500，最后一个词加粗，#4a3fe0，8.2s 起 0.55s 上移 16px），全部 expo.out，静止保持到 11s。再加 0.05 的叠加颗粒和很淡的暗角。\n\n约束：时间线确定性，只用一条暂停的 GSAP 时间线；初始隐藏状态写在 CSS 里；用 .to 补间并写明终点值；GSAP 动画的元素上不写 CSS transform（放进父层）；不用随机数、Date 和 requestAnimationFrame。",
+        "says": [
+          "一条带圆形手柄的分隔线扫过照片，后面露出清晰鲜艳的版本",
+          "光标一直握着手柄，先到右边缘，再往回拉一段，最后停在中间",
+          "前后标签和两个结果标签留在画面上，随后出现 Prism 标识"
+        ],
+        "vs": [
+          [
+            "locked-layout-reskin",
+            "锁定布局换皮是版式不动、配色和字体每 6–10 帧硬切一次；这里是一条带缓动的分隔线连续移动，露出同一张图的另一个版本，两个版本同时留在画面上。"
+          ],
+          [
+            "x-ray-effect",
+            "X 光透视溶解是同一个机位下外壳和内部结构交叉溶解；这里是一条硬边竖线扫过同一张图，观众并排比较两种调色。"
+          ]
+        ]
+      }
+    }
+  },
+  "published": "2026-12-01",
+  "updated": "2026-12-01",
+  "en": {
+    "keyword": "Before and After Slider",
+    "demand": {
+      "source": "dataforseo",
+      "note": "US monthly search volume 320 for \"before and after slider\" (DataForSEO keyword overview)",
+      "checked": "2026-11-26"
+    },
+    "title": "Before and After Slider: Example and Code Recipe",
+    "description": "A divider with a round handle sweeps across a photo and reveals the graded After over the flat Before. Make it with Claude Code or Codex.",
+    "lede": "A flat, noisy lake photo sits under a Before tag while a cursor takes the handle of a divider, drags it to the right edge to reveal the graded After, pulls it back part way and leaves it in the middle with two result chips, then the Prism lockup appears.",
+    "name": "Before and After Slider",
+    "ownName": "Grade Slider",
+    "body": [
+      {
+        "h2": "How to make a Before and After Slider with Claude Code or Codex",
+        "body": "Draw the same 1560x810px picture twice as SVG, a flat grey Before blurred 1.7px with an overlay grain and a saturated After, and stack the After layer on top with clip-path: inset(0px 1560px 0px 0px) so the film opens on the Before. Put a 6px line and a 112px round handle in a wrapper at the frame's top-left, and for every move tween three things with the same duration and ease: the wrapper x, the After clip-path inset(0px (1560 − x)px 0px 0px) and the cursor x.\n\nStart the sweep at 1.55s and take the divider to x=1560px in 1.6s with power2.inOut, hold it until 3.8s, pull it back to x=330px over 1.3s, and settle it at x=780px between 5.35s and 6.35s with power3.inOut. Flip the Original pill to Enhanced at 2.35s, the midpoint of the first sweep, release the handle at 6.4s and bring in the Noise −82% and Sky recovered chips at 6.45s and 6.65s. Fade the scene out 7.3–7.9s, then show the mark at 8.0s, the wordmark at 8.08s and the tagline at 8.2s, held still for 2.25s.\n\nPress the copy button to send this recipe to Claude Code or Codex, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the two pictures, the divider and the lockup. Replace the lake with a real before and after pair of your product, draw both into the same 1560x810px frame, and swap the indigo #5a4df5 for your accent. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
+      }
+    ],
+    "alt": "A dusk mountain lake split down the middle, graded After on the left and flat grey Before on the right, with two edit chips.",
+    "faq": [
+      [
+        "How does a before and after slider work?",
+        "Two versions of the same picture are stacked at the same size. The top one is clipped with clip-path: inset(), and the right inset equals the frame width minus the divider x. Moving the divider and updating the inset together shows more or less of the top picture, and the cursor moves with the same tween so the handle looks held."
+      ],
+      [
+        "How do you keep the divider and the picture in sync?",
+        "Tween the divider x, the clip-path inset and the cursor x in the same call with the same duration and ease. Because all three run on one timeline, any frame you seek to shows the handle exactly on the clip edge."
+      ],
+      [
+        "Is it free to use?",
+        "Yes. Motionboard is free and MIT licensed, so you can use and modify the recipes and the films they produce in personal and commercial projects. The licence asks only that copies of the recipe files keep the copyright notice."
+      ]
+    ]
+  },
+  "zh": {
+    "keyword": "前后对比滑块",
+    "demand": {
+      "source": "autocomplete",
+      "note": "Google autocomplete for \"前后对比\": 前后对比 英文; 前后对比图英文; 前后对比; 前后对比图; 前后对比照; 前后对比照片app",
+      "checked": "2026-12-01"
+    },
+    "title": "前后对比滑块：示例与代码配方",
+    "description": "一条带圆形手柄的分隔线扫过照片，露出调色后的“之后”图。用 Claude Code 或 Codex 按免费配方做出这个前后对比滑块。",
+    "lede": "一张灰、软、带噪点的湖景照片上有 Before 标签，光标握住分隔线的手柄拖到右边缘，露出调色后的 After，再往回拉一段，停在中间并出现两个结果标签，随后出现 Prism 标识。",
+    "name": "前后对比滑块",
+    "ownName": "调色对比滑块",
+    "body": [
+      {
+        "h2": "用 Claude Code 或 Codex 做前后对比滑块",
+        "body": "把同一幅 1560x810px 的图画两遍做成 SVG：灰色、模糊 1.7px、叠一层叠加颗粒的“之前”，和饱和清晰的“之后”；把“之后”层叠在上面，设 clip-path: inset(0px 1560px 0px 0px)，让片子从“之前”开始。在画框左上角放一个包裹层，里面是 6px 线和 112px 圆形手柄；每一次移动都用相同的时长和缓动同时补间三样东西：包裹层 x、“之后”的 clip-path inset(0px (1560 − x)px 0px 0px) 和光标 x。\n\n1.55s 开始扫动，用 1.6s、power2.inOut 把分隔线推到 x=1560px，停留到 3.8s，再用 1.3s 拉回 x=330px，最后在 5.35–6.35s 用 power3.inOut 落在 x=780px。2.35s（第一次扫动的中点）把“原图”胶囊变成“已增强”，6.4s 松开手柄，6.45s 和 6.65s 放出 Noise −82% 和 Sky recovered 两个结果标签。7.3–7.9s 场景淡出，8.0s 出现符号，8.08s 字标，8.2s 标语，静止保持 2.25s。\n\n点击复制按钮，把配方发给 Claude Code 或 Codex，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会做出两张图、分隔线和落版。把山湖换成你产品真实的前后对比图，两张都画进同一个 1560x810px 的画框，把靛蓝 #5a4df5 换成你的强调色。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
+      }
+    ],
+    "alt": "黄昏山湖从中间分开，左边是调色后的 After，右边是灰色的 Before，画面上有两个修图标签。",
+    "faq": [
+      [
+        "前后对比滑块是怎么做的？",
+        "同一幅图的两个版本按同样大小叠在一起。上面那张用 clip-path: inset() 裁剪，右侧裁剪量等于画框宽度减去分隔线 x。分隔线移动时同步更新裁剪量，就能显示更多或更少的上层图片，光标用同一个补间移动，手柄看起来就像被握着。"
+      ],
+      [
+        "怎样让分隔线和画面保持同步？",
+        "把分隔线 x、clip-path 裁剪量和光标 x 放在同一次调用里，用相同的时长和缓动补间。三者都在一条时间线上，所以无论跳到哪一帧，手柄都正好落在裁剪边上。"
+      ],
+      [
+        "可以免费使用吗？",
+        "可以。Motionboard 免费，使用 MIT 许可证，你可以在个人和商业项目里使用、修改配方和它生成的视频。许可证只要求复制配方文件时保留版权声明。"
+      ]
+    ]
+  }
+}

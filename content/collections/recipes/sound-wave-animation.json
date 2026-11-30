@@ -1,0 +1,196 @@
+{
+  "slug": "sound-wave-animation",
+  "category": [
+    "feature"
+  ],
+  "media": {
+    "kind": "video",
+    "src": "https://media.motionboard.app/voice-wave.mp4",
+    "poster": "https://media.motionboard.app/voice-wave.jpg",
+    "width": 1920,
+    "height": 1080,
+    "duration": 11
+  },
+  "data": {
+    "n": 78,
+    "cat": "B",
+    "star": false,
+    "video": "voice-wave",
+    "samples": [
+      {
+        "t": "Raycast",
+        "id": "Mi173xGb0ZA",
+        "at": "0:16–0:19",
+        "s": 16
+      },
+      {
+        "t": "ElevenLabs SFX v3",
+        "id": "O4662zuKj2A",
+        "at": "0:25–0:32",
+        "s": 25
+      }
+    ],
+    "text": {
+      "en": {
+        "why": "The waveform is the shot, so it is the biggest moving element: 62 white bars up to 130px tall inside a 180px pill. Their heights come from a speech envelope computed from timeline time: each word is a short swell, there is near silence between words, and the bars scroll in from the right edge, so the pill reads as a live microphone. The transcript above it uses the same word start times and each word appears 0.14s after its swell, so the eye links what it hears to what it reads. The timer, the pulsing record dot and a coral glow behind the pill follow the same envelope. A cursor click starts the move and a second click on the stop button ends it, so every change has a cause on screen. The pill then collapses into a note card and three audio players fill the same column; their static waveforms and a coral playhead show the same shape as a saved file. One accent colour, coral #ff5b45, marks everything live: the record dot, the stop button and the played part of each waveform.",
+        "spec": [
+          [
+            "Timing",
+            "Film 11s. Cursor click 0.8s; pill opens 0.95–1.7s (0.75s); recording and timer start at 1.6s (0:03 at 4.6s); 11 words revealed 1.89–4.59s; stop click 5.05s; contents and transcript fade 5.15–5.65s; the pill morphs into the note card 5.4–6.2s (0.8s); player cards enter at 6.0s, 6.18s and 6.36s (0.7s each); play pressed 6.65s and the playhead sweeps 6.75–7.95s (1.2s); scene fades 7.95–8.25s; lockup 8.3–8.8s and holds 2.2s"
+          ],
+          [
+            "Easing",
+            "Pill opening <code>expo.inOut</code>; card rise and lockup <code>expo.out</code>; cursor moves power3.inOut and power2.inOut; pill-to-note morph power3.inOut; button presses power2.out then back.out; word reveal power2.out (0.3s) with a 0.5s colour change; the playhead sweep is linear because playback speed is constant; the speech envelope and bar heights are computed on every frame from time"
+          ],
+          [
+            "Camera",
+            "Locked frame, no camera moves. The pill and transcript sit centred around y=590px, and the note and player cards form one 1200px column from x=360px. Faint grey and warm blobs drift slowly (sine.inOut over the whole 11s) behind the content"
+          ],
+          [
+            "Subject",
+            "Mic button 160px circle with a 76px mic icon and a halo ring pulsing every 1.1s until the click; pill 1100x180px, radius 90px, centred at (960, 590): record dot 22px, timer 48px bold, 62 waveform bars 6px wide with a 5px gap (677px), 10–130px tall, with a left edge fade, and a 104px stop button; transcript 68px, weight 650, two lines on an 84px line height, 60px above the pill; note card 1200x250px, radius 38px, top 154px, with a 44px mark, a 58px title, 32px body text and a 28px chip; three player cards 1200x150px at tops 432px, 604px and 776px, each with a 100px art tile, a 36px title, 28px meta, an 80px play button and 75 bars 4px wide with a 2px gap (450px, 10–80px tall); playhead 3px wide; cursor 44px"
+          ],
+          [
+            "Sync",
+            "Each word appears 0.14s after its swell starts in the waveform; the timer ticks at 2.6s, 3.6s and 4.6s and the glow behind the pill follows the same level; the last word ends at 4.85s and the bars are flat before the cursor reaches the stop button at 5.0s; the play icon turns into pause at 6.7s and the playhead starts at 6.75s"
+          ],
+          [
+            "Style",
+            "Background <code>#09090b</code> with faint grey and warm blobs, one accent coral <code>#ff5b45</code>; Inter throughout, text <code>#f4f4f6</code> and secondary text <code>#a1a1aa</code>; cards in dark grey gradients with a 1.5px hairline border and a large soft shadow; played bars coral, unplayed bars white at 30%; static grain at 5% and a vignette reaching 55% black at the edges. Lockup: a 156px coral mark with five white bars, Echo at 176px and Say it once. Keep it. at 34px"
+          ]
+        ],
+        "prompt": "Build an 11-second, 1920x1080, 30 fps dark product film called Voice Note Pill for a fictional product, Echo (a voice notes app). Background #09090b with faint grey and warm radial blobs drifting slowly (sine.inOut over 11s), one accent coral #ff5b45, font Inter, text #f4f4f6, secondary text #a1a1aa. Put all time-driven state in one render(t) function called from a linear proxy tween's onUpdate and from the hf-seek event; use no CSS animations and no random numbers (hash the bar index with a sine instead). Beat 1: a 160px round mic button (dark gradient, 1.5px hairline border, 76px mic icon) sits at (960, 590) with a halo ring pulsing every 1.1s. A 44px cursor arrives from the lower right (0.12–0.77s, power3.inOut) and clicks at 0.8s (button and cursor scale to 0.93 and 0.84, back.out). From 0.95s the button widens in 0.75s (expo.inOut) into a 1100x180px pill with radius 90px; the icon fades out and from 1.3s the contents fade in: a 22px red record dot pulsing once per second, a 48px bold timer, a waveform of 62 white bars (6px wide, 5px gap, 10–130px tall, rounded, faded at the left edge) and a 104px coral stop button with a white square, which pops in with back.out at 1.5s. The pill border turns coral at 40% and a 1500x520px coral glow behind it follows the speech level. The timer starts at 1.6s and reads 0:03 at 4.6s. Speech envelope: 11 words with start times and lengths (Remind 1.75/0.30, me 2.05/0.18, to 2.25/0.20, send 2.5/0.22, the 2.75/0.18, Q3 2.95/0.28, deck 3.25/0.30, to 3.6/0.20, Priya 3.85/0.38, on 4.25/0.18, Friday 4.45/0.40); level = max over words of sin(pi*u)^0.6 times a syllable factor 0.6+0.4*|cos(pi*u*k)| (k=2 for words over 0.25s) times 0.72–1, plus a 0.05 floor from 1.6 to 5.05s. Bar i shows the level sampled at floor(t*15)-(61-i) steps of 1/15s, times 0.58–1.0 from the hash, so the bars scroll left every 2 frames. Above the pill a 68px, weight 650 transcript on two lines (Remind me to send the Q3 deck / to Priya on Friday) is laid out fully with every word at opacity 0; each word fades in over 0.3s (power2.out, 14px rise) 0.14s after its voice start and turns from #8b8b95 to #f4f4f6 over 0.5s. The cursor returns at 4.45–5.0s to the stop button and clicks at 5.05s. Beat 2: contents and transcript fade (5.15–5.65s); the pill morphs with power3.inOut over 0.8s from 5.4s into a 1200x250px card at top 154px (radius 38px) holding a mark, New voice note, a Fri, 9:00 AM chip, the title Send Q3 deck to Priya (58px) and the sentence (32px). Three player cards, 1200x150px at tops 432, 604 and 776, enter at 6.0, 6.18 and 6.36s (expo.out, 0.7s, 64px rise): a 100px art tile, a 36px title (Monday standup, Call with Dana, Onboarding ideas), 28px meta, an 80px play button and 75 static bars (4px wide, 2px gap, 10–80px tall). At 6.65s the first play button turns coral and shows pause; from 6.75 to 7.95s a 3px white playhead moves linearly to 72% and the bars it passes turn coral; the second card rests at 34% played. At 7.95s the scene fades over 0.3s; the lockup at 8.3–8.8s is a 156px coral mark with five white bars, Echo at 176px and Say it once. Keep it. at 34px, still for 2.2s. Add static grain at 5% and a vignette.",
+        "says": [
+          "A mic button widens into a pill with a live waveform",
+          "The words of the note appear above the pill as it listens",
+          "Audio player cards stack in and a playhead colours the waveform as it plays"
+        ],
+        "vs": [
+          [
+            "scrolling-text-animation",
+            "Scrolling Text Animation condenses a long dictated input into one short summary; here the dictation is a live waveform with a word-by-word transcript, and the result is a note card with saved audio players."
+          ],
+          [
+            "lyrics-animation",
+            "Lyrics Animation scrolls dimmed lines and brightens each word as it is sung; here the words appear as they are heard, driven by a live waveform, and the shot ends on audio players with a playhead."
+          ]
+        ]
+      },
+      "zh": {
+        "why": "声波是这个镜头的主体，所以它是画面里最大的运动元素：180px 高的胶囊里有 62 根白色柱，最高 130px。柱高由按时间轴时间算出的语音包络决定：每个词是一次短促的起伏，词与词之间接近静音，柱子从右边缘滚入，胶囊读起来就是一支正在收音的麦克风。上方的转写文字用同一张词起点表，每个词在声波起伏后 0.14s 出现，观众把听到的和读到的连在一起。计时器、闪动的录音红点和胶囊后面的珊瑚色光晕都跟着同一条包络。光标点击开始这个动作，点停止按钮结束它，画面里每个变化都有原因。胶囊随后收成一张笔记卡，三张音频播放卡占据同一列；它们的静态声波和珊瑚色播放头，展示的是保存后的文件的同一种形状。全片只用一个强调色珊瑚 #ff5b45，所有表示正在进行的元素都用它：录音红点、停止按钮和每条声波已播放的部分。",
+        "spec": [
+          [
+            "时长",
+            "全片 11s。0.8s 光标点击；0.95–1.7s 胶囊展开（0.75s）；1.6s 开始录音和计时（4.6s 时为 0:03）；1.89–4.59s 逐词出现 11 个词；5.05s 点击停止；5.15–5.65s 内容和转写淡出；5.4–6.2s 胶囊变形成笔记卡（0.8s）；播放卡在 6.0s、6.18s、6.36s 依次进场（各 0.7s）；6.65s 按下播放，6.75–7.95s 播放头扫过（1.2s）；7.95–8.25s 场景淡出；字标 8.3–8.8s，保持 2.2s"
+          ],
+          [
+            "缓动",
+            "胶囊展开 <code>expo.inOut</code>；卡片升起和字标 <code>expo.out</code>；光标移动 power3.inOut 和 power2.inOut；胶囊变笔记卡 power3.inOut；按钮按下 power2.out 再 back.out；词出现 power2.out（0.3s），颜色变化 0.5s；播放头用线性，因为播放速度恒定；语音包络和柱高每一帧由时间算出"
+          ],
+          [
+            "镜头",
+            "镜头锁定，没有运镜。胶囊和转写文字居中在 y=590px 附近，笔记卡和播放卡排成一列 1200px 宽、从 x=360px 开始。内容后面是淡灰和暖色的光斑，整段 11s 用 sine.inOut 缓慢漂移"
+          ],
+          [
+            "主体",
+            "麦克风按钮 160px 圆形，76px 麦克风图标，点击前有一圈每 1.1s 脉动的光环；胶囊 1100x180px，圆角 90px，中心在 (960, 590)：录音红点 22px，计时器 48px 粗体，62 根声波柱宽 6px、间距 5px（共 677px），高 10–130px，左侧渐隐，停止按钮 104px；转写文字 68px，字重 650，两行，行高 84px，在胶囊上方 60px；笔记卡 1200x250px，圆角 38px，顶部 154px，内有 44px 标记、58px 标题、32px 正文和 28px 标签；三张播放卡 1200x150px，顶部分别在 432px、604px、776px，每张有 100px 封面块、36px 标题、28px 说明、80px 播放按钮和 75 根宽 4px、间距 2px 的柱（共 450px，高 10–80px）；播放头 3px 宽；光标 44px"
+          ],
+          [
+            "同步",
+            "每个词在声波起伏开始 0.14s 后出现；计时器在 2.6s、3.6s、4.6s 跳一格，胶囊后面的光晕跟随同一个音量；最后一个词 4.85s 结束，光标 5.0s 到达停止按钮之前声波已经归平；6.7s 播放图标变成暂停，6.75s 播放头出发"
+          ],
+          [
+            "风格",
+            "背景 <code>#09090b</code>，带淡灰和暖色光斑，唯一强调色珊瑚 <code>#ff5b45</code>；全片 Inter，文字 <code>#f4f4f6</code>，次要文字 <code>#a1a1aa</code>；卡片是深灰渐变，1.5px 细边框和大范围柔和阴影；已播放的柱用珊瑚色，未播放的柱是 30% 白；静态颗粒 5% 和边缘 55% 黑的暗角。字标：156px 珊瑚色标记（五根白色柱）、176px 的 Echo 和 34px 的 Say it once. Keep it."
+          ]
+        ],
+        "prompt": "用「语音胶囊（Voice Note Pill）」做一支 11 秒、1920x1080、30fps 的深色产品片，虚构产品 Echo（语音笔记 App）。背景 #09090b，带淡灰和暖色的径向光斑，全程 sine.inOut 缓慢漂移；唯一强调色珊瑚 #ff5b45，字体 Inter，文字 #f4f4f6，次要文字 #a1a1aa。所有随时间变化的状态放进一个 render(t) 函数，由线性代理 tween 的 onUpdate 和 hf-seek 事件调用；不用 CSS 动画，不用随机数（柱子的变化用柱序号的正弦哈希）。第一段：画面中心 (960, 590) 有一个 160px 圆形麦克风按钮（深色渐变、1.5px 细边框、76px 麦克风图标），外面有一圈每 1.1s 脉动的光环。44px 光标从右下方进入（0.12–0.77s，power3.inOut），0.8s 点击（按钮缩到 0.93，光标缩到 0.84，再 back.out 回弹）。0.95s 起按钮用 0.75s（expo.inOut）展开成 1100x180px 的胶囊，圆角 90px；图标淡出，1.3s 起内容淡入：22px 红点（每秒脉动一次）、48px 粗体计时器、62 根白色圆角声波柱（宽 6px、间距 5px、高 10–130px，左侧渐隐）和 104px 的珊瑚色停止按钮（白色方块），停止按钮 1.5s 用 back.out 弹出。胶囊边框变成 40% 珊瑚色，后面一团 1500x520px 的珊瑚色光晕跟随语音音量。计时器 1.6s 开始，4.6s 显示 0:03。语音包络：11 个词，各有起点和长度（Remind 1.75/0.30、me 2.05/0.18、to 2.25/0.20、send 2.5/0.22、the 2.75/0.18、Q3 2.95/0.28、deck 3.25/0.30、to 3.6/0.20、Priya 3.85/0.38、on 4.25/0.18、Friday 4.45/0.40）；音量 = 所有词中 sin(pi*u)^0.6 乘音节系数 0.6+0.4*|cos(pi*u*k)|（词长超过 0.25s 时 k=2）再乘 0.72–1 的最大值，1.6–5.05s 之间另加 0.05 的底噪。第 i 根柱显示在 floor(t*15)-(61-i) 个 1/15s 步长之前的音量，再乘哈希得到的 0.58–1.0，柱子每 2 帧向左滚一格。胶囊上方是 68px、字重 650 的两行转写文字（Remind me to send the Q3 deck / to Priya on Friday），先整体排好，每个词透明度为 0；每个词在语音起点后 0.14s 用 0.3s（power2.out，上升 14px）淡入，并用 0.5s 从 #8b8b95 变成 #f4f4f6。光标 4.45–5.0s 回到停止按钮，5.05s 点击。第二段：5.15–5.65s 内容和转写淡出；5.4s 起胶囊用 0.8s（power3.inOut）变形成顶部 154px、1200x250px 的卡片（圆角 38px），里面是标记、New voice note、Fri, 9:00 AM 标签、标题 Send Q3 deck to Priya（58px）和那句话（32px）。三张 1200x150px 的播放卡，顶部在 432、604、776，在 6.0、6.18、6.36s 进场（expo.out，0.7s，上升 64px）：100px 封面块、36px 标题（Monday standup、Call with Dana、Onboarding ideas）、28px 说明、80px 播放按钮和 75 根静态柱（宽 4px、间距 2px、高 10–80px）。6.65s 第一张的播放按钮变成珊瑚色并显示暂停；6.75–7.95s 一条 3px 白色播放头线性走到 72%，经过的柱变成珊瑚色；第二张停在 34%。7.95s 场景用 0.3s 淡出；8.3–8.8s 出字标：156px 珊瑚色标记（五根白色柱）、176px 的 Echo 和 34px 的 Say it once. Keep it.，之后静止 2.2s。最后加 5% 的静态颗粒和暗角。",
+        "says": [
+          "麦克风按钮展开成带实时声波的胶囊",
+          "笔记的文字在胶囊上方随收音逐词出现",
+          "音频播放卡依次叠进来，播放头把声波一路染成彩色"
+        ],
+        "vs": [
+          [
+            "scrolling-text-animation",
+            "滚动文字把一段很长的口述输入收成一句短摘要；声波动画里口述是实时声波加逐词转写，结果是一张笔记卡和几条已保存的音频播放卡。"
+          ],
+          [
+            "lyrics-animation",
+            "歌词动画让暗淡的歌词行向上滚动，每个词唱到时变亮；声波动画里的文字随听到的声音出现，由实时声波驱动，最后停在带播放头的音频播放卡上。"
+          ]
+        ]
+      }
+    }
+  },
+  "published": "2026-12-01",
+  "updated": "2026-12-01",
+  "en": {
+    "keyword": "Sound Wave Animation",
+    "demand": {
+      "source": "dataforseo",
+      "note": "US monthly search volume 390 for \"sound wave animation\" and 390 for \"voice recording animation\" (DataForSEO keyword overview)",
+      "checked": "2026-11-26"
+    },
+    "title": "Sound Wave Animation: Example and Code Recipe",
+    "description": "A mic button widens into a pill with a live waveform and transcript, then a note card and audio players appear. Make it with Claude Code or Codex.",
+    "lede": "A round mic button is clicked and widens into a pill with a live waveform, a record dot and a timer, while a transcript appears word by word above it. The pill then collapses into a note card, three audio player cards stack in with a playhead sweeping the first, and the Echo lockup follows.",
+    "name": "Sound Wave Animation",
+    "ownName": "Voice Note Pill",
+    "body": [
+      {
+        "h2": "How to make a Sound Wave Animation with Claude Code or Codex",
+        "body": "Draw the waveform from time. Give 11 words a start and a length (Remind at 1.75s for 0.30s, Friday at 4.45s for 0.40s), shape each as sin(pi·u)^0.6 times a syllable factor and sample the level every 1/15s, so 62 bars 6px wide with a 5px gap scroll left every 2 frames and reach 130px at the loudest word. The pill opens at 0.95s over 0.75s with expo.inOut from a 160px mic button to 1100x180px; the timer reads 0:03 at 4.6s. Reveal each transcript word 0.14s after its swell over 0.3s with power2.out, from grey #8b8b95 to #f4f4f6, and keep every word in the layout from the start so the line never shifts.\n\nEnd the listening with a click. The cursor reaches the stop button at 5.0s and clicks at 5.05s, the bars are already flat, and the pill morphs for 0.8s with power3.inOut into a 1200x250px note card at top 154px. Three player cards 1200x150px enter at 6.0s, 6.18s and 6.36s with expo.out. Press play on the first at 6.65s and sweep a 3px playhead linearly from 6.75s to 7.95s to 72%, turning the bars it passes coral #ff5b45; leave the second card paused at 34%.\n\nPress the copy button to send this recipe to Claude Code or Codex, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the pill, the envelope, the transcript and the cards from your own sentence and note titles. Clear the scene at 7.95s and hold the Echo lockup from 8.8s for 2.2s. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
+      }
+    ],
+    "alt": "A dark pill with a live white waveform, a red record dot and a 0:03 timer under the transcript of a voice note.",
+    "faq": [
+      [
+        "How do you make a waveform that looks like live speech?",
+        "Compute the bar heights from timeline time and use no random numbers. Give each word a start and a length, shape it as sin(pi·u)^0.6 times a syllable factor, vary each bar with a sine hash of its index and scroll the history so the newest bar sits at the right edge. Sampling every 1/15s with 62 bars 6px wide and 5px apart gives steps every 2 frames, like a real audio meter."
+      ],
+      [
+        "How do you keep the transcript in sync with the waveform?",
+        "Drive both from the same word table. Reveal each word 0.14s after its swell starts with a 0.3s power2.out fade and a 14px rise, and change its colour from #8b8b95 to #f4f4f6 over 0.5s so the newest word is the dimmest. Lay out all the words first with opacity 0 so the line never shifts as words arrive."
+      ],
+      [
+        "Is it free to use?",
+        "Yes. Motionboard is free and MIT licensed, so you can use and modify the recipes and the films they produce in personal and commercial projects. The licence asks only that copies of the recipe files keep the copyright notice."
+      ]
+    ]
+  },
+  "zh": {
+    "keyword": "声波动画",
+    "demand": {
+      "source": "autocomplete",
+      "note": "Google autocomplete for \"声波动画\": 声波动画",
+      "checked": "2026-12-01"
+    },
+    "title": "声波动画：示例与代码配方",
+    "description": "麦克风按钮展开成带实时声波和转写文字的胶囊，收成笔记卡后，音频播放卡依次进场。用 Claude Code 或 Codex 按免费配方做出这个声波动画。",
+    "lede": "点击圆形麦克风按钮，它展开成带实时声波、录音红点和计时器的胶囊，上方的转写文字逐词出现；胶囊随后收成一张笔记卡，三张音频播放卡叠进来，播放头扫过第一张，最后是 Echo 字标。",
+    "name": "声波动画",
+    "ownName": "语音胶囊",
+    "body": [
+      {
+        "h2": "用 Claude Code 或 Codex 做声波动画",
+        "body": "声波要由时间画出来。给 11 个词各设一个起点和长度（Remind 1.75s 起、长 0.30s，Friday 4.45s 起、长 0.40s），每个词用 sin(pi·u)^0.6 乘音节系数，每 1/15s 取一次音量，62 根宽 6px、间距 5px 的柱每 2 帧向左滚一格，最响的词里升到 130px。胶囊 0.95s 开始，用 0.75s 和 expo.inOut 从 160px 的麦克风按钮展开成 1100x180px；计时器 4.6s 显示 0:03。每个转写词在声波起伏后 0.14s 用 0.3s、power2.out 出现，颜色从灰 #8b8b95 变到 #f4f4f6，所有词从一开始就在排版里，整行不会跳动。\n\n用一次点击结束收音。光标 5.0s 到达停止按钮，5.05s 点击，此时声波柱已经归平，胶囊用 0.8s 和 power3.inOut 变形成顶部 154px、1200x250px 的笔记卡。三张 1200x150px 的播放卡在 6.0s、6.18s、6.36s 用 expo.out 进场。6.65s 按下第一张的播放，一条 3px 的播放头 6.75s 到 7.95s 线性走到 72%，经过的柱变成珊瑚色 #ff5b45；第二张停在 34%。\n\n点击复制按钮，把配方发给 Claude Code 或 Codex，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会按你自己的句子和笔记标题做出胶囊、包络、转写文字和卡片。7.95s 清空场景，8.8s 起 Echo 字标保持 2.2s。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
+      }
+    ],
+    "alt": "深色胶囊里是实时的白色声波、红色录音点和 0:03 的计时器，上方是语音笔记的转写文字。",
+    "faq": [
+      [
+        "怎样做出像真人说话的实时声波？",
+        "柱高由时间轴时间算出，不用随机数。给每个词设一个起点和长度，用 sin(pi·u)^0.6 乘音节系数，再用柱序号的正弦哈希让每根柱有差异，历史向左滚动，最新的柱在右边缘。每 1/15s 取一次样，62 根宽 6px、间距 5px 的柱每 2 帧滚一格，看起来像真实的音量表。"
+      ],
+      [
+        "转写文字怎样和声波对齐？",
+        "两者用同一张词表。每个词在声波起伏开始 0.14s 后出现，用 0.3s 的 power2.out 淡入并上升 14px，颜色用 0.5s 从 #8b8b95 变到 #f4f4f6，最新的词最暗。先把所有词排好并设透明度为 0，整行就不会随词的到来而移动。"
+      ],
+      [
+        "可以免费使用吗？",
+        "可以。Motionboard 免费，使用 MIT 许可证，你可以在个人和商业项目里使用、修改配方和它生成的视频。许可证只要求复制配方文件时保留版权声明。"
+      ]
+    ]
+  }
+}

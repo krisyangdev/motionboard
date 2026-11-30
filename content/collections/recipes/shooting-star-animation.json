@@ -1,0 +1,196 @@
+{
+  "slug": "shooting-star-animation",
+  "category": [
+    "close"
+  ],
+  "media": {
+    "kind": "video",
+    "src": "https://media.motionboard.app/shooting-star.mp4",
+    "poster": "https://media.motionboard.app/shooting-star.jpg",
+    "width": 1920,
+    "height": 1080,
+    "duration": 11
+  },
+  "data": {
+    "n": 75,
+    "cat": "D",
+    "star": false,
+    "video": "shooting-star",
+    "samples": [
+      {
+        "t": "Gemini 3",
+        "id": "98DcoXwGX6I",
+        "at": "0:05–0:17",
+        "s": 5
+      },
+      {
+        "t": "Gemini 3",
+        "id": "98DcoXwGX6I",
+        "at": "1:40–1:44",
+        "s": 100
+      }
+    ],
+    "text": {
+      "en": {
+        "why": "A single bright point is the easiest thing for the eye to follow, so the path decides the reading order: see, hear, understand, create, in a clockwise loop. The point passes about 90px below each word's centre and never crosses the letters, so they stay readable while the word lights up, and a word that has been lit stays lit, which turns four separate words into one list by the time the point leaves. The trail length follows the speed of the point, so it is short and calm on the tour and long on the streak without any extra animation. The streak starts from a hairpin outside the frame, so the point never jumps between positions, and it ends exactly at the burst point where the mark resolves, so the logo reads as the place the light was heading. The burst is a soft bloom and a thin ring with a few particles, kept low enough that the mark and the wordmark stay legible. The whole film is on blue-black with one accent, #6aa9ff.",
+        "spec": [
+          [
+            "Timing",
+            "Film 11s. Keywords fade in dim 0.25–1.5s (0.7s each, 0.18s apart); the point enters from the left edge at about 0.6s; it passes under see at 1.8s, hear at 3.1s, understand at 4.45s and create at 5.7s; each word lights 0.3s before its pass over 0.4s; the words fade out 6.05–6.7s; the point leaves the frame at the lower left and returns as the streak at 6.4s; burst at 6.9s (0.5s streak); mark resolves 6.92–7.82s; wordmark at 7.4s (0.8s); tagline at 7.85s (0.7s); the satellite settles at 8.8s and the lockup holds to the end (2.2s)"
+          ],
+          [
+            "Easing",
+            "Point speed is a cubic Hermite curve through timed knots (500 px/s on entry, about 650–1,250 px/s at the words, 2,000 px/s at the start of the streak, 4,300 px/s at the burst); word light-up power2.out; word scale pulse power2.out then power2.inOut; burst bloom, ring and mark expo.out; satellite power3.out; words leave power2.in"
+          ],
+          [
+            "Camera",
+            "Locked frame, no push or pan; the only constant motion is a dot lattice drifting 7px per second and twinkling stars"
+          ],
+          [
+            "Subject",
+            "A point with a trail drawn on a 1920x1080 canvas from the last 96 positions of a path computed from timeline time; the path is a centripetal Catmull-Rom curve through 21 control points that loops clockwise under see (500,392), hear (1420,368), understand (1280,880) and create (560,905), swings out of the frame at the lower left and ends in a straight line to the burst point (960,395). Trail span 0.55s on the tour and 0.3s on the streak; the core is 5.5px wide at the head on the tour and 8.5px on the streak, tapering to 0, in a white-to-blue fill with shadowBlur 12; the head dot has radius 11px (14px on the streak) with a soft radial glow of radius 56px (84px). The four words are Inter 600 at 124px with letter-spacing -0.04em, placed at (500,300), (1420,270), (1280,780) and (560,800); a node dot and a pulse ring mark each pass, and a thin guide line shows the path travelled. The burst is a bloom up to 490px, a shock ring up to 810px and 120 seeded particles. The mark is a 40px-radius planet core with a 96x34 ring tilted -24° and a satellite; the wordmark Orbit is Inter 700 at 164px and the tagline is Inter 500 at 38px"
+          ],
+          [
+            "Sync",
+            "A word lights 0.3s before the point passes under it, reaches full white as the point crosses it, and keeps its glow until the words leave together; all four words are lit at the poster frame, 5.96s; the words are gone before the point re-enters; the mark appears 0.02s after the burst starts, inside the bloom, and the burst particles end before the lockup is complete"
+          ],
+          [
+            "Style",
+            "Blue-black <code>#05070e</code> with a faint blue radial glow, one accent <code>#6aa9ff</code>; unlit words <code>rgba(150,170,210,0.36)</code>, lit words white with a blue glow; 170 seeded stars, 64px dot lattice at 55% opacity, grain at 7% opacity and a vignette"
+          ]
+        ],
+        "prompt": "Build an 11-second, 1920x1080, 30 fps product film called Comet Through Keywords for a fictional product, Orbit (a multimodal AI model). Use one HTML file with one paused GSAP 3.14.2 timeline, Inter for all text, and one canvas 2D layer redrawn from timeline time in an onUpdate (no requestAnimationFrame, no Date, no Math.random; use a seeded mulberry32 for stars, embers and burst particles). The frame is blue-black #05070e with a faint blue radial glow, a 64px dot lattice at 55% opacity that drifts 7px per second, 170 twinkling stars, grain at 7% opacity and a vignette. The only accent is blue #6aa9ff.\n\nPlace four keywords in Inter 600, 124px, letter-spacing -0.04em, colour rgba(150,170,210,0.36): see at (500,300), hear at (1420,270), understand at (1280,780), create at (560,800). They fade in at 0.25s, 0.7s each, 0.18s apart. Define a path as a centripetal Catmull-Rom curve through control points: start (-180,640), (140,540), under see (500,392), (960,480), under hear (1420,368), (1780,470), (1810,690), (1700,850), under understand (1280,880), (930,960), under create (560,905), then a hairpin out of the frame (250,960), (-40,1020), (-230,1110), (-320,1220), (-270,1320), (-110,1300) and a straight line to the burst point (960,395). Sample the path into arc length and drive the point with a cubic Hermite speed curve through timed knots: 0.4s start at 500 px/s, 1.8s under see, 3.1s under hear, 4.45s under understand, 5.7s under create (tangents from neighbouring segment speeds), 6.4s at the start of the straight line at 2,000 px/s, 6.9s at the burst point at 4,300 px/s.\n\nDraw the trail from the last 96 positions of the point at times t minus 0.55s down to t (0.3s on the streak), as quads that taper from 5.5px at the head to 0 (8.5px on the streak), opaque white fading to blue (92,142,255), with shadowBlur 12 for the narrow glow; never use additive blending. The head is a white dot of radius 11px (14px on the streak) over a radial glow of radius 56px (84px) at low alpha. Add a thin guide line of the path travelled so far (22% opacity), a node dot and a 0.9s pulse ring at each pass point, and 90 small embers shed along the path.\n\nEach word lights 0.3s before the point passes under it: tween colour to white and text-shadow to a 40px blue glow over 0.4s (power2.out), with a scale pulse to 1.07 and back. At 6.05s the words fade out together over 0.5s with a small lift. The point leaves the frame at the lower left, returns at about 6.5s as a long diagonal streak up to the centre, and bursts at 6.9s: a soft radial bloom up to 490px that decays over 0.9s, a thin shock ring up to 810px and 120 seeded particles with short tails. The mark resolves out of the burst from 6.92s: a 40px-radius planet core with a 96x34 ring tilted -24° (the back half behind the core, the front half over it) and a small satellite that orbits once and settles by 8.8s; scale 0.5 to 1 and blur 18px to 0 over 0.9s with expo.out. Then the wordmark Orbit (Inter 700, 164px) at 7.4s and the tagline Every input. One model. (Inter 500, 38px) at 7.85s, each rising with expo.out. Nothing overlaps the words, and the lockup holds still to 11s.",
+        "says": [
+          "A point of light with a long trail passes each keyword and lights it up",
+          "The light shoots across the frame as a shooting star and bursts into the logo",
+          "Four words light up one by one along a curved path, then the product mark appears"
+        ],
+        "vs": [
+          [
+            "lens-flare-effect",
+            "Lens Flare Effect sweeps one thin streak across a product with ghost rings opposite the source; here a point with a trail travels a curved path past four keywords and the streak ends in a logo."
+          ],
+          [
+            "converge-logo-reveal",
+            "Converging Logo Reveal gathers many elements into the mark; here a single point of light carries the eye past four words and the burst at the end becomes the mark."
+          ]
+        ]
+      },
+      "zh": {
+        "why": "单独一个亮点最容易被眼睛跟住，所以路径决定阅读顺序：see、hear、understand、create，顺时针绕一圈。光点从每个词中心下方约 90px 经过，从不穿过字，字母始终读得清，词亮起来之后一直亮着，光点离开时四个单词已经连成一张清单。拖尾长度跟着光点速度走，巡游时短而平静，流星时变得很长，不需要额外的动画。流星从画面外的发夹弯里出发，光点不会在位置之间跳变，它正好落在爆开点，标记就在那里成形，logo 看起来就是光去的地方。爆开只用一团柔和的光晕、一圈细环和少量粒子，亮度压低，标记和字标保持清楚。全片蓝黑底，一个强调色 #6aa9ff。",
+        "spec": [
+          [
+            "时长",
+            "全片 11s。关键词 0.25–1.5s 暗着淡入（每个 0.7s，间隔 0.18s）；光点约 0.6s 从左边缘进入，1.8s 从 see 下方经过，3.1s 经过 hear，4.45s 经过 understand，5.7s 经过 create；每个词在光点经过前 0.3s 开始亮，用 0.4s；词 6.05–6.7s 淡出；光点从左下角离开画面，6.4s 以流星的形式回到画面；6.9s 爆开（流星 0.5s）；标记 6.92–7.82s 成形；字标 7.4s（0.8s）；标语 7.85s（0.7s）；卫星 8.8s 停稳，收尾画面保持到片尾（2.2s）"
+          ],
+          [
+            "缓动",
+            "光点速度是一条穿过定时节点的三次 Hermite 曲线（进场 500 px/s，经过词时约 650–1,250 px/s，流星起点 2,000 px/s，爆开处 4,300 px/s）；词变亮 power2.out；词缩放脉冲 power2.out 再 power2.inOut；爆开光晕、冲击环和标记 expo.out；卫星 power3.out；词离场 power2.in"
+          ],
+          [
+            "镜头",
+            "画面锁定，没有推拉和平移；唯一持续的运动是每秒 7px 漂移的点阵和闪烁的星点"
+          ],
+          [
+            "主体",
+            "1920x1080 的画布上，光点的拖尾由时间线时间算出的路径上最近 96 个位置画成；路径是穿过 21 个控制点的向心 Catmull-Rom 曲线，顺时针绕过 see (500,392)、hear (1420,368)、understand (1280,880) 和 create (560,905) 的下方，在左下角甩出画面，最后一条直线到爆开点 (960,395)。拖尾跨度巡游时 0.55s、流星时 0.3s；拖尾主体在头部巡游时宽 5.5px、流星时宽 8.5px，向尾部收到 0，白到蓝填充，shadowBlur 12；头部亮点半径 11px（流星时 14px），外面一圈半径 56px（84px）的柔和径向光。四个词是 Inter 600、124px、字距 −0.04em，位置 (500,300)、(1420,270)、(1280,780)、(560,800)；每次经过留下一个节点圆点和一圈脉冲环，一条细引导线显示走过的路径。爆开是最大 490px 的光晕、最大 810px 的冲击环和 120 个固定种子的粒子。标记是半径 40px 的行星内核，加一条 96x34、倾斜 −24° 的环和一颗卫星；字标 Orbit 为 Inter 700、164px，标语为 Inter 500、38px"
+          ],
+          [
+            "同步",
+            "词在光点经过前 0.3s 开始亮，光点穿过时亮到全白，发光保持到四个词一起离场；5.96s 的海报帧里四个词都亮着；光点重新进入画面前词已经消失；标记在爆开开始 0.02s 后出现，在光晕里成形，爆开粒子在收尾画面完成前就结束"
+          ],
+          [
+            "风格",
+            "蓝黑 <code>#05070e</code>，带淡淡的蓝色径向光，唯一强调色 <code>#6aa9ff</code>；未亮的词 <code>rgba(150,170,210,0.36)</code>，亮的词白色带蓝色发光；170 颗固定种子的星点、64px 的点阵（55% 不透明度）、7% 不透明度的颗粒和暗角"
+          ]
+        ],
+        "prompt": "做一支 11 秒、1920x1080、30 fps 的产品片，名字叫 Comet Through Keywords，为一个虚构产品 Orbit（多模态 AI 模型）而做。用一个 HTML 文件，一条暂停状态的 GSAP 3.14.2 时间线，全部文字用 Inter，再加一层 canvas 2D，在 onUpdate 里按时间线时间重画（不用 requestAnimationFrame、Date、Math.random；星点、火花和爆开粒子用固定种子的 mulberry32）。画面是蓝黑 #05070e，带淡淡的蓝色径向光，64px 的点阵（55% 不透明度）每秒漂移 7px，170 颗闪烁的星点，7% 不透明度的颗粒和暗角。唯一强调色是蓝色 #6aa9ff。\n\n放四个关键词，Inter 600、124px、字距 −0.04em、颜色 rgba(150,170,210,0.36)：see 在 (500,300)，hear 在 (1420,270)，understand 在 (1280,780)，create 在 (560,800)。它们从 0.25s 开始淡入，每个 0.7s，间隔 0.18s。路径用向心 Catmull-Rom 曲线穿过这些控制点：起点 (−180,640)、(140,540)、see 下方 (500,392)、(960,480)、hear 下方 (1420,368)、(1780,470)、(1810,690)、(1700,850)、understand 下方 (1280,880)、(930,960)、create 下方 (560,905)，然后在画面外绕一个发夹弯 (250,960)、(−40,1020)、(−230,1110)、(−320,1220)、(−270,1320)、(−110,1300)，最后一条直线到爆开点 (960,395)。把路径采样成弧长，用穿过定时节点的三次 Hermite 速度曲线驱动光点：0.4s 起点速度 500 px/s，1.8s 到 see 下方，3.1s 到 hear 下方，4.45s 到 understand 下方，5.7s 到 create 下方（切线取相邻两段的速度），6.4s 到直线起点、速度 2,000 px/s，6.9s 到爆开点、速度 4,300 px/s。\n\n拖尾取光点在 t 减 0.55s 到 t 之间的最近 96 个位置（流星时 0.3s），画成四边形，头部宽 5.5px 向尾部收到 0（流星时 8.5px），不透明的白色渐变到蓝色 (92,142,255)，用 shadowBlur 12 做窄光晕，不要用叠加混合。头部是半径 11px（流星时 14px）的白点，外面一层半径 56px（84px）的低透明度径向光。再加一条细引导线，画出已经走过的路径（22% 不透明度），每个经过点画一个节点圆点和一圈 0.9s 的脉冲环，沿路径洒 90 个小火花。\n\n每个词在光点从它下方经过前 0.3s 开始变亮：颜色变白，text-shadow 变成 40px 的蓝色发光，用 0.4s（power2.out），同时缩放到 1.07 再回来。6.05s 四个词一起用 0.5s 轻微上移淡出。光点从左下角离开画面，约 6.5s 以一条长对角线流星的形式回到画面、飞向中心，6.9s 爆开：一团最大 490px、0.9s 内衰减的柔和径向光晕，一圈最大 810px 的细冲击环，和 120 个带短尾的固定种子粒子。标记从 6.92s 起在爆开里成形：半径 40px 的行星内核，一条 96x34、倾斜 −24° 的环（后半圈在内核后面，前半圈在内核前面），一颗转一圈后在 8.8s 停稳的小卫星；缩放 0.5 到 1，模糊 18px 到 0，用 0.9s，expo.out。然后 7.4s 字标 Orbit（Inter 700、164px），7.85s 标语 Every input. One model.（Inter 500、38px），都用 expo.out 升起。词和后面的画面不重叠，收尾画面保持不动到 11s。",
+        "says": [
+          "一个带长拖尾的光点依次经过每个关键词，把它点亮",
+          "光像流星一样划过画面，爆开成 logo",
+          "四个词沿着一条曲线依次亮起，然后出现产品标记"
+        ],
+        "vs": [
+          [
+            "lens-flare-effect",
+            "镜头光斑让一道细长的光划过产品，另一侧留下一串光斑；流星动画里是带拖尾的光点沿曲线路过四个关键词，最后的流星落进 logo。"
+          ],
+          [
+            "converge-logo-reveal",
+            "汇聚成标志把许多元素收拢成一个标记；流星动画里是一个光点带着视线路过四个词，结尾的爆开变成标记。"
+          ]
+        ]
+      }
+    }
+  },
+  "published": "2026-12-01",
+  "updated": "2026-12-01",
+  "en": {
+    "keyword": "Shooting Star Animation",
+    "demand": {
+      "source": "dataforseo",
+      "note": "US monthly search volume 390 for \"shooting star animation\" and 210 for \"comet animation\" (DataForSEO keyword overview)",
+      "checked": "2026-11-26"
+    },
+    "title": "Shooting Star Animation: Example and Code Recipe",
+    "description": "A point of light with a long trail lights four keywords, streaks across the frame and bursts into a logo. Make it with Claude Code or Codex.",
+    "lede": "On blue-black, a bright point with a long trail travels a curved path and lights the words see, hear, understand and create as it passes. It then streaks diagonally across the frame and bursts into the Orbit mark, which settles into the wordmark and tagline.",
+    "name": "Shooting Star Animation",
+    "ownName": "Comet Through Keywords",
+    "body": [
+      {
+        "h2": "How to make a Shooting Star Animation with Claude Code or Codex",
+        "body": "Draw the point and its trail on one 1920x1080 canvas that is redrawn from timeline time. Build the path as a centripetal Catmull-Rom curve through control points, sample it into arc length, and move the point along it with a cubic Hermite speed curve through timed knots: 500 px/s at 0.4s, the four words at 1.8s, 3.1s, 4.45s and 5.7s, 2,000 px/s at 6.4s and 4,300 px/s at 6.9s. The trail is the last 96 positions of the point over 0.55s (0.3s on the streak), drawn as quads that taper from 5.5px at the head to 0 (8.5px on the streak), opaque white fading to blue with shadowBlur 12. Do not use additive blending, because a bright trail over a dark frame blows out to white.\n\nPlace the words in Inter 600 at 124px, with the path passing about 90px below the centre of each one. Light each word from 0.3s before the pass: colour to white and a 40px blue text-shadow over 0.4s with power2.out, plus a scale pulse to 1.07. At 6.05s fade the words out together, send the point out of the frame in a hairpin at the lower left, and bring it back as a straight diagonal streak that ends at (960,395). At 6.9s draw a bloom up to 490px, a ring up to 810px and 120 seeded particles, and resolve the mark from 6.92s with scale 0.5 to 1 and blur 18px to 0 over 0.9s.\n\nPress the copy button to send this recipe to Claude Code or Codex, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the words, the path, the canvas layer and the mark. Add the wordmark at 7.4s and the tagline at 7.85s, let the satellite settle at 8.8s and hold the lockup to the end. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
+      }
+    ],
+    "alt": "Four lit words, see, hear, understand and create, on blue-black with a faint curved path and a point leaving the frame.",
+    "faq": [
+      [
+        "What is a shooting star animation in a product film?",
+        "A shooting star animation moves a bright point with a fading trail across the frame. In this film the point travels a curved path past four keywords, lights each one, then accelerates into a long diagonal streak and bursts into the product mark."
+      ],
+      [
+        "How do you draw a trail that stays smooth at any speed?",
+        "Compute the point position from timeline time and draw the trail from the last N positions, for example 96 positions over 0.55s. A fast point then leaves a long trail and a slow point leaves a short one without extra tweens. Draw it as tapered quads with opaque colour and shadowBlur 12 and without additive blending, so it does not turn white."
+      ],
+      [
+        "Is it free to use?",
+        "Yes. Motionboard is free and MIT licensed, so you can use and modify the recipes and the films they produce in personal and commercial projects. The licence asks only that copies of the recipe files keep the copyright notice."
+      ]
+    ]
+  },
+  "zh": {
+    "keyword": "流星动画",
+    "demand": {
+      "source": "autocomplete",
+      "note": "Google autocomplete for \"流星动画\" returned no suggestions",
+      "checked": "2026-12-01"
+    },
+    "title": "流星动画：示例与代码配方",
+    "description": "一个带长拖尾的光点依次点亮四个关键词，划过画面后爆开成 logo。用 Claude Code 或 Codex 按免费配方做出这个流星动画。",
+    "lede": "蓝黑底上，一个带长拖尾的亮点沿曲线路径飞行，经过时点亮 see、hear、understand、create 四个词，然后沿对角线划过画面，爆开成 Orbit 标记，再落成字标和标语。",
+    "name": "流星动画",
+    "ownName": "穿词流星",
+    "body": [
+      {
+        "h2": "用 Claude Code 或 Codex 做流星动画",
+        "body": "光点和拖尾画在一块 1920x1080 的画布上，按时间线时间重画。路径用向心 Catmull-Rom 曲线穿过控制点，采样成弧长，再用穿过定时节点的三次 Hermite 速度曲线驱动光点：0.4s 速度 500 px/s，四个词分别在 1.8s、3.1s、4.45s、5.7s，6.4s 速度 2,000 px/s，6.9s 速度 4,300 px/s。拖尾取光点最近 96 个位置，跨度 0.55s（流星时 0.3s），画成四边形，头部宽 5.5px 向尾部收到 0（流星时 8.5px），不透明的白色渐变到蓝色，用 shadowBlur 12。不要用叠加混合，亮拖尾叠在暗底上会爆成白色。\n\n词用 Inter 600、124px，路径从每个词中心下方约 90px 经过。每个词从经过前 0.3s 开始变亮：颜色变白，text-shadow 变成 40px 的蓝色发光，用 0.4s、power2.out，再加一个缩放到 1.07 的脉冲。6.05s 四个词一起淡出，光点在左下角用发夹弯甩出画面，再以一条直线对角流星回来，终点是 (960,395)。6.9s 画出最大 490px 的光晕、最大 810px 的环和 120 个固定种子的粒子，从 6.92s 起标记以缩放 0.5 到 1、模糊 18px 到 0、0.9s 的方式成形。\n\n点击复制按钮，把配方发给 Claude Code 或 Codex，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会做出文字、路径、canvas 层和标记。7.4s 加字标，7.85s 加标语，8.8s 卫星停稳，收尾画面保持到片尾。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
+      }
+    ],
+    "alt": "蓝黑底上四个亮着的词 see、hear、understand、create，由一条淡淡的曲线相连，一个光点正离开画面。",
+    "faq": [
+      [
+        "产品片里的流星动画是什么？",
+        "流星动画让一个带渐隐拖尾的亮点划过画面。这支片子里光点沿曲线路过四个关键词，逐个点亮，然后加速成一条长对角线，爆开成产品标记。"
+      ],
+      [
+        "怎样让拖尾在任何速度下都平滑？",
+        "由时间线时间算出光点位置，用最近 N 个位置画拖尾，例如 0.55s 内的 96 个位置。光点快时拖尾自然变长，慢时变短，不需要额外的补间。用不透明颜色的渐细四边形加 shadowBlur 12 来画，不用叠加混合，否则会变白。"
+      ],
+      [
+        "可以免费使用吗？",
+        "可以。Motionboard 免费，使用 MIT 许可证，你可以在个人和商业项目里使用、修改配方和它生成的视频。许可证只要求复制配方文件时保留版权声明。"
+      ]
+    ]
+  }
+}

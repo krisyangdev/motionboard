@@ -37,75 +37,77 @@
       .gw { background: linear-gradient(180deg, #ffffff 30%, #9a9aa6 100%); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
 
       /* ---------- scene W: wide frame ---------- */
+      #lap { opacity: 0; }
       #wInner { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 960px 540px; }
-      #lapS { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 960px 70px; transform: translate(0px, -34px) scale(1.2); }
-      .lid { position: absolute; left: 560px; top: 70px; width: 800px; height: 520px; border-radius: 28px 28px 10px 10px; background: linear-gradient(180deg, #38383f 0%, #1b1b20 100%); box-shadow: 0 0 0 1px rgba(255,255,255,0.10), 0 40px 120px rgba(0,0,0,0.7), 0 0 140px rgba(56,212,255,0.10); }
-      .cam { position: absolute; left: 956px; top: 77px; width: 8px; height: 8px; border-radius: 50%; background: #0a0a0d; box-shadow: 0 0 0 1px rgba(255,255,255,0.08); }
-      .base { position: absolute; left: 440px; top: 590px; width: 1040px; height: 24px; border-radius: 3px 3px 28px 28px; background: linear-gradient(180deg, #52525b 0%, #2a2a30 38%, #16161a 100%); box-shadow: 0 30px 80px rgba(0,0,0,0.8); }
-      .notch { position: absolute; left: 820px; top: 590px; width: 280px; height: 8px; border-radius: 0 0 10px 10px; background: #0e0e11; }
-      .scr { position: absolute; left: 578px; top: 88px; width: 764px; height: 484px; border-radius: 14px; background: #0a0a0d; overflow: hidden; }
+      .lid { position: absolute; left: 320px; top: 30px; width: 1280px; height: 730px; border-radius: 36px 36px 12px 12px; background: linear-gradient(180deg, #38383f 0%, #1b1b20 100%); box-shadow: 0 0 0 1px rgba(255,255,255,0.10), 0 40px 120px rgba(0,0,0,0.7), 0 0 140px rgba(56,212,255,0.10); }
+      .cam { position: absolute; left: 956px; top: 33px; width: 8px; height: 8px; border-radius: 50%; background: #0a0a0d; box-shadow: 0 0 0 1px rgba(255,255,255,0.08); }
+      .base { position: absolute; left: 235px; top: 760px; width: 1450px; height: 28px; border-radius: 4px 4px 34px 34px; background: linear-gradient(180deg, #52525b 0%, #2a2a30 38%, #16161a 100%); box-shadow: 0 30px 80px rgba(0,0,0,0.8); }
+      .notch { position: absolute; left: 810px; top: 760px; width: 300px; height: 9px; border-radius: 0 0 11px 11px; background: #0e0e11; }
+      .scr { position: absolute; left: 338px; top: 48px; width: 1244px; height: 694px; border-radius: 18px; background: #0a0a0d; overflow: hidden; }
 
-      .sh { position: absolute; left: 0; top: 0; width: 764px; height: 46px; border-bottom: 1px solid var(--line); background: #0c0c10; }
-      .sh .brand { position: absolute; left: 18px; top: 12px; display: flex; align-items: center; gap: 9px; font-size: 15px; font-weight: 700; letter-spacing: -0.01em; }
-      .sh .brand svg { width: 22px; height: 22px; }
-      .sh .crumb { position: absolute; left: 128px; top: 14px; font-size: 13px; color: var(--mut); white-space: nowrap; }
+      .sh { position: absolute; left: 0; top: 0; width: 1244px; height: 76px; border-bottom: 1px solid var(--line); background: #0c0c10; }
+      .sh .brand { position: absolute; left: 32px; top: 18px; display: flex; align-items: center; gap: 14px; font-size: 32px; font-weight: 700; letter-spacing: -0.01em; }
+      .sh .brand svg { width: 40px; height: 40px; }
+      .sh .crumb { position: absolute; left: 262px; top: 22px; font-size: 26px; color: var(--mut); white-space: nowrap; }
       .sh .crumb b { color: var(--soft); font-weight: 600; }
-      .chip { position: absolute; right: 16px; top: 9px; height: 28px; padding: 0 12px; border-radius: 999px; display: flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 650; color: var(--accent); background: rgba(56,212,255,0.12); }
-      .chip i { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); display: block; }
+      .chip { position: absolute; right: 28px; top: 13px; height: 50px; padding: 0 24px; border-radius: 999px; display: flex; align-items: center; gap: 12px; font-size: 26px; font-weight: 650; color: var(--accent); background: rgba(56,212,255,0.12); opacity: 0; }
+      .chip i { width: 12px; height: 12px; border-radius: 50%; background: var(--accent); display: block; }
       .chip.ok { background: rgba(56,212,255,0.18); }
+      #chipR { opacity: 1; }
 
-      .ph { position: absolute; left: 18px; top: 62px; font-size: 11px; font-weight: 600; letter-spacing: 0.14em; color: var(--mut); text-transform: uppercase; }
-      #stages { position: absolute; left: 18px; top: 90px; width: 452px; height: 320px; }
-      .sr { position: absolute; left: 0; width: 452px; height: 50px; }
-      .sr .sd { position: absolute; left: 0; top: 10px; width: 14px; height: 14px; border-radius: 50%; background: var(--accent); opacity: 0.18; display: block; }
-      .sr b { position: absolute; left: 28px; top: 4px; font-size: 15px; font-weight: 650; letter-spacing: -0.005em; }
-      .sr .ss { position: absolute; left: 28px; top: 24px; font-size: 12px; color: var(--mut); }
-      .sr em { position: absolute; right: 0; top: 5px; font-style: normal; font-size: 14px; font-weight: 650; font-variant-numeric: tabular-nums; color: var(--soft); }
-      .sbar { position: absolute; left: 28px; right: 0; bottom: 3px; height: 3px; border-radius: 2px; background: rgba(255,255,255,0.07); overflow: hidden; }
-      .sf { position: absolute; left: 0; top: 0; width: 100%; height: 100%; background: var(--accent); transform-origin: 0 50%; transform: scaleX(0); }
-      #meta { position: absolute; left: 18px; top: 432px; font-size: 12px; color: var(--mut); }
+      .ph { position: absolute; left: 32px; top: 92px; font-size: 26px; font-weight: 600; letter-spacing: 0.06em; color: var(--mut); text-transform: uppercase; }
+      #stages { position: absolute; left: 32px; top: 136px; width: 768px; height: 504px; }
+      .sr { position: absolute; left: 0; width: 768px; height: 84px; }
+      .sr .sd { position: absolute; left: 0; top: 8px; width: 22px; height: 22px; border-radius: 50%; background: var(--accent); opacity: 0.18; display: block; }
+      .sr b { position: absolute; left: 44px; top: 0; line-height: 34px; font-size: 30px; font-weight: 650; letter-spacing: -0.005em; }
+      .sr .ss { position: absolute; left: 44px; top: 36px; line-height: 30px; font-size: 26px; color: var(--mut); }
+      .sr em { position: absolute; right: 0; top: 2px; font-style: normal; font-size: 30px; font-weight: 650; font-variant-numeric: tabular-nums; color: var(--soft); }
+      .sbar { position: absolute; left: 44px; right: 0; bottom: 8px; height: 5px; border-radius: 3px; background: rgba(255,255,255,0.07); overflow: hidden; }
+      .sf { position: absolute; left: 0; top: 0; width: 0%; height: 100%; background: var(--accent); }
+      #meta { position: absolute; left: 32px; top: 648px; font-size: 26px; color: var(--mut); }
 
-      .bc { position: absolute; left: 488px; top: 62px; width: 258px; height: 346px; border-radius: 12px; background: var(--panel); border: 1px solid var(--line); }
-      .bc .ck { position: absolute; left: 18px; top: 16px; font-size: 11px; font-weight: 600; letter-spacing: 0.14em; color: var(--mut); text-transform: uppercase; }
-      .bc .bn { position: absolute; left: 18px; top: 40px; font-size: 48px; font-weight: 800; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; white-space: nowrap; }
-      .bc .bl { position: absolute; left: 18px; top: 100px; font-size: 13px; color: var(--mut); white-space: nowrap; }
-      .bc .tag { position: absolute; right: 16px; top: 16px; height: 22px; padding: 0 9px; border-radius: 999px; display: flex; align-items: center; font-size: 12px; font-weight: 700; color: var(--accent); background: rgba(56,212,255,0.14); }
-      #bars { position: absolute; left: 18px; top: 140px; width: 222px; height: 150px; }
-      #bars i { position: absolute; bottom: 0; width: 20px; border-radius: 4px 4px 0 0; background: rgba(255,255,255,0.15); transform-origin: 50% 100%; display: block; }
+      .bc { position: absolute; left: 830px; top: 96px; width: 382px; height: 520px; border-radius: 18px; background: var(--panel); border: 1px solid var(--line); }
+      .bc .ck { position: absolute; left: 24px; top: 22px; font-size: 26px; font-weight: 600; letter-spacing: 0.06em; color: var(--mut); text-transform: uppercase; }
+      .bc .bn { position: absolute; left: 24px; top: 58px; font-size: 84px; font-weight: 800; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; white-space: nowrap; line-height: 90px; }
+      .bc .bl { position: absolute; left: 24px; top: 152px; font-size: 26px; color: var(--mut); white-space: nowrap; }
+      .bc .tag { position: absolute; right: 20px; top: 18px; height: 40px; padding: 0 14px; border-radius: 999px; display: flex; align-items: center; font-size: 26px; font-weight: 700; color: var(--accent); background: rgba(56,212,255,0.14); opacity: 0; }
+      #bars { position: absolute; left: 24px; top: 208px; width: 340px; height: 230px; }
+      #bars i { position: absolute; bottom: 0; width: 28px; height: 0px; border-radius: 5px 5px 0 0; background: rgba(255,255,255,0.15); display: block; }
       #bars .cur { background: var(--accent); }
-      .bx { position: absolute; top: 296px; font-size: 11px; color: var(--mut); font-variant-numeric: tabular-nums; }
-      .bg2 { position: absolute; left: 18px; right: 18px; top: 290px; height: 1px; background: rgba(255,255,255,0.08); }
+      .bx { position: absolute; top: 458px; font-size: 26px; color: var(--mut); font-variant-numeric: tabular-nums; }
+      .bg2 { position: absolute; left: 24px; right: 24px; top: 446px; height: 1px; background: rgba(255,255,255,0.08); }
+      #nB, #lB { opacity: 0; }
 
-      #stat { position: absolute; left: 0; top: 790px; width: 1920px; display: flex; justify-content: center; align-items: baseline; gap: 34px; white-space: nowrap; }
-      #wUp { font-size: 40px; font-weight: 700; letter-spacing: 0.2em; color: var(--soft); text-transform: uppercase; line-height: 1; }
-      #w18 { font-size: 150px; font-weight: 800; letter-spacing: -0.04em; line-height: 150px; }
-      #wFb { font-size: 96px; font-weight: 800; letter-spacing: -0.03em; line-height: 1; }
+      #stat { position: absolute; left: 0; top: 850px; width: 1920px; display: flex; justify-content: center; align-items: baseline; gap: 34px; white-space: nowrap; }
+      #wUp { opacity: 0; font-size: 40px; font-weight: 700; letter-spacing: 0.2em; color: var(--soft); text-transform: uppercase; line-height: 1; }
+      #w18 { opacity: 0; font-size: 150px; font-weight: 800; letter-spacing: -0.04em; line-height: 150px; }
+      #wFb { opacity: 0; font-size: 96px; font-weight: 800; letter-spacing: -0.03em; line-height: 1; }
 
       /* ---------- scene L1: land on the number ---------- */
       #glow1 { left: 360px; top: 190px; width: 1200px; height: 700px; }
-      #k1 { position: absolute; left: 0; top: 168px; width: 1920px; text-align: center; font-size: 46px; font-weight: 700; letter-spacing: 0.3em; padding-left: 0.3em; color: var(--soft); text-transform: uppercase; }
+      #k1 { opacity: 0; position: absolute; left: 0; top: 168px; width: 1920px; text-align: center; font-size: 46px; font-weight: 700; letter-spacing: 0.3em; padding-left: 0.3em; color: var(--soft); text-transform: uppercase; }
       #l18 { position: absolute; left: 0; top: 315px; width: 1920px; text-align: center; font-size: 450px; font-weight: 800; letter-spacing: -0.04em; line-height: 450px; }
-      #lab1 { position: absolute; left: 0; top: 806px; width: 1920px; text-align: center; font-size: 64px; font-weight: 600; letter-spacing: -0.015em; color: var(--ink); }
+      #lab1 { opacity: 0; position: absolute; left: 0; top: 806px; width: 1920px; text-align: center; font-size: 64px; font-weight: 600; letter-spacing: -0.015em; color: var(--ink); }
       #lab1 span { color: var(--mut); font-weight: 500; }
       #lab1 b { color: var(--accent); font-weight: 700; }
-      #sub1 { position: absolute; left: 0; top: 892px; width: 1920px; text-align: center; font-size: 30px; font-weight: 500; color: var(--mut); }
+      #sub1 { opacity: 0; position: absolute; left: 0; top: 892px; width: 1920px; text-align: center; font-size: 30px; font-weight: 500; color: var(--mut); }
 
       /* ---------- scene L2: land on the words ---------- */
       #glow2 { left: 310px; top: 190px; width: 1300px; height: 700px; }
       .wl { position: absolute; left: 0; width: 1920px; text-align: center; font-size: 300px; font-weight: 800; letter-spacing: -0.045em; line-height: 258px; white-space: nowrap; }
       #wl1 { top: 282px; }
       #wl2 { top: 540px; color: var(--accent); text-shadow: 0 0 80px rgba(56,212,255,0.35); }
-      #lab2 { position: absolute; left: 0; top: 868px; width: 1920px; text-align: center; font-size: 36px; font-weight: 500; color: var(--mut); letter-spacing: 0.01em; }
+      #lab2 { opacity: 0; position: absolute; left: 0; top: 868px; width: 1920px; text-align: center; font-size: 36px; font-weight: 500; color: var(--mut); letter-spacing: 0.01em; }
       #lab2 b { color: var(--soft); font-weight: 600; }
 
       /* ---------- lockup ---------- */
       #lk { display: flex; flex-direction: column; align-items: center; justify-content: center; transform-origin: 960px 540px; }
       .lrow { display: flex; align-items: center; gap: 36px; }
       #lmk { width: 150px; height: 150px; overflow: visible; }
-      #lmk polyline { fill: none; stroke: var(--accent); stroke-width: 12; stroke-linecap: round; stroke-linejoin: round; }
+      #lmk polyline { opacity: 0; fill: none; stroke: var(--accent); stroke-width: 12; stroke-linecap: round; stroke-linejoin: round; }
       .wmask { overflow: hidden; height: 190px; padding: 0 6px; }
       #wm { display: block; font-size: 150px; line-height: 190px; font-weight: 700; letter-spacing: -0.045em; color: var(--ink); }
-      #tag { margin-top: 26px; font-size: 38px; font-weight: 500; letter-spacing: -0.005em; color: var(--mut); }
+      #tag { opacity: 0; margin-top: 26px; font-size: 38px; font-weight: 500; letter-spacing: -0.005em; color: var(--mut); }
       #tag b { font-weight: 500; color: var(--soft); }
     </style>
   </head>
@@ -121,7 +123,7 @@
         <div class="zs" id="zsW">
           <div class="zc" id="zcW">
             <div id="wInner">
-              <div id="lap"><div id="lapS">
+              <div id="lap">
                 <div class="lid"></div>
                 <div class="cam"></div>
                 <div class="scr">
@@ -143,13 +145,13 @@
                     <div class="bl" id="lB">passed &middot; was 41m 02s</div>
                     <div id="bars"></div>
                     <div class="bg2"></div>
-                    <div class="bx" style="left:18px">#4814</div>
-                    <div class="bx" style="right:18px">#4821</div>
+                    <div class="bx" style="left:24px">#4814</div>
+                    <div class="bx" style="right:24px">#4821</div>
                   </div>
                 </div>
                 <div class="base"></div>
                 <div class="notch"></div>
-              </div></div>
+              </div>
               <div id="stat">
                 <span id="wUp">Up to</span>
                 <span id="w18" class="gn">18&times;</span>
@@ -218,13 +220,13 @@
         ["Deploy preview", "edge &middot; 3 regions", "16s"],
       ];
       document.getElementById("stages").innerHTML = STAGES.map((s, i) =>
-        '<div class="sr" style="top:' + i * 54 + 'px"><i class="sd" id="sd' + i + '"></i><b>' + s[0] + '</b><span class="ss">' + s[1] + '</span><em>' + s[2] + '</em><div class="sbar"><div class="sf" id="sf' + i + '"></div></div></div>'
+        '<div class="sr" style="top:' + i * 84 + 'px"><i class="sd" id="sd' + i + '"></i><b>' + s[0] + '</b><span class="ss">' + s[1] + '</span><em>' + s[2] + '</em><div class="sbar"><div class="sf" id="sf' + i + '"></div></div></div>'
       ).join("");
 
-      const BAR_H = [104, 112, 117, 109, 114, 112, 106, 8];
+      const BAR_H = [168, 180, 190, 176, 184, 180, 172, 12];
       let bh = "";
       BAR_H.forEach((h, i) => {
-        bh += '<i id="bb' + i + '"' + (i === 7 ? ' class="cur"' : "") + ' style="left:' + (i * 29 + 1) + "px;height:" + h + 'px"></i>';
+        bh += '<i id="bb' + i + '"' + (i === 7 ? ' class="cur"' : "") + ' style="left:' + (i * 42 + 4) + 'px"></i>';
       });
       document.getElementById("bars").innerHTML = bh;
 
@@ -299,8 +301,8 @@
         if (!el.offsetWidth) return fb;
         return { x: statEl.offsetLeft + el.offsetLeft + el.offsetWidth / 2, y: statEl.offsetTop + el.offsetTop + el.offsetHeight / 2 };
       }
-      const P0 = mid(document.getElementById("w18"), { x: 640, y: 865 });
-      const P1 = mid(document.getElementById("wFb"), { x: 1200, y: 865 });
+      const P0 = mid(document.getElementById("w18"), { x: 640, y: 925 });
+      const P1 = mid(document.getElementById("wFb"), { x: 1200, y: 925 });
       const C = { x: 960, y: 540 };
 
       /* ---------- initial states ---------- */
@@ -311,21 +313,11 @@
       setLayer(L1, { s: 1 / S1, x: P0.x - C.x, y: P0.y - C.y }, 0, 0);
       setLayer(L2, { s: 0.38, x: 0, y: 0 }, 0, 0);
       gsap.set(".zs", { x: 0, y: 0, rotation: 0 });
-      gsap.set("#glowBg", { opacity: 0 });
-      gsap.set("#glow1, #glow2", { opacity: 0 });
-      gsap.set("#k1, #lab1, #sub1, #lab2", { opacity: 0 });
-      gsap.set("#lap", { opacity: 0, y: 40 });
-      gsap.set("#wUp, #w18, #wFb", { opacity: 0, y: 26 });
-      gsap.set("#chipP, #nB, #lB, #tagB", { opacity: 0 });
-      gsap.set("#nA, #lA", { opacity: 1 });
-      gsap.set("#wInner", { scale: 1, opacity: 1 });
+      gsap.set("#lap", { y: 40 });
+      gsap.set("#wUp, #w18, #wFb", { y: 26 });
       gsap.set("#lk", { scale: 1.14 });
       gsap.set("#wm", { yPercent: 105 });
       gsap.set("#lc1, #lc2, #lc3", { x: -90 });
-      gsap.set("#lc1, #lc2", { opacity: 0 });
-      gsap.set("#lc3", { opacity: 0 });
-      gsap.set("#tag", { opacity: 0 });
-      BAR_H.forEach((h, i) => { if (i < 7) gsap.set("#bb" + i, { scaleY: 0 }); });
 
       /* ---------- 0.0-2.5: wide, calm frame, the build runs ---------- */
       tl.to("#glowBg", { opacity: 0.85, duration: 1.4, ease: "power2.out" }, 0.1);
@@ -337,12 +329,12 @@
 
       const FILL = [[0.8, 0.3], [1.0, 0.4], [1.25, 0.35], [1.4, 0.65], [1.85, 0.5]];
       FILL.forEach((f, i) => {
-        tl.to("#sf" + i, { scaleX: 1, duration: f[1], ease: "power2.out" }, f[0]);
+        tl.to("#sf" + i, { width: "100%", duration: f[1], ease: "power2.out" }, f[0]);
         tl.to("#sd" + i, { opacity: 1, duration: 0.2, ease: "power1.out" }, f[0] + f[1] - 0.1);
       });
-      tl.to("#sf5", { scaleX: 0.55, duration: 0.5, ease: "power2.out" }, 2.1);
+      tl.to("#sf5", { width: "55%", duration: 0.5, ease: "power2.out" }, 2.1);
       tl.to("#sd5", { opacity: 0.6, duration: 0.2, ease: "power1.out" }, 2.1);
-      for (let i = 0; i < 7; i++) tl.to("#bb" + i, { scaleY: 1, duration: 0.8, ease: EXPO }, 1.3 + i * 0.07);
+      for (let i = 0; i < 8; i++) tl.to("#bb" + i, { height: BAR_H[i], duration: 0.8, ease: EXPO }, 1.3 + i * 0.07);
 
       /* ---------- crash 1: punch into the number (2.50-2.90) ---------- */
       const D = 0.4;
@@ -360,7 +352,7 @@
 
       // while W is hidden: reset drift, finish the build, swap the status
       tl.to("#wInner", { scale: 1, duration: 0.05, ease: "none" }, 3.2);
-      tl.to("#sf5", { scaleX: 1, duration: 0.3, ease: "power2.out" }, 4.5);
+      tl.to("#sf5", { width: "100%", duration: 0.3, ease: "power2.out" }, 4.5);
       tl.to("#sd5", { opacity: 1, duration: 0.2 }, 4.7);
       tl.to("#chipR", { opacity: 0, duration: 0.15 }, 4.55);
       tl.to("#chipP", { opacity: 1, duration: 0.15 }, 4.55);

@@ -1,0 +1,196 @@
+{
+  "slug": "bar-chart-animation",
+  "category": [
+    "feature"
+  ],
+  "media": {
+    "kind": "video",
+    "src": "https://media.motionboard.app/benchmark-bars.mp4",
+    "poster": "https://media.motionboard.app/benchmark-bars.jpg",
+    "width": 1920,
+    "height": 1080,
+    "duration": 10.8
+  },
+  "data": {
+    "n": 77,
+    "cat": "B",
+    "star": false,
+    "video": "benchmark-bars",
+    "samples": [
+      {
+        "t": "Cursor 2.0",
+        "id": "An8IM-kPyms",
+        "at": "0:03–0:07",
+        "s": 3
+      },
+      {
+        "t": "ElevenLabs Scribe v3",
+        "id": "cw_NRHMOPtw",
+        "at": "0:16–0:18",
+        "s": 16
+      }
+    ],
+    "text": {
+      "en": {
+        "why": "The chart is a ranking: four grey bars set the field and the brand bar arrives last, in colour, taller and with the largest number, so the eye reads the result before any label. Bar height and counted value come from the same eased progress, so each number rides the top of its bar all the way up and stops on the frame the bar stops. The four competitors start 0.25s apart on power3.out, a quick rise with a soft landing, and the brand bar gets a longer 1.9s run so its finish is the last thing to arrive. The axes draw first, so the bars grow into a frame the viewer already understands. Gridlines stop at 60% so no line cuts through the 108px figure, and the competitor values carry a dark halo that hides the gridline behind them. After the count lands, a small pop, one light sweep up the bar and a chip with the margin (+14.4 pts) give the result a reason to hold for about 2.2s. There is one accent colour, violet-blue #7b8cff, used only on the brand bar, its glow, its label and the chip.",
+        "spec": [
+          [
+            "Timing",
+            "Film 10.8s. Title rises 0.12–1.0s and subtitle 0.3–1.2s; baseline draws 0.4–1.4s, the 20%, 40% and 60% gridlines 0.55–1.65s (0.9s each, 0.1s apart); y labels fade in from 0.55s (0.7s each, 0.08s apart); Model A grows 1.30–2.55s, B 1.55–2.8s, C 1.80–3.05s, D 2.05–3.3s (1.25s each); Vector grows 3.05–4.95s (1.9s); Vector glow fades in 3.4–4.7s; value pop 4.75–5.47s; light sweep 4.85–5.8s; chip rises 5.0–5.8s; hold until 7.2s; chart clears 7.2–7.75s; mark draws 7.9–8.65s, wordmark rises 8.0–8.8s, tagline 8.2–8.95s and holds to the end"
+          ],
+          [
+            "Easing",
+            "Each bar and its counted value share one <code>power3.out</code> progress; title, gridlines, y labels, model labels, chip, wordmark and tagline use expo.out; the value pop is power2.out up and power2.inOut back; the light sweep is power2.inOut; the glow fades in with power2.out and eases down with sine.inOut; the chart exit is power2.in; the mark strokes use power2.out; value fade-ins are 0.35s power2.out"
+          ],
+          [
+            "Camera",
+            "Locked frame, no camera move. The chart fills the frame: a 1380px plot from x=270 to x=1650 with the baseline at y=920, and the title at the top left (x=190)"
+          ],
+          [
+            "Subject",
+            "Title 52px and subtitle 28px; baseline 3px at 32% white, gridlines 2px at 9% white at 20%, 40% and 60% (7.3px per percentage point, so y=773, 627 and 481), no 80% line; y labels 26px; five bars 180px wide on a 276px pitch (left edges 317, 593, 869, 1145, 1421) with a 14px top radius. Competitor bars are a #4b4b56→#30303a gradient and grow to 300.8px (41.2%), 355.5px (48.7%), 386.2px (52.9%) and 419.0px (57.4%); the Vector bar is a #a9b4ff→#7b8cff→#4f5bf0 gradient growing to 524.1px (71.8%) with a 56px-blurred glow behind it. Competitor values 56px weight 700 sit 14px above the bar top; the Vector value is 108px weight 800, 18px above. Model labels 30px (Model A to Model D, invented names), Vector label 40px at y=944. Chip 450x46px at (1286, 214), 28px, reading +14.4 pts over the next best. Lockup: a 150px mark (a V in ink with a smaller violet-blue V inside it), the word Vector at 150px weight 700 and a 38px tagline"
+          ],
+          [
+            "Sync",
+            "The value label rides the bar top and both finish on the same frame; Model D finishes at 3.3s and the Vector bar has already started at 3.05s, so the last grey bar and the first coloured one overlap; the pop at 4.75s lands 0.2s before the bar finishes, the light sweep starts at 4.85s, and the chip arrives at 5.0s, just after the number settles at 4.95s; the glow reaches full strength about 0.25s before the count ends and eases down while the chip is on screen; the chart is fully clear at 7.75s, before the mark starts at 7.9s"
+          ],
+          [
+            "Style",
+            "Background <code>#09090b</code>, one accent violet-blue <code>#7b8cff</code> (light tint #a9b4ff on the Vector label and chip text); grey bars and text in neutral greys (#9a9aa6 labels, #d2d2da competitor values); Inter throughout, title weight 700; a 120px grid at 2.8% opacity masked to the centre, a soft accent glow behind the plot, grain at 7% opacity and a vignette reaching 60% black at the edges"
+          ]
+        ],
+        "prompt": "Build a 10.8-second, 1920x1080, 30 fps dark product film called Bar Chart Animation for a fictional product, Vector (a coding agent). Background #09090b, one accent violet-blue #7b8cff, font Inter, text #f4f4f5. Use one paused GSAP timeline with no CSS animations. Put all hidden starting states in CSS (opacity 0, bar height 0) so frame 0 is clean. The frame is a benchmark chart, locked, no camera move. Title Tasks solved, SWE-style benchmark at 52px weight 700, left x=190, y=62; subtitle Share of tasks resolved · higher is better at 28px, #9a9aa6. Plot 1380px wide from x=270 to x=1650, baseline at y=920, 7.3px per percentage point. Draw a 3px baseline (white at 32%) and 2px gridlines (white at 9%) at 20%, 40% and 60% (y=773, 627, 481), no 80% line, with 26px y labels 0, 20%, 40%, 60% right-aligned at x=252. Five bars 180px wide on a 276px pitch, left edges 317, 593, 869, 1145, 1421, top radius 14px. Four invented competitors, never real model names: Model A 41.2%, Model B 48.7%, Model C 52.9%, Model D 57.4%, as grey gradient bars (#4b4b56 to #30303a). The fifth bar is Vector at 71.8% in a gradient #a9b4ff, #7b8cff at 38%, #4f5bf0, with a blurred accent glow (56px blur) behind it. Each bar has a value label 14px above its top (56px, weight 700, #d2d2da, tabular numbers, with a dark text-shadow halo so a gridline never strikes through it); the Vector value is 108px weight 800, #f4f4f5, 18px above its bar. Model labels at y=944, 30px, #9a9aa6; the Vector label is 40px weight 700 in #a9b4ff. Drive each bar with one proxy tween u from 0 to 1 with ease none, and in its onUpdate compute p = power3.out(u), then set the bar height to p x value x 7.3px and the label text to p x value with one decimal and a % sign, so the number rides the bar top. Timeline: title rises 0.12–1.0s and subtitle 0.3–1.2s (expo.out, from 22px and 16px below); baseline draws left to right 0.4–1.4s and the gridlines 0.55–1.65s, 0.9s each, 0.1s apart (expo.out, width 0 to 1380px); y labels fade in from 0.55s, 0.7s each, 0.08s apart. Model A grows 1.30–2.55s, B 1.55–2.8s, C 1.80–3.05s, D 2.05–3.3s, each 1.25s, each label and value fading in over 0.35s as its bar starts. Vector grows last, 3.05–4.95s (1.9s), glow fading to 42% over 3.4–4.7s. At 4.75s the Vector value pops to scale 1.07 over 0.22s and settles over 0.5s; at 4.85s a white-to-transparent sheen band sweeps up the bar over 0.95s (power2.inOut) and fades out. At 5.0s a chip, 450x46px at (1286, 214), 28px, accent tint with a 1px accent border, reading +14.4 pts over the next best, rises in over 0.8s. Hold until 7.2s. The whole chart fades and lifts 34px over 7.2–7.75s (power2.in). Lockup from 7.9s: a 150px mark made of a V in #f4f4f5 (stroke 11) with a smaller accent V inside it (stroke 7), drawn with stroke-dashoffset over 0.7s; the word Vector at 150px weight 700 rising through a mask 8.0–8.8s; the tagline Ship the fix, not the ticket. at 38px fading up 8.2–8.95s; hold to 10.8s. Finish with a faint 120px grid at 2.8% opacity, a soft radial accent glow behind the plot, a vignette to 60% black and 7% overlay grain (feTurbulence, seed 7).",
+        "says": [
+          "Grey bars grow one by one and then the product's bar rises past them",
+          "Each number counts up while its bar grows",
+          "The last bar is the tallest and lights up in the brand colour"
+        ],
+        "vs": [
+          [
+            "count-up-animation",
+            "Count Up Animation rolls one big figure digit by digit and uses it to drive a dashboard; here five bars grow side by side, each with its own counted value, and the product's bar finishes last and tallest."
+          ],
+          [
+            "control-driven-change",
+            "Control-driven Change moves a control and the whole page changes on the same frame; here nothing is interactive and the chart builds itself in a fixed order, ending on the product's bar."
+          ]
+        ]
+      },
+      "zh": {
+        "why": "图表是一张排名：四根灰色柱子先把对手摆出来，品牌柱最后出现，有颜色、更高、数字最大，观众不用读标签就先看到结果。柱高和计数的数值来自同一条缓动进度，所以每个数字一直跟在柱顶上，柱子停下的那一帧数字也停下。四个对手每根相隔 0.25s 用 power3.out 升起，起得快、落得软；品牌柱给了更长的 1.9s，它的收尾是最后到达的东西。坐标轴先画出来，柱子是长进一个观众已经看懂的框架里。网格线只画到 60%，没有线从 108px 的大数字中间穿过，对手的数值带一圈深色光晕，盖住身后的网格线。数字落定之后，一个小弹跳、一道从下到上扫过柱子的光和一个写着差距（+14.4 pts）的标签，给结果留出约 2.2s 的停留。全片只有一个强调色蓝紫 #7b8cff，只用在品牌柱、它的光晕、它的名字和标签上。",
+        "spec": [
+          [
+            "时长",
+            "全片 10.8s。标题 0.12–1.0s 升起，副标题 0.3–1.2s；基线 0.4–1.4s 画出，20%、40%、60% 三条网格线 0.55–1.65s（每条 0.9s，相隔 0.1s）；y 轴数字从 0.55s 起淡入（每个 0.7s，相隔 0.08s）；Model A 1.30–2.55s 长出，B 1.55–2.8s，C 1.80–3.05s，D 2.05–3.3s（每根 1.25s）；Vector 柱 3.05–4.95s 长出（1.9s）；Vector 光晕 3.4–4.7s 淡入；数字弹跳 4.75–5.47s；扫光 4.85–5.8s；标签 5.0–5.8s 升起；保持到 7.2s；图表 7.2–7.75s 退出；字标图形 7.9–8.65s 画出，文字 8.0–8.8s 升起，标语 8.2–8.95s 出现并保持到片尾"
+          ],
+          [
+            "缓动",
+            "每根柱子和它的计数数值共用一条 <code>power3.out</code> 进度；标题、网格线、y 轴数字、模型名、标签、文字字标和标语用 expo.out；数字弹跳放大用 power2.out，回落用 power2.inOut；扫光用 power2.inOut；光晕淡入用 power2.out，回落用 sine.inOut；图表退出用 power2.in；字标图形线条用 power2.out；数值淡入 0.35s，power2.out"
+          ],
+          [
+            "镜头",
+            "画面固定，镜头不动。图表占满画面：1380px 宽的绘图区从 x=270 到 x=1650，基线在 y=920，标题在左上（x=190）"
+          ],
+          [
+            "主体",
+            "标题 52px，副标题 28px；基线 3px，32% 白色，网格线 2px，9% 白色，位于 20%、40%、60%（每个百分点 7.3px，对应 y=773、627、481），没有 80% 线；y 轴数字 26px；五根柱子宽 180px，间距 276px（左边缘 317、593、869、1145、1421），顶部圆角 14px。对手柱是 #4b4b56→#30303a 渐变，长到 300.8px（41.2%）、355.5px（48.7%）、386.2px（52.9%）、419.0px（57.4%）；Vector 柱是 #a9b4ff→#7b8cff→#4f5bf0 渐变，长到 524.1px（71.8%），背后一层 56px 模糊的光晕。对手数值 56px、字重 700，在柱顶上方 14px；Vector 数值 108px、字重 800，在柱顶上方 18px。模型名 30px（Model A 到 Model D，虚构名字），Vector 名字 40px，位于 y=944。标签 450x46px，位置 (1286, 214)，28px，内容 +14.4 pts over the next best。字标：150px 的图形（墨色的 V，里面套一个更小的蓝紫 V）、150px 字重 700 的 Vector、38px 标语"
+          ],
+          [
+            "同步",
+            "数值标签跟着柱顶走，两者在同一帧停下；Model D 在 3.3s 完成时 Vector 柱已在 3.05s 开始，最后一根灰柱和第一根彩色柱有重叠；4.75s 的弹跳比柱子完成早 0.2s，扫光 4.85s 开始，标签 5.0s 出现，正好在数字 4.95s 落定之后；光晕在计数结束前约 0.25s 达到最强，标签在屏时回落；图表 7.75s 完全退出，之后 7.9s 字标才开始"
+          ],
+          [
+            "风格",
+            "背景 <code>#09090b</code>，唯一强调色蓝紫 <code>#7b8cff</code>（Vector 名字和标签文字用浅一档的 #a9b4ff）；灰柱和文字用中性灰（标签 #9a9aa6，对手数值 #d2d2da）；全片 Inter，标题字重 700；120px 网格，2.8% 不透明度并向中心遮罩，绘图区后面一层柔和的强调色光晕，7% 不透明度的颗粒和边缘 60% 黑的暗角"
+          ]
+        ],
+        "prompt": "用「柱状图动画（Bar Chart Animation）」做一支 10.8 秒、1920x1080、30fps 的深色产品片，虚构产品 Vector（编程 agent）。背景 #09090b，唯一强调色蓝紫 #7b8cff，字体 Inter，文字 #f4f4f5。用一条暂停的 GSAP 时间线，不用 CSS 动画。所有隐藏的起始状态写在 CSS 里（opacity 0，柱高 0），保证第 0 帧是干净的。画面是一张固定的基准测试图，镜头不动。标题 Tasks solved, SWE-style benchmark，52px、字重 700，左边 x=190、y=62；副标题 Share of tasks resolved · higher is better，28px，#9a9aa6。绘图区宽 1380px，从 x=270 到 x=1650，基线在 y=920，每个百分点 7.3px。画 3px 基线（32% 白色）和 2px 网格线（9% 白色），位置在 20%、40%、60%（y=773、627、481），不画 80% 线；y 轴数字 26px，0、20%、40%、60%，右对齐到 x=252。五根柱子宽 180px，间距 276px，左边缘 317、593、869、1145、1421，顶部圆角 14px。四个虚构对手，绝不用真实模型名：Model A 41.2%、Model B 48.7%、Model C 52.9%、Model D 57.4%，灰色渐变柱（#4b4b56 到 #30303a）。第五根是 Vector，71.8%，渐变 #a9b4ff、38% 处 #7b8cff、#4f5bf0，背后一层 56px 模糊的强调色光晕。每根柱子的数值标签在柱顶上方 14px（56px、字重 700、#d2d2da、等宽数字，加深色 text-shadow 光晕，让网格线不会从数字中间穿过）；Vector 数值 108px、字重 800、#f4f4f5，在柱顶上方 18px。模型名在 y=944，30px，#9a9aa6；Vector 名字 40px、字重 700，#a9b4ff。每根柱子用一个代理 tween：u 从 0 到 1，ease 为 none，在 onUpdate 里算 p = power3.out(u)，柱高设为 p × 数值 × 7.3px，标签文字设为 p × 数值（一位小数加 % 号），数字就一直跟在柱顶上。时间线：标题 0.12–1.0s、副标题 0.3–1.2s 升起（expo.out，分别从下方 22px 和 16px）；基线 0.4–1.4s 从左向右画出，网格线 0.55–1.65s，每条 0.9s、相隔 0.1s（expo.out，宽度 0 到 1380px）；y 轴数字从 0.55s 起淡入，每个 0.7s、相隔 0.08s。Model A 1.30–2.55s 长出，B 1.55–2.8s，C 1.80–3.05s，D 2.05–3.3s，每根 1.25s，每根柱子开始时它的名字和数值用 0.35s 淡入。Vector 最后长出，3.05–4.95s（1.9s），光晕 3.4–4.7s 淡到 42%。4.75s Vector 数值弹到 1.07 倍（0.22s）再用 0.5s 回落；4.85s 一道白到透明的光带用 0.95s（power2.inOut）从下向上扫过柱子后淡出。5.0s 一个标签用 0.8s 升起：450x46px，位置 (1286, 214)，28px，强调色底加 1px 强调色边，内容 +14.4 pts over the next best。保持到 7.2s。7.2–7.75s 整张图表淡出并上移 34px（power2.in）。字标从 7.9s 开始：150px 的图形，墨色 #f4f4f5 的 V（描边 11），里面套一个更小的强调色 V（描边 7），用 0.7s 的 stroke-dashoffset 画出；150px、字重 700 的 Vector 8.0–8.8s 从遮罩里升起；38px 的标语 Ship the fix, not the ticket. 8.2–8.95s 淡入上移；保持到 10.8s。最后加 2.8% 不透明度的 120px 淡网格、绘图区后面一层柔和的径向强调色光晕、到 60% 黑的暗角和 7% 不透明度的叠加颗粒（feTurbulence，seed 7）。",
+        "says": [
+          "灰色的柱子一根一根长出来，最后产品的柱子升到它们上面",
+          "每个数字在柱子长高的同时往上数",
+          "最后一根柱子最高，用品牌色亮起来"
+        ],
+        "vs": [
+          [
+            "count-up-animation",
+            "数字滚动动画把一个大数字逐位滚到目标值，并用它驱动一块仪表盘；这里是五根并排的柱子，每根带自己的计数数值，产品的柱子最后、也最高地完成。"
+          ],
+          [
+            "control-driven-change",
+            "控件驱动的变化是拨动一个控件，整个页面在同一帧跟着变；这里没有交互，图表按固定顺序自己搭起来，最后落在产品的柱子上。"
+          ]
+        ]
+      }
+    }
+  },
+  "published": "2026-12-01",
+  "updated": "2026-12-01",
+  "en": {
+    "keyword": "Bar Chart Animation",
+    "demand": {
+      "source": "dataforseo",
+      "note": "US monthly search volume 390 for \"bar chart race\" and 140 for \"bar chart animation\" (DataForSEO keyword overview)",
+      "checked": "2026-11-26"
+    },
+    "title": "Bar Chart Animation: Example and Code Recipe",
+    "description": "Benchmark bars grow from a baseline with counting values, and the product's own bar lands last and tallest. Make it with Claude Code or Codex.",
+    "lede": "A dark benchmark chart draws its axes and gridlines, then four grey bars (Model A to Model D) grow in a stagger with values counting up to 57.4%. The Vector bar grows last, taller and in violet-blue, counting to 71.8% with a +14.4 pts chip, before the lockup.",
+    "name": "Bar Chart Animation",
+    "ownName": "Benchmark Bars",
+    "body": [
+      {
+        "h2": "How to make a Bar Chart Animation with Claude Code or Codex",
+        "body": "Build the chart as five bars on one baseline, each driven by one proxy tween. Run u from 0 to 1, take p = power3.out(u), set the bar height to p × value × 7.3px and the label to p × value, so the number rides the bar top. The title is 52px; the plot is 1380px wide with the baseline at y=920. Draw the baseline over 0.4–1.4s and the 20%, 40% and 60% gridlines over 0.55–1.65s with expo.out, and stop the gridlines at 60% so none crosses the big figure.\n\nGrow the four grey bars (Model A to Model D, 180px wide) from 1.30s, 0.25s apart, 1.25s each: 41.2%, 48.7%, 52.9% and 57.4%, with 56px values. Start the Vector bar at 3.05s while Model D is still finishing and give it 1.9s to reach 71.8% (524px tall) in #7b8cff with a 56px blurred glow behind it. Its value is 108px. At 4.75s the value pops to 1.07 and settles, a light band sweeps up the bar at 4.85s and a chip, +14.4 pts over the next best, rises at 5.0s. Hold until 7.2s, then clear the chart over 0.55s before the lockup.\n\nPress the copy button to send this recipe to Claude Code or Codex, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the axes, the bars and the counters. Replace the four competitors and the product's value with your own results and keep each bar height equal to value × 7.3px. Start the lockup at 7.9s with the mark, the word Vector and a tagline. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
+      }
+    ],
+    "alt": "A dark benchmark chart: four grey bars and a taller violet Vector bar at 71.8% with a +14.4 pts chip.",
+    "faq": [
+      [
+        "What is an animated bar chart in a product film?",
+        "It is a benchmark or comparison chart whose bars grow from a baseline one after another, each with its value counting up. The competitors come first in grey and the product's bar arrives last, in the brand colour and taller, so the viewer sees the result before reading the labels."
+      ],
+      [
+        "How do you keep the numbers in step with the bars?",
+        "Drive each bar and its label from one eased progress. Take p = power3.out(u) from a proxy tween, set the height to p × value × 7.3px and the label to p × value, so the number rides the bar top and both stop on the same frame. Start the brand bar 1.0s after the last competitor starts and give it 1.9s instead of 1.25s."
+      ],
+      [
+        "Is it free to use?",
+        "Yes. Motionboard is free and MIT licensed, so you can use and modify the recipes and the films they produce in personal and commercial projects. The licence asks only that copies of the recipe files keep the copyright notice."
+      ]
+    ]
+  },
+  "zh": {
+    "keyword": "柱状图动画",
+    "demand": {
+      "source": "autocomplete",
+      "note": "Google autocomplete for \"柱状图动画\" returned no suggestions",
+      "checked": "2026-12-01"
+    },
+    "title": "柱状图动画：示例与代码配方",
+    "description": "基准对比柱子从基线依次长出，数值同步往上数，产品自己的柱子最后升起、最高。用 Claude Code 或 Codex 按免费配方做出这个柱状图动画。",
+    "lede": "深色的基准测试图先画出坐标轴和网格线，四根灰色柱子（Model A 到 Model D）错开长出，数值数到 57.4%；Vector 柱最后长出，更高、蓝紫色，数到 71.8%，旁边有 +14.4 pts 的标签，接着是字标。",
+    "name": "柱状图动画",
+    "ownName": "基准对比柱状图",
+    "body": [
+      {
+        "h2": "用 Claude Code 或 Codex 做柱状图动画",
+        "body": "把图表做成基线上的五根柱子，每根由一个代理 tween 驱动。u 从 0 走到 1，取 p = power3.out(u)，柱高设为 p × 数值 × 7.3px，标签设为 p × 数值，数字就一直跟在柱顶上。标题 52px，绘图区宽 1380px，基线在 y=920。基线用 0.4–1.4s 画出，20%、40%、60% 三条网格线用 0.55–1.65s 画出（expo.out），网格线只画到 60%，这样没有线从大数字中间穿过。\n\n四根灰柱（Model A 到 Model D，宽 180px）从 1.30s 开始，每根相隔 0.25s、用 1.25s 长出：41.2%、48.7%、52.9%、57.4%，数值 56px。Vector 柱在 3.05s 开始，此时 Model D 还没完成，给它 1.9s 长到 71.8%（高 524px），颜色 #7b8cff，背后一层 56px 模糊的光晕，数值 108px。4.75s 数值弹到 1.07 倍再回落，4.85s 一道光带从下向上扫过柱子，5.0s 一个标签（+14.4 pts over the next best）升起。保持到 7.2s，再用 0.55s 把图表退出，然后才是字标。\n\n点击复制按钮，把配方发给 Claude Code 或 Codex，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会做出坐标轴、柱子和计数器。把四个对手和产品的数值换成你自己的结果，并保持每根柱高等于数值 × 7.3px。7.9s 开始字标：图形、Vector 文字和一行标语。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
+      }
+    ],
+    "alt": "深色基准图：四根灰柱，旁边一根更高的蓝紫 Vector 柱，数值 71.8%，上方有 +14.4 pts 标签。",
+    "faq": [
+      [
+        "产品片里的柱状图动画是什么？",
+        "它是一张基准或对比图，柱子从基线依次长出，每根柱子带一个往上数的数值。对手先出现，灰色；产品的柱子最后出现，用品牌色、更高，观众不用读标签就先看到结果。"
+      ],
+      [
+        "怎样让数字和柱子同步？",
+        "用同一条缓动进度驱动每根柱子和它的标签。从代理 tween 取 p = power3.out(u)，柱高设为 p × 数值 × 7.3px，标签设为 p × 数值，数字就跟在柱顶上，两者在同一帧停下。品牌柱比最后一个对手晚 1.0s 开始，用 1.9s 而不是 1.25s。"
+      ],
+      [
+        "可以免费使用吗？",
+        "可以。Motionboard 免费，使用 MIT 许可证，你可以在个人和商业项目里使用、修改配方和它生成的视频。许可证只要求复制配方文件时保留版权声明。"
+      ]
+    ]
+  }
+}

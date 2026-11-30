@@ -38,7 +38,7 @@
       #cam {
         position: absolute; left: 0; top: 0; width: 0; height: 0;
         transform-origin: 0 0;
-        perspective: 2600px;
+        perspective: 1500px;
         perspective-origin: 0 0;
       }
       #shadow {
@@ -53,7 +53,7 @@
         position: absolute; left: 0; top: 0; width: 600px; height: 1220px; border-radius: 100px;
         background: #b4b6be;
       }
-      .sbtn { position: absolute; width: 10px; border-radius: 4px; background: #9a9ca4; transform: translateZ(-16px); }
+      .sbtn { position: absolute; width: 12px; border-radius: 5px; background: #cfd0d6; transform: translateZ(-16px); }
       #body {
         position: absolute; left: 0; top: 0; width: 600px; height: 1220px; border-radius: 100px;
         background: #0a0a0c;
@@ -62,6 +62,10 @@
       #screen {
         position: absolute; left: 14px; top: 14px; width: 572px; height: 1192px; border-radius: 86px;
         overflow: hidden; background: #ffffff;
+      }
+      #glare {
+        position: absolute; left: 0; top: 0; width: 800px; height: 1192px; z-index: 40; pointer-events: none;
+        background: linear-gradient(100deg, rgba(255, 255, 255, 0) 36%, rgba(255, 255, 255, 0.24) 50%, rgba(255, 255, 255, 0) 64%);
       }
       #island {
         position: absolute; left: 206px; top: 16px; width: 160px; height: 46px; border-radius: 23px;
@@ -178,6 +182,7 @@
             <div id="body" data-layout-allow-overlap>
               <div id="screen" data-layout-allow-overlap>
                 <div id="island"></div>
+                <div id="glare"></div>
 
                 <div id="sb">
                   <span class="time">9:41</span>
@@ -282,6 +287,8 @@
           const d = document.createElement("div");
           d.className = "slab";
           d.style.transform = "translateZ(" + -i * 4 + "px)";
+          const g = Math.round(224 - (i - 1) * 7); // lit at the face, darker toward the back
+          d.style.background = "rgb(" + g + "," + g + "," + (g + 6) + ")";
           tilt.insertBefore(d, tilt.firstChild);
         }
       })();
@@ -356,6 +363,7 @@
       gsap.set("#cam", { x: 960, y: 540 - S_A * FOCUS_Y, scale: S_A });
       gsap.set("#shadow", { x: 26, y: 54 });
       gsap.set("#tilt", { rotationY: 0, rotationX: 0 });
+      gsap.set("#glare", { x: -800 });
       gsap.set("#bubble", { y: 430, scale: 0.92, transformOrigin: "100% 100%" });
       gsap.set("#rlabel", { y: 8 });
       gsap.set(".rl", { y: 12, filter: "blur(6px)" });
@@ -374,7 +382,8 @@
 
       // 3D turn after the pull-back, easing back a little as the phone makes room for the lockup
       tl.to("#tilt", { rotationY: -18, rotationX: 4, duration: 3.2, ease: "power2.inOut" }, 3.6);
-      tl.to("#tilt", { rotationY: -12, rotationX: 2, duration: 1.0, ease: "power2.inOut" }, 7.15);
+      tl.to("#glare", { x: 572, duration: 2.9, ease: "power1.inOut" }, 3.7);
+      tl.to("#tilt", { rotationY: -6, rotationX: 1, duration: 1.0, ease: "power2.inOut" }, 7.15);
       tl.to("#cam", { x: 570, duration: 1.0, ease: "expo.inOut" }, 7.15);
 
       /* typing: keys light up as the letters appear.

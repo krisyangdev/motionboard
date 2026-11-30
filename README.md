@@ -2,7 +2,7 @@
 
 # Motionboard
 
-Make launch videos and motion graphics with Claude Code or Codex: a free HyperFrames skill with 68 shot recipes (match cut, logo reveal, kinetic typography, liquid glass effect, typing animation and more), each rebuilt in code from Apple, Linear, Figma and other launch films.
+Make launch videos and motion graphics with Claude Code or Codex: a free HyperFrames skill with 79 shot recipes (match cut, logo reveal, kinetic typography, liquid glass effect, typing animation and more), each rebuilt in code from Apple, Linear, Figma and other launch films.
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Claude Code skill](https://img.shields.io/badge/Claude%20Code-skill-d97757)](#install)
@@ -12,7 +12,7 @@ Make launch videos and motion graphics with Claude Code or Codex: a free HyperFr
 
 [![The Motionboard launch film, built from six recipes](assets/readme/film.gif)](https://motionboard.app)
 
-Ask your agent to "make a launch video for my product", "add a match cut between these two screens" or "animate our logo reveal", and it builds the shot in code and renders an MP4 (or ports the motion to your website). Motionboard breaks real launch films down into 68 shots. Each shot is recreated in code as a ~10 second [HyperFrames](https://github.com/heygen-com/hyperframes) film (HTML and GSAP rendered to video), and the website shows every original next to its recreation. The skill gives your agent all 68 recipes, so it can make one shot or plan and build a whole launch film for your product.
+Ask your agent to "make a launch video for my product", "add a match cut between these two screens" or "animate our logo reveal", and it builds the shot in code and renders an MP4 (or ports the motion to your website). Motionboard breaks real launch films down into 79 shots. Each shot is recreated in code as a ~10 second [HyperFrames](https://github.com/heygen-com/hyperframes) film (HTML and GSAP rendered to video), and the website shows every original next to its recreation. The skill gives your agent all 79 recipes, so it can make one shot or plan and build a whole launch film for your product.
 
 [![Motionboard launch film, made with the Motionboard skill](https://media.motionboard.app/launch-motionboard-motionboard.jpg)](https://media.motionboard.app/launch-motionboard-motionboard.mp4)
 
@@ -60,11 +60,11 @@ Each recipe page on [motionboard.app](https://motionboard.app) has a copy button
 
 ## Recipes
 
-68 recipes, grouped by where they sit in a launch film.
+79 recipes, grouped by where they sit in a launch film.
 
 <!-- recipes:start -->
 
-### Opening (14)
+### Opening (16)
 
 | Recipe | Shot |
 | --- | --- |
@@ -82,8 +82,10 @@ Each recipe page on [motionboard.app](https://motionboard.app) has a copy button
 | [Star Wars Text Crawl](https://motionboard.app/recipes/star-wars-text-crawl/) | A line of cool-blue text fades in and out on black, then a justified block of cream text with a kicker and a title recedes up a tilted plane over a starfield, the stars rise when the crawl ends, and the Kestrel lockup appears. |
 | [Netflix Intro](https://motionboard.app/recipes/netflix-intro/) | A violet letter K builds from three folded ribbon strokes. The camera dives into the stem, which splits into thin vertical strands of light that turn from violet to a full spectrum and streak across the frame. The strands lock into a colour bar, the camera pulls back to show the K again, and the Kite lockup holds at the end. |
 | [Title Sequence](https://motionboard.app/recipes/title-sequence/) | Black, paper and orange cards cut on a steady beat: an orange bar and paper bars carry Fieldnote presents, a circle carries a release by the Fieldnote team, a black wedge splits the frame for three names and a pole carries design by. Columns of colour fill the frame, then the Fieldnote title lands and holds still. |
+| [Gradient Text Animation](https://motionboard.app/recipes/gradient-text-animation/) | A two-line headline, Ask anything. See it answered., is revealed from left to right through a blurred edge while a blue, violet, pink and orange gradient keeps drifting through the letters. The headline shrinks up, a search box types a query under it, and the answer's first line arrives with the same sweep before the Lumen lockup. |
+| [Aurora Background](https://motionboard.app/recipes/aurora-background/) | A full-frame pink, violet and blue aurora drifts on a near-black background while the words Build, your, next, idea and with cut in one at a time, each in white at 250px. The word Bloom arrives with the aurora at its brightest and clears, and then a flower mark, the wordmark and a tagline settle over the calmer aurora. |
 
-### Product reveal (16)
+### Product reveal (17)
 
 | Recipe | Shot |
 | --- | --- |
@@ -103,8 +105,9 @@ Each recipe page on [motionboard.app](https://motionboard.app) has a copy button
 | [Underline Animation](https://motionboard.app/recipes/underline-animation/) | The headline Meet the new Margin sits on paper and an orange hand-drawn underline draws under the word new. The film then moves to a document with a short checklist, where a yellow marker band sweeps behind one item and then a second, before the Margin lockup. |
 | [Skeleton Loading Animation](https://motionboard.app/recipes/skeleton-loading-animation/) | A cursor opens the Updated menu on a sales dashboard and clicks Refresh now. The numbers, chart bars and list bars cross-fade to grey blocks in the same layout while a light band sweeps across them, then the new KPI values fade in, the chart bars grow from the baseline and the list bars grow from the left, before the Sable lockup. |
 | [Dither Effect](https://motionboard.app/recipes/dither-effect/) | Two image cards sit beside a prompt box. When Turn these images into halftone dots is sent, both images dissolve into coarse dots in four colours, and a second prompt brings back the full-colour pictures. A dithered mark then resolves into the Halo lockup. |
+| [Before and After Slider](https://motionboard.app/recipes/before-and-after-slider/) | A flat, noisy lake photo sits under a Before tag while a cursor takes the handle of a divider, drags it to the right edge to reveal the graded After, pulls it back part way and leaves it in the middle with two result chips, then the Prism lockup appears. |
 
-### Features (20)
+### Features (24)
 
 | Recipe | Shot |
 | --- | --- |
@@ -128,8 +131,12 @@ Each recipe page on [motionboard.app](https://motionboard.app) has a copy button
 | [Chat Animation](https://motionboard.app/recipes/chat-animation/) | The camera sits close on a chat panel: a prompt is typed into the composer and sent, the bubble springs up, the AI shows Thinking… and runs three tool-call cards that spin and tick off, the reply streams in word by word, and the camera pulls back as a blank preview beside the chat fills with an invoicing dashboard before the Mosaic lockup. |
 | [Phone Mockup Animation](https://motionboard.app/recipes/phone-mockup-animation/) | The film opens on a keyboard close-up as Draft a reply to Maya is typed and each key lights up. One long pull-back reveals a phone standing on a flat apricot field while the sent bubble lifts, a reply streams in and a draft email card appears. The phone turns a few degrees, slides left and the Tern lockup lands. |
 | [Lyrics Animation](https://motionboard.app/recipes/lyrics-animation/) | Lyrics fill the right of the frame next to a Slow Tide album panel. One line is white while the lines around it are smaller, dim and slightly blurred; the stack scrolls up a line every 1.2 seconds and each word brightens as it is sung. Near the end a reaction button sends hearts up the right edge, then the screen clears for the Cadence lockup. |
+| [Shimmer Text Effect](https://motionboard.app/recipes/shimmer-text-effect/) | A user sends the prompt Build a habit tracker with streaks, and a grey Thinking… line appears in the middle of the chat with a white light band sweeping through its letters. The label changes to Planning screens… and Writing components… with the same shimmer, then the answer and a small preview card of the app replace it before the Quill lockup. |
+| [Line Graph Animation](https://motionboard.app/recipes/line-graph-animation/) | A white revenue chart grows twelve bars from the baseline. Each bar shrinks to a dot at its top, a line draws left to right through the dots with a soft fill behind the pen, and a bubble over the last point counts up to $184.2k with a +38% chip. |
+| [Bar Chart Animation](https://motionboard.app/recipes/bar-chart-animation/) | A dark benchmark chart draws its axes and gridlines, then four grey bars (Model A to Model D) grow in a stagger with values counting up to 57.4%. The Vector bar grows last, taller and in violet-blue, counting to 71.8% with a +14.4 pts chip, before the lockup. |
+| [Sound Wave Animation](https://motionboard.app/recipes/sound-wave-animation/) | A round mic button is clicked and widens into a pill with a live waveform, a record dot and a timer, while a transcript appears word by word above it. The pill then collapses into a note card, three audio player cards stack in with a playhead sweeping the first, and the Echo lockup follows. |
 
-### Transitions (11)
+### Transitions (13)
 
 | Recipe | Shot |
 | --- | --- |
@@ -144,8 +151,10 @@ Each recipe page on [motionboard.app](https://motionboard.app) has a copy button
 | [Light Leak Transition](https://motionboard.app/recipes/light-leak-transition/) | A soft orange, amber and magenta glow drifts in from one side of the frame, peaks near white on the cut frame, and the next screen develops out of the overexposure. It happens twice, ending on the lockup. |
 | [Smash Cut](https://motionboard.app/recipes/smash-cut/) | A loud crowd scene full of beams and flashes hard-cuts in one frame to pure black, a white line types in word by word, and then green LEDs light between the lines while the sensor rises out of the dark and shrinks into the mark. |
 | [Whip Pan Transition](https://motionboard.app/recipes/whip-pan-transition/) | A blush laptop sits on a white seamless with Hello Wren on its screen. It whips out to the left in a horizontal smear while an indigo laptop with a different screen swings in from the right and lands. A second whip brings in a closed graphite lid seen from above, and a third brings in the Wren lockup. |
+| [Slide Transition](https://motionboard.app/recipes/slide-transition/) | A headline and six app icons shrink toward it, then a coral panel pushes in from the right carrying a Folio doc window while the first scene is shoved out left. A second, indigo panel brings an answer card, and a third pushes in the Folio lockup. |
+| [Process Animation](https://motionboard.app/recipes/process-animation/) | A large ring has four labels at its quarter points: Draft, Segment, Send and Measure. A dot with a short trail travels from step to step, and at each stop a card pops out: a draft email, an audience filter, a scheduled send, an open rate. After the last card the ring closes in the accent colour, then the Relay lockup. |
 
-### Ending (7)
+### Ending (9)
 
 | Recipe | Shot |
 | --- | --- |
@@ -156,6 +165,8 @@ Each recipe page on [motionboard.app](https://motionboard.app) has a copy button
 | [Line Drawing Logo Animation](https://motionboard.app/recipes/line-drawing-logo-animation/) | A low macro camera follows a plotter pen across paper: it draws a ring and a meridian, sketches each letter as a skeleton, a heavy pen fills them in, then the film cuts to the flat logo, which blurs while the date and URL type on below it. |
 | [Blur Text Animation](https://motionboard.app/recipes/blur-text-animation/) | Large words on a dark field resolve from heavy blur one at a time, each line blurs away word by word before the next arrives, the product screen behind sharpens with the line about focus, and the closing tagline sharpens before the product mark lands under it. |
 | [Rolling Credits](https://motionboard.app/recipes/rolling-credits/) | A column of credits rises on black: section headings with a short mint bar, each followed by role and name pairs split around a centre gutter. The roll runs at constant speed, slows to a stop, and the Release 3.0 line, the Juniper mark and the wordmark settle in the centre of the frame. |
+| [Sticker Animation](https://motionboard.app/recipes/sticker-animation/) | A closed slate laptop lid sits on white. Twelve die-cut stickers drop onto it one by one, each squashing on contact and leaving a soft shadow, until the lid is nearly covered. A white card with the Nimbus mark, wordmark and tagline slaps on last and holds still. |
+| [Shooting Star Animation](https://motionboard.app/recipes/shooting-star-animation/) | On blue-black, a bright point with a long trail travels a curved path and lights the words see, hear, understand and create as it passes. It then streaks diagonally across the frame and bursts into the Orbit mark, which settles into the wordmark and tagline. |
 
 <!-- recipes:end -->
 

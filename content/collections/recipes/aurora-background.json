@@ -1,0 +1,190 @@
+{
+  "slug": "aurora-background",
+  "category": [
+    "open"
+  ],
+  "media": {
+    "kind": "video",
+    "src": "https://media.motionboard.app/aurora-words.mp4",
+    "poster": "https://media.motionboard.app/aurora-words.jpg",
+    "width": 1920,
+    "height": 1080,
+    "duration": 10
+  },
+  "data": {
+    "n": 71,
+    "cat": "D",
+    "star": false,
+    "video": "aurora-words",
+    "samples": [
+      {
+        "t": "Lovable",
+        "id": "EOxxULOG8SI",
+        "at": "0:00–0:03",
+        "s": 0
+      }
+    ],
+    "text": {
+      "en": {
+        "why": "The aurora is the only thing that never stops moving, so the film feels alive while the words change by hard cut. Four ribbons and three edge blobs drift on slow sine curves, each blot a soft gradient with a bright core and a blue halo, so colours blend into each other without turning grey. The middle of the frame stays darker (a dark scrim sits behind the words), which keeps the white type readable on every frame. Every cut adds a short brightness kick that fades in about 0.12s, so the background pulses on the beat of the words. The brand word gets the film's one real change: the aurora brightens, swells and shifts to hotter colours (pink lighter, violet lighter, blue toward cyan, orange toward gold) while the letters of Bloom rise in. Before the lockup the word clears first, then the flower mark, wordmark and tagline settle over a calmer aurora. The first frame is a white word on black, and the aurora fades up behind it, as in the Lovable original. One accent, pink #ff3fa0.",
+        "spec": [
+          [
+            "Timing",
+            "Film 10.0s. Aurora fades up 0–1.5s. Words cut every 0.7s: Build 0–0.7s, your 0.7–1.4s, next 1.4–2.1s, idea 2.1–2.8s, with 2.8–3.5s; Bloom 3.5–5.6s with its letters rising 3.5–4.45s; aurora brightens 3.4–4.4s and relaxes 5.3–7.0s; Bloom clears 5.25–5.55s; flower mark blooms 5.65–6.75s, wordmark 5.9–6.95s, tagline 6.5–7.3s; lockup holds still to 10.0s (about 2.7s)"
+          ],
+          [
+            "Easing",
+            "Aurora fade-in uses a cubic ease-out over 1.5s; the brightening and its relaxation use smoothstep; word entry blur and scale use power2.out in 0.18s; the drift on each word is linear (none); Bloom letters, wordmark letters, mark rotation and tagline use expo.out; mark petals use back.out(1.7); Bloom exit uses power2.in in 0.3s; the beat pulse decays as exp(−t/0.12s)"
+          ],
+          [
+            "Camera",
+            "Locked, no camera move. Each word is centred and pushes in 4% over its 0.7s (scale 1 → 1.04, linear); Bloom pushes in 6% over 1.85s"
+          ],
+          [
+            "Subject",
+            "Words in Inter 800 at 250px, letter-spacing −0.045em, white; Bloom at 300px with a soft pink glow behind it; 4 ribbons of 19 blots (radius 170–270px, stretched 1.4–1.6x horizontally) and 3 edge blobs (radius 380–470px) on a 1920x1080 canvas; dark scrim ellipse 1050x430px at 50% 50%; lockup with a 190px six-petal flower mark, Bloom wordmark at 184px weight 700, and the tagline From idea to working app in minutes. at 38px"
+          ],
+          [
+            "Sync",
+            "Every cut triggers a brightness pulse in the aurora; the aurora starts brightening 0.1s before Bloom appears, so the colour change arrives with the brand word; Bloom has fully cleared at 5.55s, 0.05s before the lockup layer starts at 5.6s; the mark petals open before the wordmark letters so the mark reads first"
+          ],
+          [
+            "Style",
+            "Background <code>#05050b</code>, aurora colours pink <code>#ff3fa0</code>, violet <code>#7c4dff</code>, blue <code>#3a6bff</code> and a little orange <code>#ff8a3a</code>, hot variants <code>#ff5cc4</code>, <code>#9e68ff</code>, <code>#38b0ff</code>, <code>#ffc448</code> at the brand word; white type; Inter throughout; vignette reaching 45% at the edges and grain at 32% overlay re-rolled every 1/24s"
+          ]
+        ],
+        "prompt": "Build a 10-second, 1920x1080, 30 fps dark launch film called Aurora Background for a fictional product, Bloom (an app builder). Background #05050b, font Inter, white type, accent pink #ff3fa0. Draw a full-frame aurora on a 1920x1080 canvas 2D, redrawn from timeline time in one onUpdate (no CSS animation, no Math.random). Use source-over only, never additive blending. Make 4 ribbons: each has a centreline y = y0 + a1·sin(2π·f1·s + p1 + w1·t) + a2·sin(2π·f2·s + p2 + w2·t) for s from 0 to 1 across x −280..2200, with 19 soft blots along it (radius 170–270px, stretched 1.4–1.6x horizontally, radius varying along the ribbon). Each blot is a radial gradient: core colour at alpha a, 0.28 at 0.8a, 0.6 at 0.28a in a halo mixed 55% toward blue, 1.0 at 0. Ribbon colours run orange #ff8a3a → pink #ff3fa0 → violet #7c4dff at the top, blue #3a6bff → violet → pink at the bottom, plus a mid ribbon and a thin ribbon at lower alpha. Add 3 edge blobs of radius 380–470px at the right, left and top right, drifting on slow sine curves. Put a dark scrim (ellipse 1050x430px, rgba(5,5,11,0.5) fading to 0) behind the words. The aurora fades in over 0–1.5s with a cubic ease-out. Show one word per hard cut, Inter 800, 250px, letter-spacing −0.045em, centred: Build 0–0.7s, your 0.7–1.4s, next 1.4–2.1s, idea 2.1–2.8s, with 2.8–3.5s. The first word is sharp on frame 0; later words enter with an 18px blur and scale 1.1 settling in 0.18s (power2.out), and each word pushes in 4% linearly over its 0.7s. On every cut add an aurora brightness pulse that decays as exp(−t/0.12s). The brand word Bloom runs 3.5–5.6s at 300px with a soft pink glow: its letters rise 46px from a 14px blur with a 0.05s stagger (0.75s, expo.out), it pushes in 6% over 1.85s, and it clears 5.25–5.55s (opacity to 0 and 14px blur, power2.in). During 3.4–4.4s the aurora brightens with smoothstep: alpha gain from 0.85 to 1.35, radii +20%, ribbons pulled 16% toward the vertical centre and colours mixed 80% to hot variants (#ff5cc4, #9e68ff, #38b0ff, #ffc448); relax to 35% of that over 5.3–7.0s. Lockup from 5.6s: a 190px six-petal flower mark (3 petals violet-pink, 3 orange-pink, white centre) rotates in from −40° and scales 0.7→1 over 0.9s (expo.out) while the petals open with back.out(1.7), stagger 0.06s, from 5.65s; the wordmark Bloom at 184px weight 700 rises letter by letter from 5.9s (0.85s, expo.out, stagger 0.05s); the tagline From idea to working app in minutes. at 38px rises at 6.5s. Hold the lockup still to 10.0s. Finish with a vignette reaching 45% at the edges and 32% overlay grain re-rolled every 1/24s from a seeded generator.",
+        "says": [
+          "Soft pink and violet colour fields flowing behind one big white word at a time",
+          "Words flashing on the beat over a moving gradient background",
+          "The last word makes the background glow brighter, then the logo appears"
+        ],
+        "vs": [
+          [
+            "one-word-per-cut",
+            "One Word per Cut cuts between full-frame backgrounds that change on every word; in Aurora Background one moving aurora stays behind all the words and only brightens at the brand word."
+          ],
+          [
+            "light-leak-transition",
+            "Light Leak Transition is a warm light flash that covers a cut on a photographic scene; Aurora Background is a continuous coloured gradient field behind text and never covers the picture."
+          ]
+        ]
+      },
+      "zh": {
+        "why": "极光是全片唯一一直在动的东西，所以文字用硬切换词时画面仍然是活的。四条彩带和三团边缘光斑沿缓慢的正弦曲线漂移，每个光点是一个中心亮、外圈偏蓝的柔和渐变，颜色相互叠加但不会变灰。画面中间保持较暗（文字后面放了一层暗色渐变），白色字体在每一帧都清楚。每次切词，极光有一个约 0.12s 衰减的亮度脉冲，背景跟着词的节拍跳动。品牌词是全片唯一的真正变化：极光变亮、变大、色调偏热（粉色变浅、紫色变浅、蓝色偏青、橙色偏金），同时 Bloom 的字母逐个升起。进入字标之前先让这个词退场，花形标志、字标和标语再落在更平静的极光上。第一帧是黑底上的一个白色单词，极光在后面淡入，和 Lovable 原片一样。唯一强调色是粉色 #ff3fa0。",
+        "spec": [
+          [
+            "时长",
+            "全片 10.0s。极光 0–1.5s 淡入。每 0.7s 切一个词：Build 0–0.7s，your 0.7–1.4s，next 1.4–2.1s，idea 2.1–2.8s，with 2.8–3.5s；Bloom 3.5–5.6s，字母 3.5–4.45s 逐个升起；极光 3.4–4.4s 变亮，5.3–7.0s 回落；Bloom 5.25–5.55s 退场；花形标志 5.65–6.75s 绽开，字标 5.9–6.95s，标语 6.5–7.3s；字标版面静止保持到 10.0s（约 2.7s）"
+          ],
+          [
+            "缓动",
+            "极光淡入用三次方 ease-out，1.5s；变亮和回落用 smoothstep；切词时的虚化和缩放用 power2.out，0.18s；每个词的漂移是线性（none）；Bloom 字母、字标字母、标志旋转和标语用 expo.out；标志花瓣用 back.out(1.7)；Bloom 退场用 power2.in，0.3s；节拍脉冲按 exp(−t/0.12s) 衰减"
+          ],
+          [
+            "镜头",
+            "机位固定，没有镜头运动。每个词居中，0.7s 内缓慢推近 4%（缩放 1 → 1.04，线性）；Bloom 在 1.85s 内推近 6%"
+          ],
+          [
+            "主体",
+            "文字 Inter 800，250px，字距 −0.045em，白色；Bloom 300px，后面有一层柔和的粉色光；1920x1080 画布上有 4 条彩带，每条 19 个光点（半径 170–270px，横向拉伸 1.4–1.6 倍），加 3 团边缘光斑（半径 380–470px）；暗色渐变椭圆 1050x430px，位于 50% 50%；字标版面里 190px 的六瓣花形标志、184px 字重 700 的 Bloom 字标，以及 38px 的标语 From idea to working app in minutes."
+          ],
+          [
+            "同步",
+            "每次切词都触发一次极光亮度脉冲；极光在 Bloom 出现前 0.1s 开始变亮，色彩变化和品牌词同时到达；Bloom 5.55s 完全退场，比字标层 5.6s 开始早 0.05s；标志花瓣先于字标字母展开，让标志先被看到"
+          ],
+          [
+            "风格",
+            "背景 <code>#05050b</code>，极光颜色粉 <code>#ff3fa0</code>、紫 <code>#7c4dff</code>、蓝 <code>#3a6bff</code> 和少量橙 <code>#ff8a3a</code>，品牌词时换成偏热的 <code>#ff5cc4</code>、<code>#9e68ff</code>、<code>#38b0ff</code>、<code>#ffc448</code>；白色文字；全片 Inter；暗角边缘 45%，颗粒 32% 叠加，每 1/24s 重新取一次"
+          ]
+        ],
+        "prompt": "用「极光背景（Aurora Background）」做一支 10 秒、1920x1080、30fps 的深色发布片，虚构产品 Bloom（应用生成器）。背景 #05050b，字体 Inter，文字白色，强调色粉色 #ff3fa0。在 1920x1080 的 canvas 2D 上画一整屏极光，全部在一个 onUpdate 里按时间线时间重绘（不用 CSS 动画，不用 Math.random），只用 source-over，不用叠加混合。做 4 条彩带：每条的中心线 y = y0 + a1·sin(2π·f1·s + p1 + w1·t) + a2·sin(2π·f2·s + p2 + w2·t)，s 从 0 到 1 对应 x −280..2200，沿线放 19 个柔和光点（半径 170–270px，横向拉伸 1.4–1.6 倍，半径沿彩带变化）。每个光点是一个径向渐变：中心为本色、透明度 a，0.28 处 0.8a，0.6 处 0.28a 且颜色向蓝色混 55% 形成外圈，1.0 处为 0。彩带颜色：上方的从橙 #ff8a3a 到粉 #ff3fa0 到紫 #7c4dff，下方的从蓝 #3a6bff 到紫到粉，另有一条中间彩带和一条更淡的细彩带。再加 3 团半径 380–470px 的边缘光斑，位于右侧、左侧和右上，沿缓慢的正弦曲线漂移。文字后面放一层暗色渐变（1050x430px 的椭圆，rgba(5,5,11,0.5) 渐变到 0）。极光 0–1.5s 用三次方 ease-out 淡入。每次硬切一个词，Inter 800，250px，字距 −0.045em，居中：Build 0–0.7s，your 0.7–1.4s，next 1.4–2.1s，idea 2.1–2.8s，with 2.8–3.5s。第一个词在第 0 帧是清楚的；后面的词入场带 18px 虚化和 1.1 倍缩放，0.18s 内回到清晰（power2.out），每个词在 0.7s 内线性推近 4%。每次切词给极光加一个亮度脉冲，按 exp(−t/0.12s) 衰减。品牌词 Bloom 在 3.5–5.6s，300px，后面有柔和的粉色光：字母从下方 46px、14px 虚化升起，间隔 0.05s（0.75s，expo.out），1.85s 内推近 6%，5.25–5.55s 退场（透明度到 0，虚化到 14px，power2.in）。3.4–4.4s 极光按 smoothstep 变亮：透明度增益从 0.85 到 1.35，半径 +20%，彩带向垂直中线靠拢 16%，颜色向偏热的颜色混 80%（#ff5cc4、#9e68ff、#38b0ff、#ffc448）；5.3–7.0s 回落到这个变化的 35%。5.6s 起是字标版面：190px 的六瓣花形标志（3 瓣紫粉、3 瓣橙粉、白色花心）从 −40° 旋转进入，0.9s 内缩放 0.7→1（expo.out），花瓣从 5.65s 起用 back.out(1.7) 依次展开，间隔 0.06s；Bloom 字标 184px、字重 700，从 5.9s 起逐字升起（0.85s，expo.out，间隔 0.05s）；38px 的标语 From idea to working app in minutes. 在 6.5s 升起。字标版面静止保持到 10.0s。整个极光的颜色按时间线时间计算，随机数一律用带种子的生成器，保证每次渲染的结果一致。最后加边缘 45% 的暗角和 32% 的叠加颗粒，颗粒用带种子的生成器，每 1/24s 重新取一次。画面里没有任何一帧靠随机数决定，同一份代码每次渲染出同一段视频。",
+        "says": [
+          "一个大白字一个大白字地切，后面是流动的粉紫色渐变",
+          "文字踩着节拍闪过，背景的彩色渐变一直在动",
+          "最后一个词出现时背景更亮，然后出现标志"
+        ],
+        "vs": [
+          [
+            "one-word-per-cut",
+            "一词一切每个词换一个满屏背景；极光背景里一片流动的极光始终在所有词后面，只在品牌词时变亮。"
+          ],
+          [
+            "light-leak-transition",
+            "漏光转场是盖住一次切换的暖色闪光，叠在实拍画面上；极光背景是文字后面连续存在的彩色渐变，不会盖住画面。"
+          ]
+        ]
+      }
+    }
+  },
+  "published": "2026-12-01",
+  "updated": "2026-12-01",
+  "en": {
+    "keyword": "Aurora Background",
+    "demand": {
+      "source": "dataforseo",
+      "note": "US monthly search volume 590 for \"aurora background\" and 210 for \"aurora gradient\" (DataForSEO keyword overview)",
+      "checked": "2026-11-26"
+    },
+    "title": "Aurora Background: Example and Code Recipe",
+    "description": "A flowing pink and violet aurora behind one big white word per cut, brightening on the brand word. Make it with Claude Code or Codex.",
+    "lede": "A full-frame pink, violet and blue aurora drifts on a near-black background while the words Build, your, next, idea and with cut in one at a time, each in white at 250px. The word Bloom arrives with the aurora at its brightest and clears, and then a flower mark, the wordmark and a tagline settle over the calmer aurora.",
+    "name": "Aurora Background",
+    "ownName": "Aurora Words",
+    "body": [
+      {
+        "h2": "How to make an Aurora Background with Claude Code or Codex",
+        "body": "Draw the aurora on a 1920x1080 canvas 2D from timeline time: 4 ribbons of 19 soft gradient blots each (radius 170–270px) on two-sine centrelines, plus 3 edge blobs of 380–470px, source-over only so the colours stay saturated. Put a dark scrim (ellipse 1050x430px, 50% alpha) behind the words and fade the aurora in over 1.5s. Cut one white Inter 800 word every 0.7s (250px: Build, your, next, idea, with), each entering with an 18px blur that settles in 0.18s, and add a brightness pulse of the aurora on every cut that decays in about 0.12s.\n\nGive the brand word the one big change. Bloom runs 3.5–5.6s at 300px with its letters rising in at a 0.05s stagger, while the aurora brightens 3.4–4.4s (alpha gain 0.85 to 1.35, radii +20%, colours mixed toward hotter pink, violet, cyan and gold) and relaxes to 35% of that by 7.0s. Clear the word at 5.25–5.55s before the lockup starts at 5.6s so nothing overlaps.\n\nPress the copy button to send this recipe to Claude Code or Codex, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the canvas aurora, the beat pulses and the lockup (a 190px flower mark, the Bloom wordmark at 184px and the tagline at 38px), which holds still from 7.3s to 10.0s. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
+      }
+    ],
+    "alt": "The white word Bloom centred over a bright pink, violet and blue aurora filling a dark frame.",
+    "faq": [
+      [
+        "What is an aurora background in a launch film?",
+        "An aurora background is a full-frame field of soft, blurred colour that keeps moving behind the text. It gives a dark film colour and motion while the words themselves only change by cut, so the type stays still and readable."
+      ],
+      [
+        "How do you keep white text readable on a moving gradient?",
+        "Keep the middle of the frame darker than the edges by placing the colour ribbons toward the top and bottom, and add a dark scrim (an ellipse of 1050x430px at 50% alpha) behind the words. Draw the colour with source-over gradients on near-black #05050b so it stays saturated, and never blend additively, which turns bright overlaps to white."
+      ],
+      [
+        "Is it free to use?",
+        "Yes. Motionboard is free and MIT licensed, so you can use and modify the recipes and the films they produce in personal and commercial projects. The licence asks only that copies of the recipe files keep the copyright notice."
+      ]
+    ]
+  },
+  "zh": {
+    "keyword": "极光背景",
+    "demand": {
+      "source": "autocomplete",
+      "note": "Google autocomplete for \"极光背景\": 极光背景; 极光背景图",
+      "checked": "2026-12-01"
+    },
+    "title": "极光背景：示例与代码配方",
+    "description": "一片流动的粉紫色极光背景，前面一个词一个词硬切，品牌词时极光变亮。用 Claude Code 或 Codex 按免费配方做出这个极光背景。",
+    "lede": "近黑背景上，一整屏粉色、紫色和蓝色的极光缓缓漂移，Build、your、next、idea、with 这几个词用 250px 的白字一个一个切进来。Bloom 出现时极光最亮，随后这个词退场，花形标志、字标和标语落在变平静的极光上。",
+    "name": "极光背景效果",
+    "ownName": "极光逐词",
+    "body": [
+      {
+        "h2": "用 Claude Code 或 Codex 做极光背景",
+        "body": "在 1920x1080 的 canvas 2D 上按时间线时间画极光：4 条彩带，每条 19 个柔和渐变光点（半径 170–270px），中心线由两条正弦叠成；再加 3 团 380–470px 的边缘光斑；只用 source-over，颜色才会保持饱和。文字后面放一层暗色渐变（椭圆 1050x430px，50% 透明度），极光 1.5s 内淡入。每 0.7s 硬切一个白色 Inter 800 单词（250px：Build、your、next、idea、with），入场带 18px 虚化，0.18s 内回到清晰，每次切词给极光一个亮度脉冲，约 0.12s 衰减。\n\n全片只给品牌词一次大变化。Bloom 在 3.5–5.6s，300px，字母间隔 0.05s 逐个升起；同时极光 3.4–4.4s 变亮（透明度增益 0.85 到 1.35，半径 +20%，颜色向偏热的粉、紫、青、金混合），到 7.0s 回落到这个变化的 35%。字标层 5.6s 开始，所以 Bloom 在 5.25–5.55s 先退场，画面上不会有重叠。\n\n点击复制按钮，把配方发给 Claude Code 或 Codex，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会做出 canvas 极光、节拍脉冲和字标版面（190px 的花形标志、184px 的 Bloom 字标和 38px 的标语），字标版面从 7.3s 到 10.0s 保持静止。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
+      }
+    ],
+    "alt": "近黑画面中央是白色单词 Bloom，后面是铺满画面的亮粉、紫和蓝色极光。",
+    "faq": [
+      [
+        "产品片里的极光背景是什么？",
+        "极光背景是铺满整个画面的、柔和模糊的彩色，在文字后面一直缓慢流动。它让深色的片子有颜色和运动，而文字本身只靠切换变化，字形保持稳定、容易读。"
+      ],
+      [
+        "怎样让白字在流动的渐变上保持清楚？",
+        "让画面中间比边缘暗：把彩带放在上方和下方，再在文字后面放一层暗色渐变（1050x430px 的椭圆，50% 透明度）。用 source-over 渐变在近黑的 #05050b 上画颜色，颜色才会饱和；不要用叠加混合，亮的重叠处会变成白色。"
+      ],
+      [
+        "可以免费使用吗？",
+        "可以。Motionboard 免费，使用 MIT 许可证，你可以在个人和商业项目里使用、修改配方和它生成的视频。许可证只要求复制配方文件时保留版权声明。"
+      ]
+    ]
+  }
+}
