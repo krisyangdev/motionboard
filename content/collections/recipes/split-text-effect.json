@@ -1,0 +1,183 @@
+{
+  "slug": "split-text-effect",
+  "category": [
+    "bridge"
+  ],
+  "media": {
+    "kind": "video",
+    "src": "https://media.motionboard.app/split-word.mp4",
+    "poster": "https://media.motionboard.app/split-word.jpg",
+    "width": 1920,
+    "height": 1080,
+    "duration": 11
+  },
+  "data": {
+    "n": 96,
+    "cat": "C",
+    "star": false,
+    "video": "split-word",
+    "samples": [],
+    "text": {
+      "en": {
+        "why": "The word is cut in the middle, so the gap is the only place the eye has to look, and the cards rise into exactly that space. The two halves keep their baseline and move only along x by the same 200px, so the word still reads as one word with a hole in it. The cards are 360x460px with a hairline ring and a soft shadow, so the stack reads as physical objects on flat white, and each card is its own colour world (sunset, portrait, neon city, flower, sea), so every lift away shows something new. Four lifts of 0.35s each give a steady beat while the stack stays in place. The burst sends each card up or down out of the word's band first and only then sideways, so no card crosses the letters while the halves are still apart, and the halves close only after the cards are clear. The closed word is replaced by Imagine anything. once the collage is placed, so the headline has the centre of the frame to itself. There is one accent colour, violet #5b3dff, used on the word anything. and the mark; the images supply all the other colour.",
+        "spec": [
+          [
+            "Timing",
+            "Film 11s. IMAGINE settles 0–1.0s; split 1.1–1.9s (0.8s); five cards rise 1.65–2.8s (0.9s each, 0.07s apart); four lifts at 2.8, 3.15, 3.5 and 3.85s (0.35s each); hold to 4.4s; burst from 4.4s (0.03s stagger, all ten cards placed by about 5.7s); halves close 4.85–5.55s (0.7s); the word fades 5.6–5.95s; Imagine anything. in 5.75–6.3s and held to 7.6s; collage drifts 5.75–7.65s; cards clear 7.55–8.17s; lockup 8.22–8.75s and held to the end (2.25s)"
+          ],
+          [
+            "Easing",
+            "Split and close <code>power3.inOut</code>; scale settle, card rise, the vertical burst move, line and lockup entrances expo.out; lift up power2.out, drop behind the stack power3.out, stack shift power2.inOut; sideways burst move power2.out; drift sine.inOut; clear power2.in"
+          ],
+          [
+            "Camera",
+            "Locked camera with no pan or zoom. The only camera-like move is the word's scale settle from 1.07 to 1 over 0–1.0s, so the first frame already shows the whole word. Flat frame: no depth of field, no grain, no vignette"
+          ],
+          [
+            "Subject",
+            "IMAGINE at 310px, weight 800, letter-spacing −0.04em, cut into IMAG and INE at x 1101; each half moves 200px, so the gap is 400px wide. Five cards of 360x460px with 24px corners, drawn at scale 0.9 (about 324x414px) and centred at (1101, 540), fanned at rotations 1.5°, −4°, 4.5°, −6° and 6° with offsets up to 22px. The burst uses ten cards (the five plus five more) landing at scales 0.62–0.86 and rotations of 4–9° either way: the top five centred at y 110–175 and the bottom five at y 900–990, so no card enters the word's band (y 400–680). Replacement line Imagine anything. at 120px, weight 750. Lockup: 132px mark, Tint at 150px, tagline at 46px"
+          ],
+          [
+            "Sync",
+            "The cards start rising at 1.65s while the halves are still moving, so the gap is filled the moment it exists. Every lift lands on a 0.35s beat. The burst starts 0.2s after the last lift settles; the halves close at 4.85s, after the first cards have left the band, and the word fades 0.05s after they finish closing. Imagine anything. starts at 5.75s while the word is still fading and lands in a centre that is already clear"
+          ],
+          [
+            "Style",
+            "White background <code>#ffffff</code>, ink <code>#0b0b0f</code>, one accent violet <code>#5b3dff</code>; Inter throughout, 800 for the split word and 750 for the line; cards with 24px corners, a 1.5px hairline ring and a large soft shadow; the ten images are SVG scenes drawn in code with gradients (sunset, portrait silhouette, neon city, flower macro, sea, aurora, dunes, forest, gradient mesh, arch), no photos"
+          ]
+        ],
+        "prompt": "Build an 11-second, 1920x1080, 30 fps light product film called Split Text Effect for a fictional product, Tint (an AI image tool). Background #ffffff, ink #0b0b0f, one accent violet #5b3dff, font Inter. Use HTML and one paused GSAP timeline, with no CSS animations and no random numbers. Centre the word IMAGINE at 310px, weight 800, letter-spacing -0.04em, as two absolutely positioned halves: IMAG right-aligned so it ends at x 1101, and INE left-aligned so it starts at x 1101, both in a 310px line box centred on y 540. The whole word is visible at frame 0 and settles its scale from 1.07 to 1 over 0–1.0s with expo.out. At 1.1s split it: IMAG moves -200px and INE +200px over 0.8s with power3.inOut, which opens a 400px gap centred at x 1101. Draw 10 image cards in code as inline SVG scenes, each 360x460px with 24px corners, a 1.5px hairline ring and a soft shadow: sunset, portrait silhouette, neon city, flower macro and sea (these five form the stack), then aurora, dunes, forest, gradient mesh and arch (these five wait hidden under the stack). Place the five stack cards at scale 0.9 centred at (1101, 540) in five slots from top to bottom: rotation 1.5°, -4°, 4.5°, -6°, 6° and offsets (0, 0), (14, 7), (-16, 12), (22, 17), (-22, 22). From 1.65s each card rises from 780px below with expo.out over 0.9s, bottom card first, 0.07s apart. Then shuffle four times at 2.8, 3.15, 3.5 and 3.85s: the top card lifts 300px, 36px to the right and +9° over 0.15s (power2.out), drops behind the stack by switching z-index, and lands in the bottom slot over 0.2s (power3.out); every other card moves up one slot over 0.3s (power2.inOut), starting 0.04s after the lift begins. At 4.4s burst: show the five hidden cards, then send all ten to collage spots with a 0.03s stagger. Each card first moves in y and takes its final rotation and scale over 0.7s (expo.out), and starts its x move 0.25s later over 0.8s (power2.out), so it leaves the word's band while still inside the gap. Spots (centre y, scale): the top row at y 110–175 across the width with scales 0.68–0.86, the bottom row at y 900–990 with scales 0.62–0.84, rotations between -9° and 9°. Keep every card out of y 400–680 until the word has been replaced. At 4.85s close the halves back to x 0 over 0.7s (power3.inOut). At 5.6s fade IMAGINE out with a 26px lift (0.35s, power2.in). At 5.75s bring in Imagine anything. at 120px, weight 750, centred on y 540, with the word anything. in violet, rising 30px over 0.55s with expo.out. Let the cards drift by up to 16px, 12px and 2° with sine.inOut over 5.75–7.65s. At 7.55s clear the cards (0.42s, power2.in, scale x0.75, opacity 0, 0.02s apart) and fade the line at 7.6s. Lockup from 8.22s: a 132px violet droplet mark (0.5s, expo.out), Tint at 150px, weight 800 (8.3s, 0.45s) and Words in, colour out. at 46px in grey (8.38s, 0.35s). Hold the lockup completely still to 11s.",
+        "says": [
+          "The word cracks open and a stack of pictures rises through the gap",
+          "The top picture flicks away to show the next one, then they all burst into a collage",
+          "The word closes up and turns into the headline Imagine anything."
+        ],
+        "vs": [
+          [
+            "text-object-interleave",
+            "Text–Object Interleave puts an object inside a sentence or passes a word through an object; here one word splits to make room for a stack of cards, and the same word closes again before the line changes."
+          ],
+          [
+            "flipbook-animation",
+            "Flipbook Animation collapses a board of cards into a book and flips the pages into a 3D collage; here the cards sit in a flat stack in a gap in the type, lift away one by one and scatter in 2D around the headline."
+          ]
+        ]
+      },
+      "zh": {
+        "why": "单词从中间切开，缝就成了眼睛唯一要看的地方，卡片正好从这条缝里升起。两半保持同一条基线，只沿 x 方向各移动 200px，所以整个词仍然读成一个词，只是中间有个洞。卡片 360x460px，带细描边和柔和的阴影，在纯白背景上像实物；每张卡片是一种颜色世界（日落、人像、霓虹城市、花朵微距、大海），每次揭开都有新东西可看。4 次翻牌每次 0.35s，节拍稳定，牌堆位置不动。炸开时每张卡片先沿竖直方向离开单词所在的横带，再向两侧展开，所以两半还分开时没有卡片压过字母；卡片离开后两半才合上。拼贴就位后，合上的单词换成 Imagine anything.，标题独占画面中心。全片只有一个强调色紫色 #5b3dff，用在 anything. 一词和 Logo 上，其余颜色都来自图片。",
+        "spec": [
+          [
+            "时长",
+            "全片 11s。IMAGINE 0–1.0s 落定；1.1–1.9s 分开（0.8s）；5 张卡片 1.65–2.8s 升起（每张 0.9s，间隔 0.07s）；4 次翻牌在 2.8、3.15、3.5、3.85s（每次 0.35s）；停留到 4.4s；4.4s 起炸开（错开 0.03s，10 张卡片约 5.7s 全部就位）；两半 4.85–5.55s 合拢（0.7s）；单词 5.6–5.95s 淡出；Imagine anything. 5.75–6.3s 进入并保持到 7.6s；拼贴 5.75–7.65s 缓慢漂移；卡片 7.55–8.17s 清场；字标 8.22–8.75s 落定并保持到片尾（2.25s）"
+          ],
+          [
+            "缓动",
+            "分开和合拢用 <code>power3.inOut</code>；缩放落定、卡片升起、炸开的竖直移动、文案和字标进入用 expo.out；翻牌上抬 power2.out，落到牌堆后面 power3.out，牌堆上移 power2.inOut；炸开的横向移动 power2.out；漂移 sine.inOut；清场 power2.in"
+          ],
+          [
+            "镜头",
+            "机位固定，没有平移和推拉。唯一类似镜头的动作是单词 0–1.0s 从 1.07 缩放到 1，所以第一帧就能看到完整的词。画面平整：没有景深、颗粒和暗角"
+          ],
+          [
+            "主体",
+            "IMAGINE 310px，字重 800，字距 −0.04em，在 x 1101 处切成 IMAG 和 INE；每半移动 200px，缝宽 400px。5 张卡片 360x460px，圆角 24px，按 0.9 倍绘制（约 324x414px），中心在 (1101, 540)，旋转 1.5°、−4°、4.5°、−6°、6°，偏移最多 22px。炸开用 10 张卡片（这 5 张加另外 5 张），落点缩放 0.62–0.86，旋转 4–9°（正负都有）：上排 5 张中心在 y 110–175，下排 5 张在 y 900–990，没有卡片进入单词所在的横带（y 400–680）。替换文案 Imagine anything. 120px，字重 750。字标：Logo 132px，Tint 150px，标语 46px"
+          ],
+          [
+            "同步",
+            "卡片 1.65s 开始升起，这时两半还在移动，缝一出现就被填上。每次翻牌落在 0.35s 的节拍上。最后一次翻牌落定后 0.2s 开始炸开；第一批卡片离开横带后，两半在 4.85s 合拢，合拢结束 0.05s 后单词淡出。Imagine anything. 5.75s 开始进入，这时单词还在淡出，落下时画面中心已经是空的"
+          ],
+          [
+            "风格",
+            "白色背景 <code>#ffffff</code>，墨色 <code>#0b0b0f</code>，唯一强调色紫色 <code>#5b3dff</code>；全片 Inter，分裂的单词用 800，文案用 750；卡片圆角 24px、1.5px 细描边和大范围柔和阴影；10 张图片都是用渐变在代码里画的 SVG 场景（日落、人像剪影、霓虹城市、花朵微距、大海、极光、沙丘、森林、渐变网格、拱门），不用照片"
+          ]
+        ],
+        "prompt": "用「文字分割效果（Split Text Effect）」做一支 11 秒、1920x1080、30fps 的浅色产品片，虚构产品 Tint（AI 图片工具）。背景 #ffffff，墨色 #0b0b0f，唯一强调色紫色 #5b3dff，字体 Inter。用 HTML 加一条暂停的 GSAP 时间线，不用 CSS 动画，不用随机数。把单词 IMAGINE（310px、字重 800、字距 -0.04em）居中，写成两个绝对定位的半边：IMAG 右对齐，右边缘落在 x 1101；INE 左对齐，左边缘从 x 1101 开始；两者行框都是 310px 高，垂直中心在 y 540。第 0 帧就能看到完整的词，0–1.0s 缩放从 1.07 落定到 1，用 expo.out。1.1s 分开：IMAG 向左 -200px，INE 向右 +200px，0.8s，power3.inOut，在 x 1101 处留出 400px 的缝。用代码把 10 张图片卡片画成内联 SVG 场景，每张 360x460px，圆角 24px，1.5px 细描边加柔和阴影：日落、人像剪影、霓虹城市、花朵微距、大海（这 5 张组成牌堆），再加极光、沙丘、森林、渐变网格、拱门（这 5 张先藏在牌堆下面）。5 张牌堆卡片按 0.9 倍放在缝里，中心 (1101, 540)，从上到下 5 个位置：旋转 1.5°、-4°、4.5°、-6°、6°，偏移 (0, 0)、(14, 7)、(-16, 12)、(22, 17)、(-22, 22)。1.65s 起每张卡片从下方 780px 升起，expo.out，每张 0.9s，最下面一张先走，间隔 0.07s。然后在 2.8、3.15、3.5、3.85s 翻牌 4 次：最上面的卡片 0.15s 内向上抬 300px、向右 36px、旋转 +9°（power2.out），用切换 z-index 的方式落到牌堆后面，再用 0.2s（power3.out）落到最底下的位置；其余卡片各上移一个位置，0.3s，power2.inOut，比抬起晚 0.04s 开始。4.4s 炸开：先让藏起来的 5 张显示出来，再把 10 张全部送去拼贴落点，每张错开 0.03s。每张卡片先在 y 方向移动，同时转到最终旋转和缩放，0.7s（expo.out），再晚 0.25s 开始 x 方向移动，0.8s（power2.out），这样它在缝里就已经离开了单词所在的横带。落点（中心 y 和缩放）：上排 y 110–175，横向铺开，缩放 0.68–0.86；下排 y 900–990，缩放 0.62–0.84；旋转在 -9° 到 9° 之间。单词被替换之前，任何卡片都不能进入 y 400–680。4.85s 两半合回 x 0，0.7s，power3.inOut。5.6s IMAGINE 淡出并上移 26px（0.35s，power2.in）。5.75s 进入 Imagine anything.，120px，字重 750，垂直中心 y 540，anything. 用紫色，从下方 30px 升起，0.55s，expo.out。卡片在 5.75–7.65s 用 sine.inOut 缓慢漂移，最多 16px、12px、2°。7.55s 清场（0.42s，power2.in，缩小到 0.75 倍，透明度到 0，间隔 0.02s），7.6s 文案淡出。8.22s 起字标：132px 紫色水滴 Logo（0.5s，expo.out）、Tint 150px 字重 800（8.3s，0.45s），下面一行灰色的 Words in, colour out.，46px（8.38s，0.35s）。字标完全静止，保持到 11s。",
+        "says": [
+          "单词从中间裂开，一叠图片从缝里升起",
+          "最上面的图片被弹开露出下一张，然后全部炸开成拼贴",
+          "单词合拢后变成标题 Imagine anything."
+        ],
+        "vs": [
+          [
+            "text-object-interleave",
+            "文字与物体穿插把一个物体放进句子里，或让单词穿过物体；文字分割效果是一个单词裂开，给一叠卡片腾出位置，随后同一个单词合拢，再换成一句话。"
+          ],
+          [
+            "flipbook-animation",
+            "翻书动画把一块看板的卡片收成一本书，翻页后炸成 3D 拼贴；文字分割效果里卡片是平放的一叠，坐在字的缝里，一张张翻开，再平面地散在标题四周。"
+          ]
+        ]
+      }
+    }
+  },
+  "published": "2026-12-03",
+  "updated": "2026-12-03",
+  "en": {
+    "keyword": "Split Text Effect",
+    "demand": {
+      "source": "autocomplete",
+      "note": "Google autocomplete for \"split text effect\": split text effect canva; split text effect capcut; split text effect photoshop; split text effect illustrator; break text effect",
+      "checked": "2026-12-03"
+    },
+    "title": "Split Text Effect: Example and Code Recipe",
+    "description": "A heavy word splits open, a stack of image cards rises in the gap and bursts into a collage. Make it with Claude Code or Codex.",
+    "lede": "A huge black word, IMAGINE, fills a white frame, then splits in the middle. A fanned stack of five image cards rises into the gap, the top card lifts away four times, and the stack bursts into a ten-card collage above and below the word. The halves close, the word becomes Imagine anything., and the Tint lockup follows.",
+    "name": "Split Text Effect",
+    "ownName": "Split Word Collage",
+    "body": [
+      {
+        "h2": "How to make a Split Text Effect with Claude Code or Codex",
+        "body": "Build the word from two absolutely positioned halves at 310px, weight 800: IMAG right-aligned to end at x 1101 and INE left-aligned to start there. Show the whole word at frame 0 and settle its scale from 1.07 to 1 over 1.0s. Split it at 1.1s: IMAG moves −200px and INE +200px over 0.8s with power3.inOut, which leaves a 400px gap centred at x 1101.\n\nDraw ten cards as SVG scenes at 360x460px with 24px corners: sunset, portrait, neon city, flower, sea, aurora, dunes, forest, gradient mesh and arch. Five go into the gap at scale 0.9, fanned from −6° to 6°, rising from 780px below at 1.65s with expo.out. From 2.8s lift the top card 300px and drop it behind the stack four times, 0.35s each. At 4.4s send all ten out, up or down first and sideways 0.25s later, so no card crosses the word's band (y 400–680). Close the halves at 4.85s (0.7s), fade the word at 5.6s and bring in Imagine anything. at 120px at 5.75s, with anything. in violet #5b3dff.\n\nPress the copy button to send this recipe to Claude Code or Codex, or install the skill once with npx skills add krisyangdev/motionboard. The agent draws the cards and the timeline. Replace the word with your product's one-word claim and the card scenes with your own outputs or screens. Clear the collage at 7.55s and start the lockup at 8.22s with the mark, the word Tint and a tagline. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
+      }
+    ],
+    "alt": "The word IMAGINE split in two with a fanned stack of five colourful image cards between the halves, on white.",
+    "faq": [
+      [
+        "What is a split text effect in a product film?",
+        "A split text effect cuts one word in two and moves the halves apart so something else can fill the gap. Here IMAG and INE move 200px each way over 0.8s, a stack of image cards rises into the 400px gap, and the halves close again once the cards have scattered."
+      ],
+      [
+        "How do you keep the split word readable while it moves?",
+        "Make the two halves absolute boxes that meet at one x (1101px in this film) and move them only along x, by the same distance, with power3.inOut. Their baseline never changes, so the word reads as one word with a hole in it. Keep the cards out of the word's band until the halves have closed."
+      ],
+      [
+        "Is it free to use?",
+        "Yes. Motionboard is free and MIT licensed, so you can use and modify the recipes and the films they produce in personal and commercial projects. The licence asks only that copies of the recipe files keep the copyright notice."
+      ]
+    ]
+  },
+  "zh": {
+    "keyword": "文字分割效果",
+    "demand": {
+      "source": "autocomplete",
+      "note": "Google autocomplete for \"文字分割\": 文字分割; 文字分割 excel; 文字分割ツール",
+      "checked": "2026-12-03"
+    },
+    "title": "文字分割效果：示例与代码配方",
+    "description": "一个大字从中间裂开，一叠图片卡片从缝里升起，再炸开成拼贴。用 Claude Code 或 Codex 按免费配方做出这个文字分割效果。",
+    "lede": "白色画面里一个巨大的黑色单词 IMAGINE 从中间裂开；5 张图片卡片扇形叠起，从缝里升起，最上面一张被翻开 4 次，随后牌堆炸开，10 张卡片散落在单词上方和下方；两半合拢，单词变成 Imagine anything.，接着是 Tint 字标。",
+    "name": "文字分割效果",
+    "ownName": "裂字拼贴",
+    "body": [
+      {
+        "h2": "用 Claude Code 或 Codex 做文字分割效果",
+        "body": "把单词写成两个绝对定位的半边，310px，字重 800：IMAG 右对齐，右边缘落在 x 1101；INE 左对齐，从 x 1101 开始。第 0 帧就显示完整的词，1.0s 内缩放从 1.07 落定到 1。1.1s 分开：IMAG 向左 −200px，INE 向右 +200px，0.8s，power3.inOut，在 x 1101 处留出 400px 的缝。\n\n用 SVG 画 10 张 360x460px 的卡片，圆角 24px：日落、人像、霓虹城市、花朵、大海、极光、沙丘、森林、渐变网格和拱门。其中 5 张按 0.9 倍放进缝里，从 −6° 到 6° 扇形排开，1.65s 起从下方 780px 升起，expo.out。2.8s 起把最上面的卡片抬起 300px 再放到牌堆后面，共 4 次，每次 0.35s。4.4s 把 10 张全部送出去，先竖直向上或向下，0.25s 后再向两侧，这样没有卡片经过单词所在的横带（y 400–680）。4.85s 两半合拢（0.7s），5.6s 单词淡出，5.75s 进入 120px 的 Imagine anything.，anything. 用紫色 #5b3dff。\n\n点击复制按钮，把配方发给 Claude Code 或 Codex，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会画出卡片并写好时间线。把单词换成你的产品的一字口号，把卡片场景换成你自己的产出或界面。7.55s 清掉拼贴，8.22s 开始字标：Logo、Tint 字样和一行标语。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
+      }
+    ],
+    "alt": "单词 IMAGINE 从中间裂开，缝里叠着五张扇形排开的彩色图片卡片，白色背景。",
+    "faq": [
+      [
+        "产品片里的文字分割效果是什么？",
+        "文字分割效果把一个单词切成两半再拉开，让别的东西填进缝里。这里 IMAG 和 INE 各向外移动 200px，用 0.8s，一叠图片卡片升进 400px 的缝里，卡片散开后两半再合拢。"
+      ],
+      [
+        "单词在移动时怎样保持可读？",
+        "把两半做成绝对定位的盒子，在同一个 x（本片是 1101px）相接，只沿 x 移动，距离相同，缓动用 power3.inOut。基线始终不变，所以整个词读起来仍是一个词，只是中间有个洞。两半合拢之前，让卡片一直待在单词所在的横带之外。"
+      ],
+      [
+        "可以免费使用吗？",
+        "可以。Motionboard 免费，使用 MIT 许可证，你可以在个人和商业项目里使用、修改配方和它生成的视频。许可证只要求复制配方文件时保留版权声明。"
+      ]
+    ]
+  }
+}

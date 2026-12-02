@@ -1,0 +1,183 @@
+{
+  "slug": "signature-animation",
+  "category": [
+    "open"
+  ],
+  "media": {
+    "kind": "video",
+    "src": "https://media.motionboard.app/script-write.mp4",
+    "poster": "https://media.motionboard.app/script-write.jpg",
+    "width": 1920,
+    "height": 1080,
+    "duration": 11
+  },
+  "data": {
+    "n": 91,
+    "cat": "C",
+    "star": false,
+    "video": "script-write",
+    "samples": [],
+    "text": {
+      "en": {
+        "why": "The word is one hand-drawn SVG path drawn with stroke-dashoffset, never a font outline, so the pen has a real centre line to follow: it climbs into the h, loops at the top of the h and both l, and joins every letter to the next without lifting. A font outline has no such line, and tracing it would draw each letter's edge twice. The path is split into five segments at natural pen points and each segment has its own duration and ease, so the pen slows on the loops and runs fast on the straight strokes, which is what makes it read as handwriting. The ascender loops are about 55px wide against a 20px stroke so they stay open, and the e and o are small and equal in height so the word reads hello. The footage look is built in code (a warm gradient, a blurred window glow, dark interior shapes, drifting bokeh and a slow push-in), so the white script has a moving, believable image behind it, and a soft shadow under the stroke keeps it legible over the brightest part. After the last stroke the film holds for a beat, a sans line fades up under the script, the plate darkens, and the script moves up and shrinks to sit above the lockup, so the signature stays on screen as part of the brand. There is one accent color, amber #ff9a3c, used only for the dot in the mark.",
+        "spec": [
+          [
+            "Timing",
+            "Film 11s. The plate pushes in 0–11s. The word writes 0.4–3.75s in five segments: h 0.4s (0.9s), h arch and e 1.3s (0.8s), first l 2.1s (0.48s), connector and second l 2.58s (0.62s), o and tail 3.2s (0.55s). The sans line rises at 4.0s (0.8s) and clears at 6.5s (0.4s). The plate darkens 6.0–7.2s. The script moves up and shrinks 6.6–7.6s. The mark lands at 7.3s (0.7s), the wordmark at 7.45s (0.7s), the tagline at 7.9s (0.55s). The lockup is settled at 8.45s and holds to the end (2.55s)"
+          ],
+          [
+            "Easing",
+            "Pen segments power1.out for the h, first l and o, sine.out for the h arch with the e and for the connector with the second l, so every segment moves from its first frame; sans line power3.out in and power2.in out; plate darkening power2.inOut; script move power3.inOut; mark and wordmark <code>cubic-bezier(0.16,1,0.3,1)</code> (expo.out); mark W stroke power2.inOut; tagline power3.out; plate push-in linear; bokeh sine.inOut"
+          ],
+          [
+            "Camera",
+            "No camera move on the type. The footage plate pushes in from 1.0x to 1.04x over 0–11s, linear, around the frame centre, in its own layer; the script, the sans line and the lockup sit above it and do not scale with it. Each of 12 bokeh discs drifts up to 50px sideways and 40px up or down over the whole film"
+          ],
+          [
+            "Subject",
+            "One SVG path in a 760x400px box at left 580px and top 230px, stroke #fffaf0, 20px wide, round caps and joins, under a <code>drop-shadow(0 8px 12px rgba(40,14,0,0.5))</code>. The word spans about 710px. Baseline y=300, e and o top y=192 (x-height about 108px), h and both l tops y=36 with loops about 55px apart. The o is a closed oval as tall as the e and about 1.1x its width, joined from the second l by a low connector and ended with a short flat flick to the right; nothing after the second l rises above the top of the e. Each segment is drawn with pathLength 1, dasharray 1 2 and dashoffset 1.01 to 0, and stays at opacity 0 until its own draw starts. Plate: sky gradient, a blurred window glow with three dark bars, a dark shelf, a lamp glow, a dark table band and plant shapes in one group with a 16px blur, plus 12 bokeh discs of 70–220px. After the word, the script wrapper moves up 60px and scales to 0.8"
+          ],
+          [
+            "Sync",
+            "Each segment starts on the frame where the previous one ends its draw window (0.4, 1.3, 2.1, 2.58, 3.2s), so the pen never lifts; the sans line rises 0.25s after the last stroke lands (3.75s to 4.0s) and stays fully readable 4.8–6.5s; the plate starts to darken at 6.0s before the sans line clears at 6.5s, and the script move at 6.6s hands the frame to the lockup; the mark starts at 7.3s while the script is still settling, and the wordmark starts when the mark W starts to draw (7.45s)"
+          ],
+          [
+            "Style",
+            "Warm footage look: sky orange and deep brown plate under a 20% dark overlay (52% for the lockup) and a vignette to rgba(20,8,2,0.5), no grain; white script <code>#fffaf0</code>; one accent amber <code>#ff9a3c</code>; Inter 600 64px sans line with letter-spacing -0.015em; wordmark Inter 700 128px with letter-spacing -0.04em; tagline Inter 500 44px; mark 130px, a cream <code>#fff8ee</code> rounded square with a dark brown <code>#3a1c0e</code> W"
+          ]
+        ],
+        "prompt": "Build an 11-second, 1920x1080, 30 fps product film called Script Write-on for a fictional product, Wren (a web browser). Font Inter. The background is a warm blurred footage plate built in code, no video file: a 165deg gradient #5a2a16, #a8552a 28%, #d9843a 55%, #e9a24f 80%, #f1b466; in one group with filter blur(16px) add a pale window glow with three dark bars at the upper right, a dark shelf on the left, a warm lamp glow, a dark table band along the bottom and a plant silhouette at the lower right. Above it, 12 soft bokeh discs of 70-220px (faint bright rim, blur 2px) placed by a seeded mulberry32, each drifting up to 50px sideways and 40px vertically over the film (sine.inOut). The plate pushes in from scale 1 to 1.04 over 0-11s, linear. Add a dark overlay #1a0c06 at 20% and a vignette to rgba(20,8,2,0.5); no film grain. The script word is one hand-drawn centre-line SVG path for hello, viewBox 760x400 at left 580px, top 230px, stroke #fffaf0, 20px, round linecap and linejoin, with CSS drop-shadow(0 8px 12px rgba(40,14,0,0.5)) on its wrapper. The word is about 710px wide: baseline y=300, e and o top y=192, the h and both l reach y=36 with open loops about 55px apart. The o is a closed oval as tall as the e and about 1.1x its width, joined from the second l by a low connector and finished with a short flat flick right; nothing after the second l may rise above the top of the e. Draw loops, joined letters and a crossing at each ascender loop; never trace a font outline. Split the path into five segments at natural pen points: h, h arch plus e, first l, connector plus second l, o plus flick. Each has pathLength=1, stroke-dasharray 1 2 and stroke-dashoffset tweened from 1.01 to 0. Keep every segment at opacity 0 in CSS and set it to 1 with a timeline set at the exact time its draw starts, otherwise a round cap shows as a dot. Start, duration, ease: 0.4s, 0.9s, power1.out; 1.3s, 0.8s, sine.out; 2.1s, 0.48s, power1.out; 2.58s, 0.62s, sine.out; 3.2s, 0.55s, power1.out. At 4.0s the sans line Wren for Windows (Inter 600, 64px, white, centred at top 640px) rises 20px and fades in over 0.8s (power3.out); it clears at 6.5s (0.4s, power2.in). From 6.0 to 7.2s the overlay goes from 20% to 52% (power2.inOut). From 6.6s the script wrapper moves up 60px and scales to 0.8 over 1.0s (power3.inOut). Lockup: a 130px mark (cream #fff8ee rounded square, dark brown #3a1c0e W stroke 9px, one amber #ff9a3c dot top right), the wordmark Wren (Inter 700, 128px, letter-spacing -0.04em) beside it in a row centred at top 530px, and the tagline Browse like you write. (Inter 500, 44px) at top 720px. The mark scales 0.7 to 1 and fades in at 7.3s (0.7s, expo.out), its W draws with the same dash method at 7.45s (0.5s), the wordmark rises 36px and fades in at 7.45s (0.7s, expo.out), the tagline rises 18px at 7.9s (0.55s, power3.out). All settled by 8.45s and held still to 11s. Hidden states in CSS (opacity 0), one baseline set per element, no CSS transform on elements GSAP animates, one paused GSAP 3.14.2 timeline.",
+        "says": [
+          "A handwritten word writes itself stroke by stroke over soft warm footage",
+          "The pen slows on the loops and speeds up on the straight strokes",
+          "The script shrinks and moves up to sit above the logo"
+        ],
+        "vs": [
+          [
+            "underline-animation",
+            "Underline Animation draws a tapered, hand-drawn mark under one word of a headline on paper; here a whole script word is written as one pen path over moving footage and stays above the lockup."
+          ],
+          [
+            "line-drawing-logo-animation",
+            "Line Drawing Logo Animation follows a plotter pen that draws a logo and then cuts to the flat mark; here the pen writes a handwritten word in stroke-dashoffset segments on a footage-style background."
+          ]
+        ]
+      },
+      "zh": {
+        "why": "这个词是一条手绘的 SVG 路径，用 stroke-dashoffset 画出来，不用字体轮廓，所以笔有一条真正的中心线可走：从下往上进入 h，在 h 和两个 l 的上端绕出环，字母之间一笔相连不抬笔。字体轮廓没有这样的中心线，沿轮廓描会把每个字母的边画两遍。路径在自然的落笔点切成五段，每段有自己的时长和缓动，所以笔在环上慢、在直笔上快，读起来像真的手写。上升笔画的环宽约 55px，笔画 20px，环不会被填满；e 和 o 小而等高，整个词读成 hello。素材感的背景全部用代码做（暖色渐变、虚化的窗光、深色室内形状、缓慢漂移的光斑和慢推），白色手写字有一幅会动的可信画面垫底，笔迹下面的柔和投影让它在最亮的位置也读得清。最后一笔落下后停一拍，无衬线的一行字在手写字下淡入，背景变暗，手写字上移缩小，停在字标上方，签名作为品牌的一部分留在画面里。唯一的强调色是琥珀色 #ff9a3c，只用在标志里的一个小点。",
+        "spec": [
+          [
+            "时长",
+            "全片 11s。背景 0–11s 慢推。词在 0.4–3.75s 分五段写完：h 0.4s（0.9s），h 的拱和 e 1.3s（0.8s），第一个 l 2.1s（0.48s），连笔和第二个 l 2.58s（0.62s），o 和尾笔 3.2s（0.55s）。无衬线行 4.0s 升起（0.8s），6.5s 淡出（0.4s）；背景 6.0–7.2s 变暗；手写字 6.6–7.6s 上移缩小；标志 7.3s 落位（0.7s），字标 7.45s（0.7s），标语 7.9s（0.55s）；8.45s 定稿并保持到片尾（2.55s）"
+          ],
+          [
+            "缓动",
+            "笔画分段：h、第一个 l、o 用 power1.out，h 的拱加 e、连笔加第二个 l 用 sine.out，每段第一帧就开始动；无衬线行进入 power3.out、退出 power2.in；背景变暗 power2.inOut；手写字移动 power3.inOut；标志和字标 <code>cubic-bezier(0.16,1,0.3,1)</code>（expo.out）；标志里的 W 描边 power2.inOut；标语 power3.out；背景慢推线性；光斑 sine.inOut"
+          ],
+          [
+            "镜头",
+            "文字没有镜头运动。素材背景在自己的图层里 0–11s 从 1.0 倍线性推到 1.04 倍，以画面中心为轴；手写字、无衬线行和字标在它上面，不跟着缩放。12 个光斑各自在整片里横向漂移最多 50px、纵向最多 40px"
+          ],
+          [
+            "主体",
+            "一条 SVG 路径，放在 760x400px 的盒子里，left 580px、top 230px，描边 <code>#fffaf0</code>、20px 宽，圆头圆角，外面套 <code>drop-shadow(0 8px 12px rgba(40,14,0,0.5))</code>。词宽约 710px。基线 y=300，e 和 o 顶 y=192（x 高度约 108px），h 和两个 l 顶 y=36，环宽约 55px。o 是一个封闭椭圆，和 e 一样高、约为 e 宽度的 1.1 倍，由第二个 l 用一条低的连笔接入，以向右的一小段平挑收尾；第二个 l 之后没有任何点比 e 的顶更高。每段路径用 pathLength 1、dasharray 1 2、dashoffset 从 1.01 到 0 画出，开始画之前一直是 opacity 0。背景：天空渐变、带三根深色窗格的虚化窗光、深色书架、灯光、深色桌面和植物形状，放在同一组里加 16px 模糊，再加 12 个 70–220px 的光斑。词写完后手写字容器上移 60px、缩到 0.8"
+          ],
+          [
+            "同步",
+            "每一段在上一段画完的那一帧开始（0.4、1.3、2.1、2.58、3.2s），笔不抬起；最后一笔落下后 0.25s 无衬线行升起（3.75s 到 4.0s），4.8–6.5s 完整可读；6.0s 背景开始变暗，6.5s 无衬线行淡出，6.6s 手写字移动，把画面交给字标；手写字还在落位时 7.3s 标志开始出现，标志里的 W 开始描边的同一帧（7.45s）字标开始升起"
+          ],
+          [
+            "风格",
+            "暖色素材感：天空橙到深棕的背景，上面盖 20% 的深色（字标阶段 52%）和暗角（边缘 rgba(20,8,2,0.5)），不加颗粒；手写字白色 <code>#fffaf0</code>；唯一强调色琥珀 <code>#ff9a3c</code>；无衬线行 Inter 600 64px，字距 −0.015em；字标 Inter 700 128px，字距 −0.04em；标语 Inter 500 44px；标志 130px，奶白 <code>#fff8ee</code> 圆角方块加深棕 <code>#3a1c0e</code> 的 W"
+          ]
+        ],
+        "prompt": "用「手写书写（Script Write-on）」做一支 11 秒、1920x1080、30fps 的产品片，虚构产品 Wren（一款网页浏览器），字体 Inter。背景是用代码做的暖色虚化素材，不用视频文件：165deg 渐变 #5a2a16 0%、#a8552a 28%、#d9843a 55%、#e9a24f 80%、#f1b466 100%；同一组里加 16px 模糊，放入右上方的窗光（rgba(255,238,200,0.88) 椭圆渐隐到透明）并横跨三根深色窗格、左侧深色书架、暖色灯光、底部深色桌面带和右下角的植物剪影。再上面是 12 个 70–220px 的柔和光斑，带一圈很淡的亮边、模糊 2px，位置由带种子的 mulberry32 生成，每个在整片里横向最多漂 50px、纵向最多漂 40px（sine.inOut）。整个背景 0–11s 以画面中心为轴从 1 倍线性推到 1.04 倍。再叠 20% 的深色 #1a0c06 和一圈渐到 rgba(20,8,2,0.5) 的暗角，不加颗粒。手写字是一条手绘的中心线 SVG 路径，写 hello，viewBox 760x400，放在 left 580px、top 230px，描边 #fffaf0、20px，圆头圆角，容器上加 CSS drop-shadow(0 8px 12px rgba(40,14,0,0.5))。词宽约 710px：基线 y=300，e 和 o 顶 y=192（x 高度约 108px），h 和两个 l 升到 y=36，环宽约 55px，保证 20px 的笔画填不满环。o 是封闭椭圆，和 e 一样高、约为 e 宽度的 1.1 倍，由第二个 l 用一条低的连笔接入，以向右的一小段平挑收尾；第二个 l 之后任何点都不能比 e 的顶更高。路径自己画，要有环、连笔和每个上升环处的交叉，不要沿字体轮廓描。在自然落笔点切成五段：h（上提、环、竖）、h 的拱加 e、第一个 l、连笔加第二个 l、o 加平挑。每段设 pathLength=1、stroke-dasharray 1 2，stroke-dashoffset 从 1.01 补间到 0。每段在 CSS 里先是 opacity 0，用时间线的 set 在它开始画的那个时刻设成 1，否则圆头会先露出一个点。开始时刻、时长、缓动：0.4s、0.9s、power1.out；1.3s、0.8s、sine.out；2.1s、0.48s、power1.out；2.58s、0.62s、sine.out；3.2s、0.55s、power1.out。词在 3.75s 写完。4.0s 无衬线行 Wren for Windows（Inter 600、64px、白色、居中放在 top 640px）上移 20px 并淡入，0.8s，power3.out；6.5s 淡出（0.4s，power2.in）。6.0–7.2s 深色叠层从 20% 变到 52%（power2.inOut）。6.6s 起手写字容器以自身中心为轴用 1.0s（power3.inOut）上移 60px 并缩到 0.8。字标：130px 的标志（奶白 #fff8ee 圆角方块、深棕 #3a1c0e 的 W 描边 9px、右上一个琥珀 #ff9a3c 小点），字标 Wren（Inter 700、128px、字距 −0.04em）和标志排成一行，居中放在 top 530px，间距 34px，标语 Browse like you write.（Inter 500、44px）放在 top 720px。7.3s 标志从 0.7 倍放到 1 倍并淡入（0.7s，expo.out），7.45s 标志里的 W 用同样的 dash 方法描出（0.5s，power2.inOut），同一时刻字标上移 36px 并淡入（0.7s，expo.out），7.9s 标语上移 18px 淡入（0.55s，power3.out）。8.45s 全部定稿并保持到 11s，只有背景继续慢推。隐藏的初始状态写在 CSS 里（opacity 0），每个元素只设一次基线，GSAP 动画的元素上不加 CSS transform，用一条暂停的 GSAP 3.14.2 时间线。",
+        "says": [
+          "一个手写的词在柔和的暖色画面上一笔一笔写出来",
+          "笔在环上慢下来，在直笔上快起来",
+          "手写字缩小上移，停在标志上方"
+        ],
+        "vs": [
+          [
+            "underline-animation",
+            "下划线动画在纸上的标题里，给一个词画一道上粗下细的手绘线；手写签名动画写出的是一整个手写词，用一条笔迹路径在动态素材上写成，并留在字标上方。"
+          ],
+          [
+            "line-drawing-logo-animation",
+            "线条绘制标志动画跟着绘图笔画出标志，再切到平面标志；手写签名动画用 stroke-dashoffset 分段在素材风格的背景上写出一个手写词。"
+          ]
+        ]
+      }
+    }
+  },
+  "published": "2026-12-03",
+  "updated": "2026-12-03",
+  "en": {
+    "keyword": "Signature Animation",
+    "demand": {
+      "source": "dataforseo",
+      "note": "US monthly search volume 140 for \"signature animation\" and 90 for \"handwriting animation\" (DataForSEO keyword overview)",
+      "checked": "2026-11-26"
+    },
+    "title": "Signature Animation: Example and Code Recipe",
+    "description": "A handwritten word writes itself over warm footage stroke by stroke, then a lockup settles. Make it with Claude Code or Codex from a free recipe.",
+    "lede": "A handwritten hello writes itself in white over a warm, softly blurred room, stroke by stroke, with a faint shadow under the pen line. A sans line fades up under it, the footage darkens, and the word moves up above the Wren lockup.",
+    "name": "Signature Animation",
+    "ownName": "Script Write-on",
+    "body": [
+      {
+        "h2": "How to make a Signature Animation with Claude Code or Codex",
+        "body": "Draw the word as one centre-line SVG path in a 760x400px box and reveal it with stroke-dashoffset, never a font outline. Use a 20px stroke with round caps and joins, set pathLength to 1, dasharray to 1 2, and tween the dashoffset from 1.01 to 0. Split the path into five segments at natural pen points: the h, the h arch with the e, the first l, a connector with the second l, and the o with its flick. Give each segment its own start, duration and ease (0.4s for 0.9s, 1.3s for 0.8s, 2.1s for 0.48s, 2.58s for 0.62s, 3.2s for 0.55s, with power1.out and sine.out), so the pen is slower on the loops and quicker on straight strokes. Keep every segment at opacity 0 and set it to 1 at the exact time its draw starts, or a round cap shows as a dot.\n\nKeep the letters readable. The e and o top out at y=192 on a baseline of 300, the h and both l rise to y=36 with loops about 55px apart, and the o is a closed oval as tall as the e, joined by a low connector, so nothing after the second l rises above the e. Behind it, build the footage in code: a 165deg warm gradient, a window glow, dark interior shapes under a 16px blur, 12 seeded bokeh discs and a push-in from 1.0x to 1.04x over 11s. The word is done at 3.75s; at 4.0s a 64px sans line rises under it, and from 6.0s the plate darkens from 20% to 52% while the script moves up 60px and scales to 0.8 at 6.6s.\n\nPress the copy button to send this recipe to Claude Code or Codex, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the plate, the path and the lockup. The mark lands at 7.3s, the Wren wordmark at 7.45s and the tagline at 7.9s, all settled by 8.45s and held to the end. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
+      }
+    ],
+    "alt": "The word hello in white handwriting over a warm blurred room, with Wren for Windows in sans type below it.",
+    "faq": [
+      [
+        "How do you make handwriting animate stroke by stroke?",
+        "Draw the word as one SVG path along the centre of each pen stroke, then reveal it with stroke-dashoffset: set pathLength to 1 and tween the offset to 0. Split the path into several segments with their own durations and eases so the pen slows on loops and speeds up on straight strokes."
+      ],
+      [
+        "Can I use a handwriting font for the word?",
+        "A font gives you filled outlines with no centre line, so a stroke reveal would trace each letter's edge twice. Draw your own centre-line path instead, with loops and joined letters, and keep the lowercase letters at a similar height so the word stays readable."
+      ],
+      [
+        "Is it free to use?",
+        "Yes. Motionboard is free and MIT licensed, so you can use and modify the recipes and the films they produce in personal and commercial projects. The licence asks only that copies of the recipe files keep the copyright notice."
+      ]
+    ]
+  },
+  "zh": {
+    "keyword": "手写签名动画",
+    "demand": {
+      "source": "autocomplete",
+      "note": "Google autocomplete for \"手写动画\": 剪映 手写动画; canva 手写动画; ppt 手写动画; procreate 手写动画",
+      "checked": "2026-12-03"
+    },
+    "title": "手写签名动画：示例与代码配方",
+    "description": "一个手写的 hello 在暖色画面上一笔一笔写出来，笔迹带轻微投影，最后停在字标上方。用 Claude Code 或 Codex 按免费配方做出这个手写签名动画。",
+    "lede": "一个手写的 hello 用白色在暖色、虚化的房间画面上一笔一笔写出来，笔迹下有一层很淡的投影。无衬线的一行字在它下面淡入，背景变暗，手写字上移，停在 Wren 字标上方。",
+    "name": "手写签名动画",
+    "ownName": "手写书写",
+    "body": [
+      {
+        "h2": "用 Claude Code 或 Codex 做手写签名动画",
+        "body": "把这个词画成 760x400px 盒子里的一条中心线 SVG 路径，用 stroke-dashoffset 显示出来，不用字体轮廓。描边 20px，圆头圆角，pathLength 设 1，dasharray 设 1 2，dashoffset 从 1.01 补间到 0。路径在自然落笔点切成五段：h，h 的拱加 e，第一个 l，连笔加第二个 l，o 加平挑。每段有自己的开始时刻、时长和缓动（0.4s 用 0.9s，1.3s 用 0.8s，2.1s 用 0.48s，2.58s 用 0.62s，3.2s 用 0.55s，缓动用 power1.out 和 sine.out），所以笔在环上慢、在直笔上快。每段先保持 opacity 0，在它开始画的那个时刻设成 1，否则圆头会先露出一个点。\n\n字要读得出来。基线是 300，e 和 o 的顶在 y=192，h 和两个 l 升到 y=36，环宽约 55px，o 是封闭椭圆，和 e 一样高，由一条低的连笔接入，所以第二个 l 之后没有任何点比 e 更高。背景用代码做素材感：165deg 暖色渐变、窗光、加 16px 模糊的深色室内形状、12 个带种子的光斑，以及 11s 里从 1.0 倍推到 1.04 倍的慢推。词在 3.75s 写完；4.0s 一行 64px 的无衬线字在下面升起；6.0s 起背景从 20% 变暗到 52%，6.6s 手写字上移 60px 并缩到 0.8。\n\n点击复制按钮，把配方发给 Claude Code 或 Codex，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会做出背景、路径和字标。7.3s 标志落位，7.45s 字标 Wren 升起，7.9s 标语出现，8.45s 全部定稿并保持到片尾。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
+      }
+    ],
+    "alt": "暖色虚化的房间画面上，白色手写的 hello，下面是无衬线的 Wren for Windows。",
+    "faq": [
+      [
+        "手写字怎么做成一笔一笔写出来的动画？",
+        "把这个词画成沿每一笔中心线走的一条 SVG 路径，再用 stroke-dashoffset 显示：pathLength 设 1，把偏移补间到 0。路径切成几段，各有自己的时长和缓动，笔在环上慢、在直笔上快。"
+      ],
+      [
+        "可以用手写字体来做吗？",
+        "字体给的是填充轮廓，没有中心线，用描边显示会把每个字母的边沿画两遍。要自己画一条中心线路径，带环、字母之间相连，小写字母保持相近的高度，整个词才读得出来。"
+      ],
+      [
+        "可以免费使用吗？",
+        "可以。Motionboard 免费，使用 MIT 许可证，你可以在个人和商业项目里使用、修改配方和它生成的视频。许可证只要求复制配方文件时保留版权声明。"
+      ]
+    ]
+  }
+}

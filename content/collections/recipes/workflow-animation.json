@@ -1,0 +1,190 @@
+{
+  "slug": "workflow-animation",
+  "category": [
+    "bridge"
+  ],
+  "media": {
+    "kind": "video",
+    "src": "https://media.motionboard.app/node-pipeline.mp4",
+    "poster": "https://media.motionboard.app/node-pipeline.jpg",
+    "width": 1920,
+    "height": 1080,
+    "duration": 11
+  },
+  "data": {
+    "n": 92,
+    "cat": "B",
+    "star": false,
+    "video": "node-pipeline",
+    "samples": [
+      {
+        "t": "ElevenLabs SFX v3",
+        "id": "O4662zuKj2A",
+        "at": "0:27–0:38",
+        "s": 27
+      }
+    ],
+    "text": {
+      "en": {
+        "why": "A pipeline reads left to right, so the film puts it on one straight line and lets the line carry the story. The line draws across the frame and each node appears as the line reaches it, so the viewer sees the chain being built before anything runs. The three nodes look different on purpose: a white prompt pill for the input, a dark card with a button for the step that does the work, and a dark output card with a waveform for the result. A bright dot carries the cause from one node to the next. The first pulse leaves the prompt as soon as the last letter is typed, the button presses on the next beat, and the second pulse carries the result to the output card, so each step has a visible cause. The output card waits flat and dim until the pulse lands, and then its bars rise and its thumbnail lights on the same frames. The last beat shows the point of a generator: two more output cards branch off node 3 on short elbow connectors, 0.25s apart, so one prompt gives several results. Every node stays on screen for at least 1.4s fully drawn before the row clears. The film has one accent colour, coral #ff5b3a, on a pale blue-cream background, which keeps the dark cards the heaviest objects in the frame. The ring version, Process Animation, goes around four steps; this film is a straight row where the dot moves only between neighbouring nodes.",
+        "spec": [
+          [
+            "Timing",
+            "Film 11s. Line draws 0–3.0s; prompt pill appears 0.05s; prompt types 1.0–2.3s; generator card appears 1.42s; Loop toggle flips 2.1s; output card appears 1.86s; pulse 1 from prompt to generator 2.5–3.15s; Generate pressed 3.4s, label Generating… until 4.6s; pulse 2 from generator to output 3.8–4.45s; output wakes 4.45s (bars rise 4.45–5.0s, time 4.8s, playhead sweep from 5.05s); branch connectors draw at 5.15s and 5.4s, branch cards scale in 5.43s and 5.68s; row holds to 7.6s and fades 7.6–8.15s; lockup rises 8.2s, settled by 8.7s and holds to the end"
+          ],
+          [
+            "Easing",
+            "Line draw power1.inOut; node and card pop-ins expo.out; both pulses power2.inOut, with the dot fading out on power1.in; button press power2.out then back.out(3); waveform bars back.out(1.4) with 0.025s stagger; connectors power2.inOut; branch cards expo.out; row fade-out power2.in; lockup expo.out and mark back.out(2); typing and the background drift are driven by time (typing linear with a slight wobble, drift sine.out)"
+          ],
+          [
+            "Camera",
+            "Locked camera, no zoom or pan. The background layer (2080x1200px) drifts 40px left and 18px up over the 11s, sine.out. The whole row scales to 0.97 as it fades out at 7.6–8.15s"
+          ],
+          [
+            "Subject",
+            "Grey line 3px at y 540 across the full width; prompt pill 560x160px at x 70–630 with 44px text in two lines; generator card 440x320px at x 720–1160 with a 38px title, a Loop toggle (72x40px) and a coral Generate button 372x84px with a 36px label; output card 530x150px at x 1250–1780 with a 100px thumbnail, a 60px play button, 20 waveform bars 6px wide and a 30px time; two branch cards of the same size at x 1310–1840, centred at y 290 and 790, on elbow connectors 3px wide with a 22px corner; pulse dot 38px with a 16px white core; lockup mark 150px, wordmark Echo 148px, tagline 46px"
+          ],
+          [
+            "Sync",
+            "The first pulse leaves 0.2s after the last letter is typed (2.3s to 2.5s); the button presses 0.25s after the pulse lands (3.15s to 3.4s); the second pulse leaves 0.4s after the press; the output bars and thumbnail change on the same frame the second pulse arrives (4.45s); branch cards follow their connectors by 0.28s and the two branches are 0.25s apart; the row clears before the lockup starts, with 0.05s between the end of the fade and the first lockup frame"
+          ],
+          [
+            "Style",
+            "Pale blue-cream background (<code>#e8edf6</code> with light blue and cream blobs) and a 7% vignette; one accent coral <code>#ff5b3a</code>; ink <code>#14161d</code>, dark cards <code>#17181f</code> with a 1px border and a large soft shadow, line grey <code>#9ba3b6</code>; Inter throughout, weights 500–700; no grain"
+          ]
+        ],
+        "prompt": "Build an 11-second, 1920x1080, 30 fps light product film called Node Pipeline for a fictional product, Echo (an AI sound effects generator). Background: a pale blue-cream, a #e8edf6 base with soft radial blobs of light blue (rgb 190,208,240) at the top left and bottom right and cream (rgb 248,236,204) at the top and lower left, on a 2080x1200px layer that drifts 40px left and 18px up over the whole film (sine.out), plus a 7% vignette and no grain. One accent colour, coral #ff5b3a; ink #14161d; dark cards #17181f; line grey #9ba3b6; font Inter. A 3px grey line crosses the full width at y 540. It draws left to right from a 6% stub over 0–3.0s (power1.inOut, scaleX with a left origin). Three nodes sit on it, each with small white port circles (20px, 2px grey border) on its left and right edges. Node 1 is a white pill 560x160px at x 70–630 with a soft shadow; it fades in and scales 0.88→1 at 0.05s (expo.out, 0.5s). The prompt types in over 1.0–2.3s at 44px as two lines, Rain on a tin roof, then distant thunder, with a coral caret that blinks when idle (compute the character count and the caret from the timeline time in an onUpdate). Node 2 is a dark card 440x320px at x 720–1160 that appears at 1.42s: a small mark and the title Echo v3 at 38px, a Loop row with a toggle that flips to coral at 2.1s, and a coral Generate button 372x84px with a 36px label. Node 3 is a dark output card 530x150px at x 1250–1780 that appears at 1.86s: a 100px thumbnail drawn with gradients and dimmed, a 60px play button, 20 waveform bars (6px wide, seeded heights, flat at 7% height) and a 0:08 time. Pulse 1 runs 2.5–3.15s: a 38px coral dot with a white core travels along the line from node 1 to node 2 (90px, power2.inOut) while a coral segment grows behind it; the ports turn coral and a ring ripples at the arrival. At 3.4s the button presses (scale 0.94 in 0.08s, then back.out(3) over 0.3s) and its label becomes Generating… until 4.6s. Pulse 2 runs 3.8–4.45s from node 2 to node 3 the same way. At 4.45s the output thumbnail lights, the bars rise (0.5s, back.out(1.4), stagger 0.025), the time appears at 4.8s, and from 5.05s the play button and the bars turn coral one after another like a playhead. Then two more output cards of the same size branch off node 3, one up and one down. For each, an elbow connector (3px, rounded 22px corner, vertical at x 1280) draws in 0.34s at 5.15s and 5.4s, and the card scales 0.8→1 from its left edge 0.28s later (expo.out, 0.45s) at x 1310–1840, centred at y 290 and 790, with its own gradient thumbnail and rising bars. Hold everything until 7.6s, then fade the whole row out with a 0.97 scale over 0.55s (power2.in). The lockup starts at 8.2s: a 150px mark (a coral dot of radius 20 inside two dark rings of radius 44 and 67), the wordmark Echo at 148px and the tagline One prompt, every sound. at 46px, rising 22px with expo.out, settled by 8.7s and still until 11s. Drive every change from one paused GSAP timeline with a linear proxy tween that calls render(t); put hidden states in CSS, use no CSS animations and seed the waveforms with mulberry32.",
+        "says": [
+          "A line runs across the screen and a prompt, a generator and an output sit on it one by one",
+          "A glowing dot carries the prompt along the line into the generator and out to the result",
+          "The result card branches into more outputs like a node graph"
+        ],
+        "vs": [
+          [
+            "process-animation",
+            "Process Animation goes around a ring of four labelled steps with a dot that circles back to the start; Workflow Animation is one straight line where a dot moves between neighbouring nodes from input to output, and the output branches into more outputs."
+          ],
+          [
+            "branching-growth",
+            "Branching Growth splits a single dot into a network of many nodes that fills the frame; Workflow Animation keeps three real UI nodes on one line, shows a prompt being typed and a button pressed, and branches only once at the end."
+          ]
+        ]
+      },
+      "zh": {
+        "why": "流水线是从左读到右的，所以全片把它放在一条笔直的线上，让这条线承担叙事。线横穿画面画开，节点在线到达时才出现，观众先看到链条被搭起来，再看到它运行。三个节点外观故意不同：输入是白色提示词胶囊，做事的一步是带按钮的深色卡片，结果是带波形的深色输出卡片。一个亮点把因果从一个节点送到下一个：最后一个字打完，第一个脉冲就从提示词出发，下一拍按下按钮，第二个脉冲把结果送到输出卡片，每一步都有看得见的原因。输出卡片在脉冲到达前一直是压平、偏暗的，脉冲一到，波形条升起、缩略图亮起，发生在同一批帧上。最后一拍交代生成器的意义：节点 3 的上下两侧各分出一张输出卡片，用短的肘形连接线，间隔 0.25s，一条提示词得到多个结果。每个节点完整出现后至少停留 1.4s，整排才清出。全片只用一个强调色珊瑚红 #ff5b3a，背景是浅蓝奶油色，深色卡片因此是画面里最重的物体。环形版本「流程动画」是绕四个步骤转一圈；这支片是一条直线，亮点只在相邻节点之间移动。",
+        "spec": [
+          [
+            "时长",
+            "全片 11s。连线 0–3.0s 画开；提示词胶囊 0.05s 出现；提示词 1.0–2.3s 打出；生成器卡片 1.42s 出现；Loop 开关 2.1s 翻转；输出卡片 1.86s 出现；脉冲 1 从提示词到生成器 2.5–3.15s；3.4s 按下 Generate，文字 Generating… 持续到 4.6s；脉冲 2 从生成器到输出 3.8–4.45s；输出卡片 4.45s 醒来（波形条 4.45–5.0s 升起，时长 4.8s 出现，5.05s 起播放头扫过）；分支连接线 5.15s 和 5.4s 画出，分支卡片 5.43s 和 5.68s 缩放进入；整排保持到 7.6s，7.6–8.15s 淡出；字标 8.2s 升起，8.7s 前就位并保持到片尾"
+          ],
+          [
+            "缓动",
+            "连线绘制 power1.inOut；节点和卡片弹入 expo.out；两个脉冲 power2.inOut，圆点淡出用 power1.in；按钮按下 power2.out 接 back.out(3)；波形条 back.out(1.4)，错开 0.025s；连接线 power2.inOut；分支卡片 expo.out；整排淡出 power2.in；字标 expo.out，标记 back.out(2)；打字和背景漂移直接由时间驱动（打字线性略带抖动，漂移 sine.out）"
+          ],
+          [
+            "镜头",
+            "机位固定，不推拉不摇移。背景图层（2080x1200px）在 11s 内向左漂 40px、向上漂 18px，sine.out。整排在 7.6–8.15s 淡出时缩放到 0.97"
+          ],
+          [
+            "主体",
+            "3px 灰线在 y 540 横穿整个画面；提示词胶囊 560x160px，x 70–630，44px 文字两行；生成器卡片 440x320px，x 720–1160，38px 标题、Loop 开关（72x40px）和 372x84px 的珊瑚红 Generate 按钮，文字 36px；输出卡片 530x150px，x 1250–1780，100px 缩略图、60px 播放按钮、20 根宽 6px 的波形条和 30px 的时长；两张同尺寸分支卡片，x 1310–1840，中心 y 分别为 290 和 790，由 3px 宽、22px 圆角的肘形连接线接出；脉冲圆点 38px，内核白点 16px；字标标记 150px，Echo 148px，标语 46px"
+          ],
+          [
+            "同步",
+            "最后一个字打完后 0.2s 第一个脉冲出发（2.3s 到 2.5s）；脉冲落点后 0.25s 按下按钮（3.15s 到 3.4s）；按下后 0.4s 第二个脉冲出发；第二个脉冲到达的同一帧（4.45s）输出波形条和缩略图变化；分支卡片比各自的连接线晚 0.28s，两条分支相隔 0.25s；整排先清出，淡出结束和字标第一帧之间隔 0.05s"
+          ],
+          [
+            "风格",
+            "浅蓝奶油色背景（<code>#e8edf6</code> 加浅蓝和奶油色光斑）和 7% 暗角；唯一强调色珊瑚红 <code>#ff5b3a</code>；文字墨色 <code>#14161d</code>，深色卡片 <code>#17181f</code>，1px 边框和大而柔和的阴影，连线灰 <code>#9ba3b6</code>；全片 Inter，字重 500–700；不加颗粒"
+          ]
+        ],
+        "prompt": "用「节点流水线（Node Pipeline）」做一支 11 秒、1920x1080、30fps 的浅色产品片，虚构产品 Echo（AI 音效生成器）。背景是浅蓝奶油色：底色 #e8edf6，左上和右下叠浅蓝柔光斑（rgb 190,208,240），上方和左下叠奶油色柔光斑（rgb 248,236,204），放在一个 2080x1200px 的图层上，全片向左漂 40px、向上漂 18px（sine.out），再加 7% 暗角，不加颗粒。唯一强调色珊瑚红 #ff5b3a，文字墨色 #14161d，深色卡片 #17181f，连线灰 #9ba3b6，字体 Inter。一条 3px 灰线在 y 540 横穿整个画面，0–3.0s 从 6% 的短头从左向右画开（power1.inOut，左侧为原点的 scaleX）。线上有三个节点，每个节点左右边缘各有一个 20px 的白色端口圆点（2px 灰边框）。节点 1 是 560x160px 的白色胶囊，x 70–630，带柔和阴影，0.05s 淡入并从 0.88 缩放到 1（expo.out，0.5s）；1.0–2.3s 以 44px 打出两行提示词 Rain on a tin roof, 和 distant thunder，珊瑚红光标在空闲时闪烁（字符数和光标都在 onUpdate 里按时间线时间计算）。节点 2 是 440x320px 的深色卡片，x 720–1160，1.42s 出现：一个小标记加 38px 的标题 Echo v3，一行 Loop 开关（2.1s 翻成珊瑚红），以及 372x84px 的珊瑚红 Generate 按钮，文字 36px。节点 3 是 530x150px 的深色输出卡片，x 1250–1780，1.86s 出现：100px 渐变绘制的缩略图（压暗）、60px 播放按钮、20 根波形条（宽 6px，高度用种子随机，初始压平到 7%）和 0:08 时长。脉冲 1 在 2.5–3.15s：一个 38px 的珊瑚红圆点（白色内核）沿线从节点 1 走到节点 2（90px，power2.inOut），身后拖出一段珊瑚红的亮线；到达时端口变成珊瑚红，并扩出一圈涟漪。3.4s 按下按钮（0.08s 缩到 0.94，再用 back.out(3) 在 0.3s 内回弹），文字变成 Generating…，4.6s 换回。脉冲 2 在 3.8–4.45s，用同样的方式从节点 2 走到节点 3。4.45s 输出缩略图亮起，波形条升起（0.5s，back.out(1.4)，错开 0.025s），4.8s 出现时长，5.05s 起播放按钮和波形条像播放头一样逐根变成珊瑚红。随后从节点 3 上下各分出一张同尺寸的输出卡片。每一张先画一条肘形连接线（3px，圆角 22px，竖线在 x 1280），5.15s 和 5.4s 开始，用 0.34s 画出；0.28s 后卡片从左边缘由 0.8 缩放到 1（expo.out，0.45s），位置 x 1310–1840，中心 y 分别为 290 和 790，带各自的渐变缩略图和升起的波形条。全部保持到 7.6s，然后整排用 0.55s（power2.in）淡出并缩到 0.97。字标从 8.2s 开始：150px 的标记（珊瑚红圆点半径 20，外面两圈半径 44 和 67 的深色圆环）、148px 的字标 Echo、46px 的标语 One prompt, every sound.，用 expo.out 上升 22px，8.7s 前就位并保持到 11s。所有变化由一条暂停的 GSAP 时间线驱动，用一个线性代理 tween 调用 render(t)；隐藏状态写在 CSS 里，不用 CSS 动画，波形用 mulberry32 种子随机。",
+        "says": [
+          "一条线横穿画面，提示词、生成器和输出一个个出现在线上",
+          "一个发光的点把提示词沿线送进生成器，再送到结果",
+          "结果卡片像节点图一样分出更多输出"
+        ],
+        "vs": [
+          [
+            "process-animation",
+            "流程动画绕着四个带标签的步骤转一圈，亮点最后回到起点；工作流动画是一条直线，亮点只在相邻节点之间从输入走到输出，输出再分出更多输出。"
+          ],
+          [
+            "branching-growth",
+            "分枝生长把一个点一层层分成铺满画面的节点网络；工作流动画保持三个真实界面节点在一条线上，能看到提示词被打出、按钮被按下，只在最后分支一次。"
+          ]
+        ]
+      }
+    }
+  },
+  "published": "2026-12-03",
+  "updated": "2026-12-03",
+  "en": {
+    "keyword": "Workflow Animation",
+    "demand": {
+      "source": "dataforseo",
+      "note": "US monthly search volume 90 for \"workflow animation\" (DataForSEO keyword overview)",
+      "checked": "2026-11-26"
+    },
+    "title": "Workflow Animation: Example and Code Recipe",
+    "description": "A straight pipeline on one line: a prompt pill, a generator card and an output card, with a pulse moving between them. Make it with Claude Code or Codex.",
+    "lede": "A thin line draws across a pale blue frame. A prompt pill types Rain on a tin roof, distant thunder, a coral pulse runs to a dark Echo v3 card, the Generate button presses, a second pulse reaches an output card whose waveform rises, and two more output cards branch off it before the Echo lockup.",
+    "name": "Workflow Animation",
+    "ownName": "Node Pipeline",
+    "body": [
+      {
+        "h2": "How to make a Node Pipeline with Claude Code or Codex",
+        "body": "Draw one 3px grey line across the frame at y 540 over 0–3.0s (power1.inOut) and put three nodes on it, each appearing as the line reaches it: a white prompt pill 560x160px (appears 0.05s), a dark generator card 440x320px (1.42s) and a dark output card 530x150px (1.86s). Type the prompt into the pill over 1.0–2.3s at 44px by computing the character count from the timeline time in an onUpdate, and keep the output card flat and dim at first. Send the work along the line with a 38px coral dot that moves between neighbouring nodes with power2.inOut: pulse 1 from the pill to the generator at 2.5–3.15s, then a Generate press at 3.4s (scale 0.94, then back.out(3)), then pulse 2 from the generator to the output at 3.8–4.45s. Grow a coral segment behind each dot and light the ports it passes. When pulse 2 lands at 4.45s, light the thumbnail and raise the 20 waveform bars with back.out(1.4) and a 0.025s stagger.\n\nAfter the output has played, branch two more output cards off its top and bottom on elbow connectors. Hide each path until it starts, draw it with stroke-dashoffset in 0.34s at 5.15s and 5.4s, and scale each card in from its left edge 0.28s later with expo.out. Hold the whole row until 7.6s, fade it out with a 0.97 scale in 0.55s, then settle the lockup at 8.2s: the coral dot with two rings, Echo at 148px and the tagline One prompt, every sound. at 46px. Keep every node and card fully drawn for at least 1.4s so the text can be read. Waveforms use a seeded random generator, so every render is identical.\n\nPress the copy button to send this recipe to Claude Code or Codex, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the three nodes, the pulses and the branches for your own product: change the prompt text, the card title and button, the thumbnails and the accent colour. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
+      }
+    ],
+    "alt": "A thin line across a pale blue frame holding a white prompt pill, a dark Echo v3 card and a dark output card.",
+    "faq": [
+      [
+        "What is a workflow animation in a product film?",
+        "A workflow animation shows how a product turns an input into a result as a chain of steps. Each step is a node on a line, and a moving highlight shows the order, so the viewer sees what goes in, what does the work and what comes out."
+      ],
+      [
+        "How do you show something moving between nodes?",
+        "Put the nodes on one line and move a dot between neighbouring nodes with power2.inOut, 0.65s per hop. Grow a coloured segment behind the dot and light the port at each end, and trigger the next node's change on the frame the dot arrives. Keep each node fully drawn for at least 1.4s so its text can be read."
+      ],
+      [
+        "Is it free to use?",
+        "Yes. Motionboard is free and MIT licensed, so you can use and modify the recipes and the films they produce in personal and commercial projects. The licence asks only that copies of the recipe files keep the copyright notice."
+      ]
+    ]
+  },
+  "zh": {
+    "keyword": "工作流动画",
+    "demand": {
+      "source": "autocomplete",
+      "note": "Google autocomplete for \"工作流动画\" returned no suggestions",
+      "checked": "2026-12-03"
+    },
+    "title": "工作流动画：示例与代码配方",
+    "description": "一条横线上依次是提示词、生成器和输出卡片，亮点把脉冲从一个节点送到下一个。用 Claude Code 或 Codex 按免费配方做出这个工作流动画。",
+    "lede": "一条细线在浅蓝色画面上画开。提示词胶囊打出 Rain on a tin roof, distant thunder，珊瑚红脉冲跑到深色的 Echo v3 卡片，按下 Generate，第二个脉冲到达输出卡片，波形升起，随后上下又分出两张输出卡片，最后是 Echo 字标。",
+    "name": "工作流动画",
+    "ownName": "节点流水线",
+    "body": [
+      {
+        "h2": "用 Claude Code 或 Codex 做节点流水线",
+        "body": "在画面 y 540 处用 0–3.0s（power1.inOut）画一条 3px 灰线，线上放三个节点，每个在线到达时出现：560x160px 的白色提示词胶囊（0.05s）、440x320px 的深色生成器卡片（1.42s）、530x150px 的深色输出卡片（1.86s）。1.0–2.3s 用 44px 在胶囊里打出提示词，字符数在 onUpdate 里按时间线时间计算；输出卡片一开始保持压平、偏暗。用一个 38px 的珊瑚红圆点沿线在相邻节点之间移动（power2.inOut）把工作送出去：2.5–3.15s 脉冲 1 从胶囊到生成器，3.4s 按下 Generate（缩到 0.94，再用 back.out(3) 回弹），3.8–4.45s 脉冲 2 从生成器到输出。每个圆点身后拖一段珊瑚红的亮线，经过的端口随之亮起。4.45s 脉冲 2 到达时，点亮缩略图，用 back.out(1.4) 和 0.025s 的错开升起 20 根波形条。\n\n输出播放过后，从它的上方和下方用肘形连接线再分出两张输出卡片。每条路径在开始前先隐藏，5.15s 和 5.4s 用 stroke-dashoffset 在 0.34s 内画出，0.28s 后卡片从左边缘用 expo.out 缩放进入。整排保持到 7.6s，用 0.55s 淡出并缩到 0.97，8.2s 落下字标：珊瑚红圆点加两圈圆环、148px 的 Echo 和 46px 的标语 One prompt, every sound.。每个节点和卡片完整出现后至少停留 1.4s，文字才读得完。波形用带种子的随机数，所以每次渲染结果相同。\n\n点击复制按钮，把配方发给 Claude Code 或 Codex，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会为你自己的产品做出三个节点、脉冲和分支：替换提示词文字、卡片标题和按钮、缩略图和强调色即可。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
+      }
+    ],
+    "alt": "浅蓝色画面中一条细线上依次是白色提示词胶囊、深色 Echo v3 卡片和深色输出卡片。",
+    "faq": [
+      [
+        "产品片里的工作流动画是什么？",
+        "工作流动画把产品如何把输入变成结果表现为一串步骤。每一步是线上的一个节点，移动的亮点指示顺序，观众能看到什么进去、什么在处理、什么出来。"
+      ],
+      [
+        "怎样表现东西在节点之间移动？",
+        "把节点放在一条线上，用 power2.inOut 让一个圆点在相邻节点之间移动，每一跳 0.65s。圆点身后拖一段有颜色的亮线，两端的端口随之亮起，圆点到达的那一帧触发下一个节点的变化。每个节点完整出现后至少停留 1.4s，文字才读得完。"
+      ],
+      [
+        "可以免费使用吗？",
+        "可以。Motionboard 免费，使用 MIT 许可证，你可以在个人和商业项目里使用、修改配方和它生成的视频。许可证只要求复制配方文件时保留版权声明。"
+      ]
+    ]
+  }
+}

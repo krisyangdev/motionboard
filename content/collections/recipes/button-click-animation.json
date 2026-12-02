@@ -1,0 +1,183 @@
+{
+  "slug": "button-click-animation",
+  "category": [
+    "close"
+  ],
+  "media": {
+    "kind": "video",
+    "src": "https://media.motionboard.app/publish-press.mp4",
+    "poster": "https://media.motionboard.app/publish-press.jpg",
+    "width": 1920,
+    "height": 1080,
+    "duration": 11
+  },
+  "data": {
+    "n": 99,
+    "cat": "B",
+    "star": false,
+    "video": "publish-press",
+    "samples": [],
+    "text": {
+      "en": {
+        "why": "A button press is a short chain of cause and effect, and the film makes each link visible in order: hover, press, ripple, wait, result. The cursor arrives on a curve (x eases out while y eases in and out) so it reads as a hand and stops on the button, and the button brightens a moment before the click, which tells the viewer the pointer is on target. The press is a 0.07s squash to 0.94 with a darker blue, followed by a springy release, and the ripples start on the same frame at the click point, so the press and the result are tied to one instant. Then the label changes in two states, a spinner and a check with the word Live, each readable for about 0.7–0.9s, so the viewer sees the click do something. The opening is three one-word beats, Design. Build. Launch., on a white frame at 240px, so the Publish button is the only large shape in the second half and every part of the frame is either a word or the button. The final verb is in the accent color and the button repeats it, which links the verbs to the action. There is one accent color, blue #3b5bff, and the film ends on a still lockup.",
+        "spec": [
+          [
+            "Timing",
+            "Film 11s. Design. 0–1.0s (scale settle 1.04→1 over 0.6s), Build. 1.0–1.9s, Launch. 1.9–2.95s; button scales in 3.0–3.7s; cursor glides in 3.5–4.7s (1.2s); hover brightening 4.5–4.8s; press at 5.0s (0.07s squash, release from 5.12s over 0.45s); ripples 5.0–5.9s; cursor clears 5.5–5.8s; label to spinner 5.1–5.4s and spins 5.2–6.0s; spinner to check and Live 5.9–6.43s; URL line 6.2–6.7s; button clears 6.85–7.05s; lockup 7.1–8.3s and holds still to 11s"
+          ],
+          [
+            "Easing",
+            "Verbs, button scale-in, Live label, URL line and lockup use expo.out; cursor x uses power3.out and cursor y uses power2.inOut so the path curves; the press squash uses power2.in; release uses back.out(2.2); ripples use power2.out for size and power1.in for fade; hover and colour changes use power1.out; the spinner turns 900° with linear ease (none); the check stroke uses power2.out; the button exit uses power2.in"
+          ],
+          [
+            "Camera",
+            "Locked camera at 1920x1080 with no push-in or pan. The only camera-like move is a 1.06 scale push on the last verb at 2.8–2.95s and a 1.08 scale on the button as it clears at 6.85–7.05s"
+          ],
+          [
+            "Subject",
+            "Verbs at 240px weight 800, letter-spacing −0.045em, centred; Launch. in accent <code>#3b5bff</code>. Button 640x200px, 100px radius, centred at (960, 540), label 96px weight 700 white, shadow 0 34px 64px rgba(59,91,255,0.34) plus a 12px/22px contact shadow. Cursor arrow about 46x66px (a black body with a 4px white outline), tip travelling from (1580, 1010) to the click point (1100, 600). Ripples: a 200px white disc at 40% opacity inside the button growing to 6x, and a 200px ring with a 6px blue border outside the button growing to 4.2x. Spinner 100px with a 12px arc; check 84px with a 12px stroke next to Live at 96px; URL line studio-nine.plume.site is live at 36px. Lockup mark 176px, wordmark Plume 188px, tagline 56px"
+          ],
+          [
+            "Sync",
+            "Hover brightening finishes 0.2s before the press; the squash, the darker blue, the cursor shrink to 0.86 and both ripples start on the same frame at 5.0s; the label starts leaving 0.1s after the press; the spinner turns for 0.8s, then the check begins drawing 0.07s after the Live label starts to appear; the URL line follows 0.15s later; the lockup starts 0.05s after the button has left"
+          ],
+          [
+            "Style",
+            "White frame with a soft blue-tinted radial gradient at the centre (<code>#f3f5ff</code> to <code>#ffffff</code>) and a vignette reaching 6% at the edges; ink <code>#101522</code> and secondary text <code>#4a5163</code>; one accent blue <code>#3b5bff</code> with hover <code>#5873ff</code> and pressed <code>#2a43d6</code>; Inter throughout; no grain"
+          ]
+        ],
+        "prompt": "Build an 11-second, 1920x1080, 30 fps light product film called Publish Press for a fictional product, Plume (a website builder). White background with a soft radial gradient from #f3f5ff at the centre to #ffffff, a 6% vignette, font Inter, one accent color blue #3b5bff, ink #101522. Use HTML plus one paused GSAP timeline, no CSS animations. Beat 1: three one-word cuts centred at 240px, weight 800, letter-spacing −0.045em: Design. 0–1.0s (it is on screen at frame 0 and settles from scale 1.04 to 1 over 0.6s), Build. 1.0–1.9s, Launch. 1.9–2.95s in accent blue; each next word scales 0.9→1 and fades in over 0.4s with expo.out, each word fades out over 0.1s before the next, and Launch. pushes to 1.06 at 2.8–2.95s. Beat 2: a pill button 640x200px with a 100px radius, blue #3b5bff, centred at (960, 540), label Publish at 96px weight 700 white, shadow 0 34px 64px rgba(59,91,255,0.34) and a contact shadow 0 12px 22px rgba(59,91,255,0.22); it scales 0.7→1 and fades in 3.0–3.7s with expo.out. A cursor arrow about 46x66px (black body, 4px white outline) starts at (1580, 1010), fades in over 0.25s at 3.5s and glides 1.2s to the click point (1100, 600), with x on power3.out and y on power2.inOut so the path curves. At 4.5s the button brightens to #5873ff over 0.3s. At 5.0s press: the button scales to 0.94 over 0.07s with power2.in and turns #2a43d6, the cursor shrinks to 0.86, and from the same frame a 200px white disc at 40% opacity inside the button (clip it with overflow hidden) grows to 6x over 0.8s while fading from 5.1s, and a 200px ring with a 6px blue border at 55% opacity outside the button grows to 4.2x over 0.9s and fades. At 5.12s the button springs back to 1 over 0.45s with back.out(2.2) and returns to #3b5bff; the cursor fades out over 0.3s from 5.5s while drifting to (1140, 650). The label has three states stacked in the button. Publish fades out over 0.15s at 5.1s; a 100px spinner (a faint ring with a 12px white arc) fades in at 5.2s and turns 900° over 0.8s with no easing; at 5.9s it fades out and, from 5.98s, a 84px check plus the word Live at 96px fade and rise 16px in 0.45s with expo.out, the check path drawing over 0.35s from 6.05s with power2.out (keep the path at opacity 0 until it starts). The line studio-nine.plume.site is live at 36px appears below at 6.2s. At 6.85s the button grows to 1.08 and fades out over 0.2s and the line fades out. Beat 3: the lockup starts at 7.1s: a 176px rounded-square mark with a blue gradient and a white feather, the wordmark Plume at 188px weight 800 sliding in 60px from the left, and the tagline Your site, one click away. at 56px, all settled by 8.3s and then completely still until 11s. Hide every element in CSS (opacity 0) and animate with .to() tweens that state their end values. Finish with the timeline ending at 11s.",
+        "says": [
+          "The cursor arrow lands on a big Publish button and the click sends a ripple out",
+          "The button squashes, then the label turns into a spinner and a check",
+          "Three short words, then one button press, then the logo"
+        ],
+        "vs": [
+          [
+            "zoom-to-cursor",
+            "Auto Zoom / Zoom-to-Cursor pushes the camera onto a small control in a real interface; here the camera stays locked and the control is the whole frame, a button large enough to show its press, ripples and label states."
+          ],
+          [
+            "checkmark-animation",
+            "Checkmark Animation plays a completion on a green circle after a connecting phase; here the check is the last label state of a button the cursor has just pressed, and a hover and a press come first."
+          ]
+        ]
+      },
+      "zh": {
+        "why": "按钮点击是一串很短的因果链，这支片子把每一环按顺序做清楚：悬停、按下、涟漪、等待、结果。光标沿一条曲线飞来（x 方向 ease out，y 方向 ease in out），读起来像一只手，最后停在按钮上；点击前按钮先微微变亮，告诉观众指针已经对准。按下是 0.07s 压扁到 0.94 并变成更深的蓝，随后带回弹地放开，涟漪在同一帧从点击点扩出，按下和结果绑在同一个瞬间上。接着标签分两个状态变化：加载圈，然后是对勾加 Live 字样，各自可读约 0.7–0.9s，观众能看到这次点击真的触发了东西。开场是三个单词节拍，Design. Build. Launch.，白底 240px，所以后半段只有 Publish 按钮一个大形状，画面里不是文字就是按钮。最后一个动词用强调色，按钮重复这个颜色，把动词和动作连起来。全片只有一个强调色，蓝 #3b5bff，结尾是静止的字标。",
+        "spec": [
+          [
+            "时长",
+            "全片 11s。Design. 0–1.0s（缩放从 1.04 回到 1，用 0.6s），Build. 1.0–1.9s，Launch. 1.9–2.95s；按钮 3.0–3.7s 缩放进入；光标 3.5–4.7s 滑入（1.2s）；悬停变亮 4.5–4.8s；5.0s 按下（0.07s 压扁，5.12s 起用 0.45s 放开）；涟漪 5.0–5.9s；光标 5.5–5.8s 淡出；标签 5.1–5.4s 换成加载圈，5.2–6.0s 旋转；加载圈 5.9–6.43s 换成对勾和 Live；网址行 6.2–6.7s；按钮 6.85–7.05s 退出；字标 7.1–8.3s 进入，保持静止到 11s"
+          ],
+          [
+            "缓动",
+            "动词、按钮进入、Live 标签、网址行和字标用 expo.out；光标 x 用 power3.out，y 用 power2.inOut，路径因此弯曲；按下压扁用 power2.in；放开用 back.out(2.2)；涟漪的尺寸用 power2.out，淡出用 power1.in；悬停和颜色变化用 power1.out；加载圈用线性（none）转 900°；对勾描边用 power2.out；按钮退出用 power2.in"
+          ],
+          [
+            "镜头",
+            "机位固定，1920x1080，没有推近和平移。唯一像镜头的动作是最后一个动词 2.8–2.95s 放大 1.06 倍，以及按钮 6.85–7.05s 退出时放大 1.08 倍"
+          ],
+          [
+            "主体",
+            "动词 240px、字重 800、字距 −0.045em，居中；Launch. 用强调色 <code>#3b5bff</code>。按钮 640x200px，圆角 100px，中心 (960, 540)，标签 96px、字重 700、白色，阴影 0 34px 64px rgba(59,91,255,0.34) 加一层 12px/22px 的贴近阴影。光标箭头约 46x66px（黑色箭身加 4px 白色描边），尖端从 (1580, 1010) 移到点击点 (1100, 600)。涟漪：按钮内部一个 200px 的白色圆盘，40% 不透明度，放大到 6 倍；按钮外部一个 200px、6px 蓝色边框的圆环，放大到 4.2 倍。加载圈 100px、弧线 12px；对勾 84px、描边 12px，旁边是 96px 的 Live；网址行 studio-nine.plume.site is live 36px。字标：Logo 176px，Plume 188px，标语 56px"
+          ],
+          [
+            "同步",
+            "悬停变亮比按下早 0.2s 结束；压扁、变深的蓝、光标缩到 0.86 和两层涟漪都在 5.0s 同一帧开始；标签在按下后 0.1s 开始离开；加载圈转 0.8s，Live 标签开始出现 0.07s 后对勾开始描边；网址行晚 0.15s 跟上；按钮离开 0.05s 后字标开始进入"
+          ],
+          [
+            "风格",
+            "白底，中心带一层淡蓝色径向渐变（<code>#f3f5ff</code> 到 <code>#ffffff</code>），暗角边缘 6%；墨色 <code>#101522</code>，次要文字 <code>#4a5163</code>；唯一强调色蓝 <code>#3b5bff</code>，悬停 <code>#5873ff</code>，按下 <code>#2a43d6</code>；全片 Inter；没有颗粒"
+          ]
+        ],
+        "prompt": "用「按钮点击动画」做一支 11 秒、1920x1080、30fps 的浅色产品片，虚构产品 Plume（建站工具）。白色背景，中心一层从 #f3f5ff 到 #ffffff 的淡径向渐变，6% 暗角，字体 Inter，唯一强调色蓝 #3b5bff，墨色 #101522。用 HTML 加一条暂停的 GSAP 时间线，不用 CSS 动画。第一段：三个单词硬切，居中，240px、字重 800、字距 −0.045em：Design. 0–1.0s（第 0 帧就在画面上，用 0.6s 从 1.04 倍回到 1 倍），Build. 1.0–1.9s，Launch. 1.9–2.95s 用强调色蓝；后面的词用 expo.out 在 0.4s 内从 0.9 倍放大并淡入，每个词在下一个出现前 0.1s 淡出，Launch. 在 2.8–2.95s 推到 1.06 倍。第二段：一个 640x200px 的胶囊按钮，圆角 100px，蓝 #3b5bff，中心 (960, 540)，标签 Publish 96px、字重 700、白色，阴影 0 34px 64px rgba(59,91,255,0.34) 加贴近阴影 0 12px 22px rgba(59,91,255,0.22)；3.0–3.7s 用 expo.out 从 0.7 倍放大并淡入。光标箭头约 46x66px（黑色箭身，4px 白色描边），起点 (1580, 1010)，3.5s 用 0.25s 淡入，并用 1.2s 滑向点击点 (1100, 600)，x 用 power3.out，y 用 power2.inOut，路径会弯。4.5s 起用 0.3s 把按钮提亮到 #5873ff。5.0s 按下：按钮用 power2.in 在 0.07s 内缩到 0.94 并变成 #2a43d6，光标缩到 0.86，同一帧起，按钮内部（overflow hidden 裁切）一个 200px、40% 不透明度的白色圆盘用 0.8s 放大到 6 倍并从 5.1s 起淡出，按钮外部一个 200px、6px 蓝色边框、55% 不透明度的圆环用 0.9s 放大到 4.2 倍并淡出。5.12s 按钮用 0.45s、back.out(2.2) 弹回 1 倍并恢复 #3b5bff；光标从 5.5s 起用 0.3s 淡出，同时漂到 (1140, 650)。标签是叠在按钮里的三个状态：Publish 在 5.1s 用 0.15s 淡出；一个 100px 的加载圈（淡色圆环加 12px 的白色弧线）5.2s 淡入，用 0.8s 不带缓动地转 900°；5.9s 它淡出，从 5.98s 起 84px 的对勾加 96px 的 Live 用 expo.out 在 0.45s 内淡入并上移 16px，对勾路径从 6.05s 起用 power2.out 画 0.35s（路径开始前保持不透明度 0）。下方 6.2s 出现一行 36px 的 studio-nine.plume.site is live。6.85s 按钮放大到 1.08 倍并用 0.2s 淡出，网址行同时淡出。第三段：7.1s 开始字标：176px 的圆角方块 Logo（蓝色渐变加白色羽毛）、188px 字重 800 的 Plume 从左侧 60px 外滑入、56px 的标语 Your site, one click away.，8.3s 前全部到位，之后完全静止到 11s。所有元素在 CSS 里先设为 opacity 0，用写明终点值的 .to() 补间动画，时间线在 11s 结束。标签、网址和标语都写成真实可读的英文界面文案，每个需要读的状态至少停留 0.7s，字标落定后到片尾保持完全静止。",
+        "says": [
+          "光标箭头落在一个很大的 Publish 按钮上，点击后涟漪扩出去",
+          "按钮压扁一下，标签先变成加载圈，再变成对勾",
+          "三个短词，一次按钮点击，然后是 Logo"
+        ],
+        "vs": [
+          [
+            "zoom-to-cursor",
+            "自动缩放把镜头推到真实界面里一个小控件上；这里镜头固定，控件就是整个画面，按钮大到能看清按下、涟漪和标签状态的变化。"
+          ],
+          [
+            "checkmark-animation",
+            "对勾动画在连接阶段之后让一个绿色圆圈完成；这里的对勾是光标刚按下的按钮的最后一个标签状态，前面还有悬停和按下。"
+          ]
+        ]
+      }
+    }
+  },
+  "published": "2026-12-03",
+  "updated": "2026-12-03",
+  "en": {
+    "keyword": "Button Click Animation",
+    "demand": {
+      "source": "autocomplete",
+      "note": "Google autocomplete for \"button click animation\": button click animation css; button click animation after effects; button click animation tailwind; button click animation figma; button click animation gif",
+      "checked": "2026-12-03"
+    },
+    "title": "Button Click Animation: Example and Code Recipe",
+    "description": "A cursor presses a large Publish button, ripples spread, and the label turns into a spinner, then a check. Make it with Claude Code or Codex.",
+    "lede": "Three words, Design. Build. Launch., cut in one after another on white. A large blue Publish button scales in, a cursor arrow glides to it, and the click squashes the button and sends ripples out. The label turns into a spinner, then a check with Live, and the film ends on the Plume lockup.",
+    "name": "Button Click Animation",
+    "ownName": "Publish Press",
+    "body": [
+      {
+        "h2": "How to make a Button Click Animation with Claude Code or Codex",
+        "body": "Split the film into three beats. Three words at 240px cut in at 0s, 1.0s and 1.9s, each about 0.9s long; Launch. is in the accent color. At 3.0s the Publish button (640x200px, 100px radius, label 96px) scales in with expo.out. The cursor glides in at 3.5–4.7s from the bottom right (1580, 1010) to the click point (1100, 600), with x on power3.out and y on power2.inOut so the path curves. At 4.5s the button brightens to #5873ff, which tells the viewer the pointer is on target.\n\nBuild the press from three things on one frame at 5.0s. The button squashes to 0.94 over 0.07s and turns #2a43d6, the cursor shrinks to 0.86, and two ripples start at the click point: a white disc inside the button (clip it) that grows to 6x, and a 6px blue ring outside the button that grows to 4.2x. Release at 5.12s with back.out(2.2) so the button springs. Then change the label in two states: a 100px spinner turning 900° over 0.8s from 5.2s, then a check drawn over 0.35s next to the word Live at 96px from 5.98s. Keep each state on screen for at least 0.7s so it can be read, and add a short URL line under the button at 6.2s.\n\nPress the copy button to send this recipe to Claude Code or Codex, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the button, the cursor and the three label states. Clear the button at 6.85–7.05s, then start the lockup at 7.1s with the blue mark, the word Plume and a tagline, settled by 8.3s and still to the end. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
+      }
+    ],
+    "alt": "A large blue Publish button on white with a cursor arrow at its lower right and a ripple ring spreading outward.",
+    "faq": [
+      [
+        "What is a button click animation in a product film?",
+        "A button click animation shows a cursor pressing a button and the interface answering. It turns a feature claim into one action the viewer can follow: the pointer arrives, the button reacts, and a result appears. It works as the last step before a closing lockup."
+      ],
+      [
+        "How do you make a button press feel physical?",
+        "Squash the button to 0.94 for about 0.07s and darken it, then release with a short spring such as back.out(2.2). Start the ripple on the same frame at the click point and brighten the button slightly before the click so the hover is visible. Show the result as two label states, a spinner and a check, each on screen for at least 0.7s."
+      ],
+      [
+        "Is it free to use?",
+        "Yes. Motionboard is free and MIT licensed, so you can use and modify the recipes and the films they produce in personal and commercial projects. The licence asks only that copies of the recipe files keep the copyright notice."
+      ]
+    ]
+  },
+  "zh": {
+    "keyword": "按钮点击动画",
+    "demand": {
+      "source": "autocomplete",
+      "note": "Google autocomplete for \"按钮点击动画\" returned no suggestions",
+      "checked": "2026-12-03"
+    },
+    "title": "按钮点击动画：示例与代码配方",
+    "description": "光标按下一个大的 Publish 按钮，按钮压扁并扩出涟漪，标签依次变成加载圈和对勾。用 Claude Code 或 Codex 按免费配方做出按钮点击动画。",
+    "lede": "白底上依次硬切出三个单词：Design. Build. Launch.。一个很大的蓝色 Publish 按钮放大进入，光标箭头滑到按钮上，点击让按钮压扁并扩出涟漪，标签先变成加载圈，再变成对勾加 Live，最后是 Plume 字标。",
+    "name": "按钮点击动画",
+    "ownName": "发布按钮点击动画",
+    "body": [
+      {
+        "h2": "用 Claude Code 或 Codex 做按钮点击动画",
+        "body": "把片子分成三段。三个 240px 的单词在 0s、1.0s、1.9s 切入，每个约 0.9s；Launch. 用强调色。3.0s，Publish 按钮（640x200px，圆角 100px，标签 96px）用 expo.out 放大进入。光标在 3.5–4.7s 从右下角 (1580, 1010) 滑向点击点 (1100, 600)，x 用 power3.out，y 用 power2.inOut，路径因此弯曲。4.5s 按钮提亮到 #5873ff，告诉观众指针已经对准。\n\n按下这一刻在 5.0s 同一帧里放三样东西：按钮用 0.07s 压扁到 0.94 并变成 #2a43d6，光标缩到 0.86，点击点上同时起两层涟漪：按钮内部一个白色圆盘（要裁切）放大到 6 倍，按钮外部一个 6px 蓝色圆环放大到 4.2 倍。5.12s 用 back.out(2.2) 放开，让按钮有回弹。随后标签分两个状态：5.2s 起一个 100px 的加载圈用 0.8s 转 900°，5.98s 起一个用 0.35s 画出的对勾，旁边是 96px 的 Live。每个状态至少停留 0.7s，保证能读完，并在 6.2s 于按钮下方加一行简短的网址。\n\n点击复制按钮，把配方发给 Claude Code 或 Codex，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会做出按钮、光标和三个标签状态。6.85–7.05s 清掉按钮，7.1s 开始字标：蓝色 Logo、Plume 文字和一行标语，8.3s 前到位，之后静止到片尾。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
+      }
+    ],
+    "alt": "白底上一个很大的蓝色 Publish 按钮，右下角有光标箭头，一圈涟漪向外扩散。",
+    "faq": [
+      [
+        "产品片里的按钮点击动画是什么？",
+        "按钮点击动画是让光标按下一个按钮、界面给出回应的镜头。它把一条功能说明变成观众能跟着看的一个动作：指针到达，按钮有反应，结果出现。适合放在结尾字标之前。"
+      ],
+      [
+        "怎样让按钮按下去有实感？",
+        "按钮用约 0.07s 压扁到 0.94 并变暗，再用 back.out(2.2) 这样的短回弹放开。涟漪在同一帧从点击点扩出，点击前先让按钮略微变亮，让悬停可见。结果用两个标签状态表现，加载圈和对勾，各停留至少 0.7s。"
+      ],
+      [
+        "可以免费使用吗？",
+        "可以。Motionboard 免费，使用 MIT 许可证，你可以在个人和商业项目里使用、修改配方和它生成的视频。许可证只要求复制配方文件时保留版权声明。"
+      ]
+    ]
+  }
+}

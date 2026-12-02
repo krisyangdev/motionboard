@@ -2,7 +2,7 @@
 
 # Motionboard
 
-Make launch videos and motion graphics with Claude Code or Codex: a free HyperFrames skill with 89 shot recipes (match cut, logo reveal, kinetic typography, liquid glass effect, typing animation and more), each rebuilt in code from Apple, Linear, Figma and other launch films.
+Make launch videos and motion graphics with Claude Code or Codex: a free HyperFrames skill with 100 shot recipes (match cut, logo reveal, kinetic typography, liquid glass effect, typing animation and more), each rebuilt in code from Apple, Linear, Figma and other launch films.
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Claude Code skill](https://img.shields.io/badge/Claude%20Code-skill-d97757)](#install)
@@ -12,7 +12,7 @@ Make launch videos and motion graphics with Claude Code or Codex: a free HyperFr
 
 [![The Motionboard launch film, built from six recipes](assets/readme/film.gif)](https://motionboard.app)
 
-Ask your agent to "make a launch video for my product", "add a match cut between these two screens" or "animate our logo reveal", and it builds the shot in code and renders an MP4 (or ports the motion to your website). Motionboard breaks real launch films down into 89 shots. Each shot is recreated in code as a ~10 second [HyperFrames](https://github.com/heygen-com/hyperframes) film (HTML and GSAP rendered to video), and the website shows every original next to its recreation. The skill gives your agent all 89 recipes, so it can make one shot or plan and build a whole launch film for your product.
+Ask your agent to "make a launch video for my product", "add a match cut between these two screens" or "animate our logo reveal", and it builds the shot in code and renders an MP4 (or ports the motion to your website). Motionboard breaks real launch films down into 100 shots. Each shot is recreated in code as a ~10 second [HyperFrames](https://github.com/heygen-com/hyperframes) film (HTML and GSAP rendered to video), and the website shows every original next to its recreation. The skill gives your agent all 100 recipes, so it can make one shot or plan and build a whole launch film for your product.
 
 [![Motionboard launch film, made with the Motionboard skill](https://media.motionboard.app/launch-motionboard-motionboard.jpg)](https://media.motionboard.app/launch-motionboard-motionboard.mp4)
 
@@ -60,11 +60,11 @@ Each recipe page on [motionboard.app](https://motionboard.app) has a copy button
 
 ## Recipes
 
-89 recipes, grouped by where they sit in a launch film.
+100 recipes, grouped by where they sit in a launch film.
 
 <!-- recipes:start -->
 
-### Opening (16)
+### Opening (19)
 
 | Recipe | Shot |
 | --- | --- |
@@ -84,6 +84,9 @@ Each recipe page on [motionboard.app](https://motionboard.app) has a copy button
 | [Title Sequence](https://motionboard.app/recipes/title-sequence/) | Black, paper and orange cards cut on a steady beat: an orange bar and paper bars carry Fieldnote presents, a circle carries a release by the Fieldnote team, a black wedge splits the frame for three names and a pole carries design by. Columns of colour fill the frame, then the Fieldnote title lands and holds still. |
 | [Gradient Text Animation](https://motionboard.app/recipes/gradient-text-animation/) | A two-line headline, Ask anything. See it answered., is revealed from left to right through a blurred edge while a blue, violet, pink and orange gradient keeps drifting through the letters. The headline shrinks up, a search box types a query under it, and the answer's first line arrives with the same sweep before the Lumen lockup. |
 | [Aurora Background](https://motionboard.app/recipes/aurora-background/) | A full-frame pink, violet and blue aurora drifts on a near-black background while the words Build, your, next, idea and with cut in one at a time, each in white at 250px. The word Bloom arrives with the aurora at its brightest and clears, and then a flower mark, the wordmark and a tagline settle over the calmer aurora. |
+| [Signature Animation](https://motionboard.app/recipes/signature-animation/) | A handwritten hello writes itself in white over a warm, softly blurred room, stroke by stroke, with a faint shadow under the pen line. A sans line fades up under it, the footage darkens, and the word moves up above the Wren lockup. |
+| [Rotating Text Animation](https://motionboard.app/recipes/rotating-text-animation/) | One sentence, One AI tool to, ends in a pill whose phrase rolls up and out with a short blur while the next one rolls in from below. The pill resizes to each phrase, the last roll lands on do it all, and the sentence moves up for the Quire lockup. |
+| [Selection Box Animation](https://motionboard.app/recipes/selection-box-animation/) | A title, Captions that keep up, sits in a blue selection box with eight handles on a dotted canvas. A cursor drags the right handle in and the text re-wraps to two lines and then three, then drags the corner out and the text returns to two lines at a larger size. The box fades, the type shrinks into a tagline and the Glyph lockup settles. |
 
 ### Product reveal (20)
 
@@ -110,7 +113,7 @@ Each recipe page on [motionboard.app](https://motionboard.app) has a copy button
 | [Thermal Camera Effect](https://motionboard.app/recipes/thermal-camera-effect/) | A phone seen from the back at a slight angle glows in false colour: a white-hot spot at the chip spreads through the cooling chamber while a large readout falls from about 46°C to about 40°C. The heat layer wipes away top to bottom, the plain phone slides right, the caption Cooler under load. appears, and the Ember lockup follows. |
 | [Product Turntable](https://motionboard.app/recipes/product-turntable/) | A flat black earbud case sits on a white background. Light comes up across it, it turns in space from front to side to back and to a three-quarter view, the lid opens to show two earbuds and a green status light, and the case slides left beside the Drift lockup. |
 
-### Features (24)
+### Features (26)
 
 | Recipe | Shot |
 | --- | --- |
@@ -138,8 +141,10 @@ Each recipe page on [motionboard.app](https://motionboard.app) has a copy button
 | [Line Graph Animation](https://motionboard.app/recipes/line-graph-animation/) | A white revenue chart grows twelve bars from the baseline. Each bar shrinks to a dot at its top, a line draws left to right through the dots with a soft fill behind the pen, and a bubble over the last point counts up to $184.2k with a +38% chip. |
 | [Bar Chart Animation](https://motionboard.app/recipes/bar-chart-animation/) | A dark benchmark chart draws its axes and gridlines, then four grey bars (Model A to Model D) grow in a stagger with values counting up to 57.4%. The Vector bar grows last, taller and in violet-blue, counting to 71.8% with a +14.4 pts chip, before the lockup. |
 | [Sound Wave Animation](https://motionboard.app/recipes/sound-wave-animation/) | A round mic button is clicked and widens into a pill with a live waveform, a record dot and a timer, while a transcript appears word by word above it. The pill then collapses into a note card, three audio player cards stack in with a playhead sweeping the first, and the Echo lockup follows. |
+| [Keystroke Visualizer](https://motionboard.app/recipes/keystroke-visualizer/) | Keycap chips pop in at the bottom left as each shortcut runs. ⌘ K opens a command bar, two ↓ presses move the highlight down two rows, and ↵ runs Start Timer with a toast, then the Strata lockup. |
+| [Dashboard Animation](https://motionboard.app/recipes/dashboard-animation/) | Seven dashboard cards drift in a slow orbit around a Loading analytics… label, then fly one after another into a bento grid. Numbers count up, a line chart draws, bars grow and a donut sweeps, and the grid clears for the Plinth lockup. |
 
-### Transitions (14)
+### Transitions (18)
 
 | Recipe | Shot |
 | --- | --- |
@@ -157,8 +162,12 @@ Each recipe page on [motionboard.app](https://motionboard.app) has a copy button
 | [Slide Transition](https://motionboard.app/recipes/slide-transition/) | A headline and six app icons shrink toward it, then a coral panel pushes in from the right carrying a Folio doc window while the first scene is shoved out left. A second, indigo panel brings an answer card, and a third pushes in the Folio lockup. |
 | [Process Animation](https://motionboard.app/recipes/process-animation/) | A large ring has four labels at its quarter points: Draft, Segment, Send and Measure. A dot with a short trail travels from step to step, and at each stop a card pops out: a draft email, an audience filter, a scheduled send, an open rate. After the last card the ring closes in the accent colour, then the Relay lockup. |
 | [Logo Carousel](https://motionboard.app/recipes/logo-carousel/) | A headline, Connects to the tools you already use., sits above two rows of white integration cards that rise in one by one. Then row 1 scrolls left and row 2 scrolls right at constant speed with soft fades at the edges, before the Hatch lockup. |
+| [Workflow Animation](https://motionboard.app/recipes/workflow-animation/) | A thin line draws across a pale blue frame. A prompt pill types Rain on a tin roof, distant thunder, a coral pulse runs to a dark Echo v3 card, the Generate button presses, a second pulse reaches an output card whose waveform rises, and two more output cards branch off it before the Echo lockup. |
+| [Pixel Transition](https://motionboard.app/recipes/pixel-transition/) | A white stats card sits on a dark screen with four counting numbers. Square blocks then flip from the top left to the bottom right, turning the dark scene into a saturated blue one with the headline See what to improve next, before the Pylon lockup. |
+| [Split Text Effect](https://motionboard.app/recipes/split-text-effect/) | A huge black word, IMAGINE, fills a white frame, then splits in the middle. A fanned stack of five image cards rises into the gap, the top card lifts away four times, and the stack bursts into a ten-card collage above and below the word. The halves close, the word becomes Imagine anything., and the Tint lockup follows. |
+| [Photo Collage Animation](https://motionboard.app/recipes/photo-collage-animation/) | Eleven tilted photo cards sit in a tight stack, turn slowly and shuffle. They then fly out to the edges of the frame, partly cropped, and the headline One prompt, a whole scene. settles in the empty centre before the Foley lockup. |
 
-### Ending (15)
+### Ending (17)
 
 | Recipe | Shot |
 | --- | --- |
@@ -177,6 +186,8 @@ Each recipe page on [motionboard.app](https://motionboard.app) has a copy button
 | [Checkmark Animation](https://motionboard.app/recipes/checkmark-animation/) | A TV setup screen titled Setting up Halo shows a streaming box icon with pulse rings and the line Connecting to Living Room…. The icon turns into a large green circle, a check draws in, one ring pulses out and the line changes to You're all set, before the Halo lockup. |
 | [QR Code Animation](https://motionboard.app/recipes/qr-code-animation/) | A light end card for Tide: the mark, the name, a two-line pitch and two store buttons on the left, a large white card on the right. The three corner squares of a QR code land, the rest of the code fills in along a diagonal, the Tide mark pops in at its centre, and one scan beam sweeps it from top to bottom before the card holds still. The code is real and opens motionboard.app; the Linear card in the original is static, so the build-in is our recreation. |
 | [Coming Soon Animation](https://motionboard.app/recipes/coming-soon-animation/) | On black with a faint dot grid, a monospace teaser types NEW KESTREL and COMING 2027, each letter flickering through random glyphs before it settles. After a pause the text glitches once, the Kestrel mark appears above it and the line kestrel.app/waitlist types underneath. |
+| [Particle Logo Animation](https://motionboard.app/recipes/particle-logo-animation/) | On black, a sphere of fine blue and violet particles swirls and tightens, then condenses and flows in spirals into a four-point star mark. The particles cross-fade into a crisp vector mark, which slides left as the name Halcyon and a tagline arrive. |
+| [Button Click Animation](https://motionboard.app/recipes/button-click-animation/) | Three words, Design. Build. Launch., cut in one after another on white. A large blue Publish button scales in, a cursor arrow glides to it, and the click squashes the button and sends ripples out. The label turns into a spinner, then a check with Live, and the film ends on the Plume lockup. |
 
 <!-- recipes:end -->
 

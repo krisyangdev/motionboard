@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --ink: #101522;
+        --sub: #4a5163;
+        --mut: #868da0;
+        --accent: #3b5bff;
+        --accent-hi: #5873ff;
+        --accent-lo: #2a43d6;
+        --font-ui: "Inter", -apple-system, "SF Pro Text", "Helvetica Neue", sans-serif;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: #ffffff; }
+      #root {
+        position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #ffffff;
+        font-family: var(--font-ui); color: var(--ink); -webkit-font-smoothing: antialiased;
+      }
+      .full { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+      .a { position: absolute; }
+      svg { display: block; flex: none; }
+
+      /* ---------- backdrop ---------- */
+      #bg { background: radial-gradient(ellipse 62% 66% at 50% 48%, #f3f5ff 0%, #f9faff 42%, #ffffff 80%); }
+      #vig { pointer-events: none; z-index: 6; background: radial-gradient(ellipse at 50% 50%, rgba(20, 24, 40, 0) 62%, rgba(20, 24, 40, 0.06) 100%); }
+
+      /* ---------- verbs ---------- */
+      #verbs { z-index: 2; }
+      .verb {
+        left: 0; top: 0; width: 1920px; height: 1080px; display: flex; align-items: center; justify-content: center;
+        font-size: 240px; line-height: 260px; font-weight: 800; letter-spacing: -0.045em; color: var(--ink);
+        white-space: nowrap; opacity: 0;
+      }
+      #v1 { opacity: 1; }
+      #v3 { color: var(--accent); }
+
+      /* ---------- button scene ---------- */
+      #press { z-index: 3; }
+      #btnw { left: 640px; top: 440px; width: 640px; height: 200px; opacity: 0; }
+      #btn {
+        position: absolute; left: 0; top: 0; width: 640px; height: 200px; border-radius: 100px; overflow: hidden;
+        background: var(--accent);
+        box-shadow: 0 34px 64px rgba(59, 91, 255, 0.34), 0 12px 22px rgba(59, 91, 255, 0.22), inset 0 3px 0 rgba(255, 255, 255, 0.22);
+      }
+      #ripin { position: absolute; left: 360px; top: 60px; width: 200px; height: 200px; border-radius: 50%; background: rgba(255, 255, 255, 0.4); opacity: 0; }
+      .state { position: absolute; left: 0; top: 0; width: 640px; height: 200px; display: flex; align-items: center; justify-content: center; }
+      #s1 { font-size: 96px; font-weight: 700; letter-spacing: -0.03em; color: #ffffff; }
+      #s2, #s3 { opacity: 0; }
+      #s3 { gap: 24px; font-size: 96px; font-weight: 700; letter-spacing: -0.03em; color: #ffffff; }
+      #spin { width: 100px; height: 100px; }
+      #chk { stroke-dasharray: 100; stroke-dashoffset: 100; opacity: 0; }
+
+      #ripout { left: 1000px; top: 500px; width: 200px; height: 200px; border-radius: 50%; border: 6px solid var(--accent); opacity: 0; }
+      #live { left: 0; top: 724px; width: 1920px; text-align: center; font-size: 36px; line-height: 50px; font-weight: 500; color: var(--sub); opacity: 0; white-space: nowrap; }
+      #live b { font-weight: 700; color: var(--ink); }
+
+      #cur { left: 0; top: 0; width: 60px; height: 70px; opacity: 0; z-index: 5; }
+      #curi { position: absolute; left: -3px; top: -3px; }
+
+      /* ---------- lockup ---------- */
+      #end { z-index: 4; }
+      #endcol { left: 0; top: 340px; width: 1920px; display: flex; flex-direction: column; align-items: center; }
+      #lockup { display: flex; align-items: center; gap: 40px; }
+      #markwrap { position: relative; width: 176px; height: 176px; }
+      #markwrap svg { position: absolute; left: 0; top: 0; }
+      #mkw { opacity: 0; }
+      #wm { font-size: 188px; line-height: 200px; font-weight: 800; letter-spacing: -0.05em; color: var(--ink); opacity: 0; }
+      #tag { margin-top: 46px; font-size: 56px; line-height: 70px; font-weight: 500; letter-spacing: -0.02em; color: var(--sub); opacity: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="11" data-width="1920" data-height="1080">
+      <div id="bg" class="clip full" data-start="0" data-duration="11" data-track-index="0"></div>
+
+      <div id="verbs" class="clip full" data-start="0" data-duration="3.1" data-track-index="1" data-layout-ignore data-layout-allow-overlap>
+        <div id="v1" class="a verb">Design.</div>
+        <div id="v2" class="a verb">Build.</div>
+        <div id="v3" class="a verb">Launch.</div>
+      </div>
+
+      <div id="press" class="clip full" data-start="2.9" data-duration="4.3" data-track-index="2" data-layout-ignore data-layout-allow-overlap>
+        <div id="btnw" class="a" data-layout-allow-overlap>
+          <div id="btn" data-layout-allow-overlap>
+            <div id="ripin"></div>
+            <div id="s1" class="state">Publish</div>
+            <div id="s2" class="state">
+              <svg id="spin" viewBox="0 0 100 100" fill="none">
+                <circle cx="50" cy="50" r="38" stroke="#ffffff" stroke-opacity="0.28" stroke-width="12" />
+                <path d="M50 12 A38 38 0 0 1 88 50" stroke="#ffffff" stroke-width="12" stroke-linecap="round" />
+              </svg>
+            </div>
+            <div id="s3" class="state">
+              <svg width="84" height="84" viewBox="0 0 84 84" fill="none">
+                <path id="chk" d="M14 44 L34 64 L70 22" pathLength="100" stroke="#ffffff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span id="s3t">Live</span>
+            </div>
+          </div>
+        </div>
+        <div id="ripout" class="a"></div>
+        <div id="live" class="a"><b>studio-nine.plume.site</b> is live</div>
+        <div id="cur" class="a" data-layout-ignore data-layout-allow-overlap>
+          <svg id="curi" width="46" height="66" viewBox="0 0 46 66" fill="none">
+            <path d="M5 4 L5 52 L17 41 L26 62 L35 58 L26 38 L42 38 Z" fill="#101522" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" />
+          </svg>
+        </div>
+      </div>
+
+      <div id="vig" class="clip full" data-start="0" data-duration="11" data-track-index="3"></div>
+
+      <div id="end" class="clip full" data-start="7.0" data-duration="4" data-track-index="4" data-layout-ignore data-layout-allow-overlap>
+        <div id="endcol" class="a" data-layout-allow-overlap>
+          <div id="lockup" data-layout-allow-overlap>
+            <div id="markwrap">
+                            <svg id="mkw" width="176" height="176" viewBox="0 0 176 176">
+                <defs>
+                  <linearGradient id="mkg" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#6a83ff" /><stop offset="1" stop-color="#2a43d6" /></linearGradient>
+                </defs>
+                <rect width="176" height="176" rx="50" fill="url(#mkg)" />
+                <path d="M128 46 C 76 44, 46 82, 50 134 C 100 134, 134 100, 128 46 Z" fill="#ffffff" />
+                <path d="M58 128 C 78 100, 98 80, 116 62" stroke="#3b5bff" stroke-width="7" stroke-linecap="round" fill="none" />
+              </svg>
+            </div>
+            <div id="wm">Plume</div>
+          </div>
+          <div id="tag">Your site, one click away.</div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const EXPO = "expo.out";
+
+      /* initial states that cannot live in CSS opacity alone */
+      gsap.set(["#v2", "#v3"], { scale: 0.9 });
+      gsap.set("#v1", { scale: 1.04 });
+      gsap.set("#btnw", { scale: 0.7 });
+      gsap.set("#cur", { x: 1580, y: 1010 });
+      gsap.set("#curi", { transformOrigin: "3px 3px" });
+      gsap.set("#s3", { y: 16 });
+      gsap.set("#spin", { transformOrigin: "50% 50%", rotation: 0 });
+      gsap.set("#ripin", { scale: 0 });
+      gsap.set("#ripout", { scale: 0.3 });
+      gsap.set("#live", { y: 16 });
+      gsap.set("#mkw", { scale: 0.82 });
+      gsap.set("#wm", { x: -60 });
+      gsap.set("#tag", { y: 22 });
+
+      const tl = gsap.timeline({ paused: true });
+
+      /* 1. three verbs, one cut each (0 - 3.0) */
+      tl.to("#v1", { scale: 1, duration: 0.6, ease: EXPO }, 0);
+      tl.to("#v1", { opacity: 0, duration: 0.1, ease: "power1.in" }, 0.9);
+      const verbs = [["#v2", 1.0, 1.9], ["#v3", 1.9, 2.95]];
+      verbs.forEach(([id, a, b]) => {
+        tl.to(id, { opacity: 1, scale: 1, duration: 0.4, ease: EXPO }, a);
+        tl.to(id, { opacity: 0, duration: 0.1, ease: "power1.in" }, b - 0.1);
+      });
+      tl.to("#v3", { scale: 1.06, duration: 0.15, ease: "power1.in" }, 2.8);
+
+      /* 2. button scales in (3.0) */
+      tl.to("#btnw", { opacity: 1, scale: 1, duration: 0.7, ease: EXPO }, 3.0);
+
+      /* cursor glides in from the bottom right on a curve (3.5 - 4.7) */
+      tl.to("#cur", { opacity: 1, duration: 0.25, ease: "power1.out" }, 3.5);
+      tl.to("#cur", { x: 1100, duration: 1.2, ease: "power3.out" }, 3.5);
+      tl.to("#cur", { y: 600, duration: 1.2, ease: "power2.inOut" }, 3.5);
+
+      /* hover: button brightens (4.5) */
+      tl.to("#btn", { backgroundColor: "#5873ff", duration: 0.3, ease: "power1.out" }, 4.5);
+
+      /* press (5.0): squash, darken, ripples */
+      const P = 5.0;
+      tl.to("#btnw", { scale: 0.94, duration: 0.07, ease: "power2.in" }, P);
+      tl.to("#btn", { backgroundColor: "#2a43d6", duration: 0.07, ease: "power1.in" }, P);
+      tl.to("#curi", { scale: 0.86, duration: 0.07, ease: "power2.in" }, P);
+      tl.to("#btnw", { scale: 1, duration: 0.45, ease: "back.out(2.2)" }, P + 0.12);
+      tl.to("#btn", { backgroundColor: "#3b5bff", duration: 0.3, ease: "power1.out" }, P + 0.12);
+      tl.to("#curi", { scale: 1, duration: 0.2, ease: "power2.out" }, P + 0.12);
+      tl.set("#ripin", { opacity: 1 }, P);
+      tl.to("#ripin", { scale: 6, duration: 0.8, ease: "power2.out" }, P);
+      tl.to("#ripin", { opacity: 0, duration: 0.7, ease: "power1.in" }, P + 0.1);
+      tl.set("#ripout", { opacity: 0.55 }, P);
+      tl.to("#ripout", { scale: 4.2, duration: 0.9, ease: "power2.out" }, P);
+      tl.to("#ripout", { opacity: 0, duration: 0.8, ease: "power1.in" }, P + 0.1);
+
+      /* cursor clears (5.5 - 5.8) */
+      tl.to("#cur", { opacity: 0, duration: 0.3, ease: "power1.out" }, 5.5);
+      tl.to("#cur", { x: 1140, y: 650, duration: 0.4, ease: "power1.out" }, 5.5);
+
+      /* label: Publish -> spinner (5.15 - 5.95) */
+      tl.to("#s1", { opacity: 0, duration: 0.15, ease: "power1.out" }, 5.1);
+      tl.to("#s2", { opacity: 1, duration: 0.2, ease: "power1.out" }, 5.2);
+      tl.to("#spin", { rotation: 900, duration: 0.8, ease: "none" }, 5.2);
+
+      /* spinner -> check + Live (5.95 - 6.85) */
+      tl.to("#s2", { opacity: 0, duration: 0.12, ease: "power1.out" }, 5.9);
+      tl.to("#s3", { opacity: 1, y: 0, duration: 0.45, ease: EXPO }, 5.98);
+      tl.set("#chk", { opacity: 1 }, 6.05);
+      tl.to("#chk", { strokeDashoffset: 0, duration: 0.35, ease: "power2.out" }, 6.05);
+      tl.to("#live", { opacity: 1, y: 0, duration: 0.5, ease: EXPO }, 6.2);
+
+      /* 3. press clears, lockup (6.85 - 8.3), then still */
+      tl.to("#btnw", { opacity: 0, scale: 1.08, duration: 0.2, ease: "power2.in" }, 6.85);
+      tl.to("#live", { opacity: 0, duration: 0.15, ease: "power1.in" }, 6.85);
+
+      tl.to("#mkw", { opacity: 1, scale: 1, duration: 0.7, ease: EXPO }, 7.1);
+      tl.to("#wm", { opacity: 1, x: 0, duration: 0.8, ease: EXPO }, 7.25);
+      tl.to("#tag", { opacity: 1, y: 0, duration: 0.7, ease: EXPO }, 7.6);
+
+      tl.set({}, {}, 11);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

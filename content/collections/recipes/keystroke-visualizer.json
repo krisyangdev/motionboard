@@ -1,0 +1,183 @@
+{
+  "slug": "keystroke-visualizer",
+  "category": [
+    "feature"
+  ],
+  "media": {
+    "kind": "video",
+    "src": "https://media.motionboard.app/keycap-chips.mp4",
+    "poster": "https://media.motionboard.app/keycap-chips.jpg",
+    "width": 1920,
+    "height": 1080,
+    "duration": 11
+  },
+  "data": {
+    "n": 90,
+    "cat": "B",
+    "star": false,
+    "video": "keycap-chips",
+    "samples": [],
+    "text": {
+      "en": {
+        "why": "Each chip is a keycap with a real press: the cap travels 4px down while its base shadow shrinks from 8px to 4px and an accent overlay brightens it, so the viewer reads a physical key even at 120px. The press and the interface change start on the same frame, so the keys explain the screen: K goes down at 1.0s as the window opens, each ↓ moves the highlight at 3.3s and 4.1s, and ↵ at 6.0s flashes the row and raises the toast. One combo shows at a time, never more than two chips, and each set clears about 0.1–0.15s before the next one pops in, so the corner always shows the key being pressed now. Each label (Open Strata, Move down, Run) starts about 0.25s after its chip pops and sits 28px after the last chip, so chips and words read as one caption. The window stays centred and still while the chips live at the bottom left, so the eye can follow the highlight and the keys together. The result of ↵ arrives as a toast over the window footer, where the viewer is already looking. There is one accent color, violet #8a7bff.",
+        "spec": [
+          [
+            "Timing",
+            "Film 11s. ⌘ and K pop in at 0.35 and 0.42s, label Open Strata at 0.65s; ⌘ pressed 0.85s, K pressed 1.0s while the window opens 1.0–1.6s, keys release 1.2s; rows stagger in from 1.1s, highlight appears on row 1 at 1.35s; combo clears 2.4–2.65s; ↓ ↓ pop in at 2.75 and 2.83s, label Move down at 3.0s; first ↓ pressed 3.3s (highlight to row 2 over 0.24s), second ↓ pressed 4.1s (highlight to Start Timer); combo clears 5.0–5.25s; ↵ pops in at 5.4s, label Run at 5.62s; ↵ pressed 6.0s, row flashes and the toast rises 6.05–6.45s; window closes 7.1–7.45s; toast leaves 7.5–7.75s; lockup 7.85–8.65s and holds still to the end"
+          ],
+          [
+            "Easing",
+            "Chip pop is two 0.16s tweens, power2.out up to scale 1.08 then power2.inOut back to 1; press 0.07s power2.out, release 0.2s power2.out; highlight move 0.24s power3.out; window open, row stagger, labels, toast in and lockup use expo.out; chip, label, window and toast exits use power2.in; the push-in is linear (none)"
+          ],
+          [
+            "Camera",
+            "Locked camera with no cuts. The whole scene scales from 1 to 1.025 linearly over 0–7.7s as a slow push-in; the lockup sits outside that wrapper and stays still"
+          ],
+          [
+            "Subject",
+            "Keycaps 120x120px with 28px corners, a gradient face from #484853 to #27272f, an inset top plate and an 8px base shadow; glyphs are 58px SVG icons (⌘, ↓, ↵) and K at 68px weight 600; chips sit at top 890px, left 80px and 220px; label 36px weight 500 with a 12px accent dot, starting 28px after the last chip (368px for two chips, 228px for one). Window 1300x700px with 30px corners, scaled 1.08 to about 1404x756px, spanning about y 79–835px; 104px search field with a 38px placeholder; six rows 84px high with a 52px icon tile, 34px title and 26px subtitle (Search Files, Clipboard History, Start Timer, Toggle Dark Mode, Open Calendar, New Message); highlight bar 1276x84px. Toast 780x112px with a 68px icon and 44px text at (570, 747). Lockup mark 176px, Strata at 184px weight 700, tagline at 46px"
+          ],
+          [
+            "Sync",
+            "Every key press and its interface change start on the same frame: K down and window open at 1.0s, each ↓ and the highlight move at 3.3s and 4.1s (tile and title colors cross-fade over 0.2s), ↵ at 6.0s with the row flash and the toast 0.05s later; ⌘ stays down 0.85–1.2s while K is pressed; a combo clears 0.1–0.15s before the next one pops in"
+          ],
+          [
+            "Style",
+            "Background <code>#09090b</code> with a violet glow at the top centre, a 48px dot grid at 7% white and a vignette reaching 50% at the edges; one accent violet <code>#8a7bff</code>; Inter throughout; dark glass window with a 1px light ring, keycaps with a top highlight and a dark base; caret in the search field toggles every 0.5s"
+          ]
+        ],
+        "prompt": "Build an 11-second, 1920x1080, 30 fps dark film called Keycap Chips for a fictional product, Strata (a command bar for the Mac). Background #09090b with a violet radial glow rgba(92,72,210,0.24) at the top centre, a 48px dot grid at 7% white masked toward the edges, a vignette reaching 50% black at the edges, one accent color #8a7bff, font Inter. One GSAP timeline, no CSS animations. Put the scene in a wrapper that scales 1 to 1.025 linearly over 0–7.7s. Hide every element in CSS (opacity 0) and tween to explicit end values.\n\nWindow: a 1300x700px panel at left 310, top 110, 30px corners, a dark gradient from #222229 to #14141b, a 1px white ring at 10% and a violet glow, scaled 1.08 (about 1404x756px). Inside: a 104px search field (search icon, placeholder Type a command… at 38px, a caret toggling every 0.5s from 1.5s), then six rows 84px high, each with a 52px icon tile, a 34px title and a 26px grey subtitle: Search Files, Clipboard History, Start Timer, Toggle Dark Mode, Open Calendar, New Message. A 1276x84px highlight bar (accent at 17% with a 1.5px ring) sits behind the selected row; the selected tile fills with the accent and its title turns white. A footer shows Run Enter and Actions Tab at 20–23px.\n\nKeycap chips: 120x120px, 28px corners, face gradient #484853 to #27272f, an inset top plate, an 8px dark base shadow, glyph 58px (SVG ⌘ and arrows) or K at 68px. Place them at top 890px, left 80px and 220px. A label at 36px weight 500 with a 12px accent dot starts 28px after the last chip (368px after two chips, 228px after one). A chip pops with opacity 1 and scale 0 to 1.08 over 0.16s power2.out, then 1.08 to 1 over 0.16s power2.inOut, with the second chip of a combo 0.07s later. A press moves the cap down 4px in 0.07s (base shadow 8px to 4px) and fades an accent overlay in; release takes 0.2s. Chips leave in 0.25s power2.in (scale 0.85, y +10px).\n\nTimeline: ⌘ and K pop at 0.35 and 0.42s, label Open Strata at 0.65s. ⌘ pressed 0.85s, K pressed 1.0s, and on that frame the window opens (scale 1.0368 to 1.08, y 14 to 0, expo.out, 0.6s). Rows stagger in from 1.1s, 0.05s apart; keys release 1.2s; the highlight fades onto row 1 at 1.35s; the combo clears 2.4s. ↓ and ↓ pop at 2.75 and 2.83s, label Move down at 3.0s. First press 3.3s moves the highlight down 84px in 0.24s power3.out (tile and title colors cross-fade 0.2s); second press 4.1s moves it to Start Timer; combo clears 5.0s. ↵ pops at 5.4s, label Run at 5.62s. At 6.0s ↵ is pressed, the highlight flashes (rgba(160,148,255,0.6), 0.06s in, 0.5s out), the footer fades and a 780x112px toast (68px accent icon, Timer started · 25:00 at 44px) rises in at 6.05s at left 570, top 747, expo.out 0.4s. The window closes 7.1–7.45s (scale 1.0476), the toast leaves at 7.5s. Lockup: a 176px violet mark with three stacked white bars, Strata at 184px weight 700, the tagline Every command, two keys away. at 46px in #9d9dae, entering at 7.85, 7.95 and 8.15s with expo.out; settled by 8.65s and still to 11s.",
+        "says": [
+          "Keyboard keys pop up in the corner as the command bar responds",
+          "Each shortcut shows on screen as a keycap that presses down",
+          "The highlight moves one row for each arrow-key press"
+        ],
+        "vs": [
+          [
+            "typing-animation",
+            "Typing Animation types a line of text into a field one character at a time; Keystroke Visualizer shows the shortcut itself as keycap chips that press down on the same frame as the interface change."
+          ],
+          [
+            "zoom-to-cursor",
+            "Zoom to Cursor pushes the camera to a pointer working through one app; here the camera stays locked, there is no cursor, and the keys in the corner are the guide to what the window does."
+          ]
+        ]
+      },
+      "zh": {
+        "why": "每个键帽都有真实的按下动作：键帽向下移动 4px，底部阴影从 8px 缩到 4px，同时叠一层强调色提亮，所以哪怕只有 120px，观众也能读出这是一个实体按键。按下和界面变化从同一帧开始，按键就是对界面的解释：1.0s K 按下、窗口同时打开，3.3s 和 4.1s 每次 ↓ 都带动高亮下移，6.0s ↵ 让这一行闪一下并升起提示条。同一时间只出现一组组合键，最多两个键帽，上一组在下一组弹出前约 0.1–0.15s 清掉，左下角始终显示此刻正在按的键。每个标签（Open Strata、Move down、Run）在键帽弹出后约 0.25s 出现，距最后一个键帽 28px，键帽和文字读成一句说明。窗口居中不动，键帽放在左下角，眼睛可以同时跟着高亮和按键。↵ 的结果以提示条的形式出现在窗口底栏位置，那是观众已经在看的地方。全片只用一个强调色紫色 #8a7bff。",
+        "spec": [
+          [
+            "时长",
+            "全片 11s。⌘ 和 K 在 0.35s 和 0.42s 弹出，标签 Open Strata 0.65s；⌘ 0.85s 按下，K 1.0s 按下并同时打开窗口（1.0–1.6s），1.2s 松开；各行从 1.1s 起依次出现，1.35s 第 1 行出现高亮；2.4–2.65s 清掉这一组；↓ ↓ 在 2.75s 和 2.83s 弹出，标签 Move down 3.0s；第一次 ↓ 3.3s 按下（高亮用 0.24s 下移到第 2 行），第二次 ↓ 4.1s 按下（高亮到 Start Timer）；5.0–5.25s 清掉这一组；↵ 5.4s 弹出，标签 Run 5.62s；↵ 6.0s 按下，这一行闪一下，提示条 6.05–6.45s 升起；窗口 7.1–7.45s 关闭；提示条 7.5–7.75s 离开；字标 7.85–8.65s，之后保持不动到片尾"
+          ],
+          [
+            "缓动",
+            "键帽弹出是两段 0.16s：power2.out 弹到缩放 1.08，再用 power2.inOut 回到 1；按下 0.07s power2.out，松开 0.2s power2.out；高亮移动 0.24s power3.out；窗口打开、各行依次出现、标签、提示条进入和字标用 expo.out；键帽、标签、窗口和提示条的退出用 power2.in；推近为线性（none）"
+          ],
+          [
+            "镜头",
+            "机位固定，没有切镜。整个场景在 0–7.7s 内从 1 线性放大到 1.025，作为缓慢推近；字标在这层容器之外，保持不动"
+          ],
+          [
+            "主体",
+            "键帽 120x120px，圆角 28px，面板渐变从 #484853 到 #27272f，内嵌顶板和 8px 底部阴影；字形为 58px 的 SVG 图标（⌘、↓、↵）和 68px、字重 600 的 K；键帽位于 top 890px，left 80px 和 220px；标签 36px、字重 500，带 12px 强调色圆点，从最后一个键帽起 28px 开始（两个键帽时 368px，一个键帽时 228px）。窗口 1300x700px，圆角 30px，放大 1.08 倍后约 1404x756px，纵向约 y 79–835px；搜索栏高 104px，占位文字 38px；六行高 84px，图标块 52px，标题 34px，副标题 26px（Search Files、Clipboard History、Start Timer、Toggle Dark Mode、Open Calendar、New Message）；高亮条 1276x84px。提示条 780x112px，图标 68px，文字 44px，位于 (570, 747)。字标图形 176px，Strata 184px、字重 700，标语 46px"
+          ],
+          [
+            "同步",
+            "每次按键和它带来的界面变化从同一帧开始：1.0s K 按下和窗口打开，3.3s 和 4.1s 每次 ↓ 与高亮移动（图标块和标题颜色 0.2s 过渡），6.0s ↵ 与整行闪光，提示条晚 0.05s 出现；K 按下时 ⌘ 在 0.85–1.2s 一直按着；一组键提前 0.1–0.15s 清掉，下一组才弹出"
+          ],
+          [
+            "风格",
+            "背景 <code>#09090b</code>，顶部居中有紫色光晕，48px 点阵 7% 白，暗角边缘 50%；唯一强调色紫色 <code>#8a7bff</code>；全片 Inter；深色玻璃质感窗口带 1px 亮边，键帽顶部有高光、底部有深色底座；搜索栏光标每 0.5s 闪一次"
+          ]
+        ],
+        "prompt": "用「按键显示（Keycap Chips）」做一支 11 秒、1920x1080、30fps 的深色片，虚构产品 Strata（Mac 命令栏）。背景 #09090b，顶部居中有紫色径向光晕 rgba(92,72,210,0.24)，48px 点阵 7% 白并向边缘遮罩淡出，暗角边缘 50% 黑，唯一强调色 #8a7bff，字体 Inter。只用一条 GSAP 时间线，不用 CSS 动画。把整个场景放进一个容器，0–7.7s 内从 1 线性放大到 1.025。所有元素在 CSS 里先设 opacity 0，再用 tween 补到明确的终值。\n\n窗口：1300x700px 的面板，left 310、top 110，圆角 30px，深色渐变从 #222229 到 #14141b，1px 10% 白描边和紫色光晕，放大 1.08 倍（约 1404x756px）。里面是 104px 的搜索栏（搜索图标、占位文字 Type a command… 38px、光标从 1.5s 起每 0.5s 闪一次），下面六行，每行高 84px，有 52px 图标块、34px 标题和 26px 灰色副标题：Search Files、Clipboard History、Start Timer、Toggle Dark Mode、Open Calendar、New Message。1276x84px 的高亮条（强调色 17% 加 1.5px 描边）放在选中行后面；选中行的图标块填满强调色，标题变白。底栏用 20–23px 显示 Run Enter 和 Actions Tab。\n\n键帽：120x120px，圆角 28px，面板渐变从 #484853 到 #27272f，内嵌顶板，8px 深色底部阴影，字形 58px（SVG 的 ⌘ 和箭头）或 68px 的 K。位置 top 890px，left 80px 和 220px。标签 36px、字重 500，带 12px 强调色圆点，从最后一个键帽起 28px 开始（两个键帽后 368px，一个键帽后 228px）。键帽弹出：opacity 1，缩放 0 到 1.08 用 0.16s power2.out，再 1.08 到 1 用 0.16s power2.inOut，同组第二个晚 0.07s。按下：键帽向下 4px，用 0.07s（底部阴影 8px 到 4px），并淡入一层强调色；松开 0.2s。键帽离开：0.25s power2.in，缩放 0.85，y +10px。\n\n时间线：⌘ 和 K 在 0.35s、0.42s 弹出，标签 Open Strata 0.65s。⌘ 0.85s 按下，K 1.0s 按下，同一帧窗口打开（缩放 1.0368 到 1.08，y 14 到 0，expo.out，0.6s）。各行从 1.1s 起每隔 0.05s 出现；1.2s 松开；1.35s 高亮出现在第 1 行；2.4s 清掉这一组。↓ 和 ↓ 在 2.75s、2.83s 弹出，标签 Move down 3.0s。3.3s 第一次按下，高亮用 0.24s power3.out 下移 84px（图标块和标题颜色 0.2s 过渡）；4.1s 第二次按下，高亮到 Start Timer；5.0s 清掉这一组。↵ 5.4s 弹出，标签 Run 5.62s。6.0s 按下 ↵：高亮闪一下（rgba(160,148,255,0.6)，0.06s 进、0.5s 出），底栏淡出，780x112px 的提示条（68px 强调色图标，文字 Timer started · 25:00 44px）在 6.05s 升起，位置 left 570、top 747，expo.out 0.4s。窗口 7.1–7.45s 关闭（缩放到 1.0476），提示条 7.5s 离开。字标：176px 紫色图形加三条叠放的白色横条，Strata 184px、字重 700，标语 Every command, two keys away. 46px、#9d9dae，分别在 7.85s、7.95s、8.15s 用 expo.out 进入，8.65s 前定稿，之后保持不动到 11s。",
+        "says": [
+          "命令栏操作时，左下角弹出对应的快捷键",
+          "每个快捷键都显示成一个会按下去的键帽",
+          "每按一次向下键，高亮就下移一行"
+        ],
+        "vs": [
+          [
+            "typing-animation",
+            "打字动画把一行文字逐字打进输入框；按键显示把快捷键本身做成键帽，在界面变化的同一帧按下。"
+          ],
+          [
+            "zoom-to-cursor",
+            "光标推近让镜头跟着指针在一个应用里操作；这里镜头不动，没有光标，角落里的按键说明窗口正在做什么。"
+          ]
+        ]
+      }
+    }
+  },
+  "published": "2026-12-03",
+  "updated": "2026-12-03",
+  "en": {
+    "keyword": "Keystroke Visualizer",
+    "demand": {
+      "source": "dataforseo",
+      "note": "US monthly search volume 140 for \"keystroke visualizer\" (DataForSEO keyword overview, KD 33)",
+      "checked": "2026-11-26"
+    },
+    "title": "Keystroke Visualizer: Example and Code Recipe",
+    "description": "Keycap chips pop in as each shortcut runs: Cmd K opens a command bar, two arrows move the highlight, Enter runs it. Make it with Claude Code or Codex.",
+    "lede": "Keycap chips pop in at the bottom left as each shortcut runs. ⌘ K opens a command bar, two ↓ presses move the highlight down two rows, and ↵ runs Start Timer with a toast, then the Strata lockup.",
+    "name": "Keystroke Visualizer",
+    "ownName": "Keycap Chips",
+    "body": [
+      {
+        "h2": "How to make a Keystroke Visualizer with Claude Code or Codex",
+        "body": "Draw each key as a 120x120px keycap with 28px corners: a gradient face from #484853 to #27272f, an inset top plate and an 8px base shadow. A chip pops in with scale 0 to 1.08 over 0.16s (power2.out) and back to 1 over 0.16s (power2.inOut), with 0.07s between keys of one combo. A press moves the cap down 4px in 0.07s, shrinks the base shadow to 4px and fades in an accent overlay; the release takes 0.2s. Put a 36px label 28px after the last chip, starting about 0.25s after the chip pops.\n\nStart each press and its interface change on the same frame. K goes down at 1.0s as the 1300x700px window (scaled 1.08) opens in 0.6s with expo.out. The ↓ chips are pressed at 3.3s and 4.1s, and each press moves the 84px highlight down one row in 0.24s with power3.out. ↵ is pressed at 6.0s: the row flashes and a 780x112px toast with Timer started · 25:00 at 44px rises over the window footer at 6.05s. Keep one combo on screen at a time, never more than two chips, and clear each set 0.1–0.15s before the next one pops in.\n\nPress the copy button to send this recipe to Claude Code or Codex, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the keycaps, the six command rows and the timing. Close the window at 7.1s, let the toast go at 7.5s, then bring in the 176px mark, the word Strata at 184px and the tagline at 46px from 7.85s, settled by 8.65s. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
+      }
+    ],
+    "alt": "A dark command bar with Start Timer highlighted, keycap chips at bottom left and a Timer started toast.",
+    "faq": [
+      [
+        "What is a keystroke visualizer in a product film?",
+        "A keystroke visualizer shows each key press on screen as a keycap, usually in a corner, while the interface responds. It lets the viewer see which shortcut triggers each change, such as ⌘ K opening a command bar or Enter running a command."
+      ],
+      [
+        "How do you keep the keys in sync with the interface?",
+        "Start the key press and the interface change at the same timeline time. The keycap moves down 4px in 0.07s and the highlight or window starts moving on that frame. Clear each combo 0.1–0.15s before the next one appears so the corner only shows the key being pressed now."
+      ],
+      [
+        "Is it free to use?",
+        "Yes. Motionboard is free and MIT licensed, so you can use and modify the recipes and the films they produce in personal and commercial projects. The licence asks only that copies of the recipe files keep the copyright notice."
+      ]
+    ]
+  },
+  "zh": {
+    "keyword": "按键显示",
+    "demand": {
+      "source": "autocomplete",
+      "note": "Google autocomplete for \"按键显示\": obs 按键显示; 直播 按键显示; osu 按键显示",
+      "checked": "2026-12-03"
+    },
+    "title": "按键显示：示例与代码配方",
+    "description": "每次按键，键帽就弹出在画面左下角：⌘K 打开命令栏，两次向下键移动高亮，回车执行。用 Claude Code 或 Codex 按免费配方做出来。",
+    "lede": "每执行一个快捷键，左下角就弹出对应的键帽。⌘ K 打开命令栏，两次 ↓ 把高亮下移两行，↵ 执行 Start Timer 并弹出提示条，接着是 Strata 字标。",
+    "name": "按键显示效果",
+    "ownName": "键帽按键提示",
+    "body": [
+      {
+        "h2": "用 Claude Code 或 Codex 做按键显示效果",
+        "body": "把每个键画成 120x120px、圆角 28px 的键帽：面板渐变从 #484853 到 #27272f，内嵌顶板，8px 底部阴影。键帽弹出时缩放 0 到 1.08 用 0.16s（power2.out），再用 0.16s（power2.inOut）回到 1，同一组按键之间相隔 0.07s。按下时键帽向下 4px 用 0.07s，底部阴影缩到 4px，并淡入一层强调色；松开用 0.2s。36px 的标签放在最后一个键帽后 28px，在键帽弹出约 0.25s 后出现。\n\n每次按键和它带来的界面变化从同一帧开始。1.0s K 按下，1300x700px 的窗口（放大 1.08 倍）用 0.6s、expo.out 打开。↓ 键帽在 3.3s 和 4.1s 按下，每次按下让 84px 的高亮条用 0.24s、power3.out 下移一行。6.0s 按下 ↵：这一行闪一下，6.05s 窗口底栏位置升起 780x112px 的提示条，文字 Timer started · 25:00 为 44px。同一时间只显示一组按键，最多两个键帽，上一组在下一组弹出前 0.1–0.15s 清掉。\n\n点击复制按钮，把配方发给 Claude Code 或 Codex，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会做出键帽、六行命令和时间。7.1s 关闭窗口，7.5s 让提示条离开，从 7.85s 起带入 176px 的图形、184px 的 Strata 文字和 46px 的标语，8.65s 前定稿。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
+      }
+    ],
+    "alt": "深色命令栏，Start Timer 一行高亮，左下角是键帽，窗口下方弹出 Timer started 提示条。",
+    "faq": [
+      [
+        "产品片里的按键显示是什么？",
+        "按键显示把每一次按键以键帽的形式显示在画面上，通常放在一个角落，同时界面做出响应。观众能看到是哪个快捷键触发了哪一步变化，比如 ⌘ K 打开命令栏，回车执行命令。"
+      ],
+      [
+        "怎样让按键和界面保持同步？",
+        "让按键按下和界面变化从时间线的同一时刻开始。键帽用 0.07s 向下 4px，高亮或窗口在这一帧开始移动。每组按键在下一组出现前 0.1–0.15s 清掉，角落里只显示此刻正在按的键。"
+      ],
+      [
+        "可以免费使用吗？",
+        "可以。Motionboard 免费，使用 MIT 许可证，你可以在个人和商业项目里使用、修改配方和它生成的视频。许可证只要求复制配方文件时保留版权声明。"
+      ]
+    ]
+  }
+}

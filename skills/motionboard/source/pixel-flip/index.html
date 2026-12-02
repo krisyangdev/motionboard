@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      :root { --font-ui: "Inter", sans-serif; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: #101a9c; }
+      #root {
+        position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #101a9c;
+        font-family: var(--font-ui); color: #ffffff; -webkit-font-smoothing: antialiased;
+      }
+      .full { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+      .ic { flex: none; display: block; }
+
+      /* ---------- scene A: dark stats ---------- */
+      #a {
+        z-index: 2; overflow: hidden; background: #09090b;
+      }
+      #aglow1 {
+        position: absolute; left: 260px; top: 120px; width: 1100px; height: 900px; border-radius: 50%;
+        background: radial-gradient(closest-side, rgba(58, 76, 255, 0.20) 0%, rgba(58, 76, 255, 0) 100%);
+      }
+      #aglow2 {
+        position: absolute; left: 980px; top: 360px; width: 900px; height: 760px; border-radius: 50%;
+        background: radial-gradient(closest-side, rgba(150, 90, 255, 0.12) 0%, rgba(150, 90, 255, 0) 100%);
+      }
+      #abrand { position: absolute; left: 72px; top: 60px; display: flex; align-items: center; gap: 18px; opacity: 0; }
+      #abrand svg { width: 52px; height: 52px; }
+      #abrand span { font-size: 36px; font-weight: 700; letter-spacing: -0.02em; color: #f4f4f5; }
+      #cardw { position: absolute; left: 500px; top: 262px; width: 920px; height: 556px; }
+      #card {
+        position: absolute; left: 0; top: 0; width: 920px; height: 556px; border-radius: 30px; background: #ffffff;
+        box-shadow: 0 50px 130px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.06);
+        padding: 44px; opacity: 0; color: #0b0d17;
+      }
+      #chead { height: 56px; display: flex; align-items: center; justify-content: space-between; }
+      #ctitle { font-size: 44px; font-weight: 700; letter-spacing: -0.025em; }
+      #cchip {
+        display: flex; align-items: center; gap: 12px; height: 48px; padding: 0 22px 0 18px; border-radius: 24px;
+        background: #e6f7ee; color: #0e7a43; font-size: 28px; font-weight: 600;
+      }
+      #cchip i { display: block; width: 14px; height: 14px; border-radius: 50%; background: #17b26a; }
+      #tiles { position: absolute; left: 44px; top: 144px; width: 832px; display: grid; grid-template-columns: 406px 406px; gap: 20px; }
+      .tile { height: 176px; border-radius: 20px; background: #f3f4f8; padding: 20px 28px 0 28px; opacity: 0; }
+      .tile .num { font-size: 64px; line-height: 70px; font-weight: 700; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+      .tile .lab { font-size: 30px; line-height: 38px; font-weight: 500; color: #5b6070; }
+      .tile .bar { margin-top: 12px; height: 8px; border-radius: 4px; background: #dfe2ec; overflow: hidden; }
+      .tile .bar i { display: block; height: 8px; border-radius: 4px; background: #2a3cff; width: 0px; }
+
+      /* ---------- scene B: saturated blue ---------- */
+      #b { z-index: 1; overflow: hidden; background: linear-gradient(135deg, #2a3cff 0%, #4650ff 52%, #6a5cff 100%); clip-path: inset(50%); }
+      #bglow1 {
+        position: absolute; left: 1000px; top: -300px; width: 1300px; height: 1100px; border-radius: 50%;
+        background: radial-gradient(closest-side, rgba(168, 150, 255, 0.55) 0%, rgba(168, 150, 255, 0) 100%);
+      }
+      #bglow2 {
+        position: absolute; left: -400px; top: 520px; width: 1200px; height: 1000px; border-radius: 50%;
+        background: radial-gradient(closest-side, rgba(20, 28, 190, 0.60) 0%, rgba(20, 28, 190, 0) 100%);
+      }
+      #bhw { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; display: flex; align-items: center; justify-content: center; }
+      #bh {
+        text-align: center; font-size: 124px; line-height: 134px; font-weight: 700; letter-spacing: -0.04em; color: #ffffff;
+      }
+      #lockw { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+      #lrow { display: flex; align-items: center; gap: 40px; height: 170px; }
+      #lmark { width: 160px; height: 160px; opacity: 0; }
+      #lwm { font-size: 160px; line-height: 170px; font-weight: 700; letter-spacing: -0.04em; color: #ffffff; opacity: 0; }
+      #ltag { margin-top: 30px; font-size: 50px; line-height: 60px; font-weight: 500; letter-spacing: -0.01em; color: rgba(255, 255, 255, 0.88); opacity: 0; }
+
+      #vig {
+        z-index: 10; pointer-events: none;
+        background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0) 58%, rgba(0, 0, 0, 0.22) 100%);
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="11" data-width="1920" data-height="1080">
+
+      <!-- scene A: campaign stats on dark -->
+      <div id="a" class="clip full" data-start="0" data-duration="4.8" data-track-index="1" data-layout-allow-overlap>
+        <div id="aglow1" data-layout-allow-overlap></div>
+        <div id="aglow2" data-layout-allow-overlap></div>
+        <div id="abrand">
+          <svg viewBox="0 0 100 100"><g fill="#f4f4f5"><path d="M50 6L59 30H41Z"/><path d="M40 38H60L68 60H32Z"/><path d="M30 68H70L82 94H18Z"/></g></svg>
+          <span>Pylon</span>
+        </div>
+        <div id="cardw" data-layout-allow-overlap>
+          <div id="card" data-layout-allow-overlap>
+            <div id="chead"><div id="ctitle">Spring launch</div><div id="cchip"><i></i>Delivered</div></div>
+            <div id="tiles">
+              <div class="tile"><div class="num" id="n0">0</div><div class="lab">sent</div><div class="bar"><i id="f0"></i></div></div>
+              <div class="tile"><div class="num" id="n1">0%</div><div class="lab">opened</div><div class="bar"><i id="f1"></i></div></div>
+              <div class="tile"><div class="num" id="n2">0.0%</div><div class="lab">clicked</div><div class="bar"><i id="f2"></i></div></div>
+              <div class="tile"><div class="num" id="n3">0</div><div class="lab">sign-ups</div><div class="bar"><i id="f3"></i></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- scene B: saturated blue, headline, then lockup -->
+      <div id="b" class="clip full" data-start="3.3" data-duration="7.7" data-track-index="2" data-layout-allow-overlap>
+        <div id="bglow1" data-layout-allow-overlap></div>
+        <div id="bglow2" data-layout-allow-overlap></div>
+        <div id="bhw" data-layout-allow-overlap>
+          <div id="bhs" data-layout-allow-overlap>
+            <div id="bh">See what to<br>improve next.</div>
+          </div>
+        </div>
+        <div id="lockw" data-layout-allow-overlap>
+          <div id="lrow">
+            <svg id="lmark" viewBox="0 0 100 100"><g fill="#ffffff"><path d="M50 6L59 30H41Z"/><path d="M40 38H60L68 60H32Z"/><path d="M30 68H70L82 94H18Z"/></g></svg>
+            <div id="lwm">Pylon</div>
+          </div>
+          <div id="ltag">Campaigns that learn.</div>
+        </div>
+      </div>
+
+      <div id="vig" class="clip full" data-start="0" data-duration="11" data-track-index="9" data-layout-ignore></div>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const EXPO = "expo.out";
+
+      /* ---------- block grid: 32 x 18 squares of 60 px ---------- */
+      const COLS = 32, ROWS = 18, S = 60;
+      const T0 = 3.4;          // sweep starts
+      const SPREAD = 0.85;     // time between first and last block starting to flip
+      const DUR = 0.34;        // one block flip
+      const JIT = 0.04;        // seeded jitter so the front reads as pixels, not a ruler line
+
+      function mulberry32(a) {
+        return function () {
+          a |= 0; a = (a + 0x6d2b79f5) | 0;
+          let t = Math.imul(a ^ (a >>> 15), 1 | a);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+      const rnd = mulberry32(93);
+      const delay = [];
+      for (let r = 0; r < ROWS; r++) {
+        for (let c = 0; c < COLS; c++) {
+          const n = (c + r) / (COLS - 1 + ROWS - 1);
+          delay.push(n * SPREAD + (rnd() * 2 - 1) * JIT + JIT);
+        }
+      }
+      const eio = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+      const fl = (v) => +v.toFixed(2);
+      const rect = (x, y, w, h) => "M" + fl(x) + " " + fl(y) + "h" + fl(w) + "v" + fl(h) + "h" + fl(-w) + "Z";
+
+      const elA = document.getElementById("a");
+      const elB = document.getElementById("b");
+
+      function renderGrid(t) {
+        let pa = "", pb = "";
+        for (let r = 0; r < ROWS; r++) {
+          let aStart = -1, bStart = -1;
+          const y0 = r * S;
+          for (let c = 0; c < COLS; c++) {
+            const x = (t - T0 - delay[r * COLS + c]) / DUR;
+            const f = x <= 0 ? 0 : x >= 1 ? 1 : eio(x);
+            const fullA = f === 0, fullB = f === 1;
+            if (fullA) { if (aStart < 0) aStart = c; }
+            else if (aStart >= 0) { pa += rect(aStart * S, y0, (c - aStart) * S, S); aStart = -1; }
+            if (fullB) { if (bStart < 0) bStart = c; }
+            else if (bStart >= 0) { pb += rect(bStart * S, y0, (c - bStart) * S, S); bStart = -1; }
+            if (!fullA && !fullB) {
+              const cx = c * S + S / 2, cy = y0 + S / 2;
+              const h = S * (1 - 0.12 * Math.sin(Math.PI * f));
+              if (f < 0.5) { const w = S * (1 - 2 * f); pa += rect(cx - w / 2, cy - h / 2, w, h); }
+              else { const w = S * (2 * f - 1); pb += rect(cx - w / 2, cy - h / 2, w, h); }
+            }
+          }
+          if (aStart >= 0) pa += rect(aStart * S, y0, (COLS - aStart) * S, S);
+          if (bStart >= 0) pb += rect(bStart * S, y0, (COLS - bStart) * S, S);
+        }
+        elA.style.clipPath = pa ? "path('" + pa + "')" : "inset(50%)";
+        elB.style.clipPath = pb ? "path('" + pb + "')" : "inset(50%)";
+      }
+
+      /* ---------- counting numbers ---------- */
+      const commas = (n) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+      const easeCount = gsap.parseEase("power2.out");
+      const stats = [
+        { el: "n0", bar: "f0", to: 48210, fmt: (v) => commas(v), pct: 100 },
+        { el: "n1", bar: "f1", to: 61, fmt: (v) => Math.round(v) + "%", pct: 61 },
+        { el: "n2", bar: "f2", to: 9.4, fmt: (v) => v.toFixed(1) + "%", pct: 9.4 },
+        { el: "n3", bar: "f3", to: 1312, fmt: (v) => commas(v), pct: 2.7 }
+      ];
+      stats.forEach((s) => { s.node = document.getElementById(s.el); s.barNode = document.getElementById(s.bar); s.last = ""; });
+      function renderCounts(t) {
+        stats.forEach((s, k) => {
+          const p = Math.max(0, Math.min(1, (t - (0.5 + 0.1 * k)) / 1.3));
+          const e = easeCount(p);
+          const txt = s.fmt(s.to * e);
+          if (txt !== s.last) { s.node.textContent = txt; s.last = txt; }
+          s.barNode.style.width = (e * s.pct / 100 * 350).toFixed(1) + "px";
+        });
+      }
+
+      const proxy = { v: 0 };
+      function render(t) { renderGrid(t); renderCounts(t); }
+      render(0);
+      tl.to(proxy, { v: 1, duration: 11, ease: "none", onUpdate: () => render(tl.time()) }, 0);
+
+      /* ---------- scene A (0 - 3.4 s) ---------- */
+      gsap.set("#card", { y: 46, scale: 0.96 });
+      gsap.set("#cardw", { transformOrigin: "460px 278px" });
+      gsap.set(".tile", { y: 20 });
+      tl.to("#card", { opacity: 1, y: 0, scale: 1, duration: 0.9, ease: EXPO }, 0.1);
+      tl.to("#abrand", { opacity: 1, duration: 0.6, ease: "power2.out" }, 0.3);
+      tl.to(".tile", { opacity: 1, y: 0, duration: 0.6, ease: "power3.out", stagger: 0.1 }, 0.4);
+      tl.fromTo("#cardw", { scale: 1.0 }, { scale: 1.035, duration: 3.6, ease: "none" }, 0.1);
+
+      /* ---------- scene B (3.4 s on) ---------- */
+      gsap.set("#bhs", { transformOrigin: "960px 540px", scale: 1.08 });
+      tl.to("#bhs", { scale: 1, duration: 1.8, ease: EXPO }, 3.4);
+      tl.to("#bglow1", { x: -160, y: 120, duration: 4.6, ease: "power2.out" }, 3.4);
+      tl.to("#bglow2", { x: 200, y: -80, duration: 4.6, ease: "power2.out" }, 3.4);
+      // headline leaves
+      tl.to("#bhs", { opacity: 0, y: -36, filter: "blur(10px)", duration: 0.55, ease: "power2.in" }, 6.2);
+
+      /* ---------- lockup ---------- */
+      gsap.set("#lmark", { scale: 0.6 });
+      gsap.set("#lwm", { x: -40 });
+      gsap.set("#ltag", { y: 18 });
+      tl.to("#lmark", { opacity: 1, scale: 1, duration: 0.8, ease: EXPO }, 7.0);
+      tl.to("#lwm", { opacity: 1, x: 0, duration: 0.9, ease: EXPO }, 7.2);
+      tl.to("#ltag", { opacity: 1, y: 0, duration: 0.8, ease: EXPO }, 7.6);
+
+      tl.set({}, {}, 11);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

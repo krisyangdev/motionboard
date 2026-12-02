@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --ink: #f4f6ff;
+        --mute: #9aa4cf;
+        --font-ui: "Inter", sans-serif;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: #05060b; }
+      #root {
+        position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #05060b;
+        font-family: var(--font-ui); color: var(--ink); -webkit-font-smoothing: antialiased;
+      }
+      .full { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+
+      #bg { z-index: 0; background: #05060b; }
+      #core { z-index: 1; }
+      #coreg {
+        position: absolute; left: 510px; top: 90px; width: 900px; height: 900px; border-radius: 50%; opacity: 0;
+        background: radial-gradient(circle, rgba(96, 130, 255, 0.3) 0%, rgba(120, 110, 255, 0.12) 40%, rgba(96, 130, 255, 0) 68%);
+      }
+      #pcv { z-index: 2; }
+      #pcv canvas { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; display: block; }
+      #mk { z-index: 3; }
+      #markW { position: absolute; left: 720px; top: 300px; width: 480px; height: 480px; opacity: 0; }
+      #markW svg { display: block; }
+      #lockup { z-index: 4; }
+      #wm {
+        position: absolute; left: 793px; top: 430px; width: 560px; height: 150px; font-size: 150px; line-height: 150px; font-weight: 600;
+        letter-spacing: -0.03em; color: var(--ink); white-space: nowrap; opacity: 0;
+      }
+      #tag {
+        position: absolute; left: 0; top: 612px; width: 1920px; text-align: center; font-size: 44px; line-height: 56px; font-weight: 400;
+        letter-spacing: -0.005em; color: var(--mute); opacity: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="11" data-width="1920" data-height="1080">
+      <div id="bg" class="clip full" data-start="0" data-duration="11" data-track-index="0"></div>
+
+      <div id="core" class="clip full" data-start="0" data-duration="11" data-track-index="1" data-layout-allow-overlap data-layout-ignore>
+        <div id="coreg"></div>
+      </div>
+
+      <div id="pcv" class="clip full" data-start="0" data-duration="11" data-track-index="2" data-layout-allow-overlap data-layout-ignore>
+        <canvas id="cv" width="1920" height="1080"></canvas>
+      </div>
+
+      <div id="mk" class="clip full" data-start="0" data-duration="11" data-track-index="3" data-layout-allow-overlap data-layout-ignore>
+        <div id="markW">
+          <svg width="480" height="480" viewBox="-240 -240 480 480" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="mg" gradientUnits="userSpaceOnUse" x1="-190" y1="-190" x2="190" y2="190">
+                <stop offset="0" stop-color="#7fb0ff" />
+                <stop offset="1" stop-color="#ad86ff" />
+              </linearGradient>
+              <radialGradient id="mc" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="80">
+                <stop offset="0" stop-color="#ffffff" stop-opacity="0.95" />
+                <stop offset="1" stop-color="#ffffff" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+            <g fill="none" stroke="url(#mg)" stroke-width="16">
+              <path d="M125.2,26.6 A128 128 0 0 1 26.6,125.2" />
+              <path d="M-26.6,125.2 A128 128 0 0 1 -125.2,26.6" />
+              <path d="M-125.2,-26.6 A128 128 0 0 1 -26.6,-125.2" />
+              <path d="M26.6,-125.2 A128 128 0 0 1 125.2,-26.6" />
+            </g>
+            <path d="M0,-190 Q26,-26 190,0 Q26,26 0,190 Q-26,26 -190,0 Q-26,-26 0,-190Z" fill="url(#mg)" />
+            <path d="M0,-190 Q26,-26 190,0 Q26,26 0,190 Q-26,26 -190,0 Q-26,-26 0,-190Z" fill="url(#mc)" />
+          </svg>
+        </div>
+      </div>
+
+      <div id="lockup" class="clip full" data-start="0" data-duration="11" data-track-index="4" data-layout-allow-overlap data-layout-ignore>
+        <div id="wm">Halcyon</div>
+        <div id="tag">Thinks in every direction.</div>
+      </div>
+    </div>
+
+    <script>
+      /* ---------- seeded random ---------- */
+      function mb(a) {
+        return function () {
+          a |= 0; a = (a + 0x6d2b79f5) | 0;
+          let t = Math.imul(a ^ (a >>> 15), 1 | a);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+      const rnd = mb(94);
+      const cl = (x, a, b) => Math.min(b === undefined ? 1 : b, Math.max(a === undefined ? 0 : a, x));
+      const sstep = (a, b, t) => { const u = cl((t - a) / (b - a)); return u * u * (3 - 2 * u); };
+      const e3 = (u) => (u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2);
+      const PI = Math.PI, TAU = Math.PI * 2;
+
+      /* ---------- constants ---------- */
+      const W = 1920, H = 1080, CX = 960, CY = 540;
+      const N = 5000, R = 380, F = 1500;
+      const MS = 1.05; // mark scale in the canvas, matches #markW scale
+
+      /* ---------- mark geometry (Halcyon: four-point star through a broken ring) ---------- */
+      const TIPS = [[0, -190], [190, 0], [0, 190], [-190, 0]];
+      const CTRL = [[26, -26], [26, 26], [-26, 26], [-26, -26]];
+      const poly = [];
+      for (let q = 0; q < 4; q++) {
+        const p0 = TIPS[q], c = CTRL[q], p1 = TIPS[(q + 1) % 4];
+        for (let s = 0; s < 24; s++) {
+          const u = s / 24, v = 1 - u;
+          poly.push([v * v * p0[0] + 2 * u * v * c[0] + u * u * p1[0], v * v * p0[1] + 2 * u * v * c[1] + u * u * p1[1]]);
+        }
+      }
+      function inPoly(x, y) {
+        let ins = false;
+        for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+          const xi = poly[i][0], yi = poly[i][1], xj = poly[j][0], yj = poly[j][1];
+          if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) ins = !ins;
+        }
+        return ins;
+      }
+
+      /* ---------- particles ---------- */
+      const PAL = [[104, 140, 255], [140, 110, 255], [170, 190, 255], [225, 232, 255], [90, 170, 255], [190, 150, 255], [225, 232, 255], [120, 150, 255]];
+      const BW = []; for (let b = 0; b < 18; b++) BW.push(0.3 + rnd() * 0.9);
+
+      const lat = new Float32Array(N), lon0 = new Float32Array(N), j1 = new Float32Array(N), j2 = new Float32Array(N), j3 = new Float32Array(N);
+      const om = new Float32Array(N), sz = new Float32Array(N), pr = new Float32Array(N), pg = new Float32Array(N), pb = new Float32Array(N);
+      const stray = new Uint8Array(N), sk = new Float32Array(N), ts = new Float32Array(N), du = new Float32Array(N), hin = new Float32Array(N);
+      const tx = new Float32Array(N), ty = new Float32Array(N), trho = new Float32Array(N), tang = new Float32Array(N);
+      const tr = new Float32Array(N), tg = new Float32Array(N), tb = new Float32Array(N);
+
+      let nMark = 0;
+      for (let i = 0; i < N; i++) {
+        lat[i] = Math.asin(1 - (2 * (i + 0.5)) / N);
+        lon0[i] = (i * 2.399963) % TAU;
+        j1[i] = rnd() * rnd() * 2.2 - 0.2;
+        j2[i] = (rnd() - 0.5) * 2;
+        j3[i] = (rnd() - 0.5) * 2;
+        const band = Math.min(17, Math.floor(((lat[i] + PI / 2) / PI) * 18));
+        om[i] = BW[band];
+        sz[i] = 1.5 + rnd() * 1.5;
+        const c = PAL[Math.floor(rnd() * PAL.length)];
+        pr[i] = c[0]; pg[i] = c[1]; pb[i] = c[2];
+        stray[i] = rnd() < 0.05 ? 1 : 0;
+        sk[i] = 0.3 + rnd() * 0.9;
+        hin[i] = rnd() * 0.8;
+        ts[i] = 3.7 + (0.7 * rnd() + 0.3 * (i / N)) * 1.2;
+        du[i] = 1.25 + rnd() * 0.25;
+        if (!stray[i]) nMark++;
+      }
+
+      // mark targets, sorted top to bottom so the sphere's upper latitudes pour into the upper mark
+      const nRing = Math.round(nMark * 0.2), nStar = nMark - nRing;
+      const targets = [];
+      for (let n = 0; n < nRing; n++) {
+        const k = Math.floor(rnd() * 4), a = k * (PI / 2) + (12 * PI) / 180 + rnd() * ((66 * PI) / 180), r = 128 + (rnd() - 0.5) * 16;
+        targets.push([r * Math.cos(a), r * Math.sin(a)]);
+      }
+      while (targets.length < nMark) {
+        const x = (rnd() * 2 - 1) * 190, y = (rnd() * 2 - 1) * 190;
+        if (inPoly(x, y)) targets.push([x, y]);
+      }
+      targets.sort((a, b) => a[1] - b[1]);
+      {
+        let m = 0;
+        for (let i = 0; i < N; i++) {
+          if (stray[i]) continue;
+          const x = targets[m][0], y = targets[m][1]; m++;
+          tx[i] = x * MS; ty[i] = y * MS;
+          trho[i] = Math.hypot(tx[i], ty[i]); tang[i] = Math.atan2(ty[i], tx[i]);
+          const u = cl((x + y) / 380 + 0.5), w = Math.pow(cl(1 - Math.hypot(x, y) / 110), 2);
+          let r = 127 + (173 - 127) * u, g = 176 + (134 - 176) * u, b = 255;
+          r += (238 - r) * w; g += (240 - g) * w; b += (255 - b) * w;
+          tr[i] = r; tg[i] = g; tb[i] = b;
+        }
+      }
+
+      /* ---------- rotation speed table (integrated once, deterministic) ---------- */
+      const speed = (t) => 0.62 * (1 - 0.9 * sstep(6.0, 8.2, t)) + 1.1 * sstep(3.3, 4.4, t) * (1 - sstep(4.9, 6.3, t));
+      const TH = new Float64Array(1400);
+      { let acc = 0; for (let k = 1; k < 1400; k++) { acc += speed((k - 0.5) / 120) / 120; TH[k] = acc; } }
+      const thetaAt = (t) => { const f = Math.max(0, t) * 120, k = Math.min(1398, Math.floor(f)); return TH[k] + (TH[k + 1] - TH[k]) * (f - k); };
+
+      /* ---------- sphere position of particle i at time t ---------- */
+      const o = { x: 0, y: 0, z: 0, k: 1 }, oa = { x: 0, y: 0, z: 0, k: 1 };
+      const TILT = 0.42, CT = Math.cos(TILT), ST = Math.sin(TILT), ROLL = 0.22, CR = Math.cos(ROLL), SR = Math.sin(ROLL);
+      function sph(i, t, out) {
+        const th = thetaAt(t), s = Math.pow(1 - sstep(0, 3.5, t), 1.2), sh = sstep(3.5, 4.9, t);
+        const phi = lat[i] + s * j2[i] * 0.6, lam = lon0[i] + om[i] * th + s * j3[i] * 1.6;
+        let rr = R * (1 + s * j1[i]) * (1 - 0.3 * sh);
+        if (stray[i]) rr *= 1 + sstep(3.8, 7.5, t) * sk[i];
+        const cp = Math.cos(phi);
+        const x = rr * cp * Math.cos(lam), y = -rr * Math.sin(phi), z = rr * cp * Math.sin(lam);
+        const yw = 0.2 * th, cy = Math.cos(yw), sy = Math.sin(yw);
+        const x1 = x * cy + z * sy, z1 = -x * sy + z * cy;
+        const y2 = y * CT - z1 * ST, z2 = y * ST + z1 * CT;
+        const x3 = x1 * CR - y2 * SR, y3 = x1 * SR + y2 * CR;
+        const k = F / (F - z2);
+        out.x = CX + x3 * k; out.y = CY + y3 * k; out.z = z2; out.k = k;
+      }
+
+      /* ---------- canvas draw ---------- */
+      const cv = document.getElementById("cv"), ctx = cv.getContext("2d");
+      const X = new Float32Array(N), Y = new Float32Array(N), Z = new Float32Array(N), S = new Float32Array(N), A = new Float32Array(N);
+      const CRr = new Float32Array(N), CGg = new Float32Array(N), CBb = new Float32Array(N), FL = new Float32Array(N);
+
+      function draw(t) {
+        ctx.clearRect(0, 0, W, H);
+        const mfade = 1 - sstep(6.4, 7.0, t);
+        const sa = 1 - 0.5 * sstep(4, 6, t);
+        for (let i = 0; i < N; i++) {
+          const ain = 0.6 + 0.4 * sstep(hin[i], hin[i] + 1.0, t);
+          let x, y, z, k, a, r = pr[i], g = pg[i], b = pb[i], e = 0;
+          const u = stray[i] ? 0 : (t - ts[i]) / du[i];
+          if (u > 0) {
+            e = e3(Math.min(1, u));
+            sph(i, ts[i], oa);
+            const ax = oa.x - CX, ay = oa.y - CY, rhoA = Math.hypot(ax, ay), angA = Math.atan2(ay, ax);
+            let d = tang[i] - angA;
+            d = ((((d + 0.4 * PI) % TAU) + TAU) % TAU) - 0.4 * PI;
+            const ang = angA + d * e, rho = rhoA + (trho[i] - rhoA) * e;
+            x = CX + rho * Math.cos(ang); y = CY + rho * Math.sin(ang);
+            z = oa.z * (1 - e); k = F / (F - z);
+            const aA = 0.28 + 0.72 * cl((oa.z + R) / (2 * R));
+            a = aA + (0.92 - aA) * e;
+            r += (tr[i] - r) * e; g += (tg[i] - g) * e; b += (tb[i] - b) * e;
+            if (e >= 1) { x += 0.7 * Math.sin(t * 2.1 + i * 1.7); y += 0.7 * Math.cos(t * 1.9 + i * 2.3); }
+            a *= mfade;
+          } else {
+            sph(i, t, o);
+            x = o.x; y = o.y; z = o.z; k = o.k;
+            a = 0.28 + 0.72 * cl((z + R) / (2 * R));
+            if (stray[i]) a *= sa;
+          }
+          X[i] = x; Y[i] = y; Z[i] = z; S[i] = sz[i] * Math.min(k, 1.6) * (0.85 + 0.3 * cl((z + R) / (2 * R)) * (1 - e));
+          A[i] = a * ain; CRr[i] = r; CGg[i] = g; CBb[i] = b; FL[i] = 1 - 0.5 * e;
+        }
+        for (let pass = 0; pass < 2; pass++) {
+          // glow
+          for (let i = 0; i < N; i++) {
+            if ((Z[i] > 0 ? 1 : 0) !== pass || A[i] < 0.02) continue;
+            ctx.fillStyle = "rgba(" + (CRr[i] | 0) + "," + (CGg[i] | 0) + "," + (CBb[i] | 0) + "," + (A[i] * 0.11 * FL[i]).toFixed(3) + ")";
+            ctx.beginPath(); ctx.arc(X[i], Y[i], S[i] * 2.3, 0, TAU); ctx.fill();
+          }
+          // core
+          for (let i = 0; i < N; i++) {
+            if ((Z[i] > 0 ? 1 : 0) !== pass || A[i] < 0.02) continue;
+            ctx.fillStyle = "rgba(" + (CRr[i] | 0) + "," + (CGg[i] | 0) + "," + (CBb[i] | 0) + "," + A[i].toFixed(3) + ")";
+            ctx.beginPath(); ctx.arc(X[i], Y[i], S[i] * 0.5, 0, TAU); ctx.fill();
+          }
+        }
+      }
+
+      /* ---------- baselines (hidden states live in CSS; transforms set here once) ---------- */
+      gsap.set("#markW", { scale: MS, transformOrigin: "50% 50%" });
+      gsap.set("#wm", { x: -16 });
+      gsap.set("#tag", { y: 12 });
+      draw(0);
+
+      /* ---------- timeline ---------- */
+      const DUR = 11;
+      const tl = gsap.timeline({ paused: true });
+
+      // canvas is redrawn from timeline time
+      tl.to({ v: 0 }, { v: 1, duration: DUR, ease: "none", onUpdate: () => draw(tl.time()) }, 0);
+
+      // soft core light while the mark forms
+      tl.to("#coreg", { opacity: 1, duration: 1.4, ease: "power2.inOut" }, 5.0);
+      tl.to("#coreg", { opacity: 0, duration: 0.9, ease: "power2.inOut" }, 7.2);
+
+      // particle mark resolves into the crisp vector mark
+      tl.to("#markW", { opacity: 1, duration: 0.6, ease: "power1.inOut" }, 6.3);
+
+      // lockup: mark glides left and shrinks, wordmark and tagline arrive
+      tl.to("#markW", { x: -300, y: -35, scale: 0.5, duration: 1.0, ease: "power3.inOut" }, 7.15);
+      tl.to("#wm", { opacity: 1, x: 0, duration: 0.7, ease: "expo.out" }, 8.0);
+      tl.to("#tag", { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, 8.3);
+
+      tl.set({}, {}, DUR);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

@@ -60,7 +60,7 @@ The silhouette makes the viewer read the shape before the material: a flat black
 Runnable HyperFrames project, 3 files.
 
 - ../source/turntable/hyperframes.json (318 B)
-- ../source/turntable/index.html (26.9 KB)
+- ../source/turntable/index.html (27.7 KB)
 - ../source/turntable/package.json (298 B)
 
 Read `../source/turntable/index.html` in full before adapting it: it holds the whole composition and its GSAP timeline.

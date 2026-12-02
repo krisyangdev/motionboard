@@ -1,0 +1,183 @@
+{
+  "slug": "photo-collage-animation",
+  "category": [
+    "bridge"
+  ],
+  "media": {
+    "kind": "video",
+    "src": "https://media.motionboard.app/collage-disperse.mp4",
+    "poster": "https://media.motionboard.app/collage-disperse.jpg",
+    "width": 1920,
+    "height": 1080,
+    "duration": 11
+  },
+  "data": {
+    "n": 98,
+    "cat": "E",
+    "star": false,
+    "video": "collage-disperse",
+    "samples": [],
+    "text": {
+      "en": {
+        "why": "A dispersal lets one film show many images and still end on one clear sentence: the cards are the evidence and the headline is the claim. The tight stack first reads as a pile of examples. The slow turn, the breathing and two shuffles keep it alive before anything moves outward, and a small squeeze to 0.94 just before the burst gives the dispersal a wind-up. Cards leave top card first in 0.04s steps, so the burst travels through the pile as a wave, and power3.out makes it fast at the start and soft on landing. Each card lands along the frame edge, partly cropped, so the set reads as a wall that continues past the frame while the centre band stays empty. The headline starts at 3.75s while the last cards are still landing, so the eye follows the clearing as it fills. The first two words are grey and the rest are ink, which puts the weight on the end of the sentence. A very slow linear drift keeps the edge cards alive during the 2.1s hold. The 11 scenes differ in colour and light (a warm hallway, a dark street, a green forest, a blue beach), so the edges read as varied. Cards and headline leave together before the lockup begins, so the logo never shares the frame with them. One accent colour, blue #3f5bff, appears only on the mark.",
+        "spec": [
+          [
+            "Timing",
+            "Film 11s. 11 cards drop into one cluster 0–1.3s (0.85s each, 0.05s stagger); the cluster turns −8° to 0° over 0–3.0s and breathes 1 → 1.05 → 0.94 over 0–3.0s; shuffle 1 at 1.5–2.25s and shuffle 2 at 2.1–2.85s; dispersal starts at 3.0s, 1.15s per card with a 0.04s stagger, and the last card lands at 4.55s; headline words rise from 3.75s (0.8s each, 0.09s stagger) and hold to 7.0s; headline and cards leave 7.0–7.9s; mark at 7.95s, wordmark at 8.05s, tagline at 8.15s, all settled by 8.7s and held to the end (2.3s)"
+          ],
+          [
+            "Easing",
+            "Card drop-in, headline words and lockup <code>cubic-bezier(0.16,1,0.3,1)</code> (expo.out); cluster turn power1.inOut; breathing sine.inOut; return to scale 1 power2.out; shuffle lift power2.out and drop power2.inOut; dispersal power3.out; drift linear (none); exit power2.in"
+          ],
+          [
+            "Camera",
+            "Locked frame, no camera move. The motion comes from the cluster layer: it turns from −8° to 0° and breathes between scale 1.05 and 0.94 before the burst, then returns to 1 over 3.0–3.6s while the cards fly out. The background colour blobs drift 46px left and 24px down over the 11s (sine.inOut)"
+          ],
+          [
+            "Subject",
+            "11 photo cards drawn as SVG scenes: hallway, kitchen, street at night, forest, beach, mountain lake, cafe bokeh, desert road, harbor, portrait silhouette, snowy cabin. 6 landscape cards 420x310px and 5 portrait cards 310x400px, each with a 6px white border, an 18px outer radius (12px inside) and a faint diagonal highlight. Cluster offsets within ±90px, rotations −12° to +11°. Edge targets (card centres, px): top (110,130), (500,40), (900,100), (1300,60), (1770,150); sides (70,560), (1860,500); bottom (260,960), (690,1030), (1180,985), (1660,940); scale 0.58–0.78, rotation −10° to +10°; after landing each card drifts 12–22px in x, 14–22px in y and 2–2.5° over the hold. Headline One prompt, a whole scene. at 88px on one line centred at y 540 with 24px between words. Lockup: mark 112px, wordmark 128px, tagline 40px"
+          ],
+          [
+            "Sync",
+            "The cluster squeezes to 0.94 just before the burst at 3.0s, then the dispersal starts at the top card and moves down the pile in 0.04s steps; the first headline word appears at 3.75s while the last cards are still landing (4.55s); the headline and the cards leave together at 7.0s; the lockup starts at 7.95s, 0.05s after the last card is gone (7.9s)"
+          ],
+          [
+            "Style",
+            "Pale blue-cream gradient <code>#e4ebf6</code> → <code>#edf0f5</code> → <code>#f5f1e7</code> with five soft colour blobs and a vignette reaching rgba(60,78,115,0.13); ink <code>#12151c</code>, grey <code>#9aa3b3</code> for the first two words, one accent blue <code>#3f5bff</code> on the mark only; Inter 700; cards with a white border and a two-layer soft shadow (0 2px 6px and 0 22px 46px); no grain"
+          ]
+        ],
+        "prompt": "Build an 11-second, 1920x1080, 30 fps light product film called Collage Disperse for a fictional product, Foley (an AI sound designer for video). Background: linear-gradient 165deg #e4ebf6, #edf0f5 at 48%, #f5f1e7, with five soft radial colour blobs on a 2140x1220 layer that drifts 46px left and 24px down over the whole film (sine.inOut), and a vignette reaching rgba(60,78,115,0.13). No grain. Ink #12151c, grey #9aa3b3, one accent blue #3f5bff. Font Inter. Draw 11 photo cards in code as SVG scenes: hallway, kitchen, street at night, forest, beach, mountain lake, cafe bokeh, desert road, harbor, portrait silhouette, snowy cabin. Landscape cards 420x310px (6) and portrait cards 310x400px (5), each with a 6px white border, an 18px outer radius, a 12px inner radius, a faint diagonal highlight and a shadow of 0 2px 6px rgba(40,55,95,0.14) plus 0 22px 46px rgba(40,55,95,0.22). Put all cards in one cluster layer centred on the frame and drive everything from one GSAP timeline with initial states set before it. 0–1.3s: the cards drop in at the centre in a tight stack, offsets within ±90px and rotations from −12° to +11°, each from 44px lower, 9° more rotated and scale 0.84, opacity 0 to 1, 0.85s expo.out, 0.05s stagger. The cluster layer turns from −8° to 0° over 0–3.0s (power1.inOut) and breathes: scale 1 to 1.05 over 0–1.4s, down to 0.94 over 1.4–3.0s (sine.inOut), then back to 1 over 3.0–3.6s (power2.out). Shuffle: at 1.5s the cafe card lifts out (0.3s power2.out, 70px right, 120px up, +8°, scale 1.05), jumps to the top of the stack at 1.8s and drops back over 0.45s (power2.inOut); at 2.1s the night-street card does the same (90px left, 96px up) and finishes at 2.85s. Dispersal at 3.0s: every card flies to its own spot along the frame edges over 1.15s with power3.out, top card first, stagger 0.04s, so the last card lands at 4.55s; scale 0.58 to 0.78 and rotation −10° to +10°. Card centres in px: top (110,130), (500,40), (900,100), (1300,60), (1770,150); sides (70,560) and (1860,500); bottom (260,960), (690,1030), (1180,985), (1660,940). Edge cards are partly cropped by the frame and the centre band stays clear. After landing each card drifts linearly to 7.0s by 12–22px in x, 14–22px in y and 2–2.5° of rotation. Headline One prompt, a whole scene.: Inter 700, 88px, letter-spacing −0.03em, one line centred at y 540, 24px between words; One prompt, in grey, the rest in ink; each word rises 30px and fades in over 0.8s expo.out with a 0.09s stagger from 3.75s, and holds to 7.0s. At 7.0s the words lift 22px and fade (0.45s power2.in, 0.03s stagger) while every card flies 760px straight away from the centre, rotates 8° and fades over 0.65s power2.in, 0.025s stagger starting with the bottom-right card; the frame is clear by 7.9s. Lockup: the Foley mark (112px rounded square #3f5bff, five white bars of different heights, soft blue drop shadow) scales from 0.6 and fades in at 7.95s (0.7s expo.out); its bars grow from 10% to full height from 8.2s (0.5s, 0.05s stagger); the word Foley (Inter 700, 128px, −0.045em) rises at 8.05s (0.65s expo.out); the tagline Sound for every frame. (40px, weight 500, #6b7385) at 8.15s (0.55s). Everything is settled by 8.7s and holds still to 11.0s.",
+        "says": [
+          "A tight stack of photos bursts out to the edges of the frame",
+          "The pictures scatter to the sides and a headline lands in the empty middle",
+          "A collage that opens up around one sentence"
+        ],
+        "vs": [
+          [
+            "flipbook-animation",
+            "Flipbook Burst turns stacked pages like a book, faster and faster, and bursts into a 3D collage behind a wordmark; here the cards stay flat, the stack opens once toward the frame edges and a headline settles in the cleared centre."
+          ],
+          [
+            "showcase-wall",
+            "Showcase Wall drifts a full-screen wall of cards at constant speed and accelerates into one card; here a tight cluster opens outward and leaves the centre empty for a line of text."
+          ]
+        ]
+      },
+      "zh": {
+        "why": "散开让一支片子既能展示很多图片，又能落在一句清楚的话上：卡片是证据，标题是结论。紧凑的一叠先读成一堆案例，缓慢的旋转、呼吸和两次洗牌让它在散开之前就是活的，爆发前先收缩到 0.94，给散开一个蓄力。卡片从最上面一张开始，每隔 0.04s 飞出一张，爆发像波浪一样穿过这一叠，power3.out 让起步快、落点软。每张卡片落在画面边缘，被画面裁掉一部分，所以整组图读成一面延伸到画面外的墙，中间一整条留空。标题 3.75s 开始出现，最后几张卡片还在落位（4.55s），视线跟着中央被清空又被填上。前两个词是灰色，后面是墨色，重量压在句子的后半。很慢的线性漂移让边缘卡片在 2.1s 的停留里一直在动。11 个场景的颜色和光线各不相同（暖色走廊、深色街道、绿色森林、蓝色海滩），边缘看起来有变化。卡片和标题一起离开，之后字标才出现，字标不会和它们同框。全片只用一个强调色蓝色 #3f5bff，只出现在标志上。",
+        "spec": [
+          [
+            "时长",
+            "全片 11s。11 张卡片 0–1.3s 落入一堆（每张 0.85s，间隔 0.05s）；整堆 0–3.0s 从 −8° 转到 0°，同时呼吸 1 → 1.05 → 0.94；第 1 次洗牌 1.5–2.25s，第 2 次 2.1–2.85s；3.0s 开始散开，每张 1.15s，间隔 0.04s，最后一张 4.55s 落位；标题各词 3.75s 起升起（每词 0.8s，间隔 0.09s），保持到 7.0s；标题和卡片 7.0–7.9s 离开；标志 7.95s，字标 8.05s，标语 8.15s，8.7s 全部停稳并保持到片尾（2.3s）"
+          ],
+          [
+            "缓动",
+            "卡片入场、标题各词和字标 <code>cubic-bezier(0.16,1,0.3,1)</code>（expo.out）；整堆旋转 power1.inOut；呼吸 sine.inOut；回到 1 倍 power2.out；洗牌抬起 power2.out、落回 power2.inOut；散开 power3.out；漂移线性（none）；离开 power2.in"
+          ],
+          [
+            "镜头",
+            "画面固定，没有镜头运动。动作来自整堆卡片所在的图层：爆发前从 −8° 转到 0°，并在 1.05 倍和 0.94 倍之间呼吸，3.0–3.6s 回到 1 倍，同时卡片飞出。背景的色块在 11s 内向左漂 46px、向下漂 24px（sine.inOut）"
+          ],
+          [
+            "主体",
+            "11 张用 SVG 画出的照片卡片：走廊、厨房、夜晚街道、森林、海滩、山间湖泊、咖啡馆光斑、沙漠公路、黄昏港口、人像剪影、雪中木屋。横向卡片 6 张 420x310px，竖向卡片 5 张 310x400px，每张有 6px 白边、外圆角 18px（内圆角 12px）和一层淡淡的斜向高光。整堆的偏移在 ±90px 以内，旋转 −12° 到 +11°。边缘目标位置（卡片中心，px）：上沿 (110,130)、(500,40)、(900,100)、(1300,60)、(1770,150)；左右 (70,560)、(1860,500)；下沿 (260,960)、(690,1030)、(1180,985)、(1660,940)；缩放 0.58–0.78，旋转 −10° 到 +10°；落位后每张卡片在停留期里 x 漂 12–22px、y 漂 14–22px、旋转 2–2.5°。标题 One prompt, a whole scene. 88px，单行，居中在 y 540，词间距 24px。字标：标志 112px，字标 128px，标语 40px"
+          ],
+          [
+            "同步",
+            "整堆在 3.0s 爆发前收缩到 0.94，然后从最上面的卡片开始，每隔 0.04s 散开一张；标题第一个词 3.75s 出现，此时最后几张卡片还在落位（4.55s）；标题和卡片在 7.0s 一起离开；字标 7.95s 开始，比最后一张卡片消失（7.9s）晚 0.05s"
+          ],
+          [
+            "风格",
+            "浅蓝奶油渐变 <code>#e4ebf6</code> → <code>#edf0f5</code> → <code>#f5f1e7</code>，叠 5 块柔和的色块，暗角边缘 rgba(60,78,115,0.13)；墨色 <code>#12151c</code>，前两个词灰色 <code>#9aa3b3</code>，唯一强调色蓝色 <code>#3f5bff</code> 只用在标志上；Inter 700；卡片白边加两层柔和阴影（0 2px 6px 和 0 22px 46px）；没有颗粒"
+          ]
+        ],
+        "prompt": "用「照片拼贴散开（Collage Disperse）」做一支 11 秒、1920x1080、30fps 的浅色产品片，虚构产品 Foley（给视频配音效的 AI 声音设计工具）。背景：165° 线性渐变 #e4ebf6、48% 处 #edf0f5、#f5f1e7，叠 5 块柔和的径向色块，色块图层 2140x1220px，全片向左漂 46px、向下漂 24px（sine.inOut），再加边缘 rgba(60,78,115,0.13) 的暗角，不加颗粒。墨色 #12151c，灰色 #9aa3b3，唯一强调色蓝色 #3f5bff，字体 Inter。用代码画 11 张照片卡片（SVG 场景）：走廊、厨房、夜晚街道、森林、海滩、山间湖泊、咖啡馆光斑、沙漠公路、黄昏港口、人像剪影、雪中木屋。横向卡片 420x310px（6 张），竖向卡片 310x400px（5 张），每张有 6px 白边、18px 外圆角、12px 内圆角、一层淡淡的斜向高光，阴影是 0 2px 6px rgba(40,55,95,0.14) 加 0 22px 46px rgba(40,55,95,0.22)。所有卡片放进一个居中的整堆图层，全部动作由一条 GSAP 时间线驱动，初始状态在时间线之前设好。0–1.3s：卡片在中央落成紧凑的一堆，偏移在 ±90px 以内，旋转 −12° 到 +11°，每张从下方 44px、多转 9°、缩放 0.84 起步，透明度 0 到 1，0.85s expo.out，间隔 0.05s。整堆图层 0–3.0s 从 −8° 转到 0°（power1.inOut），并呼吸：0–1.4s 缩放 1 到 1.05，1.4–3.0s 降到 0.94（sine.inOut），3.0–3.6s 回到 1（power2.out）。洗牌：1.5s 咖啡馆卡片被抬出（0.3s power2.out，右移 70px、上移 120px、转 +8°、缩放 1.05），1.8s 跳到最上层，用 0.45s（power2.inOut）落回；2.1s 夜晚街道卡片同样操作（左移 90px、上移 96px），2.85s 结束。3.0s 散开：每张卡片用 1.15s、power3.out 飞到自己在画面边缘的位置，从最上面一张开始，间隔 0.04s，最后一张 4.55s 落位；缩放 0.58 到 0.78，旋转 −10° 到 +10°。卡片中心（px）：上沿 (110,130)、(500,40)、(900,100)、(1300,60)、(1770,150)；左右 (70,560) 和 (1860,500)；下沿 (260,960)、(690,1030)、(1180,985)、(1660,940)。边缘卡片被画面裁掉一部分，中间一整条留空。落位后每张卡片线性漂移到 7.0s，x 漂 12–22px、y 漂 14–22px、旋转 2–2.5°。标题 One prompt, a whole scene.：Inter 700，88px，字距 −0.03em，单行居中在 y 540，词间距 24px；One prompt, 灰色，其余墨色；各词从下方 30px 升起并淡入，0.8s expo.out，间隔 0.09s，3.75s 开始，保持到 7.0s。7.0s 各词上抬 22px 并淡出（0.45s power2.in，间隔 0.03s），同时每张卡片沿远离中心的方向飞出 760px，转 8°，0.65s power2.in 淡出，间隔 0.025s，从右下角的卡片开始，7.9s 画面清空。字标：Foley 标志（112px 圆角方块 #3f5bff，五根高度不同的白色竖条，淡蓝色投影）7.95s 从 0.6 倍淡入（0.7s expo.out），竖条 8.2s 起从 10% 长到满高（0.5s，间隔 0.05s），文字 Foley（Inter 700，128px，字距 −0.045em）8.05s 升起（0.65s expo.out），标语 Sound for every frame.（40px，字重 500，#6b7385）8.15s 出现（0.55s）。8.7s 全部停稳，保持到 11.0s。",
+        "says": [
+          "一叠紧凑的照片向画面边缘炸开",
+          "图片散到两边，标题落在空出来的中间",
+          "围着一句话展开的拼贴"
+        ],
+        "vs": [
+          [
+            "flipbook-animation",
+            "翻页相册像翻书一样越翻越快，再炸成 3D 拼贴落在字标后面；照片拼贴散开里卡片始终是平的，一叠卡片只向画面边缘展开一次，标题落在被清空的中央。"
+          ],
+          [
+            "showcase-wall",
+            "展示墙让满屏作品卡片匀速漂移，最后加速推进到其中一张；照片拼贴散开是一堆卡片向外展开，把中间留给一句文字。"
+          ]
+        ]
+      }
+    }
+  },
+  "published": "2026-12-03",
+  "updated": "2026-12-03",
+  "en": {
+    "keyword": "Photo Collage Animation",
+    "demand": {
+      "source": "dataforseo",
+      "note": "US monthly search volume 30 for \"photo collage animation\" (DataForSEO keyword overview)",
+      "checked": "2026-11-26"
+    },
+    "title": "Photo Collage Animation: Example and Code Recipe",
+    "description": "A tight cluster of photo cards disperses to the frame edges and a headline settles in the cleared centre. Make it with Claude Code or Codex.",
+    "lede": "Eleven tilted photo cards sit in a tight stack, turn slowly and shuffle. They then fly out to the edges of the frame, partly cropped, and the headline One prompt, a whole scene. settles in the empty centre before the Foley lockup.",
+    "name": "Photo Collage Animation",
+    "ownName": "Collage Disperse",
+    "body": [
+      {
+        "h2": "How to make a Photo Collage Animation with Claude Code or Codex",
+        "body": "Draw 11 photo cards in code as SVG scenes (a hallway, a street at night, a forest, a beach) and stack them in one cluster layer: 420x310px or 310x400px with a 6px white border, an 18px radius, offsets within ±90px and rotations from −12° to +11°. They drop in over 0–1.3s with expo.out and a 0.05s stagger. Until 3.0s the layer turns from −8° to 0° and breathes between scale 1.05 and 0.94, and two cards lift out and drop back on top at 1.5–2.85s so the pile keeps changing.\n\nAt 3.0s send every card to its own spot along the frame edges over 1.15s with power3.out, top card first, with a 0.04s stagger. Targets are card centres such as (110,130) and (1770,150) on the top row and (260,960) and (1660,940) on the bottom, at scale 0.58–0.78, so some cards are cropped by the frame and the centre band stays clear. The headline (Inter 700, 88px, one line) rises word by word from 3.75s while the last cards are still landing, with One prompt, in grey #9aa3b3 and the rest in ink. Let the edge cards drift 12–22px until 7.0s, then fly every card 760px away from the centre while the words fade, clear by 7.9s.\n\nPress the copy button to send this recipe to Claude Code or Codex, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the card scenes, the cluster and the dispersal. The lockup starts at 7.95s: the blue #3f5bff mark with five bars, the word Foley and the tagline Sound for every frame., settled by 8.7s and held to 11.0s. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
+      }
+    ],
+    "alt": "Photo cards along the edges of a pale blue frame, with the headline One prompt, a whole scene. in the centre.",
+    "faq": [
+      [
+        "What is a photo collage animation in a product film?",
+        "A photo collage animation moves a set of images as one group: they start stacked, then fly apart into a loose layout. In this film the cards start in a tight stack and disperse to the frame edges, so many images read at once and the centre is free for one line of text."
+      ],
+      [
+        "How do you keep the headline readable over a dispersing collage?",
+        "Send every card to the frame edges and keep the centre band clear. Here the cards sit in the top and bottom bands and at the left and right edges, partly cropped, so the 88px headline on y 540 has nothing behind it. Start the headline at 3.75s while the last cards land at 4.55s, and clear cards and headline together at 7.0s before the lockup."
+      ],
+      [
+        "Is it free to use?",
+        "Yes. Motionboard is free and MIT licensed, so you can use and modify the recipes and the films they produce in personal and commercial projects. The licence asks only that copies of the recipe files keep the copyright notice."
+      ]
+    ]
+  },
+  "zh": {
+    "keyword": "照片拼贴动画",
+    "demand": {
+      "source": "autocomplete",
+      "note": "Google autocomplete for \"照片拼贴动画\" returned no suggestions",
+      "checked": "2026-12-03"
+    },
+    "title": "照片拼贴动画：示例与代码配方",
+    "description": "一团倾斜的照片卡片向画面四周散开，标题在清空的中央落定。用 Claude Code 或 Codex 按免费配方做出这个照片拼贴动画。",
+    "lede": "11 张倾斜的照片卡片叠成紧凑的一堆，缓慢旋转并洗牌，然后飞向画面边缘，被画面裁掉一部分，标题 One prompt, a whole scene. 落在空出来的中央，接着是 Foley 字标。",
+    "name": "照片拼贴动画",
+    "ownName": "拼贴散开",
+    "body": [
+      {
+        "h2": "用 Claude Code 或 Codex 做照片拼贴动画",
+        "body": "用代码画 11 张 SVG 照片卡片（走廊、夜晚街道、森林、海滩等），放进同一个整堆图层：420x310px 或 310x400px，6px 白边，18px 圆角，偏移在 ±90px 以内，旋转 −12° 到 +11°。0–1.3s 用 expo.out、间隔 0.05s 落入。3.0s 之前整堆图层从 −8° 转到 0°，并在 1.05 倍和 0.94 倍之间呼吸，1.5–2.85s 有两张卡片被抬出再落回最上层，让这一堆一直在变。\n\n3.0s 让每张卡片用 1.15s、power3.out 飞到自己在画面边缘的位置，从最上面一张开始，间隔 0.04s。目标是卡片中心，例如上沿的 (110,130) 和 (1770,150)、下沿的 (260,960) 和 (1660,940)，缩放 0.58–0.78，所以有些卡片被画面裁掉一部分，中间一整条留空。标题（Inter 700，88px，单行）从 3.75s 起逐词升起，此时最后几张卡片还在落位，One prompt, 用灰色 #9aa3b3，其余用墨色。边缘卡片漂移 12–22px 到 7.0s，然后每张卡片沿远离中心的方向飞出 760px，同时文字淡出，7.9s 清空。\n\n点击复制按钮，把配方发给 Claude Code 或 Codex，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会做出卡片场景、整堆图层和散开动作。字标 7.95s 开始：蓝色 #3f5bff 带五根竖条的标志、文字 Foley 和标语 Sound for every frame.，8.7s 停稳并保持到 11.0s。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
+      }
+    ],
+    "alt": "浅蓝画面的四周散落着照片卡片，中央是标题 One prompt, a whole scene.。",
+    "faq": [
+      [
+        "产品片里的照片拼贴动画是什么？",
+        "照片拼贴动画让一组图片作为一个整体运动：先叠在一起，再飞散成松散的布局。这支片子里卡片先叠成紧凑的一堆，再散到画面边缘，很多图片同时被看到，中间留给一行文字。"
+      ],
+      [
+        "拼贴散开时怎样保证标题可读？",
+        "把所有卡片送到画面边缘，中间一整条留空。这里卡片分布在上下两条带和左右边缘，被画面裁掉一部分，所以 y 540 处 88px 的标题后面没有东西。标题 3.75s 开始，最后一张卡片 4.55s 落位，7.0s 卡片和标题一起离开，然后才是字标。"
+      ],
+      [
+        "可以免费使用吗？",
+        "可以。Motionboard 免费，使用 MIT 许可证，你可以在个人和商业项目里使用、修改配方和它生成的视频。许可证只要求复制配方文件时保留版权声明。"
+      ]
+    ]
+  }
+}

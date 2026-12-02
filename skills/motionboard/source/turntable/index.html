@@ -261,6 +261,8 @@
       /* ---------- renderer ---------- */
       const cv = document.getElementById("cv");
       const ctx = cv.getContext("2d");
+      const ocv = document.createElement("canvas"); ocv.width = 1920; ocv.height = 1080;
+      const octx = ocv.getContext("2d");
       const col = [0, 0, 0];
 
       function blob(fx, fy, rx, ry, a0) {
@@ -385,9 +387,9 @@
             NX[q] = m[0][0] * nx + m[0][1] * ny + m[0][2] * nz;
             NY[q] = m[1][0] * nx + m[1][1] * ny + m[1][2] * nz;
             NZ[q] = m[2][0] * nx + m[2][1] * ny + m[2][2] * nz;
-            const Lv = ss(0, 0.5, light * 1.5 - (0.7 * clamp((SX[q] - bx0) / bw, 0, 1) + 0.3 * clamp((SY[q] - by0) / bh, 0, 1)));
-            if (Lv <= 0) { VR[q] = BLACK[0]; VG[q] = BLACK[1]; VB[q] = BLACK[2]; }
-            else {
+            /* the light sweep is a smooth screen-space overlay (below), so every cell is shaded fully lit */
+            const Lv = 1;
+            {
               const vl2 = Math.hypot(NX[q], NY[q], NZ[q]) || 1;
               shade(NX[q] / vl2, NY[q] / vl2, NZ[q] / vl2, p.mat, 0, Lv, col);
               VR[q] = col[0]; VG[q] = col[1]; VB[q] = col[2];
@@ -434,29 +436,42 @@
         for (let k = 0; k < cnt; k++) ORD[k] = k;
         const ord = ORD.subarray(0, cnt);
         ord.sort((p, q) => KEY[p] - KEY[q]);
-        ctx.lineWidth = 1.6;
-        ctx.lineJoin = "round";
+        octx.clearRect(0, 0, 1920, 1080);
+        octx.lineWidth = 1.6;
+        octx.lineJoin = "round";
         for (let k = 0; k < cnt; k++) {
           const id = ord[k], ia = IA[id], ib = IB[id], ic = IC[id], idd = ID[id];
           let st = ICOL[id];
           if (IKIND[id]) {
             const x0 = (SX[ia] + SX[idd]) * 0.5, y0 = (SY[ia] + SY[idd]) * 0.5, x1 = (SX[ib] + SX[ic]) * 0.5, y1 = (SY[ib] + SY[ic]) * 0.5;
             if (Math.abs(x1 - x0) + Math.abs(y1 - y0) > 0.5) {
-              const gr = ctx.createLinearGradient(x0, y0, x1, y1);
+              const gr = octx.createLinearGradient(x0, y0, x1, y1);
               gr.addColorStop(0, ICOL1[id]); gr.addColorStop(1, ICOL2[id]);
               st = gr;
             }
           }
-          ctx.fillStyle = st; ctx.strokeStyle = st;
-          ctx.beginPath();
-          ctx.moveTo(SX[ia], SY[ia]);
-          ctx.lineTo(SX[ib], SY[ib]);
-          ctx.lineTo(SX[ic], SY[ic]);
-          ctx.lineTo(SX[idd], SY[idd]);
-          ctx.closePath();
-          ctx.fill();
-          ctx.stroke();
+          octx.fillStyle = st; octx.strokeStyle = st;
+          octx.beginPath();
+          octx.moveTo(SX[ia], SY[ia]);
+          octx.lineTo(SX[ib], SY[ib]);
+          octx.lineTo(SX[ic], SY[ic]);
+          octx.lineTo(SX[idd], SY[idd]);
+          octx.closePath();
+          octx.fill();
+          octx.stroke();
         }
+
+        /* light sweep: darken the lit object toward the silhouette colour with a smooth gradient (no per-cell steps) */
+        if (light < 1) {
+          const gx = 0.7 / bw, gy = 0.3 / bh, g2 = gx * gx + gy * gy;
+          const dA = light * 1.5 - 0.5, dB = light * 1.5;
+          const gr = octx.createLinearGradient(bx0 + gx * dA / g2, by0 + gy * dA / g2, bx0 + gx * dB / g2, by0 + gy * dB / g2);
+          for (let k = 0; k <= 16; k++) { const w = k / 16; gr.addColorStop(w, `rgba(${BLACK[0]},${BLACK[1]},${BLACK[2]},${(w * w * (3 - 2 * w)).toFixed(4)})`); }
+          octx.globalCompositeOperation = "source-atop";
+          octx.fillStyle = gr; octx.fillRect(0, 0, 1920, 1080);
+          octx.globalCompositeOperation = "source-over";
+        }
+        ctx.drawImage(ocv, 0, 0);
 
         /* small features: status light, pairing button, speaker grilles */
         for (let i = 0; i < sprites.length; i++) {

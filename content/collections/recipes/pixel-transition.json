@@ -1,0 +1,183 @@
+{
+  "slug": "pixel-transition",
+  "category": [
+    "bridge"
+  ],
+  "media": {
+    "kind": "video",
+    "src": "https://media.motionboard.app/pixel-flip.mp4",
+    "poster": "https://media.motionboard.app/pixel-flip.jpg",
+    "width": 1920,
+    "height": 1080,
+    "duration": 11
+  },
+  "data": {
+    "n": 93,
+    "cat": "E",
+    "star": false,
+    "video": "pixel-flip",
+    "samples": [],
+    "text": {
+      "en": {
+        "why": "The two scenes share nothing, so the eye can tell them apart on any frame: a small white card on near-black against one large white headline on saturated blue. The grid makes the cut something to watch. 60px blocks are large enough to read as squares at 1920x1080, and 576 of them give a front you can follow across the frame. The sweep runs on a 45° line from the top left to the bottom right, so a mid-sweep frame shows scene B behind the front, scene A ahead of it and a band of half-turned blocks between them, and the move reads in a contact sheet. About 37% of the diagonal is in flight at once, which keeps the band narrow enough to read as an edge. Each block is a flip (it narrows to nothing at its midpoint and widens again showing the other scene), and the colour changes exactly at the midpoint, so there is no cross-fade anywhere. A seeded jitter of ±0.04s breaks the ruler line into pixels. The gaps of narrowing blocks show a deep blue, #101a9c, which marks the front. The numbers on the card finish counting 1.3s before the sweep starts, so scene A is read before it is taken apart, and the headline already sits in its layer, so every block that lands shows real scene B pixels. The headline holds about 1.5s before the lockup begins on the same blue.",
+        "spec": [
+          [
+            "Timing",
+            "Film 11s. Card rises 0.1–1.0s; tiles fade up from 0.4s (0.1s stagger, 0.6s each); numbers count 0.5–2.1s (1.3s each, 0.1s offset per tile); card pushes in 0.1–3.7s; pixel flip 3.4–4.67s: the first block starts at 3.4s, the last at about 4.33s, each flip takes 0.34s; headline settles 3.4–5.2s and holds about 1.5s; headline leaves 6.2–6.75s (0.55s); mark at 7.0s (0.8s), wordmark at 7.2s (0.9s), tagline at 7.6s (0.8s); lockup settled at 8.4s and still to the end (2.6s)"
+          ],
+          [
+            "Easing",
+            "Block flip power3.inOut (cubic in-out) on the flip progress; card rise, headline settle and lockup expo.out; tile fade-up power3.out; number counts and glow drift power2.out; headline exit power2.in; card push and the driving proxy tween linear"
+          ],
+          [
+            "Camera",
+            "Locked frame. The only camera-like motion is a slow push on the card, scale 1.0→1.035 over 0.1–3.7s, and the headline's settle from scale 1.08 to 1 over 3.4–5.2s as it is revealed"
+          ],
+          [
+            "Subject",
+            "A 32x18 grid of 60px blocks over the full 1920x1080 frame. Each block's start delay = (column + row) / 48 × 0.85s + a seeded jitter of ±0.04s (mulberry32, seed 93) + 0.04s, so delays run from 0 to about 0.93s. Flip progress f over 0.34s: for f below 0.5 the block shows scene A at width 60 × (1 − 2f), for f from 0.5 it shows scene B at width 60 × (2f − 1), centred in its cell, with a height squeeze of 12% × sin(πf). Scene A: a white card 920x556px, corner radius 30px, title Spring launch 44px, a Delivered chip 28px, four tiles 406x176px (corner radius 20px) with numbers at 64px weight 700 (48,210 sent, 61% opened, 9.4% clicked, 1,312 sign-ups), labels 30px and an 8px bar under each. Scene B: headline See what to / improve next. at 124px on 134px lines. Lockup: mark 160px, wordmark Pylon 160px, tagline 50px"
+          ],
+          [
+            "Sync",
+            "Numbers settle at 2.1s, 1.3s before the first block flips at 3.4s; the card's own blocks begin flipping around 3.6s, so the figures can still be read as the sweep starts at the corner; the headline is already inside scene B's layer, so it appears block by block as the front passes and finishes settling at 5.2s; the headline leaves at 6.75s and the mark starts 0.25s later at 7.0s, so the two never share the frame"
+          ],
+          [
+            "Style",
+            "Scene A <code>#09090b</code> with two faint glows (blue <code>rgba(58,76,255,0.20)</code>, violet <code>rgba(150,90,255,0.12)</code>), white card, tiles <code>#f3f4f8</code>, one accent blue <code>#2a3cff</code> for the bars; scene B a 135° gradient <code>#2a3cff</code>, <code>#4650ff</code>, <code>#6a5cff</code> with a lavender glow and a deep-blue glow; gap colour <code>#101a9c</code>; Inter, headline and wordmark weight 700 at −0.04em tracking, tabular figures for the counts; vignette reaching 22% black at the edges; no grain"
+          ]
+        ],
+        "prompt": "Build an 11-second, 1920x1080, 30 fps product film called Pixel Flip for a fictional product, Pylon (an email campaign tool). Font Inter. Scene A is dark, #09090b, with two faint glows (blue rgba(58,76,255,0.20) and violet rgba(150,90,255,0.12)); scene B is saturated blue, a 135° gradient #2a3cff, #4650ff, #6a5cff with a lavender glow at the top right and a deep-blue glow at the bottom left. Scene A holds a centred white stats card, 920x556px with 30px corners and a large soft shadow: the title Spring launch (44px, weight 700) and a green Delivered chip (28px) in the header, then four tiles in a 2x2 grid (each 406x176px, corners 20px, fill #f3f4f8): 48,210 sent, 61% opened, 9.4% clicked, 1,312 sign-ups, with the number at 64px weight 700 in tabular figures, the label at 30px and an 8px bar in #2a3cff under each that fills to its share (100%, 61%, 9.4%, 2.7%). A small Pylon mark and name sit at the top left. The card rises 46px from scale 0.96 over 0.1–1.0s (expo.out), the tiles fade up with a 0.1s stagger from 0.4s, the numbers count from 0 over 1.3s each (power2.out, from 0.5s with a 0.1s offset per tile) and the card pushes in from 1.0 to 1.035 until 3.7s, so every figure is settled and readable from 2.1s. The transition runs 3.4–4.67s on a 32x18 grid of 60px blocks. Keep two full-frame layers, scene A on top and scene B below, and clip each layer every frame with clip-path: path() built from the block states in one render(t) function driven by a single linear proxy tween over the whole timeline. Each block has a start delay = (column + row) / 48 × 0.85s + a seeded jitter of ±0.04s (mulberry32, seed 93) + 0.04s, so the sweep runs on a 45° front from the top left to the bottom right, and it flips over 0.34s with progress f eased by power3.inOut: for f below 0.5 the block shows scene A at width 60 × (1 − 2f), from 0.5 it shows scene B at width 60 × (2f − 1), centred in its cell, with a height squeeze of 12% × sin(πf). Merge neighbouring finished blocks of a row into one rectangle. Set the root background to #101a9c so the gaps of narrowing blocks mark the front. Scene B carries the headline See what to / improve next. at 124px on 134px lines, weight 700, −0.04em tracking, centred on two lines; it sits in the layer before the blocks reveal it and settles from scale 1.08 to 1 over 3.4–5.2s (expo.out) while the two glows drift for 4.6s (power2.out). Hold the headline about 1.5s, then it leaves 6.2–6.75s (fade, 36px up, 10px blur, power2.in). Lockup on the blue: a white 160px mark made of three stacked slabs forming a tower scales 0.6→1 at 7.0s (0.8s, expo.out), the wordmark Pylon at 160px slides in from 40px left at 7.2s (0.9s, expo.out), the tagline Campaigns that learn. at 50px rises 18px at 7.6s (0.8s, expo.out); everything is settled by 8.4s and still to 11s. Add a vignette (transparent to 22% black from a 58% radius) and no grain. Use only deterministic timeline tweens and the one render(t); no CSS animations.",
+        "says": [
+          "The first scene breaks into square blocks that flip over to the next scene along a diagonal",
+          "A wave of flipping tiles sweeps from the top left and leaves a blue scene behind it",
+          "Half the frame is still the dark card while the other half is already the blue headline"
+        ],
+        "vs": [
+          [
+            "dither-effect",
+            "Dither Reveal turns two images into coarse dots and back, a look applied to one picture; Pixel Transition keeps both scenes sharp and cuts between them as square blocks flip along a diagonal."
+          ],
+          [
+            "wipe-flash-transition",
+            "Foreground Wipe & Flash covers the frame with a soft object or a glow and swaps scenes behind it; here hard-edged square blocks flip along a diagonal, so the front stays visible for the whole cut."
+          ]
+        ]
+      },
+      "zh": {
+        "why": "两个场景在每一处都不一样，所以任何一帧都能分清：近黑底上一张小白卡，对比饱和蓝底上一句大白标题。网格让转场本身变成可看的动作：60px 的方块在 1920x1080 里能读成方格，576 个方块排成一条可以沿画面追踪的前沿。扫动沿 45° 线从左上到右下，所以扫到一半的那一帧是前沿后面已经是场景 B、前面还是场景 A、中间一条翻到一半的方块带，联系表上也能看出动作。任一时刻约有 37% 的对角线长度在翻，带宽窄到读成一条边。每个方块是一次翻转（翻到中点窄成一条线，再张开露出另一个场景），颜色恰好在中点切换，全程没有交叉淡化。±0.04s 的固定种子抖动把直尺般的前沿打散成像素。窄下去的方块之间露出深蓝 #101a9c，标出前沿的位置。卡片上的数字在扫动开始前 1.3s 数完，场景 A 先被读完再被拆开；标题本来就在场景 B 的图层里，每个落下的方块露出的都是场景 B 真实的像素。标题停留约 1.5s，之后同一片蓝底上开始字标。",
+        "spec": [
+          [
+            "时长",
+            "全片 11s。卡片 0.1–1.0s 升起；数据块 0.4s 起依次淡入（间隔 0.1s，每块 0.6s）；数字 0.5–2.1s 滚动（每个 1.3s，每块错开 0.1s）；卡片 0.1–3.7s 缓慢推近；像素翻转 3.4–4.67s：第一个方块 3.4s 开始，最后一个约 4.33s 开始，每次翻转 0.34s；标题 3.4–5.2s 落定，停留约 1.5s；标题 6.2–6.75s 离开（0.55s）；图标 7.0s（0.8s），字标 7.2s（0.9s），标语 7.6s（0.8s）；字标组合 8.4s 定稿，保持到片尾（2.6s）"
+          ],
+          [
+            "缓动",
+            "方块翻转进度用 power3.inOut（三次方进出）；卡片升起、标题落定和字标组合用 expo.out；数据块淡入 power3.out；数字滚动和光晕漂移 power2.out；标题离开 power2.in；卡片推近和驱动全片的代理补间是线性"
+          ],
+          [
+            "镜头",
+            "固定画面。唯一像镜头的运动是卡片缓慢推近，0.1–3.7s 从 1.0 倍到 1.035 倍，以及标题在 3.4–5.2s 被揭开的同时从 1.08 倍落到 1 倍"
+          ],
+          [
+            "主体",
+            "整个 1920x1080 画面划成 32x18 个 60px 方块。每个方块的起始延迟 =（列 + 行）/ 48 × 0.85s + ±0.04s 的固定种子抖动（mulberry32，种子 93）+ 0.04s，延迟范围 0 到约 0.93s。翻转用 0.34s 的进度 f：f 小于 0.5 时方块显示场景 A，宽度 60 ×（1 − 2f）；f 从 0.5 起显示场景 B，宽度 60 ×（2f − 1），都在方格中心，高度再压缩 12% × sin(πf)。场景 A：白卡 920x556px，圆角 30px，标题 Spring launch 44px，Delivered 标签 28px，四个数据块 406x176px（圆角 20px），数字 64px、字重 700（48,210 sent、61% opened、9.4% clicked、1,312 sign-ups），标签 30px，每块下面一条 8px 进度条。场景 B：标题 See what to / improve next. 124px，行高 134px。字标组合：图标 160px，字标 Pylon 160px，标语 50px"
+          ],
+          [
+            "同步",
+            "数字在 2.1s 数完，比第一个方块 3.4s 开始翻早 1.3s；卡片自己的方块约 3.6s 才开始翻，扫动从角落开始时数字仍然可读；标题本来就在场景 B 的图层里，前沿扫过时它一格一格显现，5.2s 落定；标题 6.75s 离开，图标晚 0.25s 在 7.0s 开始，两者不会同时占着画面"
+          ],
+          [
+            "风格",
+            "场景 A <code>#09090b</code>，加两团很淡的光晕（蓝 <code>rgba(58,76,255,0.20)</code>，紫 <code>rgba(150,90,255,0.12)</code>），白卡，数据块 <code>#f3f4f8</code>，唯一强调蓝 <code>#2a3cff</code> 用在进度条上；场景 B 是 135° 渐变 <code>#2a3cff</code>、<code>#4650ff</code>、<code>#6a5cff</code>，带一团淡紫光晕和一团深蓝光晕；缝隙颜色 <code>#101a9c</code>；Inter，标题和字标字重 700，字距 −0.04em，数字用等宽数字；暗角在边缘到 22% 黑；没有颗粒"
+          ]
+        ],
+        "prompt": "用「像素翻转（Pixel Flip）」做一支 11 秒、1920x1080、30fps 的产品片，虚构产品 Pylon（邮件营销工具）。字体 Inter。场景 A 是深色 #09090b，带两团很淡的光晕（蓝 rgba(58,76,255,0.20)，紫 rgba(150,90,255,0.12)）；场景 B 是饱和蓝，135° 渐变 #2a3cff、#4650ff、#6a5cff，右上一团淡紫光晕，左下一团深蓝光晕。场景 A 里居中放一张白色统计卡片：920x556px，圆角 30px，一层大而柔和的阴影；卡片头部是标题 Spring launch（44px，字重 700）和一个绿色的 Delivered 标签（28px），下面四个数据块排成 2x2（每块 406x176px，圆角 20px，底色 #f3f4f8）：48,210 sent、61% opened、9.4% clicked、1,312 sign-ups，数字 64px、字重 700、等宽数字，标签 30px，每块下面一条 8px 的 #2a3cff 进度条，按占比填满（100%、61%、9.4%、2.7%）。左上角放一个小的 Pylon 图标和名字。卡片 0.1–1.0s 从下方 46px、0.96 倍升起落位（expo.out），数据块从 0.4s 起以 0.1s 间隔淡入上浮，数字从 0 滚动，每个 1.3s（power2.out，0.5s 开始，每块错开 0.1s），卡片从 1.0 倍推到 1.035 倍直到 3.7s，所以所有数字从 2.1s 起已定稿、可读。转场在 3.4–4.67s，画面划成 32x18 个 60px 方块。保持两个全画面图层，场景 A 在上、场景 B 在下，每一帧在一个 render(t) 函数里按方块状态生成 clip-path: path()，裁剪两个图层，这个函数由一条贯穿全片的线性代理补间驱动。每个方块的起始延迟 =（列 + 行）/ 48 × 0.85s + ±0.04s 的固定种子抖动（mulberry32，种子 93）+ 0.04s，所以扫动沿 45° 前沿从左上到右下；翻转用 0.34s 的进度 f，缓动 power3.inOut：f 小于 0.5 时方块显示场景 A，宽度 60 ×（1 − 2f），从 0.5 起显示场景 B，宽度 60 ×（2f − 1），都在方格中心，高度再压缩 12% × sin(πf)。同一行里相邻、已翻完的方块合并成一个矩形。把根背景设成 #101a9c，窄下去的方块之间露出这个颜色，标出前沿。场景 B 放标题 See what to / improve next.，124px，行高 134px，字重 700，字距 −0.04em，居中两行；它在方块揭开之前就在图层里，3.4–5.2s 从 1.08 倍落到 1 倍（expo.out），同时两团光晕漂移 4.6s（power2.out）。标题停留约 1.5s，6.2–6.75s 离开（淡出、上移 36px、模糊 10px，power2.in）。字标组合放在蓝底上：一个白色 160px 图标，由三块叠起来的板组成一座塔，7.0s 从 0.6 倍放大到 1 倍（0.8s，expo.out）；字标 Pylon 160px，7.2s 从左侧 40px 滑入（0.9s，expo.out）；标语 Campaigns that learn. 50px，7.6s 上浮 18px（0.8s，expo.out）；全部在 8.4s 定稿，保持到 11s。加暗角（从 58% 半径起由透明到 22% 黑），不加颗粒。只用确定性的时间线补间和这一个 render(t)，不用 CSS 动画。",
+        "says": [
+          "第一个场景碎成方块，沿对角线一块块翻成下一个场景",
+          "一波翻转的方格从左上扫过，身后留下蓝色场景",
+          "画面一半还是深色卡片，另一半已经是蓝底标题"
+        ],
+        "vs": [
+          [
+            "dither-effect",
+            "暗场显影把两张图变成粗点再变回来，是加在一张画面上的质感；像素转场两个场景都保持清晰，用方块沿对角线翻转在它们之间切换。"
+          ],
+          [
+            "wipe-flash-transition",
+            "前景划过与闪白用一个虚化的物体或一团光盖住画面，在后面换场景；这里是硬边方块沿对角线翻转，整个转场里前沿一直看得见。"
+          ]
+        ]
+      }
+    }
+  },
+  "published": "2026-12-03",
+  "updated": "2026-12-03",
+  "en": {
+    "keyword": "Pixel Transition",
+    "demand": {
+      "source": "dataforseo",
+      "note": "US monthly search volume 50 for \"pixel transition\" (DataForSEO keyword overview)",
+      "checked": "2026-11-26"
+    },
+    "title": "Pixel Transition: Example and Code Recipe",
+    "description": "A dark stats card flips into a saturated blue scene block by block in a diagonal sweep. Make this pixel transition with Claude Code or Codex.",
+    "lede": "A white stats card sits on a dark screen with four counting numbers. Square blocks then flip from the top left to the bottom right, turning the dark scene into a saturated blue one with the headline See what to improve next, before the Pylon lockup.",
+    "name": "Pixel Transition",
+    "ownName": "Pixel Flip",
+    "body": [
+      {
+        "h2": "How to make a Pixel Transition with Claude Code or Codex",
+        "body": "Keep two full-frame layers, scene A on top and scene B below, and clip each one every frame from timeline time. Divide the 1920x1080 frame into 32x18 blocks of 60px. A block's start delay is (column + row) / 48 × 0.85s plus a seeded jitter of ±0.04s (mulberry32, seed 93) plus 0.04s, so the sweep runs on a 45° front from the top left to the bottom right and its blocks start between 3.4s and about 4.33s. Each block flips over 0.34s with power3.inOut: while progress is below 0.5 it shows scene A at a width of 60 × (1 − 2f), from 0.5 it shows scene B at 60 × (2f − 1), with a 12% height squeeze. Build both clip-path paths in one render(t) function and merge finished blocks in a row into single rectangles.\n\nSet the root background to #101a9c, so the gaps of narrowing blocks mark the front. Give each scene something worth looking at before and after the cut: the card's four numbers (48,210 sent, 61% opened, 9.4% clicked, 1,312 sign-ups) count over 1.3s each from 0.5s and finish at 2.1s, 1.3s before the sweep. The headline sits in scene B's layer from the start, 124px on 134px lines, and settles from scale 1.08 to 1 over 3.4–5.2s with expo.out. It holds about 1.5s and leaves at 6.2–6.75s.\n\nPress the copy button to send this recipe to Claude Code or Codex, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the card, the block grid and the clip paths. Start the lockup at 7.0s on the blue: the 160px white mark, the word Pylon at 7.2s and the tagline Campaigns that learn. at 7.6s, all settled by 8.4s. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
+      }
+    ],
+    "alt": "A dark stats card turning into a blue scene through a diagonal band of flipping square blocks.",
+    "faq": [
+      [
+        "What is a pixel transition in a product film?",
+        "A pixel transition cuts from one scene to the next through a grid of square blocks. Each block switches from the old scene to the new one at its own moment, so a visible front crosses the frame and both scenes are on screen together for about a second."
+      ],
+      [
+        "How do you make the sweep render the same every time?",
+        "Compute every block's state from the timeline time in one function: its delay from its column and row, its flip progress eased with power3.inOut and a jitter from a seeded random generator. Clip the two scene layers with clip-path path(). Nothing depends on the real clock, so every render of a frame is identical."
+      ],
+      [
+        "Is it free to use?",
+        "Yes. Motionboard is free and MIT licensed, so you can use and modify the recipes and the films they produce in personal and commercial projects. The licence asks only that copies of the recipe files keep the copyright notice."
+      ]
+    ]
+  },
+  "zh": {
+    "keyword": "像素转场",
+    "demand": {
+      "source": "autocomplete",
+      "note": "Google autocomplete for \"像素转场\" returned no suggestions",
+      "checked": "2026-12-03"
+    },
+    "title": "像素转场：示例与代码配方",
+    "description": "深色统计卡片沿对角线被一格格方块翻成饱和蓝色场景。用 Claude Code 或 Codex 按免费配方做出这个像素转场。",
+    "lede": "深色画面上一张白色统计卡片，四个数字在滚动。方块从左上到右下依次翻转，深色场景变成饱和的蓝色场景，出现标题 See what to improve next，随后是 Pylon 字标。",
+    "name": "像素转场",
+    "ownName": "像素翻转",
+    "body": [
+      {
+        "h2": "用 Claude Code 或 Codex 做像素转场",
+        "body": "保持两个全画面图层，场景 A 在上、场景 B 在下，每一帧按时间线时间裁剪它们。把 1920x1080 的画面划成 32x18 个 60px 方块。方块的起始延迟 =（列 + 行）/ 48 × 0.85s，加上 ±0.04s 的固定种子抖动（mulberry32，种子 93），再加 0.04s，所以扫动沿 45° 前沿从左上到右下，方块在 3.4s 到约 4.33s 之间陆续开始。每个方块用 0.34s 翻转，缓动 power3.inOut：进度 f 小于 0.5 时显示场景 A，宽度 60 ×（1 − 2f），从 0.5 起显示场景 B，宽度 60 ×（2f − 1），高度再压缩 12%。两个 clip-path 路径都在一个 render(t) 函数里生成，同一行里翻完的方块合并成一个矩形。\n\n把根背景设成 #101a9c，窄下去的方块之间露出这个颜色，标出前沿。让两个场景在切换前后都有可看的内容：卡片上的四个数字（48,210 sent、61% opened、9.4% clicked、1,312 sign-ups）从 0.5s 起各滚动 1.3s，2.1s 数完，比扫动早 1.3s。标题从一开始就在场景 B 的图层里，124px，行高 134px，3.4–5.2s 用 expo.out 从 1.08 倍落到 1 倍；停留约 1.5s，6.2–6.75s 离开。\n\n点击复制按钮，把配方发给 Claude Code 或 Codex，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会做出卡片、方块网格和裁剪路径。7.0s 在蓝底上开始字标：160px 白色图标，7.2s 出现字标 Pylon，7.6s 出现标语 Campaigns that learn.，8.4s 全部定稿。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
+      }
+    ],
+    "alt": "深色统计卡片通过一条由翻转方块组成的对角线带，变成蓝色场景。",
+    "faq": [
+      [
+        "产品片里的像素转场是什么？",
+        "像素转场通过一张方块网格从一个场景切到下一个场景。每个方块在自己的时刻从旧场景换成新场景，所以画面上有一条看得见的前沿，大约一秒钟里两个场景同时在画面中。"
+      ],
+      [
+        "怎样让扫动每次渲染都一样？",
+        "在一个函数里按时间线时间算出每个方块的状态：延迟来自它的列和行，翻转进度用 power3.inOut 缓动，抖动来自固定种子的随机数。用 clip-path path() 裁剪两个场景图层。任何东西都不依赖真实时钟，所以同一帧每次渲染都一样。"
+      ],
+      [
+        "可以免费使用吗？",
+        "可以。Motionboard 免费，使用 MIT 许可证，你可以在个人和商业项目里使用、修改配方和它生成的视频。许可证只要求复制配方文件时保留版权声明。"
+      ]
+    ]
+  }
+}

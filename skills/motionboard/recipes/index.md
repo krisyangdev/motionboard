@@ -1,6 +1,6 @@
 # Motionboard recipes
 
-89 recipes, grouped by where they sit in a launch film. Each line: English name, slug (the file is `./<slug>.md`), what the shot does, film length. Each recipe page on https://motionboard.app shows the preview film next to the original.
+100 recipes, grouped by where they sit in a launch film. Each line: English name, slug (the file is `./<slug>.md`), what the shot does, film length. Each recipe page on https://motionboard.app shows the preview film next to the original.
 
 ## Opening
 
@@ -20,6 +20,9 @@
 - **Title Sequence** `title-sequence`: Black, paper and orange cards cut on a steady beat: an orange bar and paper bars carry Fieldnote presents, a circle carries a release by the Fieldnote team, a black wedge splits the frame for three names and a pole carries design by. Columns of colour fill the frame, then the Fieldnote title lands and holds still. (10.8s)
 - **Gradient Text Animation** `gradient-text-animation`: A two-line headline, Ask anything. See it answered., is revealed from left to right through a blurred edge while a blue, violet, pink and orange gradient keeps drifting through the letters. The headline shrinks up, a search box types a query under it, and the answer's first line arrives with the same sweep before the Lumen lockup. (11s)
 - **Aurora Background** `aurora-background`: A full-frame pink, violet and blue aurora drifts on a near-black background while the words Build, your, next, idea and with cut in one at a time, each in white at 250px. The word Bloom arrives with the aurora at its brightest and clears, and then a flower mark, the wordmark and a tagline settle over the calmer aurora. (10s)
+- **Signature Animation** `signature-animation`: A handwritten hello writes itself in white over a warm, softly blurred room, stroke by stroke, with a faint shadow under the pen line. A sans line fades up under it, the footage darkens, and the word moves up above the Wren lockup. (11s)
+- **Rotating Text Animation** `rotating-text-animation`: One sentence, One AI tool to, ends in a pill whose phrase rolls up and out with a short blur while the next one rolls in from below. The pill resizes to each phrase, the last roll lands on do it all, and the sentence moves up for the Quire lockup. (11s)
+- **Selection Box Animation** `selection-box-animation`: A title, Captions that keep up, sits in a blue selection box with eight handles on a dotted canvas. A cursor drags the right handle in and the text re-wraps to two lines and then three, then drags the corner out and the text returns to two lines at a larger size. The box fades, the type shrinks into a tagline and the Glyph lockup settles. (11s)
 
 ## Product reveal
 
@@ -70,6 +73,8 @@
 - **Line Graph Animation** `line-graph-animation`: A white revenue chart grows twelve bars from the baseline. Each bar shrinks to a dot at its top, a line draws left to right through the dots with a soft fill behind the pen, and a bubble over the last point counts up to $184.2k with a +38% chip. (11s)
 - **Bar Chart Animation** `bar-chart-animation`: A dark benchmark chart draws its axes and gridlines, then four grey bars (Model A to Model D) grow in a stagger with values counting up to 57.4%. The Vector bar grows last, taller and in violet-blue, counting to 71.8% with a +14.4 pts chip, before the lockup. (11s)
 - **Sound Wave Animation** `sound-wave-animation`: A round mic button is clicked and widens into a pill with a live waveform, a record dot and a timer, while a transcript appears word by word above it. The pill then collapses into a note card, three audio player cards stack in with a playhead sweeping the first, and the Echo lockup follows. (11s)
+- **Keystroke Visualizer** `keystroke-visualizer`: Keycap chips pop in at the bottom left as each shortcut runs. ⌘ K opens a command bar, two ↓ presses move the highlight down two rows, and ↵ runs Start Timer with a toast, then the Strata lockup. (11s)
+- **Dashboard Animation** `dashboard-animation`: Seven dashboard cards drift in a slow orbit around a Loading analytics… label, then fly one after another into a bento grid. Numbers count up, a line chart draws, bars grow and a donut sweeps, and the grid clears for the Plinth lockup. (11s)
 
 ## Transitions
 
@@ -87,6 +92,10 @@
 - **Slide Transition** `slide-transition`: A headline and six app icons shrink toward it, then a coral panel pushes in from the right carrying a Folio doc window while the first scene is shoved out left. A second, indigo panel brings an answer card, and a third pushes in the Folio lockup. (11s)
 - **Process Animation** `process-animation`: A large ring has four labels at its quarter points: Draft, Segment, Send and Measure. A dot with a short trail travels from step to step, and at each stop a card pops out: a draft email, an audience filter, a scheduled send, an open rate. After the last card the ring closes in the accent colour, then the Relay lockup. (11s)
 - **Logo Carousel** `logo-carousel`: A headline, Connects to the tools you already use., sits above two rows of white integration cards that rise in one by one. Then row 1 scrolls left and row 2 scrolls right at constant speed with soft fades at the edges, before the Hatch lockup. (11s)
+- **Workflow Animation** `workflow-animation`: A thin line draws across a pale blue frame. A prompt pill types Rain on a tin roof, distant thunder, a coral pulse runs to a dark Echo v3 card, the Generate button presses, a second pulse reaches an output card whose waveform rises, and two more output cards branch off it before the Echo lockup. (11s)
+- **Pixel Transition** `pixel-transition`: A white stats card sits on a dark screen with four counting numbers. Square blocks then flip from the top left to the bottom right, turning the dark scene into a saturated blue one with the headline See what to improve next, before the Pylon lockup. (11s)
+- **Split Text Effect** `split-text-effect`: A huge black word, IMAGINE, fills a white frame, then splits in the middle. A fanned stack of five image cards rises into the gap, the top card lifts away four times, and the stack bursts into a ten-card collage above and below the word. The halves close, the word becomes Imagine anything., and the Tint lockup follows. (11s)
+- **Photo Collage Animation** `photo-collage-animation`: Eleven tilted photo cards sit in a tight stack, turn slowly and shuffle. They then fly out to the edges of the frame, partly cropped, and the headline One prompt, a whole scene. settles in the empty centre before the Foley lockup. (11s)
 
 ## Ending
 
@@ -105,3 +114,5 @@
 - **Checkmark Animation** `checkmark-animation`: A TV setup screen titled Setting up Halo shows a streaming box icon with pulse rings and the line Connecting to Living Room…. The icon turns into a large green circle, a check draws in, one ring pulses out and the line changes to You're all set, before the Halo lockup. (11s)
 - **QR Code Animation** `qr-code-animation`: A light end card for Tide: the mark, the name, a two-line pitch and two store buttons on the left, a large white card on the right. The three corner squares of a QR code land, the rest of the code fills in along a diagonal, the Tide mark pops in at its centre, and one scan beam sweeps it from top to bottom before the card holds still. The code is real and opens motionboard.app; the Linear card in the original is static, so the build-in is our recreation. (10.5s)
 - **Coming Soon Animation** `coming-soon-animation`: On black with a faint dot grid, a monospace teaser types NEW KESTREL and COMING 2027, each letter flickering through random glyphs before it settles. After a pause the text glitches once, the Kestrel mark appears above it and the line kestrel.app/waitlist types underneath. (11s)
+- **Particle Logo Animation** `particle-logo-animation`: On black, a sphere of fine blue and violet particles swirls and tightens, then condenses and flows in spirals into a four-point star mark. The particles cross-fade into a crisp vector mark, which slides left as the name Halcyon and a tagline arrive. (11s)
+- **Button Click Animation** `button-click-animation`: Three words, Design. Build. Launch., cut in one after another on white. A large blue Publish button scales in, a cursor arrow glides to it, and the click squashes the button and sends ripples out. The label turns into a spinner, then a check with Live, and the film ends on the Plume lockup. (11s)

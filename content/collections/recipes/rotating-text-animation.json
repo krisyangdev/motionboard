@@ -1,0 +1,190 @@
+{
+  "slug": "rotating-text-animation",
+  "category": [
+    "open"
+  ],
+  "media": {
+    "kind": "video",
+    "src": "https://media.motionboard.app/word-roll.mp4",
+    "poster": "https://media.motionboard.app/word-roll.jpg",
+    "width": 1920,
+    "height": 1080,
+    "duration": 11
+  },
+  "data": {
+    "n": 97,
+    "cat": "C",
+    "star": false,
+    "video": "word-roll",
+    "samples": [
+      {
+        "t": "Notion AI",
+        "id": "S92KX8-Hmlc",
+        "at": "0:04–0:06",
+        "s": 4
+      }
+    ],
+    "text": {
+      "en": {
+        "why": "Only one phrase changes and the rest of the sentence stays put, so the eye stays on one spot and reads each new phrase in the same place. The phrase moves up and out while the next one rolls in from below, and both carry a short blur (0 to 6px) and an opacity change, so the swap reads as one motion and the two phrases never sit crisp on top of each other. The pill width is measured per phrase and tweened on the same frames and the same curve as the roll, so the pill hugs each phrase and the sentence, centred as a whole, shifts only as much as the width changes. Each phrase holds 0.76s, long enough to read, and the 0.46s rolls keep a steady beat. The window clips only at the pill's top and bottom edges, so a long phrase is never cut at its sides while the pill is still narrower. The last roll lands on do it all, the pill flashes once, the period drops in and the pill dissolves into plain text, so the whole sentence reads as one finished claim before it moves up and gives way to the lockup. There is one accent color, indigo #4f46e5, on a warm off-white page.",
+        "spec": [
+          [
+            "Timing",
+            "Film 11s. Lead words rise 0.15–0.9s (0.5s, 0.08s stagger); pill fades in 0.4–0.95s with write docs inside; five rolls of 0.46s start at 1.5s, 2.72s, 3.94s, 5.16s and 6.38s with a 0.76s hold between them (the last roll ends at 6.84s); pill flash 6.9–7.4s; period drops in at 7.04s (0.4s); pill dissolves into plain text 7.4–7.8s; sentence moves up 7.9–8.55s; mark and wordmark rise 8.2–8.7s; tagline 8.28–8.73s; lockup still from 8.75s to the end (2.25s)"
+          ],
+          [
+            "Easing",
+            "Lead words and lockup <code>cubic-bezier(0.16,1,0.3,1)</code> (expo.out); rolls, pill width, dissolve and move-up power3.inOut; old phrase fade power1.in, new phrase fade power1.out; blur out power1.out and blur in power2.out; flash power2.out then power2.inOut; ring expo.out; period back.out(2.4); sentence push linear (none)"
+          ],
+          [
+            "Camera",
+            "Locked flat frame. The only movement is a slow constant push of the sentence, scale 1 to 1.025 over 0.75–7.9s, which stops before the sentence moves up 250px at 7.9–8.55s"
+          ],
+          [
+            "Subject",
+            "One line centred on the frame in Inter 600 at 100px, letter spacing -0.03em, line height 120px: the lead words One AI tool to (26px between words, 30px after the last), then a pill 144px high with a 72px radius and 46px of padding on each side, so its width is the measured phrase width plus 92px. Six phrases sit stacked inside a window that clips top and bottom only: write docs, plan sprints, answer questions, draft emails, sum up meetings, do it all. Each roll moves 100px; the blur goes 0 to 6px over 0.24s on the old phrase and 6px to 0 over 0.3s on the new one, which starts 0.12s later and fades in over 0.3s. The pill resolves to the bare text width of do it all, and a period grows from 0px width to its own width. The lockup is a 116px indigo mark (rounded square, radius 30, three stacked pages), Quire at 116px Inter 700 and a 44px tagline"
+          ],
+          [
+            "Sync",
+            "The pill width tween starts on the same frame as each roll and uses the same 0.46s power3.inOut curve; the new phrase starts fading in 0.12s after the old one starts moving; the flash starts 0.06s after the last roll ends and the period follows 0.14s later; the pill dissolves at 7.4s once the period has landed; the sentence starts moving up at 7.9s and the lockup rises at 8.2s, after it is already clear of the lockup's area"
+          ],
+          [
+            "Style",
+            "Background <code>#f4f3ee</code> with a faint lilac glow <code>rgba(120,110,255,0.11)</code> at the top left, a faint peach glow <code>rgba(255,184,132,0.15)</code> at the bottom right and a vignette reaching 7% at the edges; ink <code>#121214</code>, pill <code>#e7e4ff</code> with text <code>#4338ca</code>, flash <code>#c4bdff</code>, one accent indigo <code>#4f46e5</code>; Inter 600 for the sentence, 700 for the wordmark; no grain"
+          ]
+        ],
+        "prompt": "Build an 11-second, 1920x1080, 30 fps light product film called Word Roll for a fictional product, Quire (an AI workspace). Background #f4f3ee with a faint lilac radial glow rgba(120,110,255,0.11) at the top left, a faint peach glow rgba(255,184,132,0.15) at the bottom right and a vignette reaching 7% at the edges; ink #121214, one accent indigo #4f46e5, font Inter, no grain. One sentence sits on one line, centred: One AI tool to followed by a pill that holds a rotating phrase, in Inter 600 at 100px, letter spacing -0.03em, line height 120px. Build it as a flex row 144px high with justify-content centre, so it stays centred as the pill width changes: the four lead words One, AI, tool, to (26px gap, 30px margin after them), then the pill (144px high, 72px radius, background #e7e4ff, text #4338ca), then a period at width 0. Inside the pill put a window with clip-path inset(0 -700px 0 -700px), so only the top and bottom edges clip, and six absolutely positioned phrases centred in it: write docs, plan sprints, answer questions, draft emails, sum up meetings, do it all. Measure each phrase width once at load with a hidden span; the pill width for a phrase is its measured width plus 92px (46px padding on each side). Hide everything in CSS (opacity 0) and drive it with one paused GSAP timeline, with no CSS animations or transitions. Timeline: the lead words rise 26px and fade in from 0.15s (0.5s expo.out, 0.08s stagger); the pill rises 20px and fades in from 0.4s (0.55s expo.out), already showing write docs; a slow linear push of the sentence wrapper from scale 1 to 1.025 runs 0.75–7.9s. Five rolls start at 1.5, 2.72, 3.94, 5.16 and 6.38s (0.46s roll plus 0.76s hold). In each roll the old phrase moves up 100px over 0.46s (power3.inOut), fades out over 0.3s (power1.in) and blurs 0 to 6px over 0.24s; the new phrase starts 100px below with 6px blur, moves to 0 over 0.46s (power3.inOut), fades in over 0.3s starting 0.12s later (power1.out) and sharpens to 0 blur over 0.3s starting 0.14s later (power2.out); the pill width tweens to the new phrase width plus 92px over the same 0.46s with power3.inOut. After the last roll ends at 6.84s: at 6.9s the pill background goes from #e7e4ff to #c4bdff in 0.1s and back in 0.32s while a ring box-shadow 0 0 0 22px rgba(79,70,229,0), starting from alpha 0.4, expands over 0.5s (expo.out); at 7.04s the period grows to its measured width in 0.2s and drops in from 40px above with back.out(2.4) over 0.4s. From 7.4s to 7.8s the pill resolves into plain text: its width goes to the bare width of do it all, its background fades to alpha 0 and its colour goes to #121214 (power3.inOut), so the sentence reads One AI tool to do it all. At 7.9s the whole sentence moves up 250px over 0.65s (power3.inOut). The lockup sits below it: a 116px indigo #4f46e5 mark (rounded square, radius 30, three stacked white pages with two text lines on the front one), the word Quire at 116px Inter 700 with -0.04em letter spacing, and the tagline Your whole workday, in one place. at 44px Inter 500 in #6a6878. The mark and word rise 26px and fade in from 8.2s (0.5s expo.out); the tagline from 8.28s (0.45s expo.out). Everything is still from 8.75s to the end at 11s.",
+        "says": [
+          "One word in the sentence keeps rolling up and being replaced while the pill resizes around it",
+          "The sentence cycles through what the product does and ends on do it all",
+          "Each new phrase slides in from below with a little blur, like a slot reel"
+        ],
+        "vs": [
+          [
+            "prompt-carousel",
+            "Prompt Carousel types prompts into an input box and scrolls them; here one fixed sentence keeps its place and a single phrase inside a pill swaps, with the pill resizing to each phrase."
+          ],
+          [
+            "typing-animation",
+            "Rhythmic Typing writes, deletes and retypes text character by character; here whole phrases roll vertically with a short blur and the pill width follows each one."
+          ]
+        ]
+      },
+      "zh": {
+        "why": "只有一个短语在变，句子的其余部分不动，视线停在一个位置，每个新短语都在同一处读到。旧短语向上滚出，新短语从下方滚入，两者都带一点点虚化（0 到 6px）和透明度变化，所以换词读成一个动作，两个短语也不会同时清晰地叠在一起。胶囊宽度按每个短语单独测量，并和滚动用同一时间、同一条曲线缓动，胶囊始终贴合当前短语，整句话作为一个整体保持居中，位移只来自宽度的变化。每个短语停留 0.76s，足够读完，0.46s 的滚动让节奏稳定。窗口只在胶囊的上下边缘裁切，较长的短语在胶囊还没变宽时也不会被左右切掉。最后一次滚动落在 do it all，胶囊闪一下，句号落下，胶囊融进正文，整句话读成一句完整的主张，再上移让位给字标。全片只用一个强调色靛蓝 #4f46e5，底色是偏暖的米白。",
+        "spec": [
+          [
+            "时长",
+            "全片 11s。引导词 0.15–0.9s 升起（0.5s，间隔 0.08s）；胶囊 0.4–0.95s 淡入，里面是 write docs；5 次滚动各 0.46s，分别在 1.5s、2.72s、3.94s、5.16s、6.38s 开始，中间各停留 0.76s（最后一次 6.84s 结束）；胶囊闪光 6.9–7.4s；句号 7.04s 落下（0.4s）；胶囊 7.4–7.8s 融进正文；整句 7.9–8.55s 上移；标志和字标 8.2–8.7s 升起；标语 8.28–8.73s；字标整体从 8.75s 到片尾静止（2.25s）"
+          ],
+          [
+            "缓动",
+            "引导词和字标 <code>cubic-bezier(0.16,1,0.3,1)</code>（expo.out）；滚动、胶囊宽度、融入和上移 power3.inOut；旧短语淡出 power1.in，新短语淡入 power1.out；虚化加深 power1.out，虚化回收 power2.out；闪光 power2.out 再 power2.inOut；光环 expo.out；句号 back.out(2.4)；整句缓推线性（none）"
+          ],
+          [
+            "镜头",
+            "镜头锁定，平面构图。唯一的运动是整句话的缓慢匀速推进，0.75–7.9s 从 1 倍推到 1.025 倍，在 7.9–8.55s 整句上移 250px 之前结束"
+          ],
+          [
+            "主体",
+            "画面中央一行字，Inter 600，100px，字距 −0.03em，行高 120px：引导词 One AI tool to（词间 26px，最后一个词后空 30px），后面是高 144px、圆角 72px、左右各 46px 内边距的胶囊，宽度是测得的短语宽度加 92px。六个短语叠在一个只裁上下边的窗口里：write docs、plan sprints、answer questions、draft emails、sum up meetings、do it all。每次滚动 100px；旧短语 0.24s 内虚化 0 到 6px，新短语晚 0.12s 开始，0.3s 淡入，并在 0.3s 内从 6px 虚化回到 0。胶囊最后收窄到 do it all 的纯文字宽度，句号从 0 宽度长到自己的宽度。字标由 116px 靛蓝标志（圆角方块，圆角 30，三张叠放的纸）、116px Inter 700 的 Quire 和 44px 标语组成"
+          ],
+          [
+            "同步",
+            "胶囊宽度的补间和每次滚动在同一帧开始，用同一条 0.46s power3.inOut 曲线；旧短语开始上移 0.12s 后，新短语开始淡入；闪光在最后一次滚动结束 0.06s 后开始，句号再晚 0.14s 落下；句号落稳后，胶囊在 7.4s 融进正文；整句 7.9s 开始上移，字标 8.2s 升起，此时整句已经离开字标所在的区域"
+          ],
+          [
+            "风格",
+            "底色 <code>#f4f3ee</code>，左上一团淡紫光 <code>rgba(120,110,255,0.11)</code>，右下一团淡桃色光 <code>rgba(255,184,132,0.15)</code>，边缘暗角 7%；正文 <code>#121214</code>，胶囊 <code>#e7e4ff</code>、文字 <code>#4338ca</code>，闪光 <code>#c4bdff</code>，唯一强调色靛蓝 <code>#4f46e5</code>；正文 Inter 600，字标 Inter 700；没有颗粒"
+          ]
+        ],
+        "prompt": "用「短语滚动（Word Roll）」做一支 11 秒、1920x1080、30fps 的浅色产品片，虚构产品 Quire（AI 工作区）。背景 #f4f3ee，左上一团淡紫光 rgba(120,110,255,0.11)，右下一团淡桃色光 rgba(255,184,132,0.15)，边缘暗角 7%；正文颜色 #121214，唯一强调色靛蓝 #4f46e5，字体 Inter，不加颗粒。画面中央一行字：One AI tool to 后面跟一个装着滚动短语的胶囊，Inter 600，100px，字距 −0.03em，行高 120px。用一个高 144px、justify-content 居中的 flex 行来排，这样胶囊变宽时整句话始终居中：四个引导词 One、AI、tool、to（词间 26px，最后一个词后空 30px），然后是胶囊（高 144px，圆角 72px，背景 #e7e4ff，文字 #4338ca），再后面是宽度为 0 的句号。胶囊里放一个窗口，clip-path 为 inset(0 -700px 0 -700px)，只裁上下边，里面叠放六个绝对定位、居中的短语：write docs、plan sprints、answer questions、draft emails、sum up meetings、do it all。加载时用隐藏的 span 测一次每个短语的宽度，胶囊宽度 = 短语宽度 + 92px（左右各 46px 内边距）。所有元素在 CSS 里先设 opacity 0，用一条暂停的 GSAP 时间线驱动，不用 CSS 动画和过渡。时间线：0.15s 起引导词上移 26px 并淡入（0.5s expo.out，间隔 0.08s）；0.4s 起胶囊上移 20px 并淡入（0.55s expo.out），里面已经是 write docs；整句外层的缓慢匀速推进，0.75–7.9s 从 1 倍到 1.025 倍。五次滚动分别在 1.5s、2.72s、3.94s、5.16s、6.38s 开始（0.46s 滚动加 0.76s 停留）。每次滚动里，旧短语 0.46s 内上移 100px（power3.inOut），0.3s 淡出（power1.in），0.24s 内虚化 0 到 6px；新短语从下方 100px、6px 虚化处出发，0.46s 移到 0（power3.inOut），晚 0.12s 开始 0.3s 淡入（power1.out），晚 0.14s 开始用 0.3s 虚化回到 0（power2.out）；胶囊宽度在同样的 0.46s 内用 power3.inOut 补间到新短语宽度加 92px。最后一次滚动 6.84s 结束后：6.9s 胶囊背景 0.1s 内从 #e7e4ff 到 #c4bdff，再用 0.32s 回来，同时一圈光环 box-shadow 0 0 0 22px rgba(79,70,229,0) 从 0.4 透明度起，用 0.5s 向外扩散（expo.out）；7.04s 句号用 0.2s 长到自己测得的宽度，并从上方 40px 处用 back.out(2.4) 在 0.4s 内落下。7.4s 到 7.8s 胶囊融进正文：宽度收窄到 do it all 的纯文字宽度，背景淡到透明度 0，文字颜色变成 #121214（power3.inOut），整句读成 One AI tool to do it all.。7.9s 整句用 0.65s（power3.inOut）上移 250px。字标在它下方：116px 靛蓝 #4f46e5 标志（圆角方块，圆角 30，三张叠放的白纸，最前一张上有两行字线），Quire 116px Inter 700、字距 −0.04em，标语 Your whole workday, in one place. 44px Inter 500，颜色 #6a6878。标志和字标从 8.2s 起上移 26px 并淡入（0.5s expo.out），标语 8.28s 起（0.45s expo.out）。从 8.75s 到 11s 片尾全部静止。",
+        "says": [
+          "句子里的一个词不停向上滚走、被新词换掉，胶囊跟着变宽变窄",
+          "句子把产品能做的事轮流说一遍，最后落在 do it all",
+          "每个新短语从下面带一点虚化滑进来，像老虎机的转轴"
+        ],
+        "vs": [
+          [
+            "prompt-carousel",
+            "提示词轮播把提示词打进输入框再滚动；短语滚动里整句话的位置不变，只有胶囊里的一个短语在换，胶囊随短语变宽变窄。"
+          ],
+          [
+            "typing-animation",
+            "节奏打字一个字符一个字符地写、删、重打；短语滚动是整个短语带一点虚化垂直滚动，胶囊宽度跟着每个短语变化。"
+          ]
+        ]
+      }
+    }
+  },
+  "published": "2026-12-03",
+  "updated": "2026-12-03",
+  "en": {
+    "keyword": "Rotating Text Animation",
+    "demand": {
+      "source": "dataforseo",
+      "note": "US monthly search volume 30 for \"rotating text animation\" and 10 for \"rotating words\" (DataForSEO keyword overview)",
+      "checked": "2026-11-26"
+    },
+    "title": "Rotating Text Animation: Example and Code Recipe",
+    "description": "A phrase inside a sentence rolls vertically through six options, the pill resizing to fit each. Make it with Claude Code or Codex.",
+    "lede": "One sentence, One AI tool to, ends in a pill whose phrase rolls up and out with a short blur while the next one rolls in from below. The pill resizes to each phrase, the last roll lands on do it all, and the sentence moves up for the Quire lockup.",
+    "name": "Rotating Text Animation",
+    "ownName": "Word Roll",
+    "body": [
+      {
+        "h2": "How to make a Rotating Text Animation with Claude Code or Codex",
+        "body": "Keep the sentence fixed and change only one phrase inside a pill. Set the line in Inter 600 at 100px on a flex row centred on the frame, then stack six phrases inside the pill in a window that clips only at the top and bottom edges (write docs, plan sprints, answer questions, draft emails, sum up meetings, do it all). Measure each phrase once with a hidden span and set the pill width to that width plus 92px. Five rolls of 0.46s start at 1.5s, 2.72s, 3.94s, 5.16s and 6.38s with a 0.76s hold between them: the old phrase moves up 100px with power3.inOut, fades out over 0.3s and blurs 0 to 6px, and the new phrase starts 100px below at 6px blur and settles in.\n\nTween the pill width on the same frames and the same curve as each roll, so the pill follows the phrase and the centred sentence moves only as much as the width changes. After the last roll ends at 6.84s, flash the pill background from #e7e4ff to #c4bdff at 6.9s with a 22px ring, drop the period in at 7.04s with back.out(2.4), then dissolve the pill into plain text from 7.4s to 7.8s so the line reads One AI tool to do it all. Move the whole sentence up 250px at 7.9s over 0.65s.\n\nPress the copy button to send this recipe to Claude Code or Codex, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the sentence, the measured pill and the lockup. Rise the indigo #4f46e5 mark, the word Quire and the tagline from 8.2s, and hold everything still from 8.75s to the end at 11s. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
+      }
+    ],
+    "alt": "One AI tool to followed by a pale indigo pill with a phrase rolling inside it, on an off-white background.",
+    "faq": [
+      [
+        "What is a rotating text animation?",
+        "A rotating text animation swaps one word or phrase inside a fixed line, usually by rolling the old one out and the new one in. In a product film it lets one sentence list several use cases, such as write docs, plan sprints and answer questions, in the same spot on screen."
+      ],
+      [
+        "How do you keep the sentence centred while the phrase changes width?",
+        "Put the line in a centred flex row and tween the pill width to each phrase's measured width plus padding, using the same 0.46s power3.inOut curve as the roll. Clip the phrase window only at the top and bottom so a long phrase is not cut at its sides while the pill is still narrower."
+      ],
+      [
+        "Is it free to use?",
+        "Yes. Motionboard is free and MIT licensed, so you can use and modify the recipes and the films they produce in personal and commercial projects. The licence asks only that copies of the recipe files keep the copyright notice."
+      ]
+    ]
+  },
+  "zh": {
+    "keyword": "文字轮播动画",
+    "demand": {
+      "source": "autocomplete",
+      "note": "Google autocomplete for \"文字轮播\" returned no suggestions",
+      "checked": "2026-12-03"
+    },
+    "title": "文字轮播动画：示例与代码配方",
+    "description": "句子里的一个短语沿垂直方向滚动换成下一个，胶囊宽度随之变化。用 Claude Code 或 Codex 按免费配方做出这个文字轮播动画。",
+    "lede": "一句 One AI tool to 以一个胶囊收尾，胶囊里的短语带一点虚化向上滚出，下一个短语从下方滚入，胶囊随短语变宽变窄，最后一次滚动落在 do it all，整句上移，接着是 Quire 字标。",
+    "name": "文字轮播动画",
+    "ownName": "短语滚动",
+    "body": [
+      {
+        "h2": "用 Claude Code 或 Codex 做文字轮播动画",
+        "body": "整句话固定，只让胶囊里的一个短语变化。用 Inter 600、100px 把这一行放在居中的 flex 行里，把六个短语叠在胶囊内一个只裁上下边的窗口里（write docs、plan sprints、answer questions、draft emails、sum up meetings、do it all）。用隐藏的 span 测一次每个短语的宽度，胶囊宽度取这个宽度加 92px。五次滚动各 0.46s，分别在 1.5s、2.72s、3.94s、5.16s、6.38s 开始，中间停留 0.76s：旧短语用 power3.inOut 上移 100px，0.3s 淡出并虚化 0 到 6px，新短语从下方 100px、6px 虚化处出发并落位。\n\n胶囊宽度和每次滚动在同一帧、用同一条曲线补间，胶囊始终贴着短语，居中的整句只按宽度的变化移动。最后一次滚动 6.84s 结束后，6.9s 胶囊背景从 #e7e4ff 闪到 #c4bdff 并扩出 22px 的光环，7.04s 用 back.out(2.4) 落下句号，7.4s 到 7.8s 让胶囊融进正文，整行读成 One AI tool to do it all.。7.9s 整句用 0.65s 上移 250px。\n\n点击复制按钮，把配方发给 Claude Code 或 Codex，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会做出整句话、按宽度测量的胶囊和字标。8.2s 起让靛蓝 #4f46e5 的标志、Quire 字标和标语升起，8.75s 到 11s 片尾全部静止。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
+      }
+    ],
+    "alt": "米白背景上，One AI tool to 后面跟着一个淡靛蓝色的胶囊，胶囊里有一个正在滚动的短语。",
+    "faq": [
+      [
+        "什么是文字轮播动画？",
+        "文字轮播动画在一行固定的文字里替换一个词或短语，通常是旧的滚出、新的滚入。在产品片里，一句话可以在同一个位置轮流列出几种用法，比如 write docs、plan sprints 和 answer questions。"
+      ],
+      [
+        "短语宽度变化时怎么让整句话保持居中？",
+        "把这一行放在居中的 flex 行里，用和滚动相同的 0.46s power3.inOut 曲线，把胶囊宽度补间到每个短语的测量宽度加内边距。短语窗口只在上下边裁切，这样较长的短语在胶囊还没变宽时不会被左右切掉。"
+      ],
+      [
+        "可以免费使用吗？",
+        "可以。Motionboard 免费，使用 MIT 许可证，你可以在个人和商业项目里使用、修改配方和它生成的视频。许可证只要求复制配方文件时保留版权声明。"
+      ]
+    ]
+  }
+}

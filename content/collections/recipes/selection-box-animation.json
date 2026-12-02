@@ -1,0 +1,183 @@
+{
+  "slug": "selection-box-animation",
+  "category": [
+    "open"
+  ],
+  "media": {
+    "kind": "video",
+    "src": "https://media.motionboard.app/bounding-box.mp4",
+    "poster": "https://media.motionboard.app/bounding-box.jpg",
+    "width": 1920,
+    "height": 1080,
+    "duration": 11
+  },
+  "data": {
+    "n": 100,
+    "cat": "C",
+    "star": false,
+    "video": "bounding-box",
+    "samples": [],
+    "text": {
+      "en": {
+        "why": "The box works as a small layout engine: one width W goes in, and the line breaks, font size, box height, size label and cursor position all come out of it on the same frame, so the viewer reads a real design tool resizing a text layer. Each state is held for at least 1.2s: one line, two lines (Captions that / keep up), three lines (Captions / that keep / up), then two lines again at 1.45x the size. A word never jumps. When a break changes, every word eases to its new place over 0.4s and the box height follows the line count. The cursor tip stays on the handle it grabbed, the handle turns solid blue while it is held, and the W and H label counts down and up with the drag, so cause and effect sit in the same place on screen. The wrap rule is short enough to describe in one sentence: one line if it fits, two lines if both halves fit, otherwise fill each line greedily. The film uses one accent color, blue #2f6bff, on a light dotted canvas, so the outline and the handles are the only saturated marks. After the last drag the box fades, the title shrinks into the 44px tagline line and the Glyph mark and wordmark settle above it, so the same type carries the film from start to end.",
+        "spec": [
+          [
+            "Timing",
+            "Film 11s. Words rise 0.15–1.25s (0.85s each, 0.1s stagger); outline draws 0.55–1.4s, fill fades in 1.0–1.5s; eight handles pop 1.25–2.0s (0.4s each, 0.05s stagger); size label fades in 1.7–2.1s; cursor flies in 1.5–2.1s and presses the right-middle handle at 2.1s; drag A 2.3–3.0s (W 1280→980, one line to two lines); drag B 4.0–4.7s (W 980→690, two lines to three); release at 4.8s; cursor moves to the bottom-right corner 4.95–5.6s and presses at 5.6s; drag C 5.85–6.65s (W 690→1260, text grows 1.0x→1.45x and returns to two lines around 6.3s); release 6.7s, cursor leaves 6.7–7.3s; box fades 7.3–7.7s; chrome fades 7.9–8.3s; title shrinks into the tagline 7.9–8.5s; mark 8.3–8.75s, wordmark letters 8.28–8.74s; the lockup holds still 8.75–11s"
+          ],
+          [
+            "Easing",
+            "Drags A and B use power2.inOut and drag C uses power1.inOut; a line-break change eases each word with power3.inOut over 0.4s; words rise and settle with expo.out; the outline draws with power2.inOut; handles pop with back.out(2.4); cursor approach uses power3.out, the corner move power2.inOut and the exit power2.in; title to tagline uses expo.inOut over 0.6s; the mark uses back.out(1.8) and the wordmark letters power3.out"
+          ],
+          [
+            "Camera",
+            "Locked, flat 2D with no camera move. The box always scales from its centre at (960, 520), so both edges move when a handle is dragged and the composition stays centred. The font size itself grows 1.45x during drag C and the box height follows the line count"
+          ],
+          [
+            "Subject",
+            "Title Captions that keep up in Inter 700, tracking −0.04em, line height 1.04, sized so one line fits a 1150px measure (about 116px); box starts at 1280x255px with 60px side padding and 66px top and bottom padding; 3px #2f6bff outline, fill rgba(47,107,255,0.055), eight 18px white handles with a 3px blue border and 3px radius; label pill under the box with 28px 600 white text, W 1280 · H 255, rewritten every frame; cursor a 46x64px black arrow with a white outline, scale 0.86 while pressed; final box 1260x488px with the title at about 170px; tagline 44px #5d5d66 centred at y 650; mark 150px blue squircle with a white G, wordmark Glyph at 140px weight 700 and −0.045em tracking, gap 38px, row centred at y 450"
+          ],
+          [
+            "Sync",
+            "Width, line breaks, font size, box height, label text and handle positions are all computed from one render(t), so they change on the same frame; the cursor tip is locked to its handle through every drag; the line break changes the moment the inner width (W − 120px) no longer fits the line; the handle turns solid blue 0.02s after the press; the box is gone at 7.7s before the title starts to move at 7.9s, and the mark lands at 8.3s after the tagline words have arrived"
+          ],
+          [
+            "Style",
+            "Background <code>#eceef1</code> with a 40px grid of dots <code>rgba(30,44,74,0.2)</code>, a faint white centre glow and a vignette reaching 10% at the edges; one accent blue <code>#2f6bff</code>, ink <code>#0e1014</code>, grey <code>#5d5d66</code>; Inter throughout; white tool chrome (breadcrumb, zoom pill, Share button, six-tool bar) with 16–24px corners and soft shadows; no film grain"
+          ]
+        ],
+        "prompt": "Build an 11-second, 1920x1080, 30 fps light film called Selection Box Animation for a fictional product, Glyph (an AI captions tool), with HyperFrames and one paused GSAP timeline. Canvas #eceef1 with a 40px grid of faint dots rgba(30,44,74,0.2) and a soft vignette; one accent color, blue #2f6bff; ink #0e1014; font Inter. The title Captions that keep up is four absolutely positioned word spans, Inter 700, tracking −0.04em, line height 1.04, sized so the whole line fits a 1150px measure (about 116px). Measure each word once per frame with offsetWidth at 400px and scale it. Put all state in one render(t) function driven by a linear proxy tween from 0 to 11s, with no CSS animations. Box: centred at (960, 520), width W(t), height = lines x 1.04 x font size + 132px, drawn as an SVG rect with a 3px stroke, pathLength 1 and stroke-dashoffset, a fill rgba(47,107,255,0.055), eight 18px white handles with a 3px blue border, and under it a blue pill label with 28px 600 white text, W 1280 · H 255, rewritten every frame from W and H. W(t): 1280 until 2.3s; to 980 over 2.3–3.0s (power2.inOut); hold; to 690 over 4.0–4.7s (power2.inOut); hold; to 1260 over 5.85–6.65s (power1.inOut) while the font scale k = 1 + 0.45c² grows to 1.45, where c is the eased drag progress. Wrap rule from W and k with inner width W − 120: one line if it fits; else two lines Captions that / keep up if both fit; else fill lines greedily, which gives Captions / that keep / up. When the breaks change, find the latest change in the last 0.4s by evaluating the rule at earlier times, and ease each word from its old to its new place with power3.inOut over 0.4s; the box height follows the blended line count. Timeline: words rise 0.15–1.25s (y 38→0, blur 12→0, expo.out, 0.1s stagger); outline draws 0.55–1.4s, fill fades in 1.0–1.5s; handles pop 1.25–2.0s (back.out(2.4), 0.05s stagger, clockwise from top left); label fades in 1.7–2.1s. Cursor: a 46x64px black arrow with a white outline flies in 1.5–2.1s on a curved path (power3.out) to the right-middle handle, presses at 2.1s (scale 0.86, the handle turns solid blue and grows 1.35x), stays locked to the handle through both drags and releases at 4.8s; it moves to the bottom-right corner 4.95–5.6s (power2.inOut), presses at 5.6s, rides the corner through the last drag, releases at 6.7s and leaves by 7.3s. Hold each state at least 1.2s. The box fades 7.3–7.7s and the tool chrome (breadcrumb, zoom, Share, bottom bar of six tools) fades 7.9–8.3s. During 7.9–8.5s the four words move and shrink into one 44px line in #5d5d66 centred at y 650 (expo.inOut): that line is the tagline. The lockup lands after it: a 150px blue squircle mark with a white G pops in 8.3–8.75s (back.out(1.8)) and the word Glyph at 140px, weight 700, tracking −0.045em, rises letter by letter 8.28–8.74s (power3.out, 0.025s stagger), 38px gap, row centred at y 450. Everything is still from 8.75s to the end. Soft shadows on the chrome cards, no film grain.",
+        "says": [
+          "A text box gets dragged narrower and the words re-wrap live",
+          "A design-tool selection box with handles and a W and H readout",
+          "The headline grows back when the box is dragged out from its corner"
+        ],
+        "vs": [
+          [
+            "wireframe-re-layout",
+            "Wireframe Re-layout swaps a whole layout: frames drift into a new grid and then fill with content. Selection Box Animation keeps one text layer, and the width of its box drives the line breaks and the font size."
+          ],
+          [
+            "multiplayer-cursor-animation",
+            "Multiplayer Cursor Animation shows named cursors selecting, commenting and reordering items. Here one cursor grabs resize handles, and the dragged width changes the text inside the box."
+          ]
+        ]
+      },
+      "zh": {
+        "why": "选框像一个小型排版引擎：只输入一个宽度 W，换行、字号、框高、尺寸标签和光标位置都在同一帧由它算出，观众读到的是真实设计工具在缩放一个文字图层。每个状态都停留至少 1.2s：一行、两行（Captions that / keep up）、三行（Captions / that keep / up），最后是放大到 1.45 倍的两行。文字不会跳：换行变化时，每个词用 0.4s 缓动到新位置，框高跟着行数走。光标尖始终停在它抓住的手柄上，按住时手柄变成实心蓝色，W 和 H 标签随拖动减小再增大，因果在屏幕上的同一个位置。换行规则一句话就能说清：放得下就一行，两半都放得下就两行，否则逐行贪心填充。全片只用一个强调色蓝色 #2f6bff，画布是浅色点阵，所以轮廓和手柄是画面里仅有的高饱和元素。最后一次拖动后选框淡出，标题缩小成 44px 的标语行，Glyph 的标志和字标落在它上方，同一段文字一直带着画面走到片尾。",
+        "spec": [
+          [
+            "时长",
+            "全片 11s。文字 0.15–1.25s 升起（每个词 0.85s，间隔 0.1s）；轮廓 0.55–1.4s 画出，填充 1.0–1.5s 淡入；八个手柄 1.25–2.0s 依次弹出（每个 0.4s，间隔 0.05s）；尺寸标签 1.7–2.1s 淡入；光标 1.5–2.1s 飞入，2.1s 按住右中手柄；拖动 A 在 2.3–3.0s（W 1280→980，一行变两行）；拖动 B 在 4.0–4.7s（W 980→690，两行变三行）；4.8s 松开；光标 4.95–5.6s 移到右下角，5.6s 按住；拖动 C 在 5.85–6.65s（W 690→1260，文字从 1.0 倍放大到 1.45 倍，约 6.3s 回到两行）；6.7s 松开，光标 6.7–7.3s 离开；选框 7.3–7.7s 淡出；界面外壳 7.9–8.3s 淡出；标题 7.9–8.5s 缩成标语；标志 8.3–8.75s，字标字母 8.28–8.74s；字标定格 8.75–11s"
+          ],
+          [
+            "缓动",
+            "拖动 A、B 用 power2.inOut，拖动 C 用 power1.inOut；换行变化时每个词用 power3.inOut 缓动 0.4s；文字升起和落定用 expo.out；轮廓画出用 power2.inOut；手柄弹出用 back.out(2.4)；光标飞入用 power3.out，移到角点用 power2.inOut，离开用 power2.in；标题缩成标语用 expo.inOut，时长 0.6s；标志用 back.out(1.8)，字标字母用 power3.out"
+          ],
+          [
+            "镜头",
+            "机位固定，纯平面 2D，没有镜头运动。选框始终以中心 (960, 520) 为基准缩放，拖动手柄时两侧边同时移动，构图保持居中。拖动 C 时字号本身放大到 1.45 倍，框高跟着行数变化"
+          ],
+          [
+            "主体",
+            "标题 Captions that keep up，Inter 700，字距 −0.04em，行高 1.04，字号让一行刚好放进 1150px 的行宽（约 116px）；选框起始 1280x255px，左右内边距 60px，上下内边距 66px；3px #2f6bff 轮廓，填充 rgba(47,107,255,0.055)，八个 18px 白色手柄，3px 蓝边，3px 圆角；框下方一个蓝色胶囊标签，28px 600 白字，W 1280 · H 255，每帧重写；光标是 46x64px 黑色箭头加白描边，按下时缩到 0.86；最终框 1260x488px，标题约 170px；标语 44px #5d5d66，居中在 y 650；标志 150px 蓝色圆角方块加白色 G，字标 Glyph 140px，字重 700，字距 −0.045em，间距 38px，整行居中在 y 450"
+          ],
+          [
+            "同步",
+            "宽度、换行、字号、框高、标签文字和手柄位置都由同一个 render(t) 算出，所以在同一帧变化；光标尖在每次拖动中锁在手柄上；内宽（W − 120px）放不下当前行的那一帧就换行；按下 0.02s 后手柄变成实心蓝色；选框 7.7s 已经消失，标题 7.9s 才开始移动，标语的词到位后标志才在 8.3s 落下"
+          ],
+          [
+            "风格",
+            "背景 <code>#eceef1</code>，叠 40px 间距的点阵 <code>rgba(30,44,74,0.2)</code>、淡淡的白色中心光和边缘 10% 的暗角；唯一强调色蓝色 <code>#2f6bff</code>，文字黑 <code>#0e1014</code>，灰 <code>#5d5d66</code>；全片 Inter；白色工具界面外壳（面包屑、缩放胶囊、Share 按钮、六个工具的底栏）用 16–24px 圆角和柔和阴影；没有胶片颗粒"
+          ]
+        ],
+        "prompt": "用 HyperFrames 和一条暂停的 GSAP 时间线，做一支 11 秒、1920x1080、30fps 的浅色片「选框动画（Selection Box Animation）」，虚构产品 Glyph（AI 字幕工具）。画布 #eceef1，叠 40px 间距的淡点阵 rgba(30,44,74,0.2) 和柔和暗角；唯一强调色蓝色 #2f6bff；文字黑 #0e1014；字体 Inter。标题 Captions that keep up 是四个绝对定位的词 span，Inter 700，字距 −0.04em，行高 1.04，字号让整行刚好放进 1150px 的行宽（约 116px）。每帧用 400px 字号下的 offsetWidth 量一次每个词的宽度再按字号缩放。所有状态放进一个 render(t) 函数，由一个 0 到 11s 的线性代理 tween 驱动，不用 CSS 动画。选框：中心 (960, 520)，宽度 W(t)，高度 = 行数 x 1.04 x 字号 + 132px，用 SVG rect 画，3px 描边，pathLength 1，用 stroke-dashoffset 画出，填充 rgba(47,107,255,0.055)，八个 18px 白色手柄加 3px 蓝边；框下方一个蓝色胶囊标签，28px 600 白字，W 1280 · H 255，每帧按 W 和 H 重写。W(t)：2.3s 前是 1280；2.3–3.0s 到 980（power2.inOut）；保持；4.0–4.7s 到 690（power2.inOut）；保持；5.85–6.65s 到 1260（power1.inOut），同时字号系数 k = 1 + 0.45c² 增大到 1.45，c 是缓动后的拖动进度。换行规则用 W 和 k，内宽 W − 120：放得下就一行；否则两个都放得下时分成 Captions that / keep up 两行；否则逐行贪心填充，得到 Captions / that keep / up。换行变化时，在最近 0.4s 内按更早的时间重新套用规则，找到最近一次变化，每个词用 power3.inOut 在 0.4s 内从旧位置缓动到新位置；框高跟随混合后的行数。时间线：词 0.15–1.25s 升起（y 38→0，模糊 12→0，expo.out，间隔 0.1s）；轮廓 0.55–1.4s 画出，填充 1.0–1.5s 淡入；手柄 1.25–2.0s 弹出（back.out(2.4)，间隔 0.05s，从左上角顺时针）；标签 1.7–2.1s 淡入。光标：46x64px 黑色箭头加白描边，1.5–2.1s 沿一条弧线飞到右中手柄（power3.out），2.1s 按下（缩到 0.86，手柄变成实心蓝色并放大 1.35 倍），两次拖动中一直锁在手柄上，4.8s 松开；4.95–5.6s 移到右下角（power2.inOut），5.6s 按下，拖着角点完成最后一次拖动，6.7s 松开，7.3s 前离开。每个状态至少保持 1.2s。选框 7.3–7.7s 淡出，工具外壳（面包屑、缩放、Share、六个工具的底栏）7.9–8.3s 淡出。7.9–8.5s 四个词移动并缩小成一行 44px 的 #5d5d66 文字，居中在 y 650（expo.inOut），这一行就是标语。字标在它之后落下：150px 蓝色圆角方块标志加白色 G，8.3–8.75s 弹出（back.out(1.8)），Glyph 字标 140px，字重 700，字距 −0.045em，8.28–8.74s 逐字母升起（power3.out，间隔 0.025s），间距 38px，整行居中在 y 450。8.75s 到片尾画面完全静止。外壳卡片用柔和阴影，不加胶片颗粒。",
+        "says": [
+          "拖动文本框变窄，里面的字跟着实时换行",
+          "设计工具里带手柄和 W、H 读数的选框",
+          "从角点把框拖大，标题又变回大字"
+        ],
+        "vs": [
+          [
+            "wireframe-re-layout",
+            "线框重排换掉整个布局：框架漂移成新的网格再填入内容；选框动画只有一个文字图层，由选框的宽度决定换行和字号。"
+          ],
+          [
+            "multiplayer-cursor-animation",
+            "多人光标动画展示带名字的光标选择、评论和重排内容；这里只有一个光标抓住缩放手柄，拖出的宽度改变框里的文字。"
+          ]
+        ]
+      }
+    }
+  },
+  "published": "2026-12-03",
+  "updated": "2026-12-03",
+  "en": {
+    "keyword": "Selection Box Animation",
+    "demand": {
+      "source": "autocomplete",
+      "note": "Google autocomplete for \"selection box animation\": selection box animation",
+      "checked": "2026-12-03"
+    },
+    "title": "Selection Box Animation: Example and Code Recipe",
+    "description": "A selection box with eight handles resizes around a title and the text reflows from one line to two to three. Make it with Claude Code or Codex.",
+    "lede": "A title, Captions that keep up, sits in a blue selection box with eight handles on a dotted canvas. A cursor drags the right handle in and the text re-wraps to two lines and then three, then drags the corner out and the text returns to two lines at a larger size. The box fades, the type shrinks into a tagline and the Glyph lockup settles.",
+    "name": "Selection Box Animation",
+    "ownName": "Resize Reflow",
+    "body": [
+      {
+        "h2": "How to make a Selection Box Animation with Claude Code or Codex",
+        "body": "Compute everything from one width. Put the title in four word spans and write a render(t) function that takes the box width W(t) and returns the line breaks, the font size, the box height and the label text. The wrap rule is short: one line if it fits the inner width (W − 120px), two lines (Captions that / keep up) if both halves fit, otherwise fill each line greedily, which gives Captions / that keep / up. Drive W with three drags: 1280→980 over 2.3–3.0s, 980→690 over 4.0–4.7s with power2.inOut, then 690→1260 over 5.85–6.65s with power1.inOut while the font grows to 1.45x.\n\nMake the reflow readable. When a break changes, ease each word from its old place to its new place with power3.inOut over 0.4s and let the box height follow the line count, so no word jumps. Hold every state for at least 1.2s. Draw the outline (3px #2f6bff) from 0.55s, pop eight 18px handles at 1.25s with back.out(2.4), and keep the 28px W and H label under the box updating every frame. Lock the cursor tip to the handle it grabbed: right-middle at 2.1s, bottom-right corner at 5.6s, and turn the held handle solid blue.\n\nPress the copy button to send this recipe to Claude Code or Codex, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the canvas, the box and the layout function. Fade the box at 7.3–7.7s, shrink the four words into a 44px tagline at 7.9–8.5s, then land the 150px mark and the Glyph wordmark by 8.75s and hold them still. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
+      }
+    ],
+    "alt": "A title in a blue selection box with eight handles and a size label on a light dotted canvas, a cursor on one handle.",
+    "faq": [
+      [
+        "What is a selection box animation in a product film?",
+        "It shows an object selected the way a design tool does: an outline with handles and a size readout. When the box is resized, the content inside it changes with it, which makes the feature feel like something a person controls. The text, the line breaks and the font size all respond to the box."
+      ],
+      [
+        "How do you make the text reflow look live?",
+        "Compute the layout from the box width on every frame and ease each word to its new position over about 0.4s when a line break changes. Keep the box height tied to the line count, hold each state for at least 1.2s and update the size label from the same width, so the drag and the result stay in step."
+      ],
+      [
+        "Is it free to use?",
+        "Yes. Motionboard is free and MIT licensed, so you can use and modify the recipes and the films they produce in personal and commercial projects. The licence asks only that copies of the recipe files keep the copyright notice."
+      ]
+    ]
+  },
+  "zh": {
+    "keyword": "选框动画",
+    "demand": {
+      "source": "autocomplete",
+      "note": "Google autocomplete for \"选框动画\" returned no suggestions",
+      "checked": "2026-12-03"
+    },
+    "title": "选框动画：示例与代码配方",
+    "description": "设计工具里的选框带八个手柄，拖动缩放时标题的换行从一行变两行再变三行，再拖回变大。用 Claude Code 或 Codex 按免费配方做出这个选框动画。",
+    "lede": "标题 Captions that keep up 放在浅色点阵画布上的一个蓝色选框里，选框有八个手柄。光标把右侧手柄向里拖，文字重新换行成两行再变三行；再从角点向外拖，文字回到两行并放大。选框淡出，标题缩成标语，Glyph 字标落定。",
+    "name": "选框动画",
+    "ownName": "拖拽重排",
+    "body": [
+      {
+        "h2": "用 Claude Code 或 Codex 做选框动画",
+        "body": "所有状态都从一个宽度算出。把标题拆成四个词 span，写一个 render(t) 函数，输入选框宽度 W(t)，输出换行、字号、框高和标签文字。换行规则很短：内宽（W − 120px）放得下就一行，两半都放得下就两行（Captions that / keep up），否则逐行贪心填充，得到 Captions / that keep / up。W 由三次拖动驱动：2.3–3.0s 从 1280 到 980，4.0–4.7s 从 980 到 690，都用 power2.inOut；5.85–6.65s 从 690 到 1260，用 power1.inOut，同时字号放大到 1.45 倍。\n\n让重排看得清楚。换行变化时，每个词用 power3.inOut 在 0.4s 内从旧位置缓动到新位置，框高跟着行数走，没有任何词会跳。每个状态至少保持 1.2s。轮廓（3px #2f6bff）0.55s 开始画出，八个 18px 手柄 1.25s 用 back.out(2.4) 弹出，框下方 28px 的 W、H 标签每帧更新。光标尖锁在它抓住的手柄上：2.1s 抓右中手柄，5.6s 抓右下角，被按住的手柄变成实心蓝色。\n\n点击复制按钮，把配方发给 Claude Code 或 Codex，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会做出画布、选框和排版函数。7.3–7.7s 让选框淡出，7.9–8.5s 把四个词缩成 44px 的标语，8.75s 前落下 150px 的标志和 Glyph 字标并保持不动。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
+      }
+    ],
+    "alt": "浅色点阵画布上，标题放在带八个手柄和尺寸标签的蓝色选框里，光标停在一个手柄上。",
+    "faq": [
+      [
+        "产品片里的选框动画是什么？",
+        "它像设计工具那样展示一个被选中的对象：带手柄的轮廓和尺寸读数。选框被缩放时，框里的内容跟着变化，让功能看起来是可以由人操控的东西。文字、换行和字号都会随选框变化。"
+      ],
+      [
+        "怎样让文字重排看起来是实时的？",
+        "每一帧都按选框宽度算排版，换行变化时让每个词用约 0.4s 缓动到新位置。框高与行数绑定，每个状态至少保持 1.2s，尺寸标签也用同一个宽度更新，拖动和结果始终同步。"
+      ],
+      [
+        "可以免费使用吗？",
+        "可以。Motionboard 免费，使用 MIT 许可证，你可以在个人和商业项目里使用、修改配方和它生成的视频。许可证只要求复制配方文件时保留版权声明。"
+      ]
+    ]
+  }
+}

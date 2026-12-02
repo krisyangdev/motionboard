@@ -1,0 +1,190 @@
+{
+  "slug": "dashboard-animation",
+  "category": [
+    "feature"
+  ],
+  "media": {
+    "kind": "video",
+    "src": "https://media.motionboard.app/bento-assemble.mp4",
+    "poster": "https://media.motionboard.app/bento-assemble.jpg",
+    "width": 1920,
+    "height": 1080,
+    "duration": 11
+  },
+  "data": {
+    "n": 95,
+    "cat": "B",
+    "star": false,
+    "video": "bento-assemble",
+    "samples": [
+      {
+        "t": "Lovable",
+        "id": "EOxxULOG8SI",
+        "at": "0:05–0:10",
+        "s": 5
+      }
+    ],
+    "text": {
+      "en": {
+        "why": "The film has two states of the same seven cards, loose and assembled, and the move between them is the whole shot. While the cards orbit a Loading analytics… label, they already show their titles, axes, row names and a dotted last-year line, so the viewer sees a real dashboard taken apart. Each card leaves the orbit by blending its live orbit position, tilt and scale into its grid slot, so nothing stops or jumps at the start of a flight, and the staggered starts (the large line chart first, then one card every 0.12s) make the grid assemble as a sequence the eye can follow. A 2.2% overshoot at the end of each flight gives the cards a landing. The values wait until a card has landed: each card begins to fill about 0.3s after it lands, so the viewer never reads a number on a moving card. Numbers count, lines draw left to right, bars grow, the donut sweeps and the map lights up, all inside 4.45–6.2s, and the finished dashboard holds for 1.45s before it clears. The large line chart spans two columns and two rows and carries the biggest number, so the grid has one anchor. There is one accent colour, indigo #4f46e5, on white cards over light grey.",
+        "spec": [
+          [
+            "Timing",
+            "Film 11s. Label fades in 0.15–0.65s; cards fade in 0.04–1.22s, staggered; orbit runs 0–3.7s at 22° per second; label fades out 2.95–3.4s; cards leave the orbit at 3.0s (line chart), 3.12s (active users), 3.24s (retention), 3.36s (signups), 3.48s (regions), 3.6s (events table) and 3.72s (conversion), each flight 1.15s, last landing at 4.87s; line chart number 4.45–5.9s and line 4.5–5.95s; active users 4.6–5.9s; retention 4.75–6.0s; signup bars 4.8–6.06s (0.06s apart, 0.9s each); regions 4.95–6.1s; events table 5.0–6.15s; conversion 5.1–6.2s; Dec · 24.3k tag 5.9–6.2s; fully readable 6.2–7.65s; grid scales to 0.9 and fades 7.65–8.15s; mark 8.15–8.65s, wordmark 8.2–8.7s, tagline 8.27–8.77s; lockup holds still to 11s"
+          ],
+          [
+            "Easing",
+            "Each flight is power3.inOut over the first 86% with a 2.2% overshoot of the travel that settles on a smoothstep; counts, donut sweep, signup bars, region bars and table values use power3.out; line draws and the segmented bar use power2.inOut; map hotspots use back.out(2); label fade in power2.out and out power2.in; grid exit power3.inOut; lockup expo.out; the 1.2% push-in is linear (none); the spinner turns linearly at 330° per second"
+          ],
+          [
+            "Camera",
+            "Locked camera. During the fill the whole grid scales linearly from 1 to 1.012 over 4.9–7.65s. The orbit is an ellipse around (960, 540) with radii 700x330 times a per-card factor of 0.9–1.05, advancing 22° per second, with a 12px vertical bob, a 6px horizontal bob, a tilt of 2–5° swinging 2.2°, and a 2.5% scale breathing"
+          ],
+          [
+            "Subject",
+            "Seven white cards with 24px corners on a 1600x880 grid at (160, 100) with 12px gaps: active users 391x270, line chart 794x578 (two columns, two rows), retention 391x270, signups 391x296, regions 391x598 (two rows), events table 794x290, conversion 391x290. Orbit depth scales: line chart 0.6, events table 0.62, regions 0.65, conversion 0.75, signups 0.78, active users 0.8, retention 0.85; larger scale sits in front. Titles and table text 28px, axis labels 22px, key numbers 92px (24,318 and 4.8%), 96px (+18.4%) and 76px (68%); a 150px donut at 18px stroke; a 12-point line with a soft area fill and a 9px head dot; a dot-matrix map with 4.4px dots on a 6.5px pitch and eight accent hotspots; label Loading analytics… at 44px with a 44px spinner"
+          ],
+          [
+            "Sync",
+            "A card starts to count about 0.3s after it lands (line chart lands 4.15s and counts at 4.45s; conversion lands 4.87s and counts at 5.1s); the number and the chart of one card finish together (line chart 5.9s and 5.95s); the label starts to fade at 2.95s, just before the first flight at 3.0s; the map hotspots start to pulse at 5.9s, after the dashboard is complete, so the hold is not frozen; the grid leaves at 7.65s and the mark enters at 8.15s, after the grid is gone"
+          ],
+          [
+            "Style",
+            "Background <code>#eceef1</code> with a static 40px dot grid at 7.5% ink, one accent indigo <code>#4f46e5</code> with tints <code>#cfd2f7</code> and <code>#a5a9f0</code>, ink <code>#14161a</code>; cards <code>#ffffff</code> with a 1px <code>#e1e4ea</code> hairline and a soft blue-grey shadow; Inter with tabular numerals, weights 500–700; a vignette reaching 7% at the edges and no film grain"
+          ]
+        ],
+        "prompt": "Build an 11-second, 1920x1080, 30 fps light product film called Bento Assemble for a fictional product, Plinth (a product analytics tool). Background #eceef1 with a static 40px dot grid at 7.5% ink, one accent #4f46e5, font Inter with tabular numerals, a faint vignette and no film grain. Make seven white dashboard cards (24px radius, 1px #e1e4ea hairline, soft shadow), each with real content, and put all state in one render(t) function driven by one linear proxy tween from 0 to 11s, with no CSS animations and no randomness. Cards: Active users 391x270 (24,318 at 92px, +12.4% vs May, a three-segment bar); Weekly active users 794x578 (+18.4% at 96px, a smooth 12-month line with a soft area fill, a dotted grey last-year line, axis labels and a dark Dec · 24.3k tag); Retention 391x270 (68% at 76px beside a 150px donut); Signups by day 391x296 (seven bars, Thursday 1,284 in accent); Sessions by region 391x598 (a dot-matrix world map with eight accent hotspots and four bars: North America 41%, Europe 27%, Asia Pacific 21%, Latin America 11%); Top events 794x290 (three rows with a count, a usage bar and a change); Conversion rate 391x290 (4.8% at 92px, +0.6 pts, a sparkline). Titles and table text 28px, axis labels 22px. Until 3s the cards orbit a centred label, a 44px spinner and Loading analytics… at 44px: each card sits on an ellipse around (960, 540) with radii 700x330 times its own factor (0.9–1.05), advancing 22° per second, with a 12px vertical and 6px horizontal bob, a small tilt and a depth scale of 0.6–0.85 with bigger scales in front. In the orbit the cards show titles, axes, row names and zero values only. Cards fade in staggered from 0.04s over 0.7s, the label fades in 0.15–0.65s and out 2.95–3.4s. From 3.0s the cards snap into a 1600x880 bento grid at (160, 100) with 12px gaps; the line chart spans two columns and two rows, the regions card two rows, the events table two columns. Start flights at 3.0s (line chart), then every 0.12s: active users, retention, signups, regions, events table, conversion. Each flight lasts 1.15s: blend position, tilt and scale from the live orbit state to the slot, with power3.inOut over the first 86% of the flight, an overshoot of 2.2% of the travel and a smoothstep settle. About 0.3s after each card lands it fills, from 4.45s on: numbers count up with power3.out, lines draw left to right with power2.inOut and a head dot, signup bars grow 0.06s apart, the donut sweeps to 68%, map hotspots pop in with back.out(2) and pulse after 5.9s, table bars fill. Everything is complete by 6.2s and holds 1.45s while the grid pushes in linearly from scale 1 to 1.012 over 4.9–7.65s. At 7.65s scale the grid to 0.9 and fade it out over 0.5s with power3.inOut. Then bring in the lockup with expo.out from 8.15s: a 150px indigo mark (a small white block on a wide white base), Plinth at 164px and Know what moved. at 48px with moved. in the accent, settled by 8.8s and still until 11s.",
+        "says": [
+          "Dashboard cards float around a loading label, then snap into a grid",
+          "The cards fly into place one after another and the numbers count up",
+          "A bento layout assembles itself from loose widgets"
+        ],
+        "vs": [
+          [
+            "skeleton-loading-animation",
+            "Skeleton Loading Animation keeps one dashboard in place and swaps its values for grey blocks and back after a refresh; Dashboard Animation assembles the dashboard from separate cards that fly in from an orbit."
+          ],
+          [
+            "count-up-animation",
+            "Count Up Animation puts the focus on a few large numbers rolling to a target; in Dashboard Animation the numbers are one part of seven cards that also move into a grid and draw charts."
+          ]
+        ]
+      },
+      "zh": {
+        "why": "全片是同一批七张卡片的两种状态：散开和拼好，两者之间的移动就是这个镜头本身。卡片绕着 Loading analytics… 文字旋转时已经带着标题、坐标轴、行名和一条点状的去年曲线，所以观众看到的是一个被拆开的真实仪表盘。每张卡片离开轨道时，把轨道上的实时位置、倾斜和缩放混合到网格槽位里，起飞的瞬间不停顿也不跳变；错开的起飞时间（先是大折线图，然后每 0.12s 一张）让网格按顺序拼起来，眼睛可以跟着看。每次飞行结尾有 2.2% 的过冲，卡片落下时有一次轻微的回弹。数值等卡片落稳以后才开始填：每张卡片落地后约 0.3s 才开始，观众不会去读一张还在移动的卡片上的数字。数字滚动、折线从左到右画出、柱子长高、环形图扫过、地图亮起，全部在 4.45–6.2s 内完成，完成后的仪表盘保持 1.45s 再清走。大折线图占两列两行，带着全片最大的数字，让网格有一个视觉重心。全片只用一个强调色靛蓝 #4f46e5，白色卡片放在浅灰背景上。",
+        "spec": [
+          [
+            "时长",
+            "全片 11s。文字 0.15–0.65s 淡入；卡片 0.04–1.22s 错开淡入；轨道旋转 0–3.7s，每秒 22°；文字 2.95–3.4s 淡出；卡片离开轨道：3.0s 折线图、3.12s 活跃用户、3.24s 留存、3.36s 注册量、3.48s 区域、3.6s 事件表、3.72s 转化率，每次飞行 1.15s，最后一张 4.87s 落位；折线图数字 4.45–5.9s、折线 4.5–5.95s；活跃用户 4.6–5.9s；留存 4.75–6.0s；注册柱子 4.8–6.06s（间隔 0.06s，每根 0.9s）；区域 4.95–6.1s；事件表 5.0–6.15s；转化率 5.1–6.2s；Dec · 24.3k 标签 5.9–6.2s；完整可读 6.2–7.65s；网格 7.65–8.15s 缩到 0.9 并淡出；Logo 方块 8.15–8.65s，字标 8.2–8.7s，标语 8.27–8.77s；字标定格到 11s"
+          ],
+          [
+            "缓动",
+            "每次飞行前 86% 用 power3.inOut，带路程 2.2% 的过冲，再用 smoothstep 回落；数字滚动、环形扫过、注册柱子、区域条和表格数值用 power3.out；折线绘制和分段条用 power2.inOut；地图热点用 back.out(2)；文字淡入用 power2.out，淡出用 power2.in；网格退场用 power3.inOut；字标用 expo.out；1.2% 的推近为线性（none）；加载圈每秒线性转 330°"
+          ],
+          [
+            "镜头",
+            "机位不动。填充期间整个网格在 4.9–7.65s 内从 1 线性放大到 1.012。轨道是以 (960, 540) 为中心的椭圆，半径 700x330 乘每张卡片各自的系数 0.9–1.05，每秒转 22°，叠加 12px 的纵向浮动、6px 的横向浮动、2–5° 的倾斜（再摆动 2.2°）和 2.5% 的缩放起伏"
+          ],
+          [
+            "主体",
+            "七张白色卡片，24px 圆角，放在 160, 100 起、1600x880 的网格里，间隔 12px：活跃用户 391x270、折线图 794x578（两列两行）、留存 391x270、注册量 391x296、区域 391x598（两行）、事件表 794x290、转化率 391x290。轨道上的深度缩放：折线图 0.6、事件表 0.62、区域 0.65、转化率 0.75、注册量 0.78、活跃用户 0.8、留存 0.85，缩放大的在前。标题和表格文字 28px，坐标轴文字 22px，关键数字 92px（24,318 和 4.8%）、96px（+18.4%）和 76px（68%）；环形图直径 150px，线宽 18px；12 个点的折线加淡色面积填充和 9px 的头部圆点；点阵地图的点 4.4px，间距约 6.5px，8 个强调色热点；Loading analytics… 文字 44px，旁边 44px 的加载圈"
+          ],
+          [
+            "同步",
+            "卡片落地约 0.3s 后开始滚动数字（折线图 4.15s 落地、4.45s 开始；转化率 4.87s 落地、5.1s 开始）；同一张卡片的数字和图表一起结束（折线图 5.9s 和 5.95s）；文字在第一次起飞 3.0s 之前的 2.95s 开始淡出；地图热点在仪表盘完成后的 5.9s 开始脉冲，保持期里画面仍在变化；网格 7.65s 离开，Logo 方块 8.15s 进入，网格已经清空"
+          ],
+          [
+            "风格",
+            "背景 <code>#eceef1</code>，叠一层静态的 40px 点阵（7.5% 墨色），唯一强调色靛蓝 <code>#4f46e5</code>，浅色调 <code>#cfd2f7</code> 和 <code>#a5a9f0</code>，墨色 <code>#14161a</code>；卡片 <code>#ffffff</code>，1px <code>#e1e4ea</code> 细边框，加柔和的蓝灰色阴影；全片 Inter，数字等宽，字重 500–700；暗角边缘 7%，没有胶片颗粒"
+          ]
+        ],
+        "prompt": "用「Bento 仪表盘动画」做一支 11 秒、1920x1080、30fps 的浅色产品片，虚构产品 Plinth（产品分析工具）。背景 #eceef1，叠一层静态 40px 点阵（7.5% 墨色），唯一强调色 #4f46e5，字体 Inter，数字等宽，加淡淡的暗角，不加胶片颗粒。做七张白色仪表盘卡片（24px 圆角、1px #e1e4ea 细边框、柔和阴影），每张都有真实内容，所有状态放进一个 render(t) 函数，由一个 0 到 11s 的线性代理 tween 驱动，不用 CSS 动画，不用随机数。卡片：Active users 391x270（24,318 用 92px，+12.4% vs May，一条三段进度条）；Weekly active users 794x578（+18.4% 用 96px，一条平滑的 12 个月折线加淡色面积填充，一条点状灰色去年曲线，坐标轴文字，一个深色的 Dec · 24.3k 标签）；Retention 391x270（68% 用 76px，旁边 150px 的环形图）；Signups by day 391x296（七根柱子，周四 1,284 用强调色）；Sessions by region 391x598（点阵世界地图加 8 个强调色热点，四条区域条：North America 41%、Europe 27%、Asia Pacific 21%、Latin America 11%）；Top events 794x290（三行，每行有数量、使用条和涨跌）；Conversion rate 391x290（4.8% 用 92px，+0.6 pts，一条小折线）。标题和表格文字 28px，坐标轴文字 22px。前 3s 卡片绕着居中的文字旋转，文字是一个 44px 加载圈加 44px 的 Loading analytics…：每张卡片在以 (960, 540) 为中心的椭圆上，半径 700x330 乘各自的系数（0.9–1.05），每秒转 22°，叠加 12px 纵向和 6px 横向浮动、小幅倾斜，深度缩放 0.6–0.85，缩放大的在前。轨道上的卡片只显示标题、坐标轴、行名和 0 值。卡片从 0.04s 起错开淡入，每张 0.7s，文字 0.15–0.65s 淡入、2.95–3.4s 淡出。3.0s 起卡片吸附进 160, 100 起、1600x880 的 bento 网格，间隔 12px；折线图占两列两行，区域卡占两行，事件表占两列。起飞时间：折线图 3.0s，之后每隔 0.12s 依次是活跃用户、留存、注册量、区域、事件表、转化率。每次飞行 1.15s：位置、倾斜和缩放从实时的轨道状态混合到槽位，前 86% 用 power3.inOut，带路程 2.2% 的过冲，再用 smoothstep 回落。每张卡片落地约 0.3s 后开始填充，从 4.45s 起：数字用 power3.out 滚动，折线用 power2.inOut 从左到右画出并带头部圆点，注册柱子间隔 0.06s 长高，环形图扫到 68%，地图热点用 back.out(2) 弹出并在 5.9s 后脉冲，表格使用条填满。6.2s 全部完成，保持 1.45s，期间网格在 4.9–7.65s 内从 1 线性推近到 1.012。7.65s 把网格用 power3.inOut 缩到 0.9 并在 0.5s 内淡出。8.15s 起用 expo.out 进入字标：150px 靛蓝方块 Logo（一个白色小方块叠在宽的白色底座上）、164px 的 Plinth、48px 的 Know what moved.（moved. 用强调色），8.8s 前定格，保持到 11s。",
+        "says": [
+          "仪表盘卡片绕着加载文字飘，然后一张张吸进网格",
+          "卡片依次飞到位，数字接着滚动起来",
+          "散开的小组件自己拼成一个 bento 布局"
+        ],
+        "vs": [
+          [
+            "skeleton-loading-animation",
+            "骨架屏加载动画让一个仪表盘留在原位，刷新后把数值换成灰色块再换回来；仪表盘动画是用分开的卡片从轨道上飞入，拼成仪表盘。"
+          ],
+          [
+            "count-up-animation",
+            "数字滚动动画的重点是几个大数字滚到目标值；仪表盘动画里数字只是七张卡片的一部分，卡片还要移动成网格并画出图表。"
+          ]
+        ]
+      }
+    }
+  },
+  "published": "2026-12-03",
+  "updated": "2026-12-03",
+  "en": {
+    "keyword": "Dashboard Animation",
+    "demand": {
+      "source": "dataforseo",
+      "note": "US monthly search volume 40 for \"dashboard animation\" (DataForSEO keyword overview)",
+      "checked": "2026-11-26"
+    },
+    "title": "Dashboard Animation: Example and Code Recipe",
+    "description": "Floating dashboard cards orbit a loading label, snap into a bento grid, then fill with counts, lines and bars. Make it with Claude Code or Codex.",
+    "lede": "Seven dashboard cards drift in a slow orbit around a Loading analytics… label, then fly one after another into a bento grid. Numbers count up, a line chart draws, bars grow and a donut sweeps, and the grid clears for the Plinth lockup.",
+    "name": "Dashboard Animation",
+    "ownName": "Bento Assemble",
+    "body": [
+      {
+        "h2": "How to make a Dashboard Animation with Claude Code or Codex",
+        "body": "Make the cards first and put all state in one render(t) function. Seven white cards with 24px corners: active users, a two-column line chart, retention, signups, a tall region card, an events table and a conversion card. For the orbit, put each card on an ellipse around the label at (960, 540) with radii 700x330 times a factor of 0.9–1.05, advancing 22° per second, with depth scales of 0.6–0.85 and a small bob and tilt. In the orbit show only titles, axes, row names and zero values.\n\nFor the snap, give each card a slot in a 1600x880 grid at (160, 100) with 12px gaps. Start the line chart at 3.0s and one card every 0.12s after it. Each flight lasts 1.15s and blends the live orbit position, tilt and scale into the slot with power3.inOut over its first 86%, then a 2.2% overshoot that settles on a smoothstep. The label fades out at 2.95–3.4s and the last card lands at 4.87s.\n\nFor the fill, start each card about 0.3s after it lands, from 4.45s. Count the numbers with power3.out (24,318, +18.4%, 68%, 4.8%), draw the lines with power2.inOut and a head dot, grow the signup bars 0.06s apart and sweep the donut to 68%. Finish by 6.2s so the dashboard holds for 1.45s. At 7.65s scale the grid to 0.9 and fade it over 0.5s, then bring in the mark, the word Plinth and the tagline Know what moved. from 8.15s.\n\nPress the copy button to send this recipe to Claude Code or Codex, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the cards, the orbit and the flight blend. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
+      }
+    ],
+    "alt": "Seven white dashboard cards in a bento grid: active users 24,318, a line chart, 68% retention, bars, a map and a table.",
+    "faq": [
+      [
+        "What is a bento dashboard animation?",
+        "A bento dashboard animation arranges a product's metrics as cards of different sizes in one grid, like the compartments of a bento box, and animates how the grid comes together. Here the cards first float around a loading label and then fly into their slots one after another."
+      ],
+      [
+        "How do the cards leave the orbit without a jump?",
+        "Each frame, compute the card's orbit position, tilt and scale, then blend them into the slot values with the flight progress. The orbit keeps moving during the flight, so the card keeps its speed at the start. Ease the progress with power3.inOut for the first 86% and add a 2.2% overshoot that settles back, so the card lands softly."
+      ],
+      [
+        "Is it free to use?",
+        "Yes. Motionboard is free and MIT licensed, so you can use and modify the recipes and the films they produce in personal and commercial projects. The licence asks only that copies of the recipe files keep the copyright notice."
+      ]
+    ]
+  },
+  "zh": {
+    "keyword": "仪表盘动画",
+    "demand": {
+      "source": "autocomplete",
+      "note": "Google autocomplete for \"仪表盘动画\" returned no suggestions",
+      "checked": "2026-12-03"
+    },
+    "title": "仪表盘动画：示例与代码配方",
+    "description": "仪表盘卡片围着加载文字绕转，随后一张张吸进 bento 网格，数字、折线和柱状图依次填满。用 Claude Code 或 Codex 按免费配方做出来。",
+    "lede": "七张仪表盘卡片绕着 Loading analytics… 文字缓缓旋转，然后依次飞进 bento 网格。数字滚动，折线图画出，柱子长高，环形图扫过，网格清走后出现 Plinth 字标。",
+    "name": "仪表盘动画",
+    "ownName": "Bento 仪表盘动画",
+    "body": [
+      {
+        "h2": "用 Claude Code 或 Codex 做仪表盘动画",
+        "body": "先做卡片，并把所有状态放进一个 render(t) 函数。七张白色卡片，24px 圆角：活跃用户、占两列的折线图、留存、注册量、一张高的区域卡、事件表和转化率卡。轨道部分：每张卡片放在以文字为中心 (960, 540) 的椭圆上，半径 700x330 乘 0.9–1.05 的系数，每秒转 22°，深度缩放 0.6–0.85，再加小幅浮动和倾斜。轨道上只显示标题、坐标轴、行名和 0 值。\n\n吸附部分：给每张卡片在 160, 100 起、1600x880 的网格里一个槽位，间隔 12px。折线图 3.0s 起飞，之后每隔 0.12s 起飞一张。每次飞行 1.15s，把轨道上的实时位置、倾斜和缩放混合到槽位，前 86% 用 power3.inOut，再有 2.2% 的过冲并用 smoothstep 回落。文字 2.95–3.4s 淡出，最后一张卡片 4.87s 落位。\n\n填充部分：每张卡片落地约 0.3s 后开始，从 4.45s 起。数字用 power3.out 滚动（24,318、+18.4%、68%、4.8%），折线用 power2.inOut 画出并带头部圆点，注册柱子间隔 0.06s 长高，环形图扫到 68%。6.2s 前全部完成，让仪表盘保持 1.45s。7.65s 把网格缩到 0.9，并在 0.5s 内淡出，8.15s 起进入 Logo 方块、Plinth 文字和标语 Know what moved.。\n\n点击复制按钮，把配方发给 Claude Code 或 Codex，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会做出卡片、轨道和飞行混合。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
+      }
+    ],
+    "alt": "七张白色仪表盘卡片排成 bento 网格：活跃用户 24,318、折线图、68% 留存、柱状图、地图和表格。",
+    "faq": [
+      [
+        "什么是 bento 仪表盘动画？",
+        "bento 仪表盘动画把产品的指标做成大小不一的卡片，像便当盒的格子一样排进一个网格，再把网格拼起来的过程做成动画。这里是卡片先绕着加载文字飘，再依次飞进各自的槽位。"
+      ],
+      [
+        "卡片离开轨道时怎样做到不跳变？",
+        "每一帧先算出卡片在轨道上的位置、倾斜和缩放，再按飞行进度把它们混合到槽位的数值上。飞行期间轨道仍在转，所以卡片起飞时保持原来的速度。进度前 86% 用 power3.inOut，再加一个 2.2% 的过冲并回落，卡片落位就很柔和。"
+      ],
+      [
+        "可以免费使用吗？",
+        "可以。Motionboard 免费，使用 MIT 许可证，你可以在个人和商业项目里使用、修改配方和它生成的视频。许可证只要求复制配方文件时保留版权声明。"
+      ]
+    ]
+  }
+}

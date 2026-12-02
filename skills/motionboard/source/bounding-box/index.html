@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --paper: #eceef1;
+        --ink: #0e1014;
+        --mute: #5d5d66;
+        --accent: #2f6bff;
+        --font-ui: "Inter", sans-serif;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--paper); }
+      #root {
+        position: relative; width: 1920px; height: 1080px; overflow: hidden;
+        background: var(--paper); color: var(--ink); font-family: var(--font-ui);
+        -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums;
+      }
+      .full { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+      svg { display: block; overflow: visible; }
+
+      /* ---------- canvas: soft light, dot grid, vignette ---------- */
+      #paper {
+        background-color: var(--paper);
+        background-image:
+          radial-gradient(circle, rgba(30, 44, 74, 0.2) 1.7px, transparent 2.3px),
+          radial-gradient(ellipse 70% 65% at 50% 46%, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0) 72%),
+          radial-gradient(ellipse 60% 50% at 88% 90%, rgba(200, 214, 255, 0.35), rgba(200, 214, 255, 0) 70%),
+          radial-gradient(ellipse 55% 45% at 8% 8%, rgba(255, 232, 224, 0.4), rgba(255, 232, 224, 0) 70%);
+        background-size: 40px 40px, 100% 100%, 100% 100%, 100% 100%;
+        background-position: 20px 20px, 0 0, 0 0, 0 0;
+      }
+      #vig {
+        pointer-events: none;
+        background: radial-gradient(ellipse 75% 75% at 50% 50%, rgba(0, 0, 0, 0) 62%, rgba(28, 40, 66, 0.1) 100%);
+      }
+
+      /* ---------- design-tool chrome ---------- */
+      #chrome { opacity: 0; }
+      #crumb {
+        position: absolute; left: 48px; top: 40px; height: 56px; padding: 0 22px 0 14px;
+        display: flex; align-items: center; gap: 14px;
+        background: #fff; border-radius: 16px; font-size: 26px; font-weight: 500; color: #8a8f9c;
+        box-shadow: 0 1px 0 rgba(255,255,255,0.9) inset, 0 10px 28px rgba(40, 56, 96, 0.12), 0 0 0 1px rgba(40, 56, 96, 0.07);
+      }
+      #crumb .mini { width: 30px; height: 30px; border-radius: 9px; background: var(--accent); position: relative; }
+      #crumb .mini::after { content: ""; position: absolute; left: 8px; top: 8px; width: 14px; height: 14px; border: 3px solid #fff; border-radius: 4px; }
+      #crumb b { color: var(--ink); font-weight: 600; }
+      #topr { position: absolute; right: 48px; top: 40px; height: 56px; display: flex; align-items: center; gap: 14px; }
+      #zoom {
+        height: 56px; padding: 0 22px; display: flex; align-items: center;
+        background: #fff; border-radius: 16px; font-size: 26px; font-weight: 600; color: #3a3f4b;
+        box-shadow: 0 10px 28px rgba(40, 56, 96, 0.12), 0 0 0 1px rgba(40, 56, 96, 0.07);
+      }
+      #share {
+        height: 56px; padding: 0 26px; display: flex; align-items: center;
+        background: var(--accent); border-radius: 16px; font-size: 26px; font-weight: 600; color: #fff;
+        box-shadow: 0 10px 28px rgba(47, 107, 255, 0.3);
+      }
+      #toolbar {
+        position: absolute; left: 690px; top: 962px; width: 540px; height: 80px;
+        display: flex; align-items: center; justify-content: center; gap: 14px;
+        background: #fff; border-radius: 24px;
+        box-shadow: 0 1px 0 rgba(255,255,255,0.9) inset, 0 18px 44px rgba(40, 56, 96, 0.16), 0 0 0 1px rgba(40, 56, 96, 0.07);
+      }
+      .tool { width: 56px; height: 56px; border-radius: 16px; display: flex; align-items: center; justify-content: center; color: #6b7080; }
+      .tool.on { background: #e8efff; color: var(--accent); }
+      .tool svg { width: 30px; height: 30px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+      /* ---------- title words ---------- */
+      .tw { font-weight: 700; letter-spacing: -0.04em; white-space: nowrap; }
+      .m { position: absolute; left: 0; top: 0; visibility: hidden; font-size: 400px; }
+      .w { position: absolute; left: 0; top: 0; opacity: 0; color: var(--ink); font-size: 118px; line-height: 123px; }
+
+      /* ---------- selection box ---------- */
+      #boxwrap { opacity: 1; }
+      #bfill { fill: rgba(47, 107, 255, 0.055); opacity: 0; }
+      #bline { fill: none; stroke: var(--accent); stroke-width: 3px; opacity: 0; }
+      .hd { position: absolute; left: 0; top: 0; width: 0; height: 0; }
+      .hi {
+        position: absolute; left: -9px; top: -9px; width: 18px; height: 18px;
+        background: #fff; border: 3px solid var(--accent); border-radius: 3px;
+        box-shadow: 0 2px 6px rgba(30, 60, 140, 0.25); opacity: 0;
+      }
+      #lab { position: absolute; left: 0; top: 0; width: 360px; text-align: center; }
+      #labin {
+        display: inline-block; opacity: 0; background: var(--accent); color: #fff; border-radius: 10px;
+        padding: 7px 18px; font-size: 28px; line-height: 36px; font-weight: 600; letter-spacing: 0.01em; white-space: nowrap;
+      }
+
+      /* ---------- cursor ---------- */
+      #cur { position: absolute; left: 0; top: 0; width: 0; height: 0; }
+      #curi { position: absolute; left: -3px; top: -3px; width: 46px; height: 64px; opacity: 0; filter: drop-shadow(0 4px 6px rgba(20, 30, 60, 0.3)); }
+
+      /* ---------- lockup ---------- */
+      #lockrow {
+        position: absolute; left: 0; top: 375px; width: 1920px; height: 150px;
+        display: flex; align-items: center; justify-content: center; gap: 38px;
+      }
+      #mkbox { width: 150px; height: 150px; flex: none; opacity: 0; }
+      #mkbox svg { width: 150px; height: 150px; }
+      #wm { font-size: 140px; line-height: 1; font-weight: 700; letter-spacing: -0.045em; white-space: nowrap; display: flex; color: var(--ink); }
+      .wl { display: inline-block; opacity: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="11" data-width="1920" data-height="1080">
+
+      <div id="paper" class="clip full" data-start="0" data-duration="11" data-track-index="0" data-layout-ignore></div>
+
+      <!-- design-tool chrome -->
+      <div id="chrome" class="clip full" data-start="0" data-duration="11" data-track-index="1" data-layout-allow-overlap>
+        <div id="crumb"><span class="mini"></span><span>Glyph Studio</span><span>/</span><b>Launch hero</b></div>
+        <div id="topr"><div id="zoom">100%</div><div id="share">Share</div></div>
+        <div id="toolbar">
+          <span class="tool on"><svg viewBox="0 0 24 24"><path d="M5 3.5 L5 19 L9.3 15 L12.2 21 L14.8 19.8 L12 14 L18 14 Z" /></svg></span>
+          <span class="tool"><svg viewBox="0 0 24 24"><path d="M7 3 V21 M17 3 V21 M3 7 H21 M3 17 H21" /></svg></span>
+          <span class="tool"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2.5" /></svg></span>
+          <span class="tool"><svg viewBox="0 0 24 24"><path d="M5 6 V4 H19 V6 M12 4 V20 M9 20 H15" /></svg></span>
+          <span class="tool"><svg viewBox="0 0 24 24"><path d="M4 20 L8 19 L19 8 L16 5 L5 16 Z" /></svg></span>
+          <span class="tool"><svg viewBox="0 0 24 24"><path d="M5 5 H19 V16 H11 L7 20 V16 H5 Z" /></svg></span>
+        </div>
+      </div>
+
+      <!-- stage: title words, selection box, cursor -->
+      <div id="stage" class="clip full" data-start="0" data-duration="11" data-track-index="2" data-layout-allow-overlap>
+        <div id="meas">
+          <span class="tw m">Captions</span><span class="tw m">that</span><span class="tw m">keep</span><span class="tw m">up</span>
+        </div>
+        <div id="words">
+          <span class="tw w">Captions</span><span class="tw w">that</span><span class="tw w">keep</span><span class="tw w">up</span>
+        </div>
+        <div id="boxwrap" class="full">
+          <svg class="full" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg">
+            <rect id="bfill" x="0" y="0" width="10" height="10" />
+            <rect id="bline" x="0" y="0" width="10" height="10" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" />
+          </svg>
+          <div class="hd" id="d0"><div class="hi" id="h0"></div></div>
+          <div class="hd" id="d1"><div class="hi" id="h1"></div></div>
+          <div class="hd" id="d2"><div class="hi" id="h2"></div></div>
+          <div class="hd" id="d3"><div class="hi" id="h3"></div></div>
+          <div class="hd" id="d4"><div class="hi" id="h4"></div></div>
+          <div class="hd" id="d5"><div class="hi" id="h5"></div></div>
+          <div class="hd" id="d6"><div class="hi" id="h6"></div></div>
+          <div class="hd" id="d7"><div class="hi" id="h7"></div></div>
+          <div id="lab"><span id="labin">W 1280 · H 260</span></div>
+        </div>
+        <div id="cur">
+          <svg id="curi" viewBox="0 0 30 42" xmlns="http://www.w3.org/2000/svg">
+            <path d="M3 3 L3 33 L10.5 26 L16 38.5 L22 36 L16.5 23.5 L27 23.5 Z" fill="#111318" stroke="#fff" stroke-width="2.6" stroke-linejoin="round" />
+          </svg>
+        </div>
+      </div>
+
+      <!-- lockup -->
+      <div id="lockc" class="clip full" data-start="0" data-duration="11" data-track-index="3" data-layout-allow-overlap>
+        <div id="lockrow">
+          <div id="mkbox">
+            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+              <rect x="0" y="0" width="100" height="100" rx="28" fill="#2f6bff" />
+              <path d="M65.6 34.4 A22 22 0 1 0 72 50 L53 50" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <div id="wm"><span class="wl">G</span><span class="wl">l</span><span class="wl">y</span><span class="wl">p</span><span class="wl">h</span></div>
+        </div>
+      </div>
+
+      <div id="vig" class="clip full" data-start="0" data-duration="11" data-track-index="4" data-layout-ignore></div>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+
+      /* ================= layout engine (all state computed from timeline time) ================= */
+      const CX = 960, CY = 520, PADX = 60, PADY = 66, LH = 1.04, GAP = 0.24, TAG = 44, TAGY = 650, BLEND = 0.4;
+      const wEls = Array.prototype.slice.call(document.querySelectorAll(".w"));
+      const mEls = Array.prototype.slice.call(document.querySelectorAll(".m"));
+      const hEls = [0, 1, 2, 3, 4, 5, 6, 7].map(function (i) { return document.getElementById("d" + i); });
+      const bline = document.getElementById("bline");
+      const bfill = document.getElementById("bfill");
+      const lab = document.getElementById("lab");
+      const labin = document.getElementById("labin");
+      const cur = document.getElementById("cur");
+
+      const UW = [4.0, 1.8, 2.25, 1.1]; // per-pixel word widths; replaced by measurement
+      let FS0 = 118;
+
+      const P2 = gsap.parseEase("power2.inOut");
+      const P1 = gsap.parseEase("power1.inOut");
+      const P3 = gsap.parseEase("power3.inOut");
+      const EXP = gsap.parseEase("expo.inOut");
+      const OUT = gsap.parseEase("power3.out");
+      const CIN = gsap.parseEase("power2.in");
+      const clamp01 = function (v) { return v < 0 ? 0 : v > 1 ? 1 : v; };
+      const lerp = function (a, b, u) { return a + (b - a) * u; };
+
+      function measure() {
+        let ok = true;
+        mEls.forEach(function (e, i) { const w = e.offsetWidth / 400; if (w > 0) UW[i] = w; else ok = false; });
+        const tot = UW[0] + UW[1] + UW[2] + UW[3] + 3 * GAP;
+        if (ok && tot > 0) FS0 = Math.floor(1150 / tot);
+      }
+
+      // box width W and font scale k: three drags, each eased
+      const T = { a0: 2.3, a1: 3.0, b0: 4.0, b1: 4.7, c0: 5.85, c1: 6.65 };
+      function params(t) {
+        const a = t <= T.a0 ? 0 : t >= T.a1 ? 1 : P2((t - T.a0) / (T.a1 - T.a0));
+        const b = t <= T.b0 ? 0 : t >= T.b1 ? 1 : P2((t - T.b0) / (T.b1 - T.b0));
+        const c = t <= T.c0 ? 0 : t >= T.c1 ? 1 : P1((t - T.c0) / (T.c1 - T.c0));
+        return { W: 1280 + (980 - 1280) * a + (690 - 980) * b + (1260 - 690) * c, k: 1 + 0.45 * c * c };
+      }
+
+      function lines(k, W) {
+        const fs = FS0 * k, I = W - 2 * PADX, g = GAP * fs;
+        const seg = function (a, b) { let s = 0; for (let i = a; i <= b; i++) s += UW[i] * fs + (i > a ? g : 0); return s; };
+        if (seg(0, 3) <= I) return [[0, 1, 2, 3]];
+        if (seg(0, 1) <= I && seg(2, 3) <= I) return [[0, 1], [2, 3]];
+        const out = []; let c = [];
+        for (let i = 0; i < 4; i++) {
+          if (c.length && seg(c[0], i) > I) { out.push(c); c = [i]; } else c.push(i);
+        }
+        out.push(c);
+        return out;
+      }
+
+      function rel(ln, fs) {
+        const n = ln.length, x = [], y = [];
+        ln.forEach(function (L, li) {
+          let w = 0;
+          L.forEach(function (i, j) { w += UW[i] * fs + (j ? GAP * fs : 0); });
+          let cx = -w / 2;
+          L.forEach(function (i) { x[i] = cx; y[i] = (li - n / 2) * LH * fs; cx += UW[i] * fs + GAP * fs; });
+        });
+        return { x: x, y: y, n: n };
+      }
+
+      // stateless: the most recent line-break change within BLEND seconds eases words from old to new places
+      function geom(t) {
+        const p = params(t), fs = FS0 * p.k, ln = lines(p.k, p.W), sig = ln.join("|");
+        let prev = null, s = 1;
+        for (let i = 0; i < 25; i++) {
+          const tt = t - (i + 1) / 60;
+          if (tt < 0) break;
+          const q = params(tt), l = lines(q.k, q.W);
+          if (l.join("|") !== sig) { prev = l; s = P3(clamp01((i / 60) / BLEND)); break; }
+        }
+        const c = rel(ln, fs);
+        let x = c.x, y = c.y, nB = c.n;
+        if (prev) {
+          const pr = rel(prev, fs);
+          x = c.x.map(function (v, i) { return lerp(pr.x[i], v, s); });
+          y = c.y.map(function (v, i) { return lerp(pr.y[i], v, s); });
+          nB = lerp(pr.n, c.n, s);
+        }
+        return { W: p.W, H: nB * LH * fs + 2 * PADY, fs: fs, x: x, y: y };
+      }
+
+      function hp(g, fx, fy) { return { x: CX - g.W / 2 + fx * g.W, y: CY - g.H / 2 + fy * g.H }; }
+      function path(a, b, u, bow) { return { x: lerp(a.x, b.x, u), y: lerp(a.y, b.y, u) - Math.sin(Math.PI * u) * bow }; }
+
+      function cursorPos(t, g) {
+        if (t < 2.1) return path({ x: 1790, y: 910 }, hp(geom(2.1), 1, 0.5), OUT(clamp01((t - 1.5) / 0.6)), 50);
+        if (t < 4.95) return hp(g, 1, 0.5);
+        if (t < 5.6) return path(hp(geom(4.95), 1, 0.5), hp(geom(5.6), 1, 1), P2(clamp01((t - 4.95) / 0.65)), -30);
+        if (t < 6.7) return hp(g, 1, 1);
+        return path(hp(geom(6.7), 1, 1), { x: 1580, y: 970 }, CIN(clamp01((t - 6.7) / 0.6)), 0);
+      }
+
+      const HF = [[0, 0], [0.5, 0], [1, 0], [1, 0.5], [1, 1], [0.5, 1], [0, 1], [0, 0.5]];
+
+      function render(t) {
+        measure();
+        const g = geom(t);
+
+        // title words, and their move into the tagline
+        const m = EXP(clamp01((t - 7.9) / 0.6));
+        const tw = (UW[0] + UW[1] + UW[2] + UW[3]) * TAG + 3 * GAP * TAG;
+        let sx = CX - tw / 2;
+        const sy = TAGY - (LH * TAG) / 2;
+        for (let i = 0; i < 4; i++) {
+          let left = CX + g.x[i], top = CY + g.y[i], fs = g.fs;
+          if (m > 0) {
+            left = lerp(left, sx, m); top = lerp(top, sy, m); fs = lerp(fs, TAG, m);
+          }
+          sx += UW[i] * TAG + GAP * TAG;
+          const el = wEls[i];
+          el.style.left = left + "px";
+          el.style.top = top + "px";
+          el.style.fontSize = fs + "px";
+          el.style.lineHeight = LH * fs + "px";
+          el.style.color = "rgb(" + Math.round(lerp(14, 93, m)) + "," + Math.round(lerp(16, 93, m)) + "," + Math.round(lerp(20, 102, m)) + ")";
+        }
+
+        // selection box
+        const bx = CX - g.W / 2, by = CY - g.H / 2;
+        [bline, bfill].forEach(function (r) {
+          r.setAttribute("x", bx); r.setAttribute("y", by); r.setAttribute("width", g.W); r.setAttribute("height", g.H);
+        });
+        for (let i = 0; i < 8; i++) {
+          hEls[i].style.left = bx + HF[i][0] * g.W + "px";
+          hEls[i].style.top = by + HF[i][1] * g.H + "px";
+        }
+        lab.style.left = CX - 180 + "px";
+        lab.style.top = by + g.H + 26 + "px";
+        labin.textContent = "W " + Math.round(g.W) + " · H " + Math.round(g.H);
+
+        // cursor
+        const c = cursorPos(t, g);
+        cur.style.left = c.x + "px";
+        cur.style.top = c.y + "px";
+      }
+
+      /* ================= baselines (one set per element) ================= */
+      tl.set(".w", { y: 38, filter: "blur(12px)" }, 0);
+      tl.set(".hi", { scale: 0 }, 0);
+      tl.set("#curi", { scale: 1, transformOrigin: "5px 5px" }, 0);
+      tl.set("#mkbox", { scale: 0.7, transformOrigin: "50% 50%" }, 0);
+      tl.set(".wl", { y: 56 }, 0);
+
+      /* ================= driver: recompute layout from timeline time ================= */
+      const S = { v: 0 };
+      tl.to(S, { v: 11, duration: 11, ease: "none", onUpdate: function () { render(S.v); } }, 0);
+
+      /* ================= beat 1: canvas, title, box draws in ================= */
+      tl.to("#chrome", { opacity: 1, duration: 0.7, ease: "power2.out" }, 0);
+      tl.to(".w", { y: 0, opacity: 1, filter: "blur(0px)", duration: 0.85, ease: "expo.out", stagger: 0.1 }, 0.15);
+      tl.to("#bline", { opacity: 1, duration: 0.01, ease: "none" }, 0.55);
+      tl.to("#bline", { attr: { "stroke-dashoffset": 0 }, duration: 0.85, ease: "power2.inOut" }, 0.55);
+      tl.to("#bfill", { opacity: 1, duration: 0.5, ease: "power2.out" }, 1.0);
+      tl.to(".hi", { scale: 1, opacity: 1, duration: 0.4, ease: "back.out(2.4)", stagger: 0.05 }, 1.25);
+      tl.to("#labin", { opacity: 1, duration: 0.4, ease: "power2.out" }, 1.7);
+
+      /* ================= beat 2: cursor grabs the handles ================= */
+      tl.to("#curi", { opacity: 1, duration: 0.3, ease: "power2.out" }, 1.5);
+      // right-middle handle: press, drag A (2.3-3.0), drag B (4.0-4.7), release
+      tl.to("#curi", { scale: 0.86, duration: 0.12, ease: "power2.out" }, 2.1);
+      tl.to("#h3", { scale: 1.35, backgroundColor: "#2f6bff", duration: 0.15, ease: "power2.out" }, 2.12);
+      tl.to("#curi", { scale: 1, duration: 0.18, ease: "power2.out" }, 4.8);
+      tl.to("#h3", { scale: 1, backgroundColor: "#ffffff", duration: 0.2, ease: "power2.out" }, 4.8);
+      // bottom-right corner: press, drag C (5.85-6.65), release
+      tl.to("#curi", { scale: 0.86, duration: 0.12, ease: "power2.out" }, 5.6);
+      tl.to("#h4", { scale: 1.35, backgroundColor: "#2f6bff", duration: 0.15, ease: "power2.out" }, 5.62);
+      tl.to("#curi", { scale: 1, duration: 0.18, ease: "power2.out" }, 6.7);
+      tl.to("#h4", { scale: 1, backgroundColor: "#ffffff", duration: 0.2, ease: "power2.out" }, 6.7);
+      // cursor leaves
+      tl.to("#curi", { opacity: 0, duration: 0.3, ease: "power2.in" }, 7.0);
+
+      /* ================= beat 3: box clears, type becomes the tagline, lockup ================= */
+      tl.to("#boxwrap", { opacity: 0, duration: 0.4, ease: "power2.inOut" }, 7.3);
+      tl.to("#chrome", { opacity: 0, duration: 0.4, ease: "power2.inOut" }, 7.9);
+      tl.to("#mkbox", { scale: 1, opacity: 1, duration: 0.45, ease: "back.out(1.8)" }, 8.3);
+      tl.to(".wl", { y: 0, opacity: 1, duration: 0.36, ease: "power3.out", stagger: 0.025 }, 8.28);
+
+      tl.set({}, {}, 11);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+
+      render(0);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { render(S.v); });
+    </script>
+  </body>
+</html>

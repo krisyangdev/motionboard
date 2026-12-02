@@ -1,0 +1,183 @@
+{
+  "slug": "particle-logo-animation",
+  "category": [
+    "close"
+  ],
+  "media": {
+    "kind": "video",
+    "src": "https://media.motionboard.app/particle-sphere.mp4",
+    "poster": "https://media.motionboard.app/particle-sphere.jpg",
+    "width": 1920,
+    "height": 1080,
+    "duration": 11
+  },
+  "data": {
+    "n": 94,
+    "cat": "D",
+    "star": false,
+    "video": "particle-sphere",
+    "samples": [],
+    "text": {
+      "en": {
+        "why": "A sphere of fine particles is read as one object while it spins, so when it condenses the viewer follows the whole mass moving toward the centre and sees the mark appear where the particles end up. Each latitude band turns at its own speed, which makes the sphere shear and swirl before anything else happens, and the 3D tilt with perspective makes front particles larger and brighter than back ones, so the sphere has depth with no lighting. The particles leave the sphere at staggered times and travel in clockwise spirals, so the flow reads as a vortex and the mark fills in gradually from the top down. The last step is a cross-fade from particles to a crisp vector mark in the same position and scale, which gives the film a solid logo to hold on; the glow and the particles stay opaque, so nothing blows out to white. The mark itself is a four-point star passing through gaps in a broken ring, and its centre is brighter than its tips. Only after the particle mark has faded does the mark slide left and the wordmark and tagline arrive, so the lockup never overlaps the previous scene. A few particles stay outside the mark and keep turning slowly, so the hold at the end is still but not dead.",
+        "spec": [
+          [
+            "Timing",
+            "Film 11s. The scatter tightens into a clean sphere 0–3.5s; the sphere shrinks to 70% 3.5–4.9s; each particle leaves at 3.7–4.9s and travels for 1.25–1.5s, so the last one lands at 6.4s; core glow in 5.0–6.4s and out 7.2–8.1s; the crisp mark fades in 6.3–6.9s while the particle mark fades out 6.4–7.0s; the mark glides left 7.15–8.15s (1.0s); wordmark 8.0–8.7s; tagline 8.3–8.75s; lockup holds still from 8.75s to the end (2.25s)"
+          ],
+          [
+            "Easing",
+            "Scatter <code>(1 − smoothstep)^1.2</code> over 0–3.5s; sphere shrink and rotation ramps smoothstep; particle flight power3.inOut; mark crossfade power1.inOut; mark move power3.inOut; wordmark expo.out; tagline power2.out; core glow power2.inOut"
+          ],
+          [
+            "Camera",
+            "Locked frame on black with a fixed 3D view of the sphere: perspective 1500/(1500−z), yaw 0.2 × the rotation angle, tilt 0.42 rad, roll 0.22 rad. Rotation speed is 0.62 rad/s, plus up to 1.1 rad/s between 3.3 and 6.3s (peak 4.4–4.9s), then slows to 10% by 8.2s"
+          ],
+          [
+            "Subject",
+            "5,000 particles of 1.5–3px on a shell of radius 380px: latitude asin(1−2(i+0.5)/5000), longitude i × 2.399963 rad, 18 latitude bands at 0.3–1.2 times the rotation angle. Back-to-front brightness 0.28 to 1.0 and size follows the perspective scale; each particle is an opaque core plus a round glow of 2.3 times its size at 11% opacity. The mark is a four-point star (tips at 190px, quadratic sides through (±26, ±26)) crossing four ring arcs (radius 128px, 16px thick, 12°–78° per quadrant), scale 1.05; 4,750 particles take 80% star points and 20% ring points, sorted top to bottom. About 250 particles never join the mark: they drift out to 1.3–2.2 times the radius at 3.8–7.5s and fade to 50%. The vector mark is a 480px SVG box scaled 1.05, shrinking to 0.5 in the lockup; wordmark 150px and tagline 44px sit 48px to the right of the mark, the group centred on the frame"
+          ],
+          [
+            "Sync",
+            "Flight starts while the sphere shrinks and spins faster (3.7s), so the pull inward and the flow are one gesture; the crisp mark starts fading in at 6.3s, while the last particles are still landing at 6.4s, so the shape never vanishes; the mark begins to move at 7.15s, after the particle mark is gone at 7.0s; the wordmark starts at 8.0s, 0.15s before the mark lands at 8.15s, with a 48px gap; the tagline finishes at 8.75s, the moment the lockup stops"
+          ],
+          [
+            "Style",
+            "Background <code>#05060b</code>, accent gradient <code>#7fb0ff</code> to <code>#ad86ff</code> on the mark, particle palette <code>#688cff</code> <code>#8c6eff</code> <code>#aabeff</code> <code>#e1e8ff</code>; Inter 600 wordmark in <code>#f4f6ff</code>, tagline <code>#9aa4cf</code>; a faint 900px blue core glow; no grain and no additive blending"
+          ]
+        ],
+        "prompt": "Build an 11-second, 1920x1080, 30 fps dark product film called Particle Sphere for a fictional product, Halcyon (an AI model). Background #05060b, accent gradient #7fb0ff to #ad86ff, font Inter. Draw everything on one 1920x1080 canvas 2D redrawn from timeline time: one linear proxy tween from 0 to 11 s whose onUpdate calls draw(tl.time()), plus one draw(0) at load. No requestAnimationFrame, Date or Math.random; use a seeded mulberry32 for every random value. Use 5,000 particles of 1.5–3 px, each with a fixed colour from a soft palette (#688cff, #8c6eff, #aabeff, #e1e8ff, #5aaaff, #be96ff), drawn as an opaque core plus a faint round glow (radius 2.3 times the core, 11% opacity), source-over only, never additive. Put particle i on a sphere of radius 380 px at latitude asin(1 − 2(i + 0.5)/5000) and longitude i × 2.399963 rad. Split the latitudes into 18 bands, each turning at its own speed between 0.3 and 1.2 times one shared rotation angle, so the bands slide against each other. Project in 3D: yaw 0.2 × the rotation angle, tilt 0.42 rad around X, roll 0.22 rad, perspective 1500/(1500 − z). Brightness runs from 0.28 at the back to 1.0 at the front and size follows the perspective scale. Integrate the rotation speed once into a table: 0.62 rad/s, plus up to 1.1 rad/s that ramps in over 3.3–4.4 s and out over 4.9–6.3 s, with the base slowing to 10% over 6.0–8.2 s. Beat 1 (0–3.5 s): offset every particle randomly in radius, latitude and longitude, with the offset shrinking as (1 − smoothstep(0, 3.5 s))^1.2, so a loose swirl tightens into a clean sphere; start each particle at 60% brightness and reach full over 1 s. Beat 2 (3.5–6.4 s): shrink the sphere to 70% over 3.5–4.9 s. Sample 4,750 mark targets: a four-point star with tips at 190 px on the axes and quadratic sides through control points (±26, ±26), plus four ring arcs of radius 128 px and 16 px thickness covering 12° to 78° in each quadrant, so each tip passes through a gap; 80% of the points fill the star, 20% the ring, all scaled 1.05. Sort the targets top to bottom and give them to the particles in latitude order. Each particle leaves at 3.7 s plus a random 0–1.2 s, freezes its sphere position at that moment and flies for 1.25–1.5 s with power3.inOut in polar coordinates around the frame centre: radius to the target radius, angle swept clockwise by 0 to 1.6π, so every particle spirals into place. Blend its colour to the mark gradient (white near the centre), flatten the depth to 0 and raise brightness to 0.92. About 250 particles never join: from 3.8 to 7.5 s they drift out to 1.3–2.2 times the radius, fade to 50% and keep turning slowly through the lockup. Add a 900 px soft blue radial glow behind the mark (opacity 0 to 1 over 5.0–6.4 s, back to 0 over 7.2–8.1 s). At 6.3–6.9 s fade in the crisp SVG mark, same position and scale (a 480 px box scaled 1.05: the star, the four ring arcs, a white radial core), over the particle mark, which fades out 6.4–7.0 s. Beat 3: from 7.15 s the mark moves 300 px left and 35 px up and scales to 0.5 in 1.0 s (power3.inOut); the wordmark Halcyon (Inter 600, 150 px, letter-spacing −0.03em, #f4f6ff) slides in 16 px over 0.7 s (expo.out) from 8.0 s, 48 px to the right of the mark, the pair centred on the frame; the tagline Thinks in every direction. (44 px, #9aa4cf) rises 12 px and fades in over 0.45 s from 8.3 s. The lockup is settled at 8.75 s and holds still to 11 s.",
+        "says": [
+          "A sphere of fine particles swirls, then condenses into a star mark",
+          "The particles spiral in along curved paths and the logo appears where they land",
+          "The dots turn into a crisp vector logo, then the name fades in beside it"
+        ],
+        "vs": [
+          [
+            "converge-logo-reveal",
+            "Converge Logo Reveal gathers a few interface pieces into an icon; this film flows 5,000 particles from a rotating 3D sphere into the mark and cross-fades to a vector logo."
+          ],
+          [
+            "dot-matrix-animation",
+            "Dot Matrix Animation snaps a graphic onto a fixed dot grid; here the particles move freely in 3D, then spiral into the shape of a mark."
+          ]
+        ]
+      },
+      "zh": {
+        "why": "一个由细小粒子组成的球体在旋转时会被当成一个整体，所以它向内收拢时，观众看到的是整团粒子朝中心移动，标志就出现在粒子落下的位置。每条纬度带各转各的速度，球体在做任何事之前就先有剪切和旋涡的动感；带透视的 3D 倾斜让前面的粒子更大更亮、后面的更暗，不用任何打光就有了纵深。粒子在错开的时间离开球体，沿顺时针螺旋飞行，画面读成一个漩涡，标志从上往下逐渐填满。最后一步是从粒子到清晰矢量标志的交叉淡化，位置和缩放完全一致，片尾因此有一枚实心的标志可以停住；发光和粒子都是不透明绘制，不会炸成一片白。标志是一颗四角星穿过断开的圆环，中心比星尖更亮。粒子标志淡出之后，标志才向左滑动，字标和标语随后出现，所以最后的定版不会压在上一个场景上。少量粒子留在标志外面继续缓慢转动，片尾的静止画面因此不会发死。",
+        "spec": [
+          [
+            "时长",
+            "全片 11s。散开的粒子 0–3.5s 收紧成干净的球；球体 3.5–4.9s 缩到 70%；每个粒子 3.7–4.9s 之间出发，飞行 1.25–1.5s，最后一个 6.4s 落位；中心光晕 5.0–6.4s 淡入、7.2–8.1s 淡出；清晰标志 6.3–6.9s 淡入，粒子标志 6.4–7.0s 淡出；标志 7.15–8.15s 向左滑动（1.0s）；字标 8.0–8.7s；标语 8.3–8.75s；定版 8.75s 起保持不动到片尾（2.25s）"
+          ],
+          [
+            "缓动",
+            "散开程度 0–3.5s 用 <code>(1 − smoothstep)^1.2</code>；球体收缩和转速变化用 smoothstep；粒子飞行 power3.inOut；标志交叉淡化 power1.inOut；标志滑动 power3.inOut；字标 expo.out；标语 power2.out；中心光晕 power2.inOut"
+          ],
+          [
+            "镜头",
+            "黑场里画面固定，球体是固定的 3D 视角：透视 1500/(1500−z)，偏航 0.2 × 旋转角，倾斜 0.42 rad，横滚 0.22 rad。转速 0.62 rad/s，3.3–6.3s 之间再加最多 1.1 rad/s（4.4–4.9s 最快），8.2s 前降到 10%"
+          ],
+          [
+            "主体",
+            "5,000 个 1.5–3px 的粒子分布在半径 380px 的球壳上：纬度 asin(1−2(i+0.5)/5000)，经度 i × 2.399963 rad，18 条纬度带各按旋转角的 0.3–1.2 倍转动。亮度由后到前 0.28 到 1.0，大小随透视缩放；每个粒子是不透明的核心加 2.3 倍大小、11% 不透明度的圆形光晕。标志是一颗四角星（星尖在 190px 处，二次曲线边的控制点 (±26, ±26)）穿过四段圆环（半径 128px，厚 16px，每个象限 12°–78°），缩放 1.05；4,750 个粒子中 80% 落在星上、20% 落在圆环上，目标点按从上到下排序。约 250 个粒子不加入标志：它们 3.8–7.5s 向外漂到半径的 1.3–2.2 倍，并降到 50% 亮度。矢量标志是 480px 的 SVG 方框，放大 1.05，定版时缩到 0.5；字标 150px、标语 44px，在标志右侧 48px 处，整组在画面中居中"
+          ],
+          [
+            "同步",
+            "粒子出发的时刻（3.7s）正是球体收缩、转速加快的时刻，向内收拢和流动是同一个动作；清晰标志在 6.3s 开始淡入，此时最后一批粒子到 6.4s 才落位，形状不会消失；标志 7.15s 开始移动，晚于粒子标志 7.0s 的消失；字标 8.0s 开始，比标志 8.15s 落位早 0.15s，间距 48px；标语在 8.75s 完成，也就是定版停下的那一刻"
+          ],
+          [
+            "风格",
+            "背景 <code>#05060b</code>，标志用 <code>#7fb0ff</code> 到 <code>#ad86ff</code> 的渐变，粒子色板 <code>#688cff</code> <code>#8c6eff</code> <code>#aabeff</code> <code>#e1e8ff</code>；字标 Inter 600，颜色 <code>#f4f6ff</code>，标语 <code>#9aa4cf</code>；一团 900px 的淡蓝色中心光晕；没有颗粒噪点，没有叠加混合"
+          ]
+        ],
+        "prompt": "用「粒子球（Particle Sphere）」做一支 11 秒、1920x1080、30fps 的深色产品片，虚构产品 Halcyon（AI 模型）。背景 #05060b，强调渐变 #7fb0ff 到 #ad86ff，字体 Inter。全部画在一张 1920x1080 的 canvas 2D 上，由时间线时间重绘：一个 0 到 11s 的线性代理 tween，onUpdate 里调用 draw(tl.time())，加载时再调用一次 draw(0)。不用 requestAnimationFrame、Date、Math.random，所有随机值用固定种子的 mulberry32。粒子 5,000 个，大小 1.5–3px，每个粒子从一组柔和的色板里取一个固定颜色（#688cff、#8c6eff、#aabeff、#e1e8ff、#5aaaff、#be96ff），画成不透明的核心加一圈很淡的圆形光晕（半径是核心的 2.3 倍，不透明度 11%），只用 source-over，不用叠加混合。第 i 个粒子放在半径 380px 的球面上，纬度 asin(1 − 2(i + 0.5)/5000)，经度 i × 2.399963 rad。把纬度分成 18 条带，每条带按共同旋转角的 0.3 到 1.2 倍转动，纬度带之间相互滑动。做 3D 投影：偏航 0.2 × 旋转角，绕 X 轴倾斜 0.42 rad，横滚 0.22 rad，透视 1500/(1500 − z)。亮度由后到前 0.28 到 1.0，大小随透视缩放。转速预先积分成一张表：0.62 rad/s，再加最多 1.1 rad/s（3.3–4.4s 渐入，4.9–6.3s 渐出），基础转速在 6.0–8.2s 降到 10%。第一段（0–3.5s）：每个粒子在半径、纬度、经度上有随机偏移，偏移量按 (1 − smoothstep(0, 3.5s))^1.2 缩小，松散的旋涡收紧成干净的球；每个粒子从 60% 亮度开始，1s 内到全亮。第二段（3.5–6.4s）：3.5–4.9s 球体缩到 70%。取 4,750 个标志目标点：一颗四角星，星尖在坐标轴上 190px 处，边是经过控制点 (±26, ±26) 的二次曲线，再加四段圆环，半径 128px，厚 16px，每个象限覆盖 12° 到 78°，所以每个星尖都从缺口穿过；80% 的点填在星里，20% 在圆环上，整体放大 1.05。目标点按从上到下排序，按纬度顺序分给粒子。每个粒子在 3.7s 加随机 0–1.2s 离开，记下离开时刻的球面位置，用 power3.inOut 飞 1.25–1.5s，在以画面中心为原点的极坐标里插值：半径到目标半径，角度顺时针多转 0 到 1.6π，粒子沿螺旋落位。颜色同时过渡到标志渐变（靠近中心偏白），深度压到 0，亮度升到 0.92。约 250 个粒子不加入标志：3.8–7.5s 它们向外漂到半径的 1.3–2.2 倍，降到 50% 亮度，在定版里继续缓慢转动。标志后面放一团 900px 的淡蓝色径向光晕（5.0–6.4s 不透明度 0 到 1，7.2–8.1s 回到 0）。6.3–6.9s 在粒子标志上方淡入清晰的 SVG 标志，位置和缩放一致（480px 方框放大 1.05：四角星、四段圆环、一个白色径向中心），粒子标志在 6.4–7.0s 淡出。第三段：7.15s 起标志用 1.0s（power3.inOut）向左移 300px、向上移 35px 并缩到 0.5；字标 Halcyon（Inter 600，150px，字距 −0.03em，#f4f6ff）8.0s 起用 0.7s（expo.out）滑入 16px，在标志右侧 48px 处，整组在画面中居中；标语 Thinks in every direction.（44px，#9aa4cf）8.3s 起用 0.45s 上升 12px 并淡入。定版 8.75s 完成，一直静止到 11s。",
+        "says": [
+          "一团细小的粒子球旋转着，慢慢收成一颗星形标志",
+          "粒子沿弯曲的路径螺旋飞进去，标志就出现在它们落下的地方",
+          "粒子变成清晰的矢量标志，然后名字在旁边淡入"
+        ],
+        "vs": [
+          [
+            "converge-logo-reveal",
+            "汇聚标志揭示把几块界面元素聚成一个图标；粒子球是 5,000 个粒子从旋转的 3D 球体流进标志，再交叉淡化成矢量标志。"
+          ],
+          [
+            "dot-matrix-animation",
+            "点阵动画把图形吸附到固定的点阵格子上；粒子球里的粒子在 3D 空间自由移动，再螺旋汇成标志的形状。"
+          ]
+        ]
+      }
+    }
+  },
+  "published": "2026-12-03",
+  "updated": "2026-12-03",
+  "en": {
+    "keyword": "Particle Logo Animation",
+    "demand": {
+      "source": "dataforseo",
+      "note": "US monthly search volume 40 for \"particle logo\" (DataForSEO keyword overview)",
+      "checked": "2026-11-26"
+    },
+    "title": "Particle Logo Animation: Example and Code Recipe",
+    "description": "A sphere of 5,000 particles swirls, flows into a star mark and resolves into a vector logo. Make it with Claude Code or Codex.",
+    "lede": "On black, a sphere of fine blue and violet particles swirls and tightens, then condenses and flows in spirals into a four-point star mark. The particles cross-fade into a crisp vector mark, which slides left as the name Halcyon and a tagline arrive.",
+    "name": "Particle Logo Animation",
+    "ownName": "Particle Sphere",
+    "body": [
+      {
+        "h2": "How to make a Particle Logo Animation with Claude Code or Codex",
+        "body": "Draw 5,000 particles of 1.5–3px on one canvas and redraw it from timeline time. Put them on a sphere of radius 380px, split the latitudes into 18 bands that turn at 0.3–1.2 times a shared rotation angle, and project with a 0.42 rad tilt and perspective 1500/(1500−z) so front particles are larger and brighter. Start with a random offset on every particle that shrinks as (1 − smoothstep)^1.2 over 0–3.5s, so a loose swirl tightens into a clean sphere. Paint opaque cores with a narrow glow, source-over only, so dense areas never blow out to white.\n\nSample 4,750 target points for the mark: a four-point star with tips at 190px crossing four ring arcs of radius 128px, 80% of the points in the star and 20% on the ring. Shrink the sphere to 70% over 3.5–4.9s. Each particle leaves at 3.7–4.9s, freezes its sphere position and flies for 1.25–1.5s with power3.inOut in polar coordinates, sweeping clockwise so every path is a spiral. Keep about 250 particles outside the mark and let them drift slowly to the end.\n\nPress the copy button to send this recipe to Claude Code or Codex, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the particle system, the mark and the lockup. Fade in the crisp SVG mark at 6.3–6.9s over the particle mark, slide it left at 7.15s, bring in the wordmark Halcyon at 8.0s with a 48px gap and the tagline at 8.3s, and hold still from 8.75s. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
+      }
+    ],
+    "alt": "Blue and violet particles gathering into a four-point star inside a broken ring on black.",
+    "faq": [
+      [
+        "What is a particle logo animation?",
+        "A particle logo animation builds a logo out of many small dots. Here the dots start as a swirling sphere, then flow into the shape of the mark, so the logo appears to condense out of a cloud of points before it settles into a clean vector version."
+      ],
+      [
+        "How do you make the particles flow into the logo without a jump?",
+        "Freeze each particle's position on the sphere at its own start time and interpolate from there to its target in polar coordinates around the frame centre, with power3.inOut over 1.25–1.5s. Staggering the start times over 1.2s and sweeping the angle clockwise gives a spiral. Fade the crisp SVG mark in over the particle mark in the same position and scale."
+      ],
+      [
+        "Is it free to use?",
+        "Yes. Motionboard is free and MIT licensed, so you can use and modify the recipes and the films they produce in personal and commercial projects. The licence asks only that copies of the recipe files keep the copyright notice."
+      ]
+    ]
+  },
+  "zh": {
+    "keyword": "粒子 Logo 动画",
+    "demand": {
+      "source": "autocomplete",
+      "note": "Google autocomplete for \"粒子logo\" returned no suggestions",
+      "checked": "2026-12-03"
+    },
+    "title": "粒子 Logo 动画：示例与代码配方",
+    "description": "5,000 个粒子组成的球体旋转收拢，汇入一枚星形标志，再变成清晰的矢量 Logo。用 Claude Code 或 Codex 按免费配方做出这个粒子 Logo 动画。",
+    "lede": "黑场里，一个由蓝紫色细小粒子组成的球体旋转、收紧，随后向内收拢，沿螺旋汇入一颗四角星标志。粒子交叉淡化成清晰的矢量标志，标志向左滑动，名字 Halcyon 和标语随后出现。",
+    "name": "粒子 Logo 动画",
+    "ownName": "粒子球",
+    "body": [
+      {
+        "h2": "用 Claude Code 或 Codex 做粒子 Logo 动画",
+        "body": "在一张 canvas 上画 5,000 个 1.5–3px 的粒子，并由时间线时间重绘。粒子放在半径 380px 的球面上，纬度分成 18 条带，各按共同旋转角的 0.3–1.2 倍转动，用 0.42 rad 的倾斜和 1500/(1500−z) 的透视投影，前面的粒子更大更亮。开场给每个粒子一个随机偏移，偏移按 (1 − smoothstep)^1.2 在 0–3.5s 里缩小，松散的旋涡收紧成干净的球。粒子画成不透明的核心加窄光晕，只用 source-over，密集的地方不会炸成白色。\n\n为标志取 4,750 个目标点：一颗星尖在 190px 处的四角星，穿过四段半径 128px 的圆环，80% 的点在星里，20% 在圆环上。3.5–4.9s 球体缩到 70%。每个粒子在 3.7–4.9s 之间出发，记下球面位置，用 power3.inOut 在极坐标里飞 1.25–1.5s，角度顺时针扫过，每条路径都是螺旋。留约 250 个粒子在标志外面，缓慢漂到片尾。\n\n点击复制按钮，把配方发给 Claude Code 或 Codex，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会做出粒子系统、标志和定版。6.3–6.9s 在粒子标志上方淡入清晰的 SVG 标志，7.15s 向左滑动，8.0s 字标 Halcyon 出现在间距 48px 处，8.3s 出现标语，8.75s 起保持不动。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
+      }
+    ],
+    "alt": "蓝紫色粒子在黑场里汇聚成一颗带断环的四角星。",
+    "faq": [
+      [
+        "什么是粒子 Logo 动画？",
+        "粒子 Logo 动画用许多小圆点拼出标志。这支片子里圆点先是一个旋转的球，再流进标志的形状，标志像是从一团点云里凝出来，最后落成一个干净的矢量版本。"
+      ],
+      [
+        "怎样让粒子流进标志时不出现跳变？",
+        "记下每个粒子在自己出发时刻的球面位置，从那里到目标点在以画面中心为原点的极坐标里插值，用 power3.inOut，每个 1.25–1.5s。出发时间在 1.2s 内错开，角度顺时针扫过，路径就是螺旋。清晰的 SVG 标志在同样的位置和缩放上叠在粒子标志之上淡入。"
+      ],
+      [
+        "可以免费使用吗？",
+        "可以。Motionboard 免费，使用 MIT 许可证，你可以在个人和商业项目里使用、修改配方和它生成的视频。许可证只要求复制配方文件时保留版权声明。"
+      ]
+    ]
+  }
+}

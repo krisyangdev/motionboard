@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --ink: #121214;
+        --accent: #4f46e5;
+        --pill: 231, 228, 255;
+        --font-ui: "Inter", system-ui, sans-serif;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: #f4f3ee; }
+      #root {
+        position: relative; width: 1920px; height: 1080px; overflow: hidden;
+        background:
+          radial-gradient(1100px 760px at 14% 8%, rgba(120, 110, 255, 0.11), rgba(120, 110, 255, 0) 70%),
+          radial-gradient(1000px 700px at 90% 96%, rgba(255, 184, 132, 0.15), rgba(255, 184, 132, 0) 70%),
+          radial-gradient(ellipse at 50% 50%, rgba(244, 243, 238, 0) 55%, rgba(40, 36, 70, 0.07) 100%),
+          #f4f3ee;
+        font-family: var(--font-ui); color: var(--ink); -webkit-font-smoothing: antialiased;
+      }
+      #stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+      #stage > * { position: absolute; }
+
+      /* ---------- sentence ---------- */
+      #sent { left: 0; top: 468px; width: 1920px; height: 144px; }
+      #drift { position: absolute; left: 0; top: 0; width: 1920px; height: 144px; }
+      #row {
+        position: relative; width: 1920px; height: 144px; display: flex; justify-content: center; align-items: center;
+        font-size: 100px; line-height: 120px; font-weight: 600; letter-spacing: -0.03em; white-space: nowrap; color: var(--ink);
+      }
+      #lead { display: flex; flex: none; gap: 0.26em; margin-right: 0.3em; }
+      #lead .w { display: block; opacity: 0; }
+      #pill {
+        position: relative; flex: none; height: 144px; border-radius: 72px; opacity: 0;
+        background: rgba(var(--pill), 1); color: #4338ca; box-shadow: 0 0 0 0 rgba(79, 70, 229, 0);
+      }
+      #win { position: absolute; left: 0; top: 0; width: 100%; height: 100%; clip-path: inset(0 -700px 0 -700px); }
+      .ph { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; white-space: nowrap; opacity: 0; }
+      #dot { flex: none; display: block; width: 0; min-width: 0; overflow: visible; opacity: 0; color: var(--ink); }
+      .meas { position: absolute; left: -9999px; top: 0; visibility: hidden; white-space: nowrap; }
+
+      /* ---------- lockup ---------- */
+      #lm { left: 0; top: 580px; width: 1920px; height: 120px; display: flex; align-items: center; justify-content: center; gap: 30px; opacity: 0; }
+      #lm .wm { font-size: 116px; line-height: 120px; font-weight: 700; letter-spacing: -0.04em; color: var(--ink); }
+      #ltag { left: 0; top: 724px; width: 1920px; text-align: center; font-size: 44px; line-height: 56px; font-weight: 500; letter-spacing: -0.01em; color: #6a6878; opacity: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="11" data-width="1920" data-height="1080">
+      <div id="stage" class="clip" data-start="0" data-duration="11" data-track-index="0" data-layout-allow-overlap>
+        <div id="sent">
+          <div id="drift">
+            <div id="row">
+              <span id="lead"><span class="w">One</span><span class="w">AI</span><span class="w">tool</span><span class="w">to</span></span>
+              <span id="pill"><span id="win"></span></span>
+              <span id="dot">.</span>
+            </div>
+          </div>
+        </div>
+        <div id="lm"></div>
+        <div id="ltag">Your whole workday, in one place.</div>
+      </div>
+    </div>
+
+    <script>
+      const EXPO = "expo.out";
+      const EIO = "power3.inOut";
+      const $ = (id) => document.getElementById(id);
+
+      /* ---------- lockup mark ---------- */
+      $("lm").innerHTML =
+        '<svg width="116" height="116" viewBox="0 0 116 116"><rect width="116" height="116" rx="30" fill="#4f46e5"/>' +
+        '<rect x="30" y="26" width="50" height="62" rx="10" fill="#ffffff" opacity="0.35" transform="rotate(-11 55 57)"/>' +
+        '<rect x="34" y="28" width="50" height="62" rx="10" fill="#ffffff" opacity="0.62" transform="rotate(-4 59 59)"/>' +
+        '<rect x="38" y="28" width="50" height="62" rx="10" fill="#ffffff"/>' +
+        '<path d="M48 48h30M48 60h30M48 72h18" stroke="#4f46e5" stroke-width="5" stroke-linecap="round"/></svg>' +
+        '<span class="wm">Quire</span>';
+
+      /* ---------- phrases and measured widths ---------- */
+      const PH = ["write docs", "plan sprints", "answer questions", "draft emails", "sum up meetings", "do it all"];
+      const PAD = 46; // horizontal padding of the pill on each side
+      const Y = 100; // roll distance
+      const row = $("row");
+      const win = $("win");
+      const W = PH.map((p) => {
+        const m = document.createElement("span");
+        m.className = "meas";
+        m.textContent = p;
+        row.appendChild(m);
+        const w = m.getBoundingClientRect().width;
+        row.removeChild(m);
+        return w;
+      });
+      const dm = document.createElement("span");
+      dm.className = "meas";
+      dm.textContent = ".";
+      row.appendChild(dm);
+      const DOTW = dm.getBoundingClientRect().width;
+      row.removeChild(dm);
+
+      PH.forEach((p, i) => {
+        const e = document.createElement("span");
+        e.className = "ph";
+        e.id = "ph" + i;
+        e.textContent = p;
+        win.appendChild(e);
+      });
+      $("pill").style.width = W[0] + PAD * 2 + "px";
+      $("ph0").style.opacity = "1";
+
+      gsap.set("#lead .w", { y: 26 });
+      gsap.set("#pill", { y: 20 });
+      gsap.set("#ph0", { y: 0, filter: "blur(0px)" });
+      for (let i = 1; i < PH.length; i++) gsap.set("#ph" + i, { y: Y, filter: "blur(6px)" });
+      gsap.set("#dot", { y: -40 });
+      gsap.set("#lm", { y: 26 });
+      gsap.set("#ltag", { y: 20 });
+
+      const tl = gsap.timeline({ paused: true });
+
+      /* 1. lead words rise, pill fades in carrying the first phrase (0.15 - 0.9) */
+      tl.to("#lead .w", { opacity: 1, y: 0, duration: 0.5, ease: EXPO, stagger: 0.08 }, 0.15);
+      tl.to("#pill", { opacity: 1, y: 0, duration: 0.55, ease: EXPO }, 0.4);
+
+      /* slow constant push on the sentence while it reads */
+      tl.to("#drift", { scale: 1.025, duration: 7.15, ease: "none" }, 0.75);
+
+      /* 2. five vertical rolls: 0.46 s each, 0.76 s hold between */
+      const ROLL = 0.46;
+      const FIRST = 1.5;
+      const PITCH = ROLL + 0.76;
+      let last = 0;
+      for (let k = 1; k < PH.length; k++) {
+        const t = FIRST + (k - 1) * PITCH;
+        const o = "#ph" + (k - 1);
+        const n = "#ph" + k;
+        tl.to(o, { y: -Y, duration: ROLL, ease: EIO }, t);
+        tl.to(o, { opacity: 0, duration: 0.3, ease: "power1.in" }, t);
+        tl.to(o, { filter: "blur(6px)", duration: 0.24, ease: "power1.out" }, t);
+        tl.to(n, { y: 0, duration: ROLL, ease: EIO }, t);
+        tl.to(n, { opacity: 1, duration: 0.3, ease: "power1.out" }, t + 0.12);
+        tl.to(n, { filter: "blur(0px)", duration: 0.3, ease: "power2.out" }, t + 0.14);
+        tl.to("#pill", { width: W[k] + PAD * 2, duration: ROLL, ease: EIO }, t);
+        last = t + ROLL; // 6.84
+      }
+
+      /* 3. flash on the last phrase, period lands (6.9 - 7.4) */
+      tl.to("#pill", { backgroundColor: "rgba(196,189,255,1)", duration: 0.1, ease: "power2.out" }, last + 0.06);
+      tl.to("#pill", { backgroundColor: "rgba(231,228,255,1)", duration: 0.32, ease: "power2.inOut" }, last + 0.16);
+      tl.to("#pill", { boxShadow: "0 0 0 22px rgba(79,70,229,0)", duration: 0.5, ease: EXPO }, last + 0.06);
+      tl.set("#pill", { boxShadow: "0 0 0 0 rgba(79,70,229,0.4)" }, last + 0.055);
+      tl.to("#dot", { width: DOTW, duration: 0.2, ease: "power2.out" }, last + 0.2);
+      tl.to("#dot", { opacity: 1, duration: 0.15, ease: "power1.out" }, last + 0.2);
+      tl.to("#dot", { y: 0, duration: 0.4, ease: "back.out(2.4)" }, last + 0.2);
+
+      /* 4. pill resolves into plain text (7.4 - 7.8) */
+      const RES = last + 0.56; // 7.40
+      tl.to("#pill", { width: W[PH.length - 1], duration: 0.4, ease: EIO }, RES);
+      tl.to("#pill", { backgroundColor: "rgba(231,228,255,0)", color: "#121214", duration: 0.4, ease: EIO }, RES);
+
+      /* 5. sentence moves up, lockup settles (7.9 - 8.7) */
+      tl.to("#sent", { y: -250, duration: 0.65, ease: EIO }, 7.9);
+      tl.to("#lm", { opacity: 1, y: 0, duration: 0.5, ease: EXPO }, 8.2);
+      tl.to("#ltag", { opacity: 1, y: 0, duration: 0.45, ease: EXPO }, 8.28);
+
+      tl.set({}, {}, 11);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
