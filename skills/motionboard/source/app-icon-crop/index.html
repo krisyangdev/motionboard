@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --bg: #09090b;
+        --ink: #f5f5f7;
+        --muted: #9aa0b8;
+        --accent: #4de3b0;
+        --font-ui: "Inter", "PingFang SC", sans-serif;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--bg); }
+      #root {
+        position: relative; width: 1920px; height: 1080px; overflow: hidden;
+        background: var(--bg); font-family: var(--font-ui); color: var(--ink);
+        -webkit-font-smoothing: antialiased;
+      }
+      .full { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+
+      /* ---------- backdrop ---------- */
+      #bg {
+        z-index: 0; overflow: hidden;
+        background:
+          radial-gradient(ellipse 1000px 760px at 12% 58%, rgba(70, 80, 190, 0.26), rgba(70, 80, 190, 0) 70%),
+          radial-gradient(ellipse 900px 500px at 70% 110%, rgba(40, 46, 110, 0.22), rgba(40, 46, 110, 0) 70%),
+          #09090b;
+      }
+      .beam {
+        position: absolute; left: 330px; top: -260px; width: 240px; height: 1700px;
+        background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(200, 210, 255, 0.07), rgba(255, 255, 255, 0));
+        transform: rotate(26deg);
+      }
+      .beam.b2 { left: 520px; width: 90px; background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(200, 210, 255, 0.05), rgba(255, 255, 255, 0)); }
+
+      #stage { z-index: 1; }
+
+      /* ---------- copy, beat 1 ---------- */
+      #kick {
+        position: absolute; left: 700px; top: 372px; white-space: nowrap;
+        font-size: 30px; line-height: 36px; font-weight: 600; letter-spacing: 0.24em; color: var(--accent); opacity: 0;
+      }
+      .ti {
+        position: absolute; left: 696px; white-space: nowrap; opacity: 0;
+        font-size: 124px; line-height: 124px; font-weight: 700; letter-spacing: -0.035em; color: var(--ink);
+      }
+      #t1 { top: 436px; }
+      #t2 { top: 560px; }
+
+      /* ---------- the icon ---------- */
+      #iconPos { position: absolute; left: 0; top: 0; width: 760px; height: 760px; perspective: 1800px; z-index: 3; }
+      #glow {
+        position: absolute; left: -270px; top: -270px; width: 1300px; height: 1300px;
+        background: radial-gradient(circle, rgba(77, 227, 176, 0.10) 0%, rgba(90, 100, 220, 0.12) 30%, rgba(90, 100, 220, 0) 62%);
+      }
+      #iconRot { position: absolute; left: 0; top: 0; width: 760px; height: 760px; transform-style: preserve-3d; }
+      #iconRot .ly { position: absolute; }
+      .slab { left: 0; top: 0; width: 760px; height: 760px; border-radius: 170px; }
+      .rim {
+        left: 0; top: 0; width: 760px; height: 760px; border-radius: 170px;
+        background: linear-gradient(140deg, #f4f6ff 0%, #8d94c4 14%, #262a52 38%, #0d0f22 58%, #5c6498 82%, #e9ecff 100%);
+        box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12);
+        transform: translateZ(0px);
+      }
+      .body {
+        left: 14px; top: 14px; width: 732px; height: 732px; border-radius: 156px;
+        background: linear-gradient(155deg, #4c54a6 0%, #2b3070 38%, #15183b 100%);
+        box-shadow:
+          0 0 0 3px rgba(6, 7, 20, 0.9),
+          inset 0 4px 1px rgba(255, 255, 255, 0.38),
+          inset 0 -26px 56px rgba(0, 0, 0, 0.55),
+          inset 0 34px 60px rgba(150, 160, 255, 0.14);
+        transform: translateZ(2px);
+      }
+      .keysbox { left: 101px; top: 79px; width: 558px; height: 602px; transform: translateZ(26px); }
+      .disp {
+        position: absolute; left: 0; top: 0; width: 558px; height: 140px; border-radius: 32px;
+        background: linear-gradient(180deg, #080a1b 0%, #14173a 100%);
+        box-shadow: inset 0 6px 14px rgba(0, 0, 0, 0.7), inset 0 -2px 0 rgba(255, 255, 255, 0.14), 0 2px 0 rgba(255, 255, 255, 0.10);
+      }
+      .disp .ex { position: absolute; right: 34px; top: 16px; font-size: 30px; line-height: 34px; font-weight: 500; color: #7f86c0; letter-spacing: 0.01em; white-space: nowrap; }
+      .disp .nm { position: absolute; right: 34px; top: 46px; font-size: 84px; line-height: 84px; font-weight: 700; color: #f1f3ff; letter-spacing: -0.02em; white-space: nowrap; }
+      .disp .nm b { display: inline-block; width: 8px; height: 66px; margin-left: 8px; vertical-align: -6px; background: var(--accent); border-radius: 3px; }
+      .grid { position: absolute; left: 0; top: 164px; width: 558px; display: grid; grid-template-columns: 170px 170px 170px; grid-auto-rows: 130px; gap: 24px; }
+      .k { border-radius: 38px; display: flex; align-items: center; justify-content: center; }
+      .k svg { width: 72px; height: 72px; fill: none; stroke: currentColor; stroke-width: 13; stroke-linecap: round; stroke-linejoin: round; }
+      .k svg .f { fill: currentColor; stroke: none; }
+      .k.l { color: #1c2046; background: linear-gradient(180deg, #f6f7ff 0%, #d3d8f0 100%); box-shadow: 0 10px 0 #7a80b0, 0 22px 26px rgba(4, 5, 20, 0.55), inset 0 3px 0 #ffffff; }
+      .k.m { color: #eef0ff; background: linear-gradient(180deg, #5a63a8 0%, #3a4180 100%); box-shadow: 0 10px 0 #181c48, 0 22px 26px rgba(4, 5, 20, 0.55), inset 0 3px 0 rgba(255, 255, 255, 0.34); }
+      .k.a { color: #06231c; background: linear-gradient(180deg, #8bf7d6 0%, #34d3a3 100%); box-shadow: 0 10px 0 #178565, 0 22px 26px rgba(4, 5, 20, 0.55), inset 0 3px 0 rgba(255, 255, 255, 0.7); grid-column: span 2; }
+      .k .zero { font-size: 78px; line-height: 78px; font-weight: 700; }
+      .refl {
+        left: 14px; top: 14px; width: 732px; height: 732px; border-radius: 156px; transform: translateZ(28px);
+        background: linear-gradient(115deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0) 34%, rgba(190, 200, 255, 0.17) 45%, rgba(255, 255, 255, 0) 58%, rgba(255, 255, 255, 0) 100%);
+        background-size: 280% 100%; background-repeat: no-repeat; background-position: 0% 0%;
+      }
+      .gloss {
+        left: 14px; top: 14px; width: 732px; height: 330px; transform: translateZ(30px);
+        border-radius: 156px 156px 380px 380px / 156px 156px 90px 90px;
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.27) 0%, rgba(255, 255, 255, 0.08) 55%, rgba(255, 255, 255, 0) 100%);
+      }
+      .sweepc { left: 14px; top: 14px; width: 732px; height: 732px; border-radius: 156px; overflow: hidden; transform: translateZ(32px); }
+      .sw { position: absolute; left: 0; top: -120px; width: 230px; height: 980px; }
+      .sw i { display: block; width: 100%; height: 100%; transform: skewX(-20deg); background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(236, 240, 255, 0.38) 50%, rgba(255, 255, 255, 0)); }
+
+      /* ---------- lockup ---------- */
+      #wm {
+        position: absolute; left: 868px; top: 341px; width: 500px; height: 230px; z-index: 1; white-space: nowrap;
+        font-size: 230px; line-height: 230px; font-weight: 700; letter-spacing: -0.035em; color: var(--ink); opacity: 0;
+      }
+      #tag {
+        position: absolute; left: 0; top: 640px; width: 1920px; text-align: center; white-space: nowrap;
+        font-size: 52px; line-height: 60px; font-weight: 500; letter-spacing: 0.01em; color: var(--muted); opacity: 0;
+      }
+
+      #vig { z-index: 2; pointer-events: none; background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, 0.55) 100%); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="10.5" data-width="1920" data-height="1080">
+      <div id="bg" class="clip full" data-start="0" data-duration="10.5" data-track-index="0" data-layout-ignore>
+        <div class="beam"></div>
+        <div class="beam b2"></div>
+      </div>
+
+      <div id="stage" class="clip full" data-start="0" data-duration="10.5" data-track-index="1" data-layout-allow-overlap>
+        <div id="wm" data-layout-allow-overlap>Tally</div>
+        <div id="tag" data-layout-allow-overlap>Every sum, one keystroke.</div>
+        <div id="iconPos" data-layout-allow-overlap>
+          <div id="glow" data-layout-ignore></div>
+          <div id="iconRot" data-layout-allow-overlap></div>
+        </div>
+        <div id="kick">NEW EXTENSION</div>
+        <div id="t1" class="ti">Math, right</div>
+        <div id="t2" class="ti">where you type.</div>
+      </div>
+
+      <div id="vig" class="clip full" data-start="0" data-duration="10.5" data-track-index="2" data-layout-ignore></div>
+    </div>
+
+    <script>
+      /* ---------- Tally icon: rim, slab thickness, body, keys, gloss, sweep ---------- */
+      const G = {
+        plus: '<path d="M50 20V80M20 50H80"/>',
+        minus: '<path d="M20 50H80"/>',
+        times: '<path d="M27 27L73 73M73 27L27 73"/>',
+        divide: '<path d="M20 50H80"/><circle class="f" cx="50" cy="24" r="8"/><circle class="f" cx="50" cy="76" r="8"/>',
+        percent: '<circle cx="31" cy="31" r="11"/><circle cx="69" cy="69" r="11"/><path d="M72 22L28 78" stroke-width="10"/>',
+        pm: '<path d="M50 16V54M31 35H69M31 80H69"/>',
+        eq: '<path d="M22 37H78M22 63H78"/>',
+      };
+      const svg = (k) => '<svg viewBox="0 0 100 100">' + G[k] + "</svg>";
+      const keys =
+        '<div class="k l">' + svg("minus") + "</div>" +
+        '<div class="k l">' + svg("plus") + "</div>" +
+        '<div class="k l">' + svg("times") + "</div>" +
+        '<div class="k m">' + svg("divide") + "</div>" +
+        '<div class="k m">' + svg("percent") + "</div>" +
+        '<div class="k m">' + svg("pm") + "</div>" +
+        '<div class="k m"><span class="zero">0</span></div>' +
+        '<div class="k a">' + svg("eq") + "</div>";
+
+      let h = "";
+      for (let i = 8; i >= 1; i--) {
+        const t = i / 8;
+        const c = Math.round(40 - 30 * t);
+        h += '<div class="ly slab" style="transform:translateZ(' + -i * 6 + "px);background:rgb(" + (c + 4) + "," + (c + 6) + "," + (c + 28) + ')"></div>';
+      }
+      h += '<div class="ly rim"></div>';
+      h += '<div class="ly body"></div>';
+      h +=
+        '<div class="ly keysbox"><div class="disp"><div class="ex">(48 + 80) × 10</div><div class="nm">1,280<b></b></div></div><div class="grid">' + keys + "</div></div>";
+      h += '<div class="ly refl"></div>';
+      h += '<div class="ly gloss"></div>';
+      h += '<div class="ly sweepc"><div class="sw"><i></i></div></div>';
+      document.getElementById("iconRot").innerHTML = h;
+
+      /* ---------- geometry ---------- */
+      const S = 760;                       // icon size at scale 1
+      const px = (cx) => cx - S / 2;       // icon centre -> x
+      const REST_CX = 165, REST_CY = 540;  // beat 1: about 28% of the icon is cropped by the left edge
+      const MID_CX = 960, MID_CY = 500, MID_SC = 0.55;
+      const LK_SC = 260 / S, LK_CX = 682, LK_CY = 470;   // lockup mark: 260px, wordmark starts at x = 868
+      const CLIP_START = Math.round(MID_CX + (S * MID_SC) / 2 - 868);   // wordmark clip edge starts at the mark's right edge
+      const CLIP_END = Math.round(LK_CX + (S * LK_SC) / 2 - 868);
+
+      /* ---------- baselines (applied at load, not on the timeline) ---------- */
+      gsap.set("#iconPos", { x: px(REST_CX), y: 1250, transformOrigin: "50% 50%" });
+      gsap.set("#iconRot", { rotation: -16, rotationX: 30, rotationY: -32, transformOrigin: "50% 50%" });
+      gsap.set(".refl", { backgroundPosition: "0% 0%" });
+      gsap.set(".sw", { x: -320 });
+      gsap.set("#kick", { y: 26 });
+      gsap.set("#t1", { y: 34 });
+      gsap.set("#t2", { y: 34 });
+      gsap.set("#tag", { y: 16 });
+      gsap.set("#wm", { clipPath: "inset(-60px -60px -60px " + CLIP_START + "px)" });
+
+      const tl = gsap.timeline({ paused: true });
+
+      /* ===== beat 1 (0 - 4.3): icon rises from below, settles cropped at the left, slow drift + specular sweeps ===== */
+      tl.to("#iconPos", { y: REST_CY - S / 2, duration: 2.0, ease: "expo.out" }, 0.1);
+      tl.to("#iconRot", { rotation: -4, rotationX: -5, rotationY: -17, duration: 2.0, ease: "expo.out" }, 0.1);
+      tl.to("#iconRot", { rotation: 3, rotationX: 4, rotationY: -9, duration: 2.3, ease: "none" }, 2.1);
+      tl.to(".refl", { backgroundPosition: "100% 0%", duration: 4.2, ease: "none" }, 0.1);
+
+      tl.to(".sw", { x: 1000, duration: 1.4, ease: "power2.inOut" }, 1.5);
+      tl.set(".sw", { x: -320 }, 3.1);
+      tl.to(".sw", { x: 1000, duration: 1.2, ease: "power2.inOut" }, 3.2);
+
+      // kicker and title stagger in beside the icon
+      tl.to("#kick", { opacity: 1, y: 0, duration: 0.9, ease: "expo.out" }, 1.5);
+      tl.to("#t1", { opacity: 1, y: 0, duration: 1.0, ease: "expo.out" }, 1.75);
+      tl.to("#t2", { opacity: 1, y: 0, duration: 1.0, ease: "expo.out" }, 1.95);
+
+      /* ===== beat 2 (4.3 - 7.4): copy clears, icon slides to centre and straightens, then becomes the lockup mark ===== */
+      tl.to("#kick", { opacity: 0, y: -14, duration: 0.45, ease: "power2.in" }, 4.3);
+      tl.to("#t1", { opacity: 0, y: -14, duration: 0.45, ease: "power2.in" }, 4.35);
+      tl.to("#t2", { opacity: 0, y: -14, duration: 0.45, ease: "power2.in" }, 4.4);
+
+      tl.to("#iconPos", { x: px(MID_CX), y: MID_CY - S / 2, scale: MID_SC, duration: 1.2, ease: "power3.inOut" }, 4.3);
+      tl.to("#iconRot", { rotation: 0, rotationX: 0, rotationY: 0, duration: 1.2, ease: "power3.inOut" }, 4.3);
+
+      // mark moves left into its slot and shrinks; the wordmark is uncovered as the mark leaves
+      tl.to("#iconPos", { x: px(LK_CX), y: LK_CY - S / 2, scale: LK_SC, duration: 1.3, ease: "expo.out" }, 5.7);
+      tl.to("#wm", { opacity: 1, duration: 0.12, ease: "none" }, 5.7);
+      tl.to("#wm", { clipPath: "inset(-60px -60px -60px " + CLIP_END + "px)", duration: 1.3, ease: "expo.out" }, 5.7);
+      tl.to("#tag", { opacity: 1, y: 0, duration: 0.9, ease: "expo.out" }, 6.6);
+
+      // last sweep over the settled mark (done before 7.9, then everything holds still)
+      tl.set(".sw", { x: -320 }, 6.5);
+      tl.to(".sw", { x: 1000, duration: 1.3, ease: "power2.inOut" }, 6.6);
+
+      tl.set({}, {}, 10.5);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

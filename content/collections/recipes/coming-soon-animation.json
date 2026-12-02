@@ -1,0 +1,190 @@
+{
+  "slug": "coming-soon-animation",
+  "category": [
+    "close"
+  ],
+  "media": {
+    "kind": "video",
+    "src": "https://media.motionboard.app/coming-soon-card.mp4",
+    "poster": "https://media.motionboard.app/coming-soon-card.jpg",
+    "width": 1920,
+    "height": 1080,
+    "duration": 11
+  },
+  "data": {
+    "n": 87,
+    "cat": "C",
+    "star": false,
+    "video": "coming-soon-card",
+    "samples": [
+      {
+        "t": "Raycast",
+        "id": "Mi173xGb0ZA",
+        "at": "0:33–0:39",
+        "s": 33
+      }
+    ],
+    "text": {
+      "en": {
+        "why": "A monospace teaser reads as a message typed live, so the two lines NEW KESTREL and COMING 2027 carry the film for about four seconds and the viewer reads them as they appear. Every key flashes a few wrong glyphs before the real letter settles, and the last digit cycles through seven glyphs before it lands on 7, which puts the weight of the announcement on the date. The block cursor leads the text by one cell and blinks while it waits, so the pauses read as the typist thinking. The glitch lasts only three frames, so it marks a change of state without becoming the subject: after it the mark and the URL arrive and the screen stops moving. Fixed-width cells keep every letter in place while glyphs swap, and a dim dot grid gives the black frame a surface without competing with the text. The picture is white and grey with one accent, amber #ffb020, used for the cursor, the last flicker glyph, the lower chevron and the word waitlist. The final card (mark, two lines, URL) holds still for 2.6s.",
+        "spec": [
+          [
+            "Timing",
+            "Film 11s. Grid fades in 0–0.7s; cursor starts blinking at 0.3s; NEW KESTREL types 0.9–2.3s; cursor hops to line 2 at 2.55s; COMING 2027 types 2.85–5.09s (the final 7 settles at 5.09s); cursor blinks until 5.8s; 3-frame glitch 5.8–5.9s; mark flickers on 6.1–6.37s and settles by 6.97s; kestrel.app/waitlist types 6.85–7.93s; the small cursor stops at 8.43s and the card holds still to 11s"
+          ],
+          [
+            "Easing",
+            "Typing, flicker, glitch and cursor are frame steps (tl.set on 1/30s boundaries, no easing); the grid fade uses power2.out; the mark scale and the lower chevron drop use expo.out"
+          ],
+          [
+            "Camera",
+            "Locked camera, no push-in or drift. The only movement in the frame is the text itself"
+          ],
+          [
+            "Subject",
+            "Two lines in a monospace stack at 144px, weight 500, uppercase, in 96px cells (1056px wide, left 432px, tops 400px and 560px); a 70x110px block cursor; a 150px mark of two stacked chevrons centred at x 960, top 190px; the line kestrel.app/waitlist at 36px in 24px cells (480px wide, left 720px, top 790px) with an 18x36px cursor; dots of 1.6px radius on a 48px grid"
+          ],
+          [
+            "Sync",
+            "The cursor steps one cell on every key and leads the glyph flicker; the glitch lands 0.7s after the last digit settles; the mark starts 0.2s after the glitch ends and the URL starts typing 0.48s after the mark appears, so each beat has its own moment"
+          ],
+          [
+            "Style",
+            "Background <code>#050506</code>, ink <code>#f4f4f2</code>, grey <code>#6c6c78</code> and <code>#b4b4be</code>, one accent amber <code>#ffb020</code>; monospace stack JetBrains Mono, SF Mono, Menlo; a faint glow on the big letters and a vignette reaching 55% black at the edges; no grain"
+          ]
+        ],
+        "prompt": "Build an 11-second, 1920x1080, 30 fps dark teaser card called Coming Soon Animation for a fictional product, Kestrel (a desktop launcher). Background #050506, ink #f4f4f2, grey #6c6c78 and #b4b4be, one accent amber #ffb020, a monospace stack (JetBrains Mono, SF Mono, Menlo). Draw every character as its own span inside a fixed cell, 96px wide for the two big lines and 24px wide for the small line, glyph centred in the cell, so spacing never depends on font metrics. Use one paused GSAP timeline and tl.set for every step; no CSS animations, no Math.random (use a seeded mulberry32). Background: a dot grid with 48px spacing and 1.6px dots, masked by a radial gradient so it fades toward the edges, fading in to 26% opacity over 0–0.7s (power2.out); add a vignette reaching 55% black at the edges. Type-in: two uppercase lines at 144px, weight 500, in 96px cells (1056px wide, left 432px): NEW KESTREL at top 400px and COMING 2027 at top 560px. Each key flashes 2–3 seeded random glyphs (from #%&@$*+=/<>01XZ7?!), 2 frames each, grey with the last one amber, then the real letter settles in ink; about 30% of keys also flash a dim stray glyph in the next cell for 2 frames. Line 1 types from 0.9s to 2.3s with gaps of 0.08–0.14s and a 0.24s beat before K. A 70x110px amber block cursor leads the text by one cell and blinks 0.4s on, 0.4s off while idle; it appears at 0.3s and hops to line 2 at 2.55s. Line 2 starts at 2.85s and slows down: the last digits 2, 0, 2 flicker through 3, 3 and 4 glyphs, and the final 7 through 7 glyphs, settling at 5.09s. The cursor blinks until 5.8s and then turns off. Glitch: at 5.8s hide the text for 3 frames and show three copies of both lines, each clipped to a horizontal band (y 380–470, 470–600, 600–730) and shifted sideways: top band −48, +36, 0px, middle band +72, −88, +24px, bottom band −30, +20, −16px. Turn the middle band amber on the second frame and flash the grid to 80% opacity for one frame. Then return to the normal text. Mark: a 150px geometric mark made of two stacked chevrons, white above and amber below, centred at x 960 with its top at 190px. At 6.1s it flickers on in 2-frame steps (on, off, on, off, on, x offsets 10, 0, −6, 0px), then scales from 0.92 to 1 over 0.6s (expo.out) from 6.37s; the amber chevron drops 16px into place over 0.5s (expo.out) from 6.62s. Small line: from 6.85s type kestrel.app/waitlist at 36px, weight 400, in 24px cells (left 720px, top 790px), one decoy glyph per key, gaps of 0.04–0.07s, ink grey #b4b4be with /waitlist in amber. An 18x36px amber cursor blinks from 6.5s and switches off at 8.43s. After 8.43s nothing moves; the card (mark, two lines, URL) holds to 11s. Hide every glyph span in CSS (opacity 0) and reveal it with tl.set, so frame 0 shows only the background. Replace the product name, the year, the URL, the mark and the accent color with your own, and keep each line to 11 characters or fewer so it fits 96px cells. Render with HyperFrames.",
+        "says": [
+          "A teaser line types itself onto a black screen with a blinking cursor",
+          "The letters flicker through random characters before they settle",
+          "The text glitches once and then the logo appears"
+        ],
+        "vs": [
+          [
+            "typing-animation",
+            "Rhythmic Typing types one terminal line with a typo, backspaces and a delete-and-retype; Coming Soon Animation types two large teaser lines with glyph flicker, glitches once and ends on a mark and a URL."
+          ],
+          [
+            "logo-wordmark-reveal",
+            "Logo Wordmark Reveal ends on a mark that grows into the product name; Coming Soon Animation ends on a teaser date with the mark above it and a waitlist URL below it."
+          ]
+        ]
+      },
+      "zh": {
+        "why": "等宽字体的预告读起来像现场敲出来的一条消息，所以 NEW KESTREL 和 COMING 2027 两行字撑起前四秒多，观众是跟着字符出现来读的。每个字符落定前先闪几个错的字形，最后一位数字在落到 7 之前要换 7 个字形，把公告的重量压在日期上。方块光标比文字领先一格，等待时闪烁，停顿读起来就像打字的人在想。故障只有 3 帧，只标记状态变化，不抢戏：之后 Logo 和网址出现，画面不再动。固定宽度的字格让字形替换时每个字母的位置不动，暗淡的点阵网格给黑底一个质感，又不和文字抢视线。画面是白和灰加一个强调色琥珀色 #ffb020，用在光标、最后一个闪烁字形、下方的人字形和 waitlist 这个词上。最后的卡片（Logo、两行字、网址）静止保持 2.6s。",
+        "spec": [
+          [
+            "时长",
+            "全片 11s。网格 0–0.7s 淡入；光标 0.3s 开始闪烁；NEW KESTREL 0.9–2.3s 打出；2.55s 光标跳到第二行；COMING 2027 2.85–5.09s 打出（最后的 7 在 5.09s 落定）；光标闪烁到 5.8s；3 帧故障 5.8–5.9s；Logo 6.1–6.37s 闪现，6.97s 前稳定；kestrel.app/waitlist 6.85–7.93s 打出；小光标 8.43s 消失，卡片静止到 11s"
+          ],
+          [
+            "缓动",
+            "打字、闪烁、故障和光标都是逐帧跳变（tl.set 落在 1/30s 的整数帧上，不用缓动）；网格淡入用 power2.out；Logo 缩放和下方人字形下落用 expo.out"
+          ],
+          [
+            "镜头",
+            "机位固定，没有推近也没有漂移。画面里唯一在动的是文字本身"
+          ],
+          [
+            "主体",
+            "两行等宽字体 144px，字重 500，大写，每字符一个 96px 字格（宽 1056px，左 432px，顶 400px 和 560px）；70x110px 方块光标；150px 的 Logo，两个叠起来的人字形，水平中心 960，顶 190px；kestrel.app/waitlist 一行 36px，每字符 24px 字格（宽 480px，左 720px，顶 790px），配 18x36px 小光标；点阵半径 1.6px，间距 48px"
+          ],
+          [
+            "同步",
+            "光标每打一个字符前进一格，并领先字形闪烁一步；故障出现在最后一位数字落定后 0.7s；Logo 在故障结束后 0.2s 出现，网址在 Logo 出现后 0.48s 开始打，每一拍都有自己的时间"
+          ],
+          [
+            "风格",
+            "背景 <code>#050506</code>，文字 <code>#f4f4f2</code>，灰色 <code>#6c6c78</code> 和 <code>#b4b4be</code>，唯一强调色琥珀色 <code>#ffb020</code>；等宽字体栈 JetBrains Mono、SF Mono、Menlo；大字有微弱的光晕，暗角边缘 55% 黑；没有颗粒"
+          ]
+        ],
+        "prompt": "用「敬请期待动画」做一支 11 秒、1920x1080、30fps 的深色预告卡，虚构产品 Kestrel（桌面启动器）。背景 #050506，文字 #f4f4f2，灰色 #6c6c78 和 #b4b4be，唯一强调色琥珀色 #ffb020，等宽字体栈（JetBrains Mono、SF Mono、Menlo）。每个字符是一个独立 span，放在固定字格里：两行大字每格 96px 宽，小字一行每格 24px 宽，字形在格内居中，这样间距不依赖字体度量。全片只用一条暂停的 GSAP 时间线，每一步都用 tl.set，不用 CSS 动画，不用 Math.random（用带种子的 mulberry32）。背景：点阵网格，间距 48px，点半径 1.6px，用径向渐变蒙版让它向边缘淡出，0–0.7s 淡入到 26% 不透明度（power2.out）；再加暗角，边缘 55% 黑。打字：两行大写字母 144px，字重 500，每格 96px（宽 1056px，左 432px）：NEW KESTREL 顶 400px，COMING 2027 顶 560px。每个按键先闪 2–3 个带种子的随机字形（来自 #%&@$*+=/<>01XZ7?!），每个 2 帧，灰色，最后一个是琥珀色，然后真正的字母用文字色落定；约 30% 的按键还会在下一格闪一个暗淡的杂散字形，持续 2 帧。第一行 0.9s 到 2.3s 打完，间隔 0.08–0.14s，K 之前停 0.24s。一个 70x110px 的琥珀色方块光标领先文字一格，空闲时亮 0.4s 灭 0.4s；0.3s 出现，2.55s 跳到第二行。第二行 2.85s 开始并逐渐放慢：最后的数字 2、0、2 分别闪 3、3、4 个字形，最后的 7 闪 7 个字形，5.09s 落定。光标闪烁到 5.8s 然后关掉。故障：5.8s 把文字隐藏 3 帧，显示两行文字的三份拷贝，每份裁成一条水平带（y 380–470、470–600、600–730）并横向错位：上带 −48、+36、0px，中带 +72、−88、+24px，下带 −30、+20、−16px。第二帧中带变成琥珀色，网格闪到 80% 不透明度一帧，然后回到正常文字。Logo：150px 的几何 Logo，由两个叠起来的人字形组成，上白下琥珀，水平中心 960，顶 190px。6.1s 以 2 帧一步闪现（亮、灭、亮、灭、亮，x 偏移 10、0、−6、0px），6.37s 起用 0.6s 从 0.92 缩放到 1（expo.out）；琥珀色人字形从 6.62s 起用 0.5s 下落 16px 到位（expo.out）。小字：6.85s 起打出 kestrel.app/waitlist，36px，字重 400，每格 24px（左 720px，顶 790px），每个按键 1 个杂散字形，间隔 0.04–0.07s，主体灰色 #b4b4be，/waitlist 用琥珀色。18x36px 的琥珀色光标从 6.5s 开始闪烁，8.43s 关掉。8.43s 之后没有任何东西再动，整张卡（Logo、两行字、网址）保持到 11s。所有字形 span 在 CSS 里先设 opacity 0，再用 tl.set 显示，这样第 0 帧只有背景。字形替换、光标和故障都不要用 CSS 动画或 requestAnimationFrame，所有状态从时间线时间算出。把产品名、年份、网址、Logo 和强调色换成你自己的，每行保持在 11 个字符以内，才能放进 96px 的字格。用 HyperFrames 渲染。",
+        "says": [
+          "一行预告文字在黑屏上自己打出来，光标在闪",
+          "字母落定前先闪过一串随机字符",
+          "文字故障抖动一下，然后出现 Logo"
+        ],
+        "vs": [
+          [
+            "typing-animation",
+            "节奏打字是一行终端文字，有拼错、退格和删掉重打；敬请期待动画是两行大号预告字，带字形闪烁，故障一次，最后停在 Logo 和网址上。"
+          ],
+          [
+            "logo-wordmark-reveal",
+            "字标揭示的结尾是 Logo 长成产品名；敬请期待动画的结尾是一行预告日期，Logo 在上方，候补名单网址在下方。"
+          ]
+        ]
+      }
+    }
+  },
+  "published": "2026-12-02",
+  "updated": "2026-12-02",
+  "en": {
+    "keyword": "Coming Soon Animation",
+    "demand": {
+      "source": "autocomplete",
+      "note": "Google autocomplete for \"coming soon animation\": coming soon animation video; coming soon animation for website; coming soon animation template; coming soon animation css; coming soon animation after effects",
+      "checked": "2026-12-02"
+    },
+    "title": "Coming Soon Animation: Example and Code Recipe",
+    "description": "A mono teaser types NEW KESTREL and COMING 2027 on black, glitches once, then shows a mark and a waitlist URL. Make it with Claude Code or Codex.",
+    "lede": "On black with a faint dot grid, a monospace teaser types NEW KESTREL and COMING 2027, each letter flickering through random glyphs before it settles. After a pause the text glitches once, the Kestrel mark appears above it and the line kestrel.app/waitlist types underneath.",
+    "name": "Coming Soon Animation",
+    "ownName": "Coming Soon Card",
+    "body": [
+      {
+        "h2": "How to make a Coming Soon Animation with Claude Code or Codex",
+        "body": "Build every character as its own span in a fixed-width cell (96px for the big lines, 24px for the URL) and decide each state from a list of times, so spacing stays put while glyphs change. For each key, flash 2–3 seeded random glyphs (2 frames each, grey, the last one amber) and then show the real letter; the cursor, a 70x110px amber block, moves one cell ahead on the same frame. Type NEW KESTREL at 144px from 0.9–2.3s with gaps of 0.08–0.14s and a 0.24s beat at the space, then COMING 2027 from 2.85s, slowing down so the final 7 cycles through seven glyphs and lands at 5.09s.\n\nLet the cursor blink (0.4s on, 0.4s off) through the pause until 5.8s. Then run a 3-frame glitch: hide the text, show three copies clipped to bands at y 380–470, 470–600 and 600–730, and shift them by −48/+36/0px, +72/−88/+24px and −30/+20/−16px, with the middle band amber for one frame. At 6.1s flicker the 150px mark on in 2-frame steps and scale it from 0.92 to 1 over 0.6s (expo.out), then drop the amber chevron into place at 6.62s. Type kestrel.app/waitlist at 36px from 6.85s.\n\nPress the copy button to send this recipe to Claude Code or Codex, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the cells, the flicker schedule and the glitch bands. Keep the dot grid at 26% opacity and the vignette at 55%, switch the small cursor off at 8.43s and let the card hold still until 11s. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
+      }
+    ],
+    "alt": "Monospace text NEW KESTREL COMING 2027 in white on black with a faint dot grid and an amber block cursor.",
+    "faq": [
+      [
+        "What is a coming-soon animation in a product film?",
+        "A coming-soon animation announces a product before it ships with a short line and a date, usually on a plain background. Here the line types itself, the final digits flicker, a short glitch marks the switch to the logo and a waitlist URL closes the card."
+      ],
+      [
+        "How do you make a typing animation with glyph flicker?",
+        "Put each character in its own fixed-width cell and schedule every state from time, not from random numbers at render time. For each key show 2–3 seeded random glyphs for 2 frames each, then the real letter, and move a block cursor one cell ahead on the same frame."
+      ],
+      [
+        "Is it free to use?",
+        "Yes. Motionboard is free and MIT licensed, so you can use and modify the recipes and the films they produce in personal and commercial projects. The licence asks only that copies of the recipe files keep the copyright notice."
+      ]
+    ]
+  },
+  "zh": {
+    "keyword": "敬请期待动画",
+    "demand": {
+      "source": "autocomplete",
+      "note": "Google autocomplete for \"敬请期待\": 敬请期待; 敬请期待 英文; 敬请期待coming soon",
+      "checked": "2026-12-02"
+    },
+    "title": "敬请期待动画：示例与代码配方",
+    "description": "黑底上用等宽字体打出两行预告，故障抖动一次后出现 Logo 和候补名单网址。用 Claude Code 或 Codex 按免费配方做出这个敬请期待动画。",
+    "lede": "黑底上有淡淡的点阵网格，等宽字体的预告打出 NEW KESTREL 和 COMING 2027，每个字母落定前先闪过几个随机字形。停顿后文字故障抖动一次，Kestrel 的 Logo 出现在上方，下面打出 kestrel.app/waitlist 一行小字。",
+    "name": "敬请期待动画",
+    "ownName": "敬请期待卡片",
+    "body": [
+      {
+        "h2": "用 Claude Code 或 Codex 做敬请期待动画",
+        "body": "把每个字符做成固定宽度字格里的独立 span（大字 96px，网址 24px），所有状态都按时间表决定，这样字形变化时间距不动。每个按键先闪 2–3 个带种子的随机字形（每个 2 帧，灰色，最后一个琥珀色），再显示真正的字母；光标是 70x110px 的琥珀色方块，在同一帧前进一格。NEW KESTREL 用 144px 在 0.9–2.3s 打出，间隔 0.08–0.14s，空格处停 0.24s；COMING 2027 从 2.85s 开始并逐渐放慢，最后的 7 换 7 个字形，5.09s 落定。\n\n停顿期间让光标闪烁（亮 0.4s，灭 0.4s）到 5.8s。然后做 3 帧故障：隐藏文字，显示三份裁成 y 380–470、470–600、600–730 三条水平带的拷贝，分别错位 −48/+36/0px、+72/−88/+24px、−30/+20/−16px，中间那条有一帧是琥珀色。6.1s 让 150px 的 Logo 以 2 帧一步闪现，并用 0.6s 从 0.92 缩放到 1（expo.out），6.62s 琥珀色人字形下落到位。6.85s 起用 36px 打出 kestrel.app/waitlist。\n\n点击复制按钮，把配方发给 Claude Code 或 Codex，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会做出字格、闪烁时间表和故障条。点阵网格保持 26% 不透明度，暗角 55%，小光标 8.43s 关掉，整张卡静止保持到 11s。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
+      }
+    ],
+    "alt": "黑底点阵上，白色等宽字体写着 NEW KESTREL 和 COMING 2027，旁边有一个琥珀色方块光标。",
+    "faq": [
+      [
+        "产品片里的敬请期待动画是什么？",
+        "敬请期待动画在产品发布前用一行短文字加日期做预告，背景通常很简单。这里的文字自己打出来，最后的数字闪烁，一次短暂的故障标记切换到 Logo，最后以候补名单网址收尾。"
+      ],
+      [
+        "怎样做带字形闪烁的打字动画？",
+        "每个字符放进自己的固定宽度字格，所有状态按时间表安排，渲染时不取随机数。每个按键先显示 2–3 个带种子的随机字形，每个 2 帧，再显示真正的字母，并让方块光标在同一帧前进一格。"
+      ],
+      [
+        "可以免费使用吗？",
+        "可以。Motionboard 免费，使用 MIT 许可证，你可以在个人和商业项目里使用、修改配方和它生成的视频。许可证只要求复制配方文件时保留版权声明。"
+      ]
+    ]
+  }
+}

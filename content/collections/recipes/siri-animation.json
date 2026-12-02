@@ -1,0 +1,190 @@
+{
+  "slug": "siri-animation",
+  "category": [
+    "reveal"
+  ],
+  "media": {
+    "kind": "video",
+    "src": "https://media.motionboard.app/siri-glow.mp4",
+    "poster": "https://media.motionboard.app/siri-glow.jpg",
+    "width": 1920,
+    "height": 1080,
+    "duration": 11
+  },
+  "data": {
+    "n": 81,
+    "cat": "D",
+    "star": false,
+    "video": "siri-glow",
+    "samples": [
+      {
+        "t": "Apple iPad mini",
+        "id": "3pQYJ_Um7YI",
+        "at": "0:27–0:32",
+        "s": 27
+      }
+    ],
+    "text": {
+      "en": {
+        "why": "The orb, the capsule and the answer card are one element whose width, height and corner radius are tweened, so the viewer sees one object change shape, with no swap between three objects. The small orb pulses twice with two ripple rings, which reads as an assistant waiting for a voice, and the morph at 2.0s is the first large change, so it is easy to see in a contact sheet. All the colour sits on the edge: a conic rainbow rotates behind a 4px opaque ring with a blurred copy behind it, so the glow stays saturated and never blows out to white. The capsule interior stays dark, so the white 52px request is the brightest thing on screen. The request types in for about 1.3s and holds about 1.5s before the capsule grows, so the question is readable before the answer arrives. The answer comes in two steps, the headline and then a calendar row with the new time, and the screen-edge glow traces the display once while the card grows. A dimmed calendar behind the assistant gives the screen a real task. Five colours (pink, orange, violet, blue, cyan) are the only colour in the film.",
+        "spec": [
+          [
+            "Timing",
+            "Film 11s. Device rises 0–0.7s and the screen dims 0.4–1.2s; orb appears 0.3–0.85s; listening pulses 0.9–1.9s with ripple rings at 0.95s and 1.45s; orb morphs into the capsule 2.0–2.7s (0.7s); request types in 2.75–about 4.0s (33 characters) and holds to 5.5s; capsule grows into the answer card 5.5–6.2s (0.7s); headline appears 6.0s, calendar row 6.2s, check badge 6.5s; screen-edge glow traces the display 5.5–7.3s; scene fades out 8.0–8.3s; lockup settles 8.25–8.75s and holds to the end (2.25s)"
+          ],
+          [
+            "Easing",
+            "Orb entrance back.out(1.7); listening pulses sine.inOut; ripple rings power2.out; morph and card growth power3.inOut; swirl fade power2.in; headline, row and lockup expo.out; check badge back.out(2.4); screen-edge trace power1.inOut; rainbow rotation, orb swirl and the bottom glow scroll are linear (none)"
+          ],
+          [
+            "Camera",
+            "Locked framing with a slow push, scale 1→1.04 over 0–8s (power1.inOut); the whole stage fades out 8.0–8.3s (power2.in) before the lockup"
+          ],
+          [
+            "Subject",
+            "Device 1620x960px (66px corner radius) with a 1560x900px screen (40px radius) showing a week calendar, Mon–Fri, 9 AM–5 PM, 15 events, under a 62% dark scrim. Orb 170px with seven blurred colour blobs in two counter-rotating layers (+1500° and −1100° over 2.8s), a dark edge gradient, a 34% white highlight and a blurred streak. Capsule 1100x150px (75px radius) with a 4px rainbow ring, a 30px-blur halo and a 70px blurred glow strip along the bottom edge; request at 52px, weight 500, with a white 4px caret. Answer card 1100x420px (56px radius): headline Done. Moved to Thu 3:00 PM at 68px, weight 650, and a 980x200px row with a 128x134px date tile, Q1 planning with Dana (40px), Thu, Dec 3 · 3:00 – 4:00 PM (32px), Moved from Wed 3:00 PM (28px) and a 72px check badge"
+          ],
+          [
+            "Sync",
+            "The orb pulse and its halo rise and fall together at 0.9s, 1.25s and 1.6s; the swirl fades while the capsule is still widening (2.0–2.55s), so the colour stretches into the border; the bottom glow brightens while characters arrive; the request lifts away as the card starts to grow (5.5–5.8s); the headline starts 0.2s before the card reaches full height, the row follows 0.2s later and the check badge pops 0.3s after the row; the screen-edge glow starts with the card growth at 5.5s"
+          ],
+          [
+            "Style",
+            "Background <code>#09090b</code> with soft violet, pink and blue light blobs; one rainbow of <code>#ff3d8b</code>, <code>#ff8a3d</code>, <code>#9a5cff</code>, <code>#3d8bff</code> and <code>#35d0ff</code> turning once every 5s; dark glass capsule <code>#0b0b10</code> to <code>#11111a</code>; Inter throughout, request weight 500, headline 650, wordmark 700; vignette reaching 50% at the edges, no film grain"
+          ]
+        ],
+        "prompt": "Build an 11-second, 1920x1080, 30 fps dark product film called Siri Animation for a fictional product, Iris (an on-device voice assistant). Use invented names only and no Apple marks. Background #09090b, font Inter, palette pink #ff3d8b, orange #ff8a3d, violet #9a5cff, blue #3d8bff, cyan #35d0ff. Use one paused GSAP timeline and derive all state from it: no CSS animations, no requestAnimationFrame, no Math.random (use a seeded generator for the typing jitter).\n\nScene: a 1620x960px device (66px radius, near-black, 1.5px hairline) with a 1560x900px screen (40px radius) showing a dimmed week calendar, Mon 30 to Fri 4, 9 AM to 5 PM in 80px rows, 15 events in violet, blue, pink and orange, with a Wed 3:00–4:00 PM event Q1 planning · Dana and Thursday 3–4 PM free. A dark scrim fades in to 62% over 0.4–1.2s.\n\nThe assistant is one element centred at x=960 with its top at y=315. It has a blurred halo (filter blur 30px) behind a cap with overflow hidden that holds a 1500px conic-gradient rainbow square rotating 792° over the film (linear), and on top of that an inset-4px dark capsule. Halo and cap share width, height and radius. Orb state: 170x170px, radius 85, with two counter-rotating layers of radial-gradient colour blobs (+1500° and −1100° over 0.3–3.1s), an edge-darkening gradient, a 34% white highlight and a blurred streak; the rainbow ring at 50% opacity. The orb enters 0.3–0.85s (scale 0.5→1, back.out(1.7)). Listening 0.9–1.9s: scale 1.14, 1, 1.1 in 0.35s sine.inOut steps with halo opacity 0.95, 0.5, 0.9; two ripple rings (170px, 2px violet border) scale 1→2.5 and fade over 0.95s at 0.95s and 1.45s; a Listening… label at 30px fades out at 1.95s. Morph 2.0–2.7s with power3.inOut: width 170→1100, height 170→150, radius 85→75 (inner 81→71); the swirl fades with scaleX 2.6 over 0.55s, the ring goes to full opacity, the halo to 0.78, and a 70px blurred rainbow strip (opacity 0.5) along the bottom edge scrolls linearly. Request: the 33 characters of Move my 3pm with Dana to tomorrow type in from 2.75s to about 4.0s at 52px, weight 500, with a white 4px caret, and hold until 5.5s. Answer 5.5–6.2s: height 150→420, radius →56, the request fades and lifts 14px over 0.3s, the halo drops to 0.55. The headline Done. Moved to Thu 3:00 PM (68px, weight 650) rises in at 6.0s (expo.out, 0.55s); a 980x200px calendar row follows at 6.2s with a THU 3 date tile, Q1 planning with Dana (40px), Thu, Dec 3 · 3:00 – 4:00 PM (32px) and Moved from Wed 3:00 PM (28px); a 72px violet-to-pink check badge pops at 6.5s (back.out(2.4)). From 5.5s to 7.3s a rainbow arc traces the screen edge once: an 8px ring outside the screen plus a 26px-blur copy, rotated 360° over 1.7s with power1.inOut. Camera: scale 1→1.04 over 0–8s; everything fades out 8.0–8.3s. Lockup 8.25–8.75s (expo.out): a 156px mark (rainbow ring with a dark pupil), Iris at 176px weight 700 and the tagline Say it. It's done. at 44px, held still to 11s. Add a vignette reaching 50% and no film grain. Render an MP4 with HyperFrames or port the timeline to a web page.",
+        "says": [
+          "A glowing orb stretches into a long pill with a rainbow edge and starts typing",
+          "The voice assistant listens, then the request appears inside a pill and turns into an answer card",
+          "A rainbow light runs around the edge of the pill and then around the whole screen"
+        ],
+        "vs": [
+          [
+            "shimmer-text-effect",
+            "Shimmer Text Effect shows an AI chat reply with a light band sweeping through a status line; Siri Animation changes the shape of one assistant element, from orb to capsule to answer card, and puts the light on its edge."
+          ],
+          [
+            "morph-transition",
+            "Morph Transition replaces cuts by turning one element into the next across a whole sequence; Siri Animation morphs a single assistant element through three states and keeps the colour on its border."
+          ]
+        ]
+      },
+      "zh": {
+        "why": "光球、胶囊和答案卡片是同一个元素，只对宽、高和圆角做补间，观众看到的是一个物体在变形，中间没有三个物体互换的跳变。小光球脉动两次并放出两圈涟漪，读起来就是助手在等声音；2.0s 的变形是第一次大变化，在联系图里一眼就能看到。颜色全部放在边缘：一个圆锥渐变彩虹在 4px 不透明描边后面旋转，再叠一份模糊的副本，所以光晕保持饱和，不会炸成白色。胶囊内部保持深色，白色的 52px 请求文字是画面里最亮的东西。请求大约 1.3s 打完，再停留约 1.5s 胶囊才展开，观众先读到问题再看到答案。答案分两步进来：先是标题，再是带新时间的日历行，卡片展开时屏幕边缘的光带绕屏幕走一圈。助手后面是调暗的日历，让屏幕上有真实的事情在发生。粉、橙、紫、蓝、青五种颜色是全片唯一的颜色。",
+        "spec": [
+          [
+            "时长",
+            "全片 11s。设备 0–0.7s 升起，屏幕 0.4–1.2s 变暗；光球 0.3–0.85s 出现；聆听脉动 0.9–1.9s，涟漪在 0.95s 和 1.45s 放出；光球 2.0–2.7s 变形为胶囊（0.7s）；请求 2.75s 到约 4.0s 打完（33 个字符），保持到 5.5s；胶囊 5.5–6.2s 展开成答案卡片（0.7s）；标题 6.0s 出现，日历行 6.2s，对勾徽章 6.5s；屏幕边缘光带 5.5–7.3s 绕屏幕一圈；场景 8.0–8.3s 淡出；字标 8.25–8.75s 落定并保持到片尾（2.25s）"
+          ],
+          [
+            "缓动",
+            "光球进场 back.out(1.7)；聆听脉动 sine.inOut；涟漪 power2.out；变形和卡片展开 power3.inOut；光球内部淡出 power2.in；标题、日历行和字标 expo.out；对勾徽章 back.out(2.4)；屏幕边缘光带 power1.inOut；彩虹旋转、光球内部旋转和底部光带滚动用线性（none）"
+          ],
+          [
+            "镜头",
+            "固定构图加缓慢推进，0–8s 缩放 1→1.04（power1.inOut）；整个舞台 8.0–8.3s 淡出（power2.in），然后才是字标"
+          ],
+          [
+            "主体",
+            "设备 1620x960px（圆角 66px），屏幕 1560x900px（圆角 40px），显示一周日历，周一到周五，9 AM–5 PM，15 个事件，上面盖 62% 的暗色遮罩。光球 170px，内部是两层反向旋转的 7 个模糊色块（2.8s 内 +1500° 和 −1100°），加边缘压暗渐变、34% 白色高光和一条模糊光带。胶囊 1100x150px（圆角 75px），4px 彩虹描边，30px 模糊的光晕，底边一条 70px 的模糊光带；请求文字 52px、字重 500、白色 4px 光标。答案卡片 1100x420px（圆角 56px）：标题 Done. Moved to Thu 3:00 PM，68px、字重 650，下面一行 980x200px 的日历条：128x134px 的日期方块、Q1 planning with Dana（40px）、Thu, Dec 3 · 3:00 – 4:00 PM（32px）、Moved from Wed 3:00 PM（28px）和 72px 的对勾徽章"
+          ],
+          [
+            "同步",
+            "光球的脉动和光晕在 0.9s、1.25s、1.6s 同起同落；胶囊还在变宽时（2.0–2.55s）光球内部淡出，颜色被拉伸进边框；字符出现时底部光带变亮；卡片开始展开时（5.5–5.8s）请求文字上移消失；标题比卡片到达全高早 0.2s 出现，日历行晚 0.2s，对勾徽章在日历行之后 0.3s 弹出；屏幕边缘光带随卡片展开在 5.5s 一起开始"
+          ],
+          [
+            "风格",
+            "背景 <code>#09090b</code>，加柔和的紫、粉、蓝光斑；一条彩虹 <code>#ff3d8b</code>、<code>#ff8a3d</code>、<code>#9a5cff</code>、<code>#3d8bff</code>、<code>#35d0ff</code>，每 5s 转一圈；深色玻璃胶囊 <code>#0b0b10</code> 到 <code>#11111a</code>；全片 Inter，请求字重 500，标题 650，字标 700；暗角边缘 50%，无胶片颗粒"
+          ]
+        ],
+        "prompt": "用「Siri 动画」做一支 11 秒、1920x1080、30fps 的深色产品片，虚构产品 Iris（本地运行的语音助手）。只用虚构的名字，不出现任何 Apple 标识。背景 #09090b，字体 Inter，配色：粉 #ff3d8b、橙 #ff8a3d、紫 #9a5cff、蓝 #3d8bff、青 #35d0ff。用一条暂停状态的 GSAP 时间线，所有状态都由它推出：不用 CSS 动画、不用 requestAnimationFrame、不用 Math.random（打字的抖动用带种子的随机数）。\n\n场景：一台 1620x960px 的设备（圆角 66px，近黑，1.5px 细边），里面是 1560x900px 的屏幕（圆角 40px），显示调暗的一周日历：周一 30 日到周五 4 日，9 AM 到 5 PM，每行 80px，15 个事件分紫、蓝、粉、橙四色，周三 3:00–4:00 PM 有一个 Q1 planning · Dana，周四 3–4 PM 是空的。暗色遮罩在 0.4–1.2s 淡入到 62%。\n\n助手是一个元素，水平居中 x=960，顶部 y=315。它有一层模糊光晕（filter blur 30px），在一个 overflow hidden 的外壳后面；外壳里是一个 1500px 的圆锥渐变彩虹方块，整片线性旋转 792°，上面再盖一层内缩 4px 的深色胶囊。光晕和外壳共用宽、高、圆角。光球状态：170x170px，圆角 85，内部是两层反向旋转的径向渐变色块（0.3–3.1s 内 +1500° 和 −1100°），加边缘压暗渐变、34% 白色高光和一条模糊光带；彩虹描边 50% 不透明度。光球 0.3–0.85s 进场（缩放 0.5→1，back.out(1.7)）。聆听 0.9–1.9s：缩放 1.14、1、1.1，每段 0.35s sine.inOut，光晕不透明度 0.95、0.5、0.9；两圈涟漪（170px，2px 紫色边）在 0.95s 和 1.45s 放出，0.95s 内缩放 1→2.5 并淡出；一个 30px 的 Listening… 标签在 1.95s 淡出。变形 2.0–2.7s，power3.inOut：宽 170→1100，高 170→150，圆角 85→75（内层 81→71）；光球内部用 scaleX 2.6 在 0.55s 内淡出，描边到全不透明，光晕到 0.78，胶囊底边有一条 70px 的模糊彩虹光带（不透明度 0.5）线性滚动。请求：Move my 3pm with Dana to tomorrow 这 33 个字符从 2.75s 到约 4.0s 打出，52px、字重 500、白色 4px 光标，停留到 5.5s。答案 5.5–6.2s：高 150→420，圆角到 56，请求文字 0.3s 内淡出并上移 14px，光晕降到 0.55。标题 Done. Moved to Thu 3:00 PM（68px，字重 650）6.0s 升起（expo.out，0.55s）；6.2s 一条 980x200px 的日历行跟上，有 THU 3 日期方块、Q1 planning with Dana（40px）、Thu, Dec 3 · 3:00 – 4:00 PM（32px）和 Moved from Wed 3:00 PM（28px）；6.5s 一个 72px 的紫粉渐变对勾徽章弹出（back.out(2.4)）。5.5–7.3s 一条彩虹光弧绕屏幕边缘走一圈：屏幕外 8px 的描边加一份 26px 模糊的副本，1.7s 旋转 360°，power1.inOut。镜头：0–8s 缩放 1→1.04；8.0–8.3s 全部淡出。字标 8.25–8.75s（expo.out）：156px 的标志（彩虹圆环加深色瞳孔）、176px 字重 700 的 Iris、44px 的标语 Say it. It's done.，保持不动到 11s。加 50% 的暗角，不加胶片颗粒。可以用 HyperFrames 渲染成 MP4，也可以把时间线移植到网页上。",
+        "says": [
+          "一个发光的球拉长成带彩虹边的长条，然后开始打字",
+          "语音助手先在听，请求出现在长条里，再变成一张答案卡片",
+          "彩虹光先绕着长条边缘跑，后来绕着整块屏幕跑一圈"
+        ],
+        "vs": [
+          [
+            "shimmer-text-effect",
+            "闪光文字是 AI 对话里一条状态文字上有光带扫过；Siri 动画改变的是助手这一个元素的形状，从光球到胶囊再到答案卡片，光放在它的边缘。"
+          ],
+          [
+            "morph-transition",
+            "变形转场用一个元素变成下一个元素来取代整段序列里的剪辑；Siri 动画只让一个助手元素经历三种形态，并把颜色放在它的边框上。"
+          ]
+        ]
+      }
+    }
+  },
+  "published": "2026-12-02",
+  "updated": "2026-12-02",
+  "en": {
+    "keyword": "Siri Animation",
+    "demand": {
+      "source": "dataforseo",
+      "note": "US monthly search volume 170 for \"siri animation\" and 50 for \"apple intelligence glow\" (DataForSEO keyword overview)",
+      "checked": "2026-11-26"
+    },
+    "title": "Siri Animation: Example and Code Recipe",
+    "description": "A glowing orb listens, widens into a capsule with a rotating rainbow edge, types a request and grows into an answer card. Make it with Claude Code or Codex.",
+    "lede": "A dark device screen shows a dimmed calendar. A small glowing orb pulses as if listening, stretches into a wide capsule with a rotating rainbow edge, types Move my 3pm with Dana to tomorrow, and grows into an answer card reading Done. Moved to Thu 3:00 PM before the Iris lockup.",
+    "name": "Siri Animation",
+    "ownName": "Assistant Glow",
+    "body": [
+      {
+        "h2": "How to make an Assistant Glow with Claude Code or Codex",
+        "body": "Build the orb, the capsule and the answer card as one element and tween only its width, height and radius: 170x170px with an 85px radius, then 1100x150px with a 75px radius over 2.0–2.7s (power3.inOut), then 1100x420px with a 56px radius over 5.5–6.2s. Put the colour on the edge. A 1500px conic-gradient square in pink, orange, violet, blue and cyan rotates 792° over the film behind a 4px opaque ring, and a copy blurred by 30px sits behind it as the halo. Keep the capsule interior dark so the glow stays saturated and never turns white.\n\nGive the orb a listening phase before the morph. Inside it, two layers of radial-gradient blobs counter-rotate (+1500° and −1100°). From 0.9s it pulses to 1.14, 1 and 1.1 in 0.35s sine.inOut steps while two ripple rings leave it at 0.95s and 1.45s. After the morph, type Move my 3pm with Dana to tomorrow at 52px from 2.75s to about 4.0s and hold it until 5.5s, so the request is readable for about 1.5s. Then show the answer in two steps: the 68px headline Done. Moved to Thu 3:00 PM at 6.0s and a 980x200px calendar row at 6.2s, with a rainbow arc that traces the screen edge once from 5.5s to 7.3s.\n\nPress the copy button to send this recipe to Claude Code or Codex, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the dimmed calendar, the orb, the capsule and the card. The film uses an invented assistant, Iris, and no Apple marks; Siri is a trademark of Apple Inc. and this recipe recreates only the shape of the moment. Settle the lockup by 8.75s with a ring mark, the word Iris and a tagline, and hold it to the end. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
+      }
+    ],
+    "alt": "A wide dark capsule with a rainbow edge glow holds the typed request Move my 3pm with Dana to tomorrow over a dim calendar.",
+    "faq": [
+      [
+        "How do you morph an orb into a capsule without a jump?",
+        "Use one element for the orb, the capsule and the card and tween its width, height and corner radius together, for example 170px to 1100px wide with the radius going from 85px to 75px over 0.7s with power3.inOut. Fade the swirl inside while it widens, so the colour stretches into the border."
+      ],
+      [
+        "Is this Apple's Siri animation?",
+        "No. The film uses an invented assistant called Iris and no Apple marks. Siri is a trademark of Apple Inc. The recipe recreates the shape of a moment from an iPad mini launch film: an orb that becomes a capsule with a moving rainbow edge while text appears inside."
+      ],
+      [
+        "Is it free to use?",
+        "Yes. Motionboard is free and MIT licensed, so you can use and modify the recipes and the films they produce in personal and commercial projects. The licence asks only that copies of the recipe files keep the copyright notice."
+      ]
+    ]
+  },
+  "zh": {
+    "keyword": "Siri 动画",
+    "demand": {
+      "source": "autocomplete",
+      "note": "Google autocomplete for \"siri动画\": siri动画",
+      "checked": "2026-12-02"
+    },
+    "title": "Siri 动画：示例与代码配方",
+    "description": "发光光球先聆听，再拉长成带旋转彩虹边的胶囊，打出请求，最后展开成答案卡片。用 Claude Code 或 Codex 按免费配方做出来。",
+    "lede": "深色设备屏幕上是调暗的日历。一个小发光球像在聆听一样脉动，拉长成带旋转彩虹边的宽胶囊，打出 Move my 3pm with Dana to tomorrow，再展开成写着 Done. Moved to Thu 3:00 PM 的答案卡片，接着是 Iris 字标。",
+    "name": "Siri 动画",
+    "ownName": "助手光晕",
+    "body": [
+      {
+        "h2": "用 Claude Code 或 Codex 做助手光晕",
+        "body": "把光球、胶囊和答案卡片做成同一个元素，只对宽、高和圆角做补间：170x170px、圆角 85px，2.0–2.7s 变成 1100x150px、圆角 75px（power3.inOut），5.5–6.2s 再变成 1100x420px、圆角 56px。颜色放在边缘：一个 1500px 的圆锥渐变方块（粉、橙、紫、蓝、青）在 4px 不透明描边后面整片旋转 792°，后面再放一份 30px 模糊的副本当光晕。胶囊内部保持深色，光才会保持饱和，不会变白。\n\n变形之前先给光球一段聆听。光球内部是两层反向旋转的径向渐变色块（+1500° 和 −1100°）；0.9s 起它按 0.35s 一段的 sine.inOut 脉动到 1.14、1、1.1，同时在 0.95s 和 1.45s 各放出一圈涟漪。变形之后，Move my 3pm with Dana to tomorrow 用 52px 从 2.75s 打到约 4.0s，停留到 5.5s，请求大约有 1.5s 可读。然后答案分两步出现：6.0s 是 68px 的标题 Done. Moved to Thu 3:00 PM，6.2s 是 980x200px 的日历行，5.5s 到 7.3s 有一条彩虹光弧绕屏幕边缘走一圈。\n\n点击复制按钮，把配方发给 Claude Code 或 Codex，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会做出调暗的日历、光球、胶囊和卡片。影片里的助手 Iris 是虚构的，不使用任何 Apple 标识；Siri 是 Apple Inc. 的商标，这个配方只还原了那一刻的形状。8.75s 前让字标落定：圆环标志、Iris 字样和一行标语，并保持到片尾。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
+      }
+    ],
+    "alt": "宽大的深色胶囊带彩虹边缘光，里面是打出的请求 Move my 3pm with Dana to tomorrow，后面是调暗的日历。",
+    "faq": [
+      [
+        "怎样让光球变成胶囊时没有跳变？",
+        "光球、胶囊和卡片用同一个元素，同时对宽、高和圆角做补间，例如 0.7s 内用 power3.inOut 把宽度从 170px 拉到 1100px，圆角从 85px 变到 75px。变宽的同时让内部的色彩旋涡淡出，颜色就会被拉伸进边框。"
+      ],
+      [
+        "这是 Apple 的 Siri 动画吗？",
+        "否。影片用的是虚构的助手 Iris，不含任何 Apple 标识，Siri 是 Apple Inc. 的商标。这个配方只还原了 iPad mini 发布片里的一个瞬间的形状：光球变成带流动彩虹边的胶囊，里面出现文字。"
+      ],
+      [
+        "可以免费使用吗？",
+        "可以。Motionboard 免费，使用 MIT 许可证，你可以在个人和商业项目里使用、修改配方和它生成的视频。许可证只要求复制配方文件时保留版权声明。"
+      ]
+    ]
+  }
+}

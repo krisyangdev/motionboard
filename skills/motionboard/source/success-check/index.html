@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --ink: #101522;
+        --sub: #4a5163;
+        --mut: #868da0;
+        --line: #d6dbe6;
+        --paper: #eceef1;
+        --green: #1fcf5a;
+        --green-d: #12b04a;
+        --font-ui: "Inter", -apple-system, "SF Pro Text", "Helvetica Neue", sans-serif;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: #eceef1; }
+      #root {
+        position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #eceef1;
+        font-family: var(--font-ui); color: var(--ink); -webkit-font-smoothing: antialiased;
+      }
+      .full { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+      .a { position: absolute; }
+      svg { display: block; flex: none; }
+
+      /* ---------- backdrop ---------- */
+      #bg { background: radial-gradient(ellipse 70% 80% at 50% 40%, #f3f5f8 0%, #eceef1 55%, #e3e6eb 100%); }
+      #vig { pointer-events: none; z-index: 6; background: radial-gradient(ellipse at 50% 50%, rgba(20, 24, 40, 0) 58%, rgba(20, 24, 40, 0.1) 100%); }
+
+      /* ---------- TV setup screen ---------- */
+      #tv { z-index: 2; opacity: 0; }
+      #screen {
+        left: 80px; top: 60px; width: 1760px; height: 960px; border-radius: 34px;
+        background: linear-gradient(180deg, #fbfcfd 0%, #f0f3f7 100%);
+        box-shadow: 0 0 0 14px #15181e, 0 0 0 16px #2b303a, 0 50px 90px rgba(20, 24, 40, 0.28), 0 18px 30px rgba(20, 24, 40, 0.18);
+        overflow: hidden;
+      }
+      #sheen { left: 0; top: 0; width: 1760px; height: 960px; background: linear-gradient(115deg, rgba(255, 255, 255, 0) 40%, rgba(255, 255, 255, 0.55) 50%, rgba(255, 255, 255, 0) 60%); opacity: 0.35; }
+      #title { left: 0; top: 118px; width: 1920px; text-align: center; font-size: 56px; line-height: 70px; font-weight: 600; letter-spacing: -0.02em; color: var(--mut); }
+      #chip { right: 170px; top: 126px; height: 54px; padding: 0 22px; border-radius: 27px; background: #fff; border: 2px solid #e3e7ef; display: flex; align-items: center; gap: 12px; font-size: 28px; font-weight: 500; color: var(--sub); white-space: nowrap; }
+      #brandtag { left: 170px; top: 126px; height: 54px; display: flex; align-items: center; gap: 12px; font-size: 28px; font-weight: 600; color: var(--mut); letter-spacing: 0.1em; white-space: nowrap; }
+      #brandtag i { width: 14px; height: 14px; border-radius: 50%; background: var(--green); }
+
+      /* ---------- stage: icon, rings, check ---------- */
+      #stage { left: 660px; top: 180px; width: 600px; height: 600px; }
+      .ring { position: absolute; left: 190px; top: 190px; width: 220px; height: 220px; border-radius: 50%; border: 5px solid var(--green); opacity: 0; }
+      #glow { left: 40px; top: 40px; width: 520px; height: 520px; border-radius: 50%; background: radial-gradient(circle at 50% 50%, rgba(31, 207, 90, 0.3) 0%, rgba(31, 207, 90, 0.12) 45%, rgba(31, 207, 90, 0) 70%); opacity: 0; }
+      #devw { left: 190px; top: 190px; width: 220px; height: 220px; opacity: 0; }
+      #dev { left: 0; top: 0; width: 220px; height: 220px; border-radius: 50%; background: linear-gradient(180deg, #ffffff 0%, #f1f3f8 100%); border: 3px solid #e1e5ee; box-shadow: 0 24px 40px rgba(20, 24, 40, 0.16), 0 6px 12px rgba(20, 24, 40, 0.08); display: flex; align-items: center; justify-content: center; }
+      #ok { left: 160px; top: 160px; width: 280px; height: 280px; border-radius: 50%; background: linear-gradient(160deg, #3be57a 0%, #1fcf5a 45%, #12b04a 100%); box-shadow: 0 26px 46px rgba(18, 176, 74, 0.34), 0 8px 14px rgba(18, 176, 74, 0.2), inset 0 3px 0 rgba(255, 255, 255, 0.35); opacity: 0; }
+      #chk { stroke-dasharray: 100; stroke-dashoffset: 100; opacity: 0; }
+      #burst { position: absolute; left: 160px; top: 160px; width: 280px; height: 280px; border-radius: 50%; border: 7px solid var(--green); opacity: 0; }
+
+      /* ---------- status lines ---------- */
+      .stat { left: 0; width: 1920px; text-align: center; white-space: nowrap; opacity: 0; }
+      #st1 { top: 760px; font-size: 36px; line-height: 50px; font-weight: 500; color: var(--sub); }
+      #st2 { top: 742px; font-size: 76px; line-height: 92px; font-weight: 800; letter-spacing: -0.03em; color: var(--ink); }
+      #st3 { top: 846px; font-size: 36px; line-height: 50px; font-weight: 500; color: var(--sub); }
+
+      /* ---------- step row ---------- */
+      #steps { left: 0; top: 920px; width: 1920px; display: flex; justify-content: center; align-items: center; gap: 0; }
+      .step { display: flex; align-items: center; gap: 14px; }
+      .dot { position: relative; width: 38px; height: 38px; border-radius: 50%; border: 3px solid #cfd5e1; background: #fff; }
+      .dot .fill { position: absolute; left: -3px; top: -3px; width: 38px; height: 38px; border-radius: 50%; background: var(--green); opacity: 0; }
+      .dot svg { position: absolute; left: -3px; top: -3px; width: 38px; height: 38px; opacity: 0; }
+      .lab { font-size: 30px; font-weight: 600; color: var(--mut); letter-spacing: -0.01em; }
+      .conn { width: 110px; height: 4px; border-radius: 2px; background: var(--line); margin: 0 26px; position: relative; overflow: hidden; }
+      .conn i { position: absolute; left: 0; top: 0; height: 4px; width: 0; background: var(--green); }
+
+      /* ---------- lockup ---------- */
+      #end { z-index: 4; }
+      #endcol { left: 0; top: 340px; width: 1920px; display: flex; flex-direction: column; align-items: center; }
+      #lockup { display: flex; align-items: center; gap: 40px; }
+      #markwrap { position: relative; width: 176px; height: 176px; }
+      #markwrap svg { position: absolute; left: 0; top: 0; }
+      #mkw { opacity: 0; }
+      #mkecho { opacity: 0; }
+      #wm { font-size: 188px; line-height: 200px; font-weight: 800; letter-spacing: -0.05em; color: var(--ink); opacity: 0; }
+      #tag { margin-top: 46px; font-size: 56px; line-height: 70px; font-weight: 500; letter-spacing: -0.02em; color: var(--sub); opacity: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="11" data-width="1920" data-height="1080">
+      <div id="bg" class="clip full" data-start="0" data-duration="11" data-track-index="0"></div>
+
+      <div id="tv" class="clip full" data-start="0" data-duration="7.2" data-track-index="2" data-layout-ignore data-layout-allow-overlap>
+        <div id="screen" class="a" data-layout-allow-overlap>
+          <div id="sheen" class="a" data-layout-ignore></div>
+        </div>
+
+        <div id="brandtag" class="a"><i></i>SETUP</div>
+        <div id="title" class="a">Setting up Halo</div>
+        <div id="chip" class="a">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#4a5163" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5a10 10 0 0 1 14 0"/><path d="M8.5 16a5 5 0 0 1 7 0"/><path d="M12 19.5h.01"/></svg>
+          Home-5G
+        </div>
+
+        <div id="stage" class="a" data-layout-ignore data-layout-allow-overlap>
+          <div id="glow" class="a"></div>
+          <div id="rings" class="a" style="left:0;top:0;width:600px;height:600px;">
+            <div id="r1" class="ring"></div>
+            <div id="r2" class="ring"></div>
+            <div id="r3" class="ring"></div>
+            <div id="r4" class="ring"></div>
+          </div>
+          <div id="devw" class="a">
+            <div id="dev" class="a">
+              <svg width="120" height="90" viewBox="0 0 120 90" fill="none">
+                <rect x="8" y="20" width="104" height="50" rx="16" fill="#ffffff" stroke="#101522" stroke-width="6" />
+                <path d="M50 45 H92" stroke="#c4cad8" stroke-width="6" stroke-linecap="round" />
+                <circle id="led" cx="30" cy="45" r="5.5" fill="#1fcf5a" />
+                <path d="M34 80 H86" stroke="#101522" stroke-width="6" stroke-linecap="round" opacity="0.18" />
+              </svg>
+            </div>
+          </div>
+          <div id="ok" class="a">
+            <svg width="280" height="280" viewBox="0 0 280 280" fill="none">
+              <path id="chk" d="M86 145 L123 182 L196 106" pathLength="100" stroke="#ffffff" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <div id="burst"></div>
+        </div>
+
+        <div id="st1" class="a stat">Connecting to Living Room…</div>
+        <div id="st2" class="a stat">You're all set</div>
+        <div id="st3" class="a stat">Living Room is ready to stream.</div>
+
+        <div id="steps" class="a">
+          <div class="step">
+            <div class="dot" id="d1"><div class="fill" id="f1" style="opacity:1"></div>
+              <svg id="k1" viewBox="0 0 38 38" fill="none" style="opacity:1"><path d="M11 19.5 L16.5 25 L27 13" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" /></svg></div>
+            <span class="lab" id="l1" style="color:#101522">Network</span>
+          </div>
+          <div class="conn"><i id="c1" style="width:110px"></i></div>
+          <div class="step">
+            <div class="dot" id="d2"><div class="fill" id="f2"></div>
+              <svg id="k2" viewBox="0 0 38 38" fill="none"><path d="M11 19.5 L16.5 25 L27 13" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" /></svg></div>
+            <span class="lab" id="l2" style="color:#101522">Pairing</span>
+          </div>
+          <div class="conn"><i id="c2"></i></div>
+          <div class="step">
+            <div class="dot" id="d3"><div class="fill" id="f3"></div>
+              <svg id="k3" viewBox="0 0 38 38" fill="none"><path d="M11 19.5 L16.5 25 L27 13" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" /></svg></div>
+            <span class="lab" id="l3">Finish</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="vig" class="clip full" data-start="0" data-duration="11" data-track-index="3"></div>
+
+      <div id="end" class="clip full" data-start="6.8" data-duration="4.2" data-track-index="4" data-layout-ignore data-layout-allow-overlap>
+        <div id="endcol" class="a" data-layout-allow-overlap>
+          <div id="lockup" data-layout-allow-overlap>
+            <div id="markwrap">
+              <svg id="mkecho" width="176" height="176" viewBox="0 0 176 176"><rect x="2" y="2" width="172" height="172" rx="50" fill="none" stroke="#1fcf5a" stroke-width="4" /></svg>
+              <svg id="mkw" width="176" height="176" viewBox="0 0 176 176">
+                <defs>
+                  <linearGradient id="mkg" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#3be57a" /><stop offset="1" stop-color="#12b04a" /></linearGradient>
+                </defs>
+                <rect width="176" height="176" rx="50" fill="url(#mkg)" />
+                <circle cx="88" cy="88" r="40" fill="none" stroke="#ffffff" stroke-width="15" stroke-linecap="round" stroke-dasharray="200 52" transform="rotate(-62 88 88)" />
+                <circle cx="88" cy="88" r="11" fill="#ffffff" />
+              </svg>
+            </div>
+            <div id="wm">Halo</div>
+          </div>
+          <div id="tag">Plug in. Press play.</div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const EXPO = "expo.out";
+
+      /* initial states that cannot live in CSS opacity alone */
+      gsap.set("#tv", { scale: 1.02 });
+      gsap.set("#devw", { scale: 0.8 });
+      gsap.set("#ok", { scale: 0.786 });
+      gsap.set("#st2", { y: 18 });
+      gsap.set("#st3", { y: 18 });
+      gsap.set("#mkw", { scale: 0.82 });
+      gsap.set("#mkecho", { scale: 1 });
+      gsap.set("#wm", { x: -60 });
+      gsap.set("#tag", { y: 22 });
+      gsap.set("#sheen", { x: -900 });
+
+      const tl = gsap.timeline({ paused: true });
+
+      /* 1. screen in, icon in (0 - 1.0) */
+      tl.to("#tv", { opacity: 1, scale: 1, duration: 0.7, ease: "power2.out" }, 0);
+      tl.to("#sheen", { x: 900, duration: 2.4, ease: "power1.inOut" }, 0.2);
+      tl.to("#devw", { opacity: 1, scale: 1, duration: 0.7, ease: EXPO }, 0.3);
+      tl.to("#st1", { opacity: 1, duration: 0.5, ease: "power2.out" }, 0.55);
+      tl.to("#d2", { borderColor: "#1fcf5a", duration: 0.4, ease: "power1.out" }, 0.5);
+      tl.to("#led", { opacity: 0.2, duration: 0.3, ease: "none", yoyo: true, repeat: 7 }, 0.5);
+
+      /* 2. connecting: pulse rings (0.5 - 3.0) */
+      const starts = [0.5, 1.0, 1.5, 2.0];
+      ["#r1", "#r2", "#r3", "#r4"].forEach((r, i) => {
+        const s = starts[i];
+        tl.to(r, { opacity: 0.5, duration: 0.2, ease: "power1.out" }, s);
+        tl.to(r, { scale: 2.1, duration: 1.8, ease: "power1.out" }, s);
+        tl.to(r, { opacity: 0, duration: 1.5, ease: "power1.in" }, s + 0.3);
+        tl.to("#dev", { scale: 1.045, duration: 0.18, ease: "power2.out" }, s + 0.45);
+        tl.to("#dev", { scale: 1, duration: 0.4, ease: "power2.inOut" }, s + 0.63);
+      });
+
+      /* 3. beat 2: icon becomes the green circle (3.0 - 4.0) */
+      const T = 3.0;
+      tl.to("#rings", { opacity: 0, duration: 0.3, ease: "power1.out" }, T - 0.1);
+      tl.to("#devw", { opacity: 0, duration: 0.22, ease: "power1.out" }, T);
+      tl.to("#ok", { opacity: 1, duration: 0.2, ease: "power1.out" }, T);
+      tl.to("#ok", { scale: 1, duration: 0.3, ease: "power3.out" }, T);
+      tl.to("#ok", { scale: 0.92, duration: 0.14, ease: "power2.in" }, T + 0.3);
+      tl.to("#ok", { scale: 1.04, duration: 0.18, ease: "power2.out" }, T + 0.44);
+      tl.to("#ok", { scale: 1, duration: 0.22, ease: "power2.inOut" }, T + 0.62);
+
+      /* the check strokes in (hidden until it starts) */
+      tl.set("#chk", { opacity: 1 }, T + 0.5);
+      tl.to("#chk", { strokeDashoffset: 0, duration: 0.35, ease: "power2.out" }, T + 0.5);
+
+      /* one ring pulses out */
+      tl.set("#burst", { opacity: 0.6, scale: 1 }, T + 0.62);
+      tl.to("#burst", { scale: 1.9, duration: 0.9, ease: "power2.out" }, T + 0.62);
+      tl.to("#burst", { opacity: 0, duration: 0.9, ease: "power1.in" }, T + 0.62);
+      tl.to("#glow", { opacity: 1, duration: 0.7, ease: "power2.out" }, T + 0.4);
+
+      /* status line changes */
+      tl.to("#st1", { opacity: 0, duration: 0.25, ease: "power1.out" }, T);
+      tl.to("#st2", { opacity: 1, y: 0, duration: 0.6, ease: EXPO }, T + 0.5);
+      tl.to("#st3", { opacity: 1, y: 0, duration: 0.6, ease: EXPO }, T + 0.75);
+
+      /* steps complete */
+      tl.to("#f2", { opacity: 1, duration: 0.2, ease: "power1.out" }, T + 0.1);
+      tl.to("#k2", { opacity: 1, duration: 0.2, ease: "power1.out" }, T + 0.1);
+      tl.to("#c2", { width: 110, duration: 0.45, ease: "power2.out" }, T + 0.25);
+      tl.to("#l3", { color: "#101522", duration: 0.3, ease: "power1.out" }, T + 0.6);
+      tl.to("#d3", { borderColor: "#1fcf5a", duration: 0.3, ease: "power1.out" }, T + 0.6);
+      tl.to("#f3", { opacity: 1, duration: 0.2, ease: "power1.out" }, T + 0.9);
+      tl.to("#k3", { opacity: 1, duration: 0.2, ease: "power1.out" }, T + 0.9);
+
+      /* 4. hold until 6.4, then the screen clears */
+      tl.to("#tv", { opacity: 0, scale: 0.97, duration: 0.6, ease: "power2.in" }, 6.4);
+
+      /* 5. lockup (7.0 - 8.4), then still */
+      tl.to("#mkw", { opacity: 1, scale: 1, duration: 0.7, ease: EXPO }, 7.0);
+      tl.set("#mkecho", { opacity: 0.55, scale: 1 }, 7.0);
+      tl.to("#mkecho", { scale: 1.8, duration: 0.8, ease: "power2.out" }, 7.0);
+      tl.to("#mkecho", { opacity: 0, duration: 0.8, ease: "power1.in" }, 7.0);
+      tl.to("#wm", { opacity: 1, x: 0, duration: 0.8, ease: EXPO }, 7.15);
+      tl.to("#tag", { opacity: 1, y: 0, duration: 0.7, ease: EXPO }, 7.5);
+
+      tl.set({}, {}, 11);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

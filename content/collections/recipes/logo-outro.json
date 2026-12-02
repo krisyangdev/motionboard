@@ -1,0 +1,190 @@
+{
+  "slug": "logo-outro",
+  "category": [
+    "close"
+  ],
+  "media": {
+    "kind": "video",
+    "src": "https://media.motionboard.app/letter-drop-outro.mp4",
+    "poster": "https://media.motionboard.app/letter-drop-outro.jpg",
+    "width": 1920,
+    "height": 1080,
+    "duration": 10.2
+  },
+  "data": {
+    "n": 84,
+    "cat": "C",
+    "star": false,
+    "video": "letter-drop-outro",
+    "samples": [
+      {
+        "t": "Cursor 2.0",
+        "id": "An8IM-kPyms",
+        "at": "1:01–1:04",
+        "s": 61
+      }
+    ],
+    "text": {
+      "en": {
+        "why": "The lockup has to be read before it is taken apart, so the film holds it still for 2.5s and only then starts the exit. Dropping the letters from the last one backwards undoes the unfold in reverse order, so the name leaves the way it arrived and the mark is the last thing on screen. Shrinking that mark to a point gives the cut to black a reason to happen on that frame, and the 0.8s of pure black marks the end of the film. Keeping the glow, the tagline and the letters on slightly different fade times stops the exit from reading as one block disappearing. The single orange core is the only colour, so the eye stays on the mark.",
+        "spec": [
+          [
+            "Timing",
+            "Film 10.2s: the mark appears alone 0.3–1.3s (1.0s) and its ember core lands 0.7–1.4s; the mark holds to 2.8s with one ember breath at 1.7–2.7s; core pulse at 2.8s; the mark moves left and the wordmark unfolds 3.0–4.3s (1.3s), letters from 3.05s at 0.08s stagger (1.25s each); tagline 4.6–5.5s (0.9s); the lockup holds still 5.5–8.0s (2.5s); letters drop 8.0–8.85s, last letter first, 0.09s apart, 0.4s each; tagline fades 8.15–8.6s; mark shrinks 8.8–9.4s; hard cut to black at 9.4s, held 0.8s to the end"
+          ],
+          [
+            "Easing",
+            "Mark and wordmark <code>cubic-bezier(0.16,1,0.3,1)</code> (expo.out); mark <code>scale 0.55→1</code> and opacity 0→1 in 1.0s; core <code>scale 0→1</code> with <code>back.out(2)</code> 0.7s; breath <code>sine.inOut</code> 0.5s up and 0.5s down (core 1→1.22→1, glow 1→0.55→1); ignite pulse core 1→1.3 in 0.22s <code>power2.out</code> and back in 0.6s <code>power2.inOut</code>; mark <code>x D→0</code> while a <code>clip-path</code> left edge slides from D−56px to −80px; letters blur 12px→0 and opacity 0→1 (0.4s <code>power1.out</code>); drop <code>y 0→60px</code> with opacity →0 in 0.4s <code>power2.in</code>; mark <code>scale 1→0.02</code> in 0.6s <code>power3.in</code>"
+          ],
+          [
+            "Camera",
+            "Locked frame, no camera move. The lockup is one centred row, and the mark starts offset by D = (56 + wordmark width)/2 so it sits alone at the centre; the lockup holds completely still for 2.5s. The mark shrinking to a point stands in for a camera pull-away before the cut"
+          ],
+          [
+            "Subject",
+            "A 220×220px mark: a white diamond ring (outer points at 8 and 192, inner points at 52 and 148 on a 200-unit grid, even-odd fill) around an orange diamond core, with a soft 800px orange glow behind it. The wordmark 'Cinder' has 6 letters in Inter weight 700, 184px, tracking −0.03em, 56px right of the mark; the tagline 'Write less. Ship more.' is 50px, weight 500, centred, its box starting 40px under the row"
+          ],
+          [
+            "Sync",
+            "The clip edge on the wordmark and the mark's <code>x</code> run the same 1.3s with the same ease, so the edge follows the mark's right side; the first letter starts 0.05s after the mark; the core pulse at 2.8s leads the move by 0.2s; the glow fades while the last letters drop; the mark's shrink starts as the first letter finishes falling (8.8s) and the cut at 9.4s lands when the mark has become a point"
+          ],
+          [
+            "Style",
+            "Near-black <code>#0a0a0b</code> background, off-white <code>#f3f0ea</code> mark and wordmark, tagline <code>#9d9a93</code>, one accent, ember orange <code>#ff6a2b</code>, in the core and in the glow (alpha 0.22 at the centre); soft vignette to 0.45 black; the end frame is pure <code>#000</code>"
+          ]
+        ],
+        "prompt": "Build a brand outro called Letter Drop Outro on a near-black background (#0a0a0b), 1920x1080, 10.2 seconds, one paused GSAP timeline. The mark is an original geometric SVG, 220px, drawn on a 200-unit grid: a white (#f3f0ea) diamond ring with an even-odd cut-out, outer points at 8 and 192 and inner points at 52 and 148, around a small orange (#ff6a2b) diamond core, with a soft 800px radial orange glow behind it (alpha 0.22 at the centre). Beat 1: at 0.3s the mark appears alone at the centre of the frame, scale 0.55 to 1 and opacity 0 to 1 over 1.0s with expo.out. The core scales from 0 to 1 with back.out(2) at 0.7s, and from 1.7s the core and glow breathe once (core 1 to 1.22 and back, glow 1 to 0.55 and back, sine.inOut, 0.5s each way). Beat 2: at 2.8s the core pulses to 1.3 and back. At 3.0s the mark slides left to its lockup position over 1.3s with expo.out, while the wordmark Cinder (Inter 700, 184px, letter-spacing -0.03em, 56px to the right of the mark) is revealed from behind it. Lay the mark and wordmark out as one centred flex row. Start the mark offset by D = (56 + wordmark width)/2, measured from the laid-out DOM, so it sits alone at the centre. Hide the wordmark with a clip-path whose left edge starts at D minus 56px and slides to -80px in the same 1.3s with the same ease, so the edge follows the mark's right side. Each letter is its own span that starts from the clip edge, slides to place and goes from blur 12px to sharp over 1.25s with expo.out, starting at 3.05s with 0.08s between letters, and fades in over 0.4s. At 4.6s the tagline Write less. Ship more. (50px, weight 500, #9d9a93, centred, its box starting 40px under the row) rises 16px and fades in over 0.9s with expo.out. Hold the whole lockup completely still from 5.5s to 8.0s so it can be read. Beat 3, the outro: from 8.0s the letters drop out one by one from the last letter backwards, 0.09s apart; each falls 60px and fades to 0 in 0.4s with power2.in. At 8.15s the tagline fades out over 0.45s, and at 8.6s the glow fades. At 8.8s the mark shrinks to scale 0.02 over 0.6s with power3.in. At 9.4s a pure black layer switches on in one frame (a hard cut) and holds 0.8s to the end. Set initial hidden states in CSS (opacity 0) and use .to() tweens with explicit end values. Add a soft vignette (transparent to 0.45 black). Do not use CSS transforms on elements GSAP animates; wrap them in a parent. Replace the mark, the name and the tagline with the product's own, and recompute D and the letter positions from the measured width of the name.",
+        "says": [
+          "The letters fall off the logo one by one and it goes black",
+          "The logo and name hold, then the name drops away letter by letter",
+          "The logo shrinks to a dot and the video cuts to black"
+        ],
+        "vs": [
+          [
+            "logo-wordmark-reveal",
+            "Logo Wordmark Reveal builds the lockup on a light background after a product window and ends by holding it; Letter Drop Outro builds a plainer lockup on black and then takes it apart letter by letter before a cut to black."
+          ],
+          [
+            "rotating-logo-reveal",
+            "Rotate to Lockup spins an object into the logo and holds the lockup to the end; here the lockup is taken apart, the mark shrinks to a point and the frame cuts to black."
+          ]
+        ]
+      },
+      "zh": {
+        "why": "字标组合要先被读完才被拆开，所以片子让它静止 2.5s，之后才开始退场。字母从最后一个往前下落，是把展开的顺序倒过来，名字按进场的方式离开，最后留在画面里的是符号。符号缩成一点后切黑，切换发生在这一帧有明确的理由，结尾 0.8s 的纯黑标出片子的终点。光晕、标语和字母的淡出时间略有错开，退场就不会看起来像整块一起消失。唯一的颜色是橙色核心，视线始终停在符号上。",
+        "spec": [
+          [
+            "时长",
+            "全片 10.2s：符号单独出现 0.3–1.3s（1.0s），橙色核心 0.7–1.4s 落下；符号停到 2.8s，期间 1.7–2.7s 有一次余烬呼吸；2.8s 核心脉冲；符号左移、字标展开 3.0–4.3s（1.3s），字母 3.05s 起错开 0.08s（每个 1.25s）；标语 4.6–5.5s（0.9s）；字标组合静止停留 5.5–8.0s（2.5s）；字母 8.0–8.85s 下落，从最后一个开始，间隔 0.09s，每个 0.4s；标语 8.15–8.6s 淡出；符号 8.8–9.4s 缩小；9.4s 硬切到黑，停留 0.8s 到结尾"
+          ],
+          [
+            "缓动",
+            "符号与字标 <code>cubic-bezier(0.16,1,0.3,1)</code>（expo.out）；符号 <code>scale 0.55→1</code>、opacity 0→1，1.0s；核心 <code>scale 0→1</code> 用 <code>back.out(2)</code> 0.7s；呼吸 <code>sine.inOut</code>，上升 0.5s、回落 0.5s（核心 1→1.22→1，光晕 1→0.55→1）；点燃脉冲核心 1→1.3 用 0.22s <code>power2.out</code>，回落 0.6s <code>power2.inOut</code>；符号 <code>x D→0</code>，同时 <code>clip-path</code> 左边缘从 D−56px 滑到 −80px；字母 blur 12px→0、opacity 0→1（0.4s <code>power1.out</code>）；下落 <code>y 0→60px</code> 同时 opacity →0，0.4s <code>power2.in</code>；符号 <code>scale 1→0.02</code>，0.6s <code>power3.in</code>"
+          ],
+          [
+            "镜头",
+            "画面锁定，没有运镜。字标组合是居中的一行，符号起始偏移 D = (56 + 字标宽度)/2，因此单独位于画面中心；字标组合完全静止 2.5s。符号缩成一点代替镜头拉远，然后切黑"
+          ],
+          [
+            "主体",
+            "220×220px 的符号：白色菱形环（200 单位网格上外侧顶点 8 和 192，内侧顶点 52 和 148，奇偶填充）围着橙色菱形核心，背后有 800px 的柔和橙色光晕。字标「Cinder」6 个字母，Inter 字重 700，184px，字距 −0.03em，位于符号右侧 56px；标语「Write less. Ship more.」50px、字重 500，居中，文字框顶部在这一行下方 40px"
+          ],
+          [
+            "同步",
+            "字标上的 clip 边缘与符号的 <code>x</code> 用相同的 1.3s 和相同缓动，边缘因此始终跟随符号右缘；第一个字母比符号晚 0.05s 起步；2.8s 的核心脉冲比移动提前 0.2s；最后几个字母下落时光晕淡出；第一个字母落完时（8.8s）符号开始缩小，9.4s 切黑正好落在符号变成一点的时刻"
+          ],
+          [
+            "风格",
+            "近黑 <code>#0a0a0b</code> 底，米白 <code>#f3f0ea</code> 符号和字标，标语 <code>#9d9a93</code>，唯一强调色是余烬橙 <code>#ff6a2b</code>，用在核心和光晕上（中心 alpha 0.22）；柔和暗角至 0.45 黑；结尾帧是纯 <code>#000</code>"
+          ]
+        ],
+        "prompt": "用「逐字落下片尾（Letter Drop Outro）」做品牌收尾：近黑背景（#0a0a0b），1920x1080，10.2 秒，一条暂停的 GSAP 时间线。符号是原创几何 SVG，220px，画在 200 单位网格上：白色（#f3f0ea）菱形环（奇偶填充挖空，外侧顶点 8 和 192，内侧顶点 52 和 148），中间是橙色（#ff6a2b）小菱形核心，背后一圈 800px 的柔和橙色径向光晕（中心 alpha 0.22）。第一段：0.3s 符号单独出现在画面中心，scale 0.55 到 1、opacity 0 到 1，1.0s expo.out。核心在 0.7s 用 back.out(2) 从 0 放大到 1；1.7s 起核心和光晕呼吸一次（核心 1 到 1.22 再回，光晕 1 到 0.55 再回，sine.inOut，每个方向 0.5s）。第二段：2.8s 核心脉冲到 1.3 再回落。3.0s 符号用 1.3s、expo.out 左移到字标组合的位置，字标 Cinder（Inter 700，184px，字距 -0.03em，位于符号右侧 56px）从它背后露出。符号和字标排成一行居中的 flex，符号起始偏移 D = (56 + 字标宽度)/2，宽度从排版后的 DOM 测量，这样它单独位于画面中心。字标用 clip-path 隐藏，左边缘从 D−56px 起，用相同的 1.3s 和相同缓动滑到 −80px，边缘跟随符号右缘。每个字母是单独的 span，从 clip 边缘出发滑到位置，用 1.25s expo.out 从 blur 12px 变清晰，3.05s 开始、字母间隔 0.08s，并在 0.4s 内淡入。4.6s 标语 Write less. Ship more.（50px，字重 500，#9d9a93，居中，文字框顶部在这一行下方 40px）上升 16px 并用 0.9s expo.out 淡入。5.5s 到 8.0s 整个字标组合完全静止，留给观众阅读。第三段，收尾：8.0s 起字母从最后一个往前逐个落下，间隔 0.09s；每个下落 60px 并在 0.4s 内淡到 0，power2.in。8.15s 标语用 0.45s 淡出，8.6s 光晕淡出。8.8s 符号用 0.6s、power3.in 缩小到 scale 0.02。9.4s 一层纯黑一帧内打开（硬切），停留 0.8s 到结尾。初始隐藏状态写在 CSS 里（opacity 0），之后用带明确终值的 .to() 补间。加柔和暗角（透明到 0.45 黑）。不要在 GSAP 动画的元素上写 CSS transform，放进父元素。把符号、名字和标语换成产品自己的，并按名字的实测宽度重新计算 D 和各字母位置。",
+        "says": [
+          "logo 上的字母一个个掉下去，然后黑屏",
+          "logo 和名字停一会儿，名字再一个字母一个字母落下",
+          "logo 缩成一个点，视频切到黑屏"
+        ],
+        "vs": [
+          [
+            "logo-wordmark-reveal",
+            "符号展开字标在浅色背景上、产品窗口之后搭出字标组合并停留到结尾；逐字落下片尾在黑底上搭出更简单的字标组合，再逐字拆开，最后切黑"
+          ],
+          [
+            "rotating-logo-reveal",
+            "旋转成字标是物体旋转成 logo，字标组合停留到结尾；这里是把字标组合拆开，符号缩成一点，画面切黑"
+          ]
+        ]
+      }
+    }
+  },
+  "published": "2026-12-02",
+  "updated": "2026-12-02",
+  "en": {
+    "keyword": "Logo Outro",
+    "demand": {
+      "source": "autocomplete",
+      "note": "Google autocomplete for \"logo outro\": logo outro maker; logo outro template; logo outro animation; logo outro template free",
+      "checked": "2026-12-02"
+    },
+    "title": "Logo Outro: Example and Code Recipe",
+    "description": "A logo lockup holds, then its letters drop from the last backwards, the mark shrinks to a point and the film cuts to black. Make it with Claude Code or Codex.",
+    "lede": "A mark appears alone, the wordmark slides out of it to form a lockup with a tagline, and the lockup holds. Then the letters drop out one by one from the last backwards, the mark shrinks to a point and the frame cuts to black.",
+    "name": "Logo Outro",
+    "ownName": "Letter Drop Outro",
+    "body": [
+      {
+        "h2": "How to make a Logo Outro with Claude Code or Codex",
+        "body": "Lay the mark and the wordmark out as one centred flex row with a 56px gap, and offset the mark by D = (56 + wordmark width)/2 so it starts alone at the centre. At 0.3s bring the 220px mark in with scale 0.55 to 1 and opacity 0 to 1 over 1.0s with expo.out, then land its orange core with back.out(2) at 0.7s.\n\nAt 3.0s slide the mark left to x 0 over 1.3s with expo.out while a clip-path edge on the wordmark slides from D minus 56px to -80px. Six letters start 0.08s apart from 3.05s and go from blur 12px to sharp over 1.25s. The tagline fades in at 4.6s and the lockup holds still from 5.5s to 8.0s.\n\nFor the outro, drop the letters from the last backwards from 8.0s, 0.09s apart, each falling 60px with a fade over 0.4s with power2.in. Fade the tagline at 8.15s, shrink the mark to scale 0.02 over 0.6s with power3.in from 8.8s, then cut to pure black at 9.4s and hold it 0.8s.\n\nPress the copy button on the recipe page and paste it into Claude Code or Codex, or run npx skills add krisyangdev/motionboard. The agent renders an MP4 with HyperFrames, or ports the GSAP timeline to your site with your own mark and name."
+      }
+    ],
+    "alt": "A white diamond-ring mark with an orange core beside the white wordmark Cinder and the tagline Write less. Ship more.",
+    "faq": [
+      [
+        "What is a logo outro?",
+        "The closing shot of a video where the brand mark and name appear, hold long enough to read, and then leave the screen. This film builds the lockup in the first 5.5s, holds it for 2.5s and takes it apart in the last 2.2s."
+      ],
+      [
+        "Why do the letters drop from the last one backwards?",
+        "It reverses the order in which they arrived, so the name leaves the way it came in and the mark is the last element on screen. Each letter falls 60px with a fade over 0.4s, 0.09s apart."
+      ],
+      [
+        "Is it free to use?",
+        "Yes. Motionboard is free and MIT licensed, so you can use and modify the recipes and the films they produce in personal and commercial projects. The licence asks only that copies of the recipe files keep the copyright notice."
+      ]
+    ]
+  },
+  "zh": {
+    "keyword": "Logo 片尾动画",
+    "demand": {
+      "source": "autocomplete",
+      "note": "Google autocomplete for \"logo片尾\" returned no suggestions",
+      "checked": "2026-12-02"
+    },
+    "title": "Logo 片尾动画：示例与代码配方",
+    "description": "Logo 与字标先组成完整字标组合，再从最后一个字母起逐个下落，符号缩成一点后切黑。用免费配方，让 Claude Code 或 Codex 做出这段 Logo 片尾。",
+    "lede": "符号单独出现，字标从符号里滑出，组成带标语的字标组合并停留。之后字母从最后一个往前逐个落下，符号缩成一点，画面切黑。",
+    "name": "Logo 片尾动画",
+    "ownName": "逐字落下片尾",
+    "body": [
+      {
+        "h2": "用 Claude Code 或 Codex 做Logo 片尾动画",
+        "body": "把符号和字标排成一行居中的 flex，间距 56px，符号起始偏移 D = (56 + 字标宽度)/2，这样它一开始单独位于中心。0.3s 让 220px 的符号用 expo.out 在 1.0s 内从 scale 0.55 放到 1、opacity 0 到 1，0.7s 用 back.out(2) 落下橙色核心。\n\n3.0s 符号用 expo.out 在 1.3s 内左移到 x 0，同时字标上的 clip-path 边缘从 D−56px 滑到 −80px。六个字母从 3.05s 起间隔 0.08s，用 1.25s 从 12px 模糊变清晰。标语 4.6s 淡入，字标组合从 5.5s 到 8.0s 静止。\n\n收尾时，字母从 8.0s 起从最后一个往前下落，间隔 0.09s，每个下落 60px 并用 power2.in 在 0.4s 内淡出。标语 8.15s 淡出，符号 8.8s 起用 power3.in 在 0.6s 内缩到 scale 0.02，9.4s 切到纯黑并停留 0.8s。\n\n在配方页点复制按钮，粘贴给 Claude Code 或 Codex，也可以运行 npx skills add krisyangdev/motionboard 安装技能。智能体会用 HyperFrames 渲染 MP4，或者把 GSAP 时间线移植到你的网站，换成你自己的符号和名字。"
+      }
+    ],
+    "alt": "黑底上白色菱形环符号带橙色核心，旁边是白色字标 Cinder，下方是标语 Write less. Ship more.",
+    "faq": [
+      [
+        "Logo 片尾动画是什么？",
+        "视频最后一个镜头：品牌符号和名字出现，停留到足够读完，然后离开画面。这支片子前 5.5s 搭出字标组合，停留 2.5s，最后 2.2s 把它拆开。"
+      ],
+      [
+        "为什么字母从最后一个往前下落？",
+        "这是把字母进场的顺序倒过来，名字按进场的方式离开，符号是最后留在画面里的元素。每个字母下落 60px 并在 0.4s 内淡出，间隔 0.09s。"
+      ],
+      [
+        "可以免费使用吗？",
+        "可以。Motionboard 免费，使用 MIT 许可证，你可以在个人和商业项目里使用、修改配方和它生成的视频。许可证只要求复制配方文件时保留版权声明。"
+      ]
+    ]
+  }
+}

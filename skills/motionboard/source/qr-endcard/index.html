@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --paper: #eceef1;
+        --ink: #0d0f13;
+        --acc: #0d9488;
+        --acc-deep: #0b7f75;
+        --mute: #566069;
+        --font-ui: "Inter", sans-serif;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--paper); }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: var(--paper); font-family: var(--font-ui); color: var(--ink); -webkit-font-smoothing: antialiased; }
+      .full { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+
+      #bg { background: radial-gradient(1400px 900px at 62% 50%, #f4f5f7 0%, #eceef1 55%, #e4e6ea 100%); }
+      #halo { opacity: 0; }
+      #halo .h { position: absolute; left: 1420px; top: 540px; width: 0; height: 0; }
+      #halo .h i { position: absolute; left: -620px; top: -620px; width: 1240px; height: 1240px; border-radius: 50%; background: radial-gradient(circle, rgba(13,148,136,0.20) 0%, rgba(13,148,136,0.08) 42%, rgba(13,148,136,0) 70%); }
+      #vig { background: radial-gradient(ellipse at 50% 50%, rgba(13,15,19,0) 58%, rgba(13,15,19,0.07) 100%); }
+
+      /* ---------- left column ---------- */
+      #left { position: absolute; left: 140px; top: 0; width: 900px; height: 1080px; display: flex; flex-direction: column; justify-content: center; }
+      .brand { display: flex; align-items: center; gap: 36px; }
+      .mk { width: 132px; height: 132px; border-radius: 38px; background: linear-gradient(160deg, #14b0a1 0%, #0d9488 55%, #0a766d 100%); box-shadow: 0 18px 40px rgba(13,148,136,0.30), inset 0 2px 0 rgba(255,255,255,0.28); display: flex; align-items: center; justify-content: center; opacity: 0; }
+      .mk svg { width: 86px; height: 86px; }
+      .wm { font-size: 132px; font-weight: 800; letter-spacing: -0.045em; line-height: 1; color: var(--ink); opacity: 0; }
+      .pitch { margin-top: 64px; }
+      .pitch div { font-size: 54px; line-height: 1.28; letter-spacing: -0.02em; opacity: 0; white-space: nowrap; }
+      .p1 { font-weight: 700; color: var(--ink); }
+      .p2 { font-weight: 700; color: var(--acc-deep); }
+      .badges { margin-top: 60px; display: flex; gap: 20px; }
+      .badge { height: 104px; padding: 0 34px 0 28px; border-radius: 52px; background: var(--ink); color: #fff; display: flex; align-items: center; gap: 16px; font-size: 32px; font-weight: 600; letter-spacing: -0.01em; white-space: nowrap; opacity: 0; box-shadow: 0 10px 24px rgba(13,15,19,0.18); }
+      .badge svg { width: 46px; height: 46px; flex: none; }
+
+      /* ---------- card + QR ---------- */
+      #card { position: absolute; left: 1070px; top: 190px; width: 700px; height: 700px; border-radius: 56px; background: #fff; box-shadow: 0 50px 110px rgba(13,15,19,0.16), 0 3px 8px rgba(13,15,19,0.07); opacity: 0; }
+      #ring { position: absolute; left: 1070px; top: 190px; width: 700px; height: 700px; border-radius: 56px; border: 5px solid var(--acc); opacity: 0; }
+      #qr { position: absolute; left: 60px; top: 60px; width: 580px; height: 580px; }
+      .m { position: absolute; width: 18px; height: 18px; border-radius: 5px; background: var(--ink); opacity: 0; }
+      .fnd { position: absolute; width: 140px; height: 140px; opacity: 0; }
+      .fnd .m { opacity: 1; }
+      #tileWrap { position: absolute; left: 286px; top: 286px; width: 128px; height: 128px; }
+      .tile { width: 128px; height: 128px; border-radius: 36px; background: #fff; box-shadow: 0 8px 22px rgba(13,15,19,0.18), 0 0 0 1px rgba(13,15,19,0.06); display: flex; align-items: center; justify-content: center; opacity: 0; }
+      .tile .in { width: 94px; height: 94px; border-radius: 28px; background: linear-gradient(160deg, #14b0a1 0%, #0d9488 55%, #0a766d 100%); display: flex; align-items: center; justify-content: center; }
+      .tile svg { width: 62px; height: 62px; }
+      #scanClip { position: absolute; left: 0; top: 0; width: 700px; height: 700px; border-radius: 56px; overflow: hidden; pointer-events: none; }
+      .band { position: absolute; left: 0; top: 0; width: 700px; height: 240px; opacity: 0; background: linear-gradient(to bottom, rgba(13,148,136,0) 0%, rgba(13,148,136,0.10) 55%, rgba(13,148,136,0.30) 100%); }
+      .band b { position: absolute; left: 24px; right: 24px; bottom: 0; height: 5px; border-radius: 3px; background: var(--acc); box-shadow: 0 0 18px 3px rgba(13,148,136,0.45); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="10.5" data-width="1920" data-height="1080">
+      <div id="bg" class="clip full" data-start="0" data-duration="10.5" data-track-index="0" data-layout-ignore></div>
+      <div id="halo" class="clip full" data-start="0" data-duration="10.5" data-track-index="1" data-layout-ignore><div class="h"><i></i></div></div>
+
+      <div id="stage" class="clip full" data-start="0" data-duration="10.5" data-track-index="2" data-layout-allow-overlap>
+        <div id="left">
+          <div class="brand">
+            <div class="mk">
+              <svg viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"><path d="M16 30 C26 18 38 18 50 30 S74 42 84 30"/><path d="M16 52 C26 40 38 40 50 52 S74 64 84 52"/><path d="M16 74 C26 62 38 62 50 74 S74 86 84 74" opacity="0.62"/></svg>
+            </div>
+            <div class="wm">Tide</div>
+          </div>
+          <div class="pitch">
+            <div class="p1">Your tasks, in your pocket.</div>
+            <div class="p2">Scan to download.</div>
+          </div>
+          <div class="badges">
+            <div class="badge b1">
+              <svg viewBox="0 0 40 40" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="20" cy="20" r="16"/><path d="M20 11v13M14 19l6 6 6-6"/></svg>
+              <span>Download for iOS</span>
+            </div>
+            <div class="badge b2">
+              <svg viewBox="0 0 40 40" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="32" height="32" rx="9"/><path d="M20 11v13M14 19l6 6 6-6"/></svg>
+              <span>Get it for Android</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="ring"></div>
+        <div id="card">
+          <div id="qr"></div>
+          <div id="tileWrap">
+            <div class="tile"><div class="in">
+              <svg viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"><path d="M16 30 C26 18 38 18 50 30 S74 42 84 30"/><path d="M16 52 C26 40 38 40 50 52 S74 64 84 52"/><path d="M16 74 C26 62 38 62 50 74 S74 86 84 74" opacity="0.62"/></svg>
+            </div></div>
+          </div>
+          <div id="scanClip"><div class="band"><b></b></div></div>
+        </div>
+      </div>
+
+      <div id="vig" class="clip full" data-start="0" data-duration="10.5" data-track-index="3" data-layout-ignore></div>
+    </div>
+
+    <script>
+      // real QR matrix: 29x29, error correction H, encodes https://motionboard.app (row 0 top, column 0 left)
+      const ROWS = [
+        "11111110001111100010101111111",
+        "10000010000001110010101000001",
+        "10111010100000011110101011101",
+        "10111010011010010001101011101",
+        "10111010000001001000101011101",
+        "10000010101000100001101000001",
+        "11111110101010101010101111111",
+        "00000000101110011110000000000",
+        "01111110111011001111011100100",
+        "11111101101010001001010111000",
+        "11010011100010101110000000011",
+        "11010101001101010001100101001",
+        "11000010010111111110000011011",
+        "10101100111000110110010100000",
+        "01100011010101110011010101110",
+        "00111000101010111011111010010",
+        "00110010111010001010010101110",
+        "10110101110111110010110101001",
+        "11111110001010001111110011000",
+        "10100001011011100110100111000",
+        "10110111011011010100111111011",
+        "00000000101010001001100010111",
+        "11111110010111101101101010010",
+        "10000010111000000100100011001",
+        "10111010100000000010111111101",
+        "10111010111111110011111101011",
+        "10111010110000100000001001000",
+        "10000010110010010001000111100",
+        "11111110011001110111111000101",
+      ];
+      const N = 29, CELL = 20;
+
+      // seeded PRNG for the small per-module jitter of the build-in
+      function mulberry32(a) { return function () { a |= 0; a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+      const rnd = mulberry32(2931);
+
+      // ---------- build the DOM from the matrix ----------
+      const qr = document.getElementById("qr");
+      const finderOrigins = [[0, 0], [0, N - 7], [N - 7, 0]]; // [row, col] of each 7x7 finder pattern
+      const fnds = finderOrigins.map(([r0, c0]) => {
+        const w = document.createElement("div");
+        w.className = "fnd";
+        w.style.left = c0 * CELL + "px";
+        w.style.top = r0 * CELL + "px";
+        qr.appendChild(w);
+        return w;
+      });
+      const mods = [];
+      for (let r = 0; r < N; r++) {
+        for (let c = 0; c < N; c++) {
+          if (ROWS[r][c] !== "1") continue;
+          const el = document.createElement("i");
+          el.className = "m";
+          let host = qr, ox = 0, oy = 0;
+          finderOrigins.forEach(([r0, c0], k) => {
+            if (r >= r0 && r < r0 + 7 && c >= c0 && c < c0 + 7) { host = fnds[k]; ox = c0 * CELL; oy = r0 * CELL; }
+          });
+          el.style.left = c * CELL - ox + 1 + "px";
+          el.style.top = r * CELL - oy + 1 + "px";
+          host.appendChild(el);
+          if (host === qr) mods.push({ el, r, c, j: rnd() });
+        }
+      }
+
+      // ---------- timeline ----------
+      const EXPO = "expo.out";
+      const tl = gsap.timeline({ paused: true });
+
+      // baselines (visibility is hidden in CSS; tweens carry explicit end values)
+      tl.set("#card", { y: 56 }, 0);
+      tl.set("#halo", { opacity: 0 }, 0);
+      tl.set(".mk", { scale: 0.5 }, 0);
+      tl.set(".wm, .p1, .p2, .badge", { y: 44 }, 0);
+      tl.set(".fnd", { scale: 0.2 }, 0);
+      tl.set(mods.map((m) => m.el), { scale: 0 }, 0);
+      tl.set(".tile", { scale: 0 }, 0);
+      tl.set(".band", { y: -240 }, 0);
+      tl.set("#ring", { scale: 1 }, 0);
+
+      // 0.2 - 1.3  the card and the glow arrive
+      tl.to("#card", { opacity: 1, y: 0, duration: 1.1, ease: EXPO }, 0.2);
+      tl.to("#halo", { opacity: 1, duration: 2.0, ease: "power2.out" }, 0.4);
+
+      // 0.5 - 2.3  left column staggers in (mark, wordmark, pitch, badges)
+      tl.to(".mk", { opacity: 1, scale: 1, duration: 0.8, ease: "back.out(1.6)" }, 0.5);
+      tl.to(".wm", { opacity: 1, y: 0, duration: 0.9, ease: EXPO }, 0.7);
+      tl.to(".p1", { opacity: 1, y: 0, duration: 0.9, ease: EXPO }, 1.1);
+      tl.to(".p2", { opacity: 1, y: 0, duration: 0.9, ease: EXPO }, 1.3);
+      tl.to(".b1", { opacity: 1, y: 0, duration: 0.8, ease: EXPO }, 1.8);
+      tl.to(".b2", { opacity: 1, y: 0, duration: 0.8, ease: EXPO }, 1.95);
+
+      // 1.4 - 2.3  the three finder patterns land first
+      [1.4, 1.55, 1.7].forEach((t, k) => {
+        tl.to(fnds[k], { opacity: 1, scale: 1, duration: 0.6, ease: "back.out(1.8)" }, t);
+      });
+
+      // 2.4 - 3.65  the remaining modules build in on a diagonal, each from scale 0 (about 1.2 s overall)
+      mods.forEach((m) => {
+        const d = ((m.r + m.c) / (2 * (N - 1))) * 0.82 + m.j * 0.12;
+        tl.to(m.el, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, 2.4 + d);
+      });
+
+      // 4.1 - 4.8  the Tide tile pops in at the centre
+      tl.to(".tile", { opacity: 1, scale: 1, duration: 0.7, ease: "back.out(2.2)" }, 4.1);
+
+      // 5.2 - 7.2  one soft scan sweeps top to bottom
+      tl.to(".band", { opacity: 1, duration: 0.25, ease: "power1.out" }, 5.2);
+      tl.to(".band", { y: 700, duration: 2.0, ease: "power1.inOut" }, 5.2);
+      tl.to(".band", { opacity: 0, duration: 0.3, ease: "power1.in" }, 6.95);
+
+      // 7.1 - 8.0  one ring pulses out of the card, then everything holds still
+      tl.to("#ring", { opacity: 0.55, duration: 0.01, ease: "none" }, 7.1);
+      tl.to("#ring", { scale: 1.07, duration: 0.9, ease: "power2.out" }, 7.1);
+      tl.to("#ring", { opacity: 0, duration: 0.9, ease: "power2.out" }, 7.11);
+
+      tl.set({}, {}, 10.5);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

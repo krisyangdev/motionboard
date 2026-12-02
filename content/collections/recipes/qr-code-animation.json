@@ -1,0 +1,190 @@
+{
+  "slug": "qr-code-animation",
+  "category": [
+    "close"
+  ],
+  "media": {
+    "kind": "video",
+    "src": "https://media.motionboard.app/qr-endcard.mp4",
+    "poster": "https://media.motionboard.app/qr-endcard.jpg",
+    "width": 1920,
+    "height": 1080,
+    "duration": 10.5
+  },
+  "data": {
+    "n": 86,
+    "cat": "B",
+    "star": false,
+    "video": "qr-endcard",
+    "samples": [
+      {
+        "t": "Linear Mobile",
+        "id": "xZJZJ7G0J8Y",
+        "at": "0:48–0:51",
+        "s": 48
+      }
+    ],
+    "text": {
+      "en": {
+        "why": "The code is the subject and it builds in the order a scanner finds it. The three finder patterns land first, so the viewer reads a QR code before it is complete. The data modules then fill in along a diagonal from the top left, which reads as one wave that ends in the bottom right corner. The centre tile pops in after the pattern is already readable, and one scan beam sweeps the code once to say what it is for. The code is real and scannable at every moment it is complete: dark modules on white, a 3-module quiet zone, error correction H, and the centre tile covers no more than the middle 7x7 modules. The text sits left and the code right, so the eye reads the pitch while the code builds, and the card holds still for the last 2.5s, long enough to point a phone at it. Two colours carry the frame, ink #0d0f13 and one teal accent #0d9488, on paper #eceef1.",
+        "spec": [
+          [
+            "Timing",
+            "Film 10.5s. Card rises 0.2–1.3s; mark tile 0.5–1.3s, the word Tide 0.7–1.6s, pitch lines 1.1–2.0s and 1.3–2.2s, store buttons 1.8–2.6s and 1.95–2.75s; three finder patterns land at 1.4s, 1.55s and 1.7s (0.6s each); data modules build 2.4–3.65s; centre tile pops in 4.1–4.8s; scan beam 5.2–7.2s; ring pulse 7.1–8.0s; the card holds still from 8.0s to the end"
+          ],
+          [
+            "Easing",
+            "Card rise, word, pitch lines and buttons use expo.out; mark tile uses back.out(1.6); finder patterns use back.out(1.8); modules use back.out(2) over 0.3s each; centre tile uses back.out(2.2); scan beam uses power1.inOut over 2.0s; ring pulse and halo use power2.out"
+          ],
+          [
+            "Camera",
+            "Locked camera with no drift or zoom. The 29x29 matrix is generated from a constant of 29 strings, and a seeded PRNG (mulberry32) gives each module a small start offset, so every frame is repeatable"
+          ],
+          [
+            "Subject",
+            "White card 700x700px with 56px corners at (1070, 190). QR 580x580px inside it: 29x29 modules on a 20px grid, each an 18px rounded square with a 5px radius, with a 3-module (60px) quiet zone. The matrix encodes https://motionboard.app with error correction H. Centre tile 128px with 36px corners holding a 94px teal tile and a 62px wave mark, inside the middle 7x7 modules (140px). Left column at x=140: 132px mark tile with 38px corners, Tide at 132px weight 800, a two-line pitch at 54px weight 700, two pill buttons 104px high with 32px labels and 46px icons"
+          ],
+          [
+            "Sync",
+            "The finder patterns settle at 2.3s, before any data module, so the shape reads as a QR code at once; the data modules start 0.1s later at 2.4s; the centre tile pops 0.45s after the last module settles (3.65s to 4.1s); the scan starts 0.4s after the tile settles (4.8s to 5.2s); the ring pulses as the beam leaves at 7.1s; the line Scan to download. is on screen from 2.2s, so the words are already there when the code is built"
+          ],
+          [
+            "Style",
+            "Paper <code>#eceef1</code>, ink <code>#0d0f13</code>, one accent teal <code>#0d9488</code> (<code>#0b7f75</code> for the second pitch line); Inter, weights 600–800; card shadow 0 50px 110px at 16% ink; a teal halo behind the card at 20% and a vignette at 7% at the edges; no grain"
+          ]
+        ],
+        "prompt": "Build a 10.5-second, 1920x1080, 30 fps light product end card called QR Code Animation for a fictional product, Tide (a mobile task app). Paper #eceef1, ink #0d0f13, one accent teal #0d9488, font Inter. Left column at x=140, centred vertically: a 132px teal mark tile (38px corners, three white wave strokes) next to the word Tide at 132px, weight 800, letter-spacing -0.045em; below it two pitch lines at 54px, weight 700: Your tasks, in your pocket. in ink and Scan to download. in #0b7f75; below that two ink pill buttons, 104px high, each with a 46px download-arrow icon and a 32px white label (Download for iOS, Get it for Android), generic shapes with no store logos. Right: a white card 700x700px with 56px corners at (1070, 190) and a soft shadow (0 50px 110px at 16% ink). Inside it a QR code 580x580px with 60px of padding, which leaves a 3-module quiet zone. Generate a real QR code for your own URL with error correction H (this film uses https://motionboard.app, 29x29 modules) and paste its rows into the file as a constant of 29 strings of 0 and 1. Draw each dark module as an 18px rounded square (5px radius) on a 20px grid, and put each of the three 7x7 finder patterns in its own wrapper so it can scale as one. Use one paused GSAP timeline, hide everything in CSS with opacity 0 and tween to explicit end values. Card rises from 56px below 0.2–1.3s (expo.out); a teal halo (radial gradient, 1240px, 20% opacity, centred behind the card) fades in 0.4–2.4s; the mark tile scales 0.5→1 at 0.5s (0.8s, back.out(1.6)); Tide, the two pitch lines and the two buttons rise 44px and fade in at 0.7s, 1.1s, 1.3s, 1.8s and 1.95s (0.8–0.9s each, expo.out); the three finder patterns scale 0.2→1 at 1.4s, 1.55s and 1.7s (0.6s each, back.out(1.8)); every other dark module scales 0→1 over 0.3s (back.out(2)) starting at 2.4s + ((row + col) / 56) × 0.82s + a seeded random (mulberry32) × 0.12s, so a diagonal wave crosses the code and finishes at about 3.65s. At 4.1s a 128px white tile with 36px corners, holding a 94px teal tile and a 62px wave mark, pops in at the centre (0.7s, back.out(2.2)); it covers no more than the middle 7x7 modules. Scan: a 240px tall band across the card, clipped to the card, with a gradient from transparent to 30% teal and a 5px solid teal edge with an 18px glow, moves from above the card to below it over 5.2–7.2s (power1.inOut), fading in at the start and out from 6.95s. At 7.1s a 5px teal ring the size of the card scales to 1.07 and fades from 55% to 0 over 0.9s (power2.out). From 8.0s to 10.5s nothing moves: the held card is the lockup. Keep the code dark on white so it scans, and test it with a phone. Add a vignette at 7%, no grain, and no CSS transforms on elements that GSAP animates.",
+        "says": [
+          "A QR code builds itself module by module next to the app name",
+          "A light band scans down the code once and the card holds",
+          "A download end card with the app name, a two-line pitch and two store buttons"
+        ],
+        "vs": [
+          [
+            "dot-matrix-animation",
+            "Dot Matrix Animation snaps a graphic onto a round dot display that keeps changing; in QR Code Animation the grid is a real, scannable code that builds in once on a diagonal and then holds still as the end card."
+          ],
+          [
+            "logo-wordmark-reveal",
+            "Mark-to-Wordmark Unfold ends on a mark and a name; here the end card also carries a two-line pitch, two store buttons and a QR code that builds in module by module next to the mark."
+          ]
+        ]
+      },
+      "zh": {
+        "why": "二维码是画面的主体，它按扫码器识别的顺序搭起来：先落下三个定位角，观众在码还没完整时就认出这是二维码；然后数据点沿对角线从左上往右下依次长出，读起来是一道波浪；中心的小块在图案已经能读之后才弹出，最后一道扫描光从上到下扫过一次，说明这个码是做什么的。码是真的，完整之后每个时刻都能扫：深色点落在白底上，留 3 个点的空白边，纠错等级 H，中心小块只盖住中间 7x7 个点以内。文字在左、码在右，码搭起来的时候眼睛正好在读文案，最后 2.5s 整张卡片不动，够拿手机对准。全片用墨色 #0d0f13 和唯一强调色青绿 #0d9488，底是纸色 #eceef1。",
+        "spec": [
+          [
+            "时长",
+            "全片 10.5s。卡片 0.2–1.3s 升起；标志方块 0.5–1.3s，Tide 字样 0.7–1.6s，两行文案 1.1–2.0s 和 1.3–2.2s，商店按钮 1.8–2.6s 和 1.95–2.75s；三个定位角在 1.4s、1.55s、1.7s 落下（各 0.6s）；数据点 2.4–3.65s 搭起；中心小块 4.1–4.8s 弹出；扫描光 5.2–7.2s；光环脉冲 7.1–8.0s；8.0s 起整张卡片不动，一直到片尾"
+          ],
+          [
+            "缓动",
+            "卡片升起、字样、文案和按钮用 expo.out；标志方块用 back.out(1.6)；定位角用 back.out(1.8)；数据点用 back.out(2)，每个 0.3s；中心小块用 back.out(2.2)；扫描光用 power1.inOut，2.0s；光环脉冲和光晕用 power2.out"
+          ],
+          [
+            "镜头",
+            "机位锁定，没有漂移和缩放。29x29 的矩阵由 29 个字符串常量生成，用带种子的随机数（mulberry32）给每个点一点起始时间偏移，所以每一帧都可重复"
+          ],
+          [
+            "主体",
+            "白色卡片 700x700px，圆角 56px，位置 (1070, 190)。卡片里的二维码 580x580px：29x29 个点按 20px 网格排，每个点是 18px 的圆角方块，圆角 5px，四周留 3 个点（60px）的空白边。矩阵编码 https://motionboard.app，纠错等级 H。中心小块 128px，圆角 36px，里面是 94px 的青绿方块和 62px 的波浪标志，位于中间 7x7 个点（140px）以内。左栏从 x=140 开始：132px 的标志方块（圆角 38px），Tide 132px、字重 800，两行文案 54px、字重 700，两个高 104px 的胶囊按钮，标签 32px，图标 46px"
+          ],
+          [
+            "同步",
+            "定位角在 2.3s 全部落定，早于任何数据点，所以一眼就认出是二维码；数据点 0.1s 后（2.4s）开始；最后一个点落定后 0.45s（3.65s 到 4.1s）中心小块弹出；小块落定后 0.4s（4.8s 到 5.2s）扫描开始；扫描光离开时（7.1s）光环脉冲一次；Scan to download. 这一行 2.2s 起就在画面上，码搭好时文字已经读完"
+          ],
+          [
+            "风格",
+            "纸色 <code>#eceef1</code>，墨色 <code>#0d0f13</code>，唯一强调色青绿 <code>#0d9488</code>（第二行文案用 <code>#0b7f75</code>）；Inter，字重 600–800；卡片阴影 0 50px 110px、墨色 16%；卡片后有一团 20% 的青绿光晕，边缘暗角 7%；没有颗粒"
+          ]
+        ],
+        "prompt": "用「二维码动画」做一张 10.5 秒、1920x1080、30fps 的浅色产品结束卡，虚构产品 Tide（移动端任务 App）。纸色 #eceef1，墨色 #0d0f13，唯一强调色青绿 #0d9488，字体 Inter。左栏从 x=140 开始、垂直居中：一个 132px 的青绿标志方块（圆角 38px，三道白色波浪线），旁边是 132px、字重 800、字距 -0.045em 的 Tide；下面两行文案 54px、字重 700：Your tasks, in your pocket. 用墨色，Scan to download. 用 #0b7f75；再下面是两个墨色胶囊按钮，高 104px，各带 46px 的下载箭头图标和 32px 白色标签（Download for iOS、Get it for Android），用通用形状，不放任何商店标志。右侧：白色卡片 700x700px，圆角 56px，位置 (1070, 190)，柔和阴影（0 50px 110px、墨色 16%）。卡片里是 580x580px 的二维码，四周留 60px，也就是 3 个点的空白边。用自己的网址生成真实二维码，纠错等级 H（这支片用 https://motionboard.app，29x29 个点），把每一行以 29 个由 0 和 1 组成的字符串常量写进文件。每个深色点画成 18px 的圆角方块（圆角 5px），按 20px 网格排；三个 7x7 的定位角各放进自己的外层容器，方便整体缩放。用一条暂停的 GSAP 时间线，所有元素在 CSS 里先 opacity 0，tween 带明确的终点值。卡片 0.2–1.3s 从下方 56px 升起（expo.out）；青绿光晕（径向渐变，1240px，20% 不透明度，居中在卡片后面）0.4–2.4s 淡入；标志方块 0.5s 起从 0.5 缩放到 1（0.8s，back.out(1.6)）；Tide、两行文案和两个按钮分别在 0.7s、1.1s、1.3s、1.8s、1.95s 上浮 44px 并淡入（各 0.8–0.9s，expo.out）；三个定位角在 1.4s、1.55s、1.7s 从 0.2 缩放到 1（各 0.6s，back.out(1.8)）；其余每个深色点用 0.3s 从 0 缩放到 1（back.out(2)），起点 = 2.4s + ((行 + 列) / 56) × 0.82s + 带种子的随机数（mulberry32）× 0.12s，所以一道对角线波浪扫过整个码，约 3.65s 结束。4.1s 中心弹出一个 128px、圆角 36px 的白色小块，里面是 94px 的青绿方块和 62px 的波浪标志（0.7s，back.out(2.2)），它只盖住中间 7x7 个点以内。扫描：一条 240px 高的光带横跨卡片，裁切在卡片内，渐变从透明到 30% 青绿，底边是 5px 实色青绿线加 18px 光晕，5.2–7.2s 从卡片上方移到卡片下方（power1.inOut），开始时淡入，6.95s 起淡出。7.1s 一个和卡片同大的 5px 青绿光环放大到 1.07，同时用 0.9s 从 55% 淡到 0（power2.out）。8.0s 到 10.5s 什么都不动：这张定格的卡片就是片尾。保持深色点落在白底上，才扫得出来，用手机试一下。文案和按钮标签换成你自己产品的内容，按钮标签各控制在 17 个字符左右，两个按钮加起来要留在卡片（x=1070）左边。再加 7% 的暗角，不要颗粒，也不要给被 GSAP 动画的元素写 CSS transform。",
+        "says": [
+          "二维码一个点一个点地在 App 名字旁边搭起来",
+          "一道光带从上到下扫过二维码，然后整张卡片定住",
+          "带 App 名字、两行文案和两个商店按钮的下载结束卡"
+        ],
+        "vs": [
+          [
+            "dot-matrix-animation",
+            "点阵动画把图形量化到不断变化的圆形点阵屏上；二维码动画里的网格是一个真实、能扫的码，沿对角线搭起一次，然后作为结束卡定住。"
+          ],
+          [
+            "logo-wordmark-reveal",
+            "标志变字标以标志加名字结尾；这里的结束卡还带两行文案、两个商店按钮和一个在标志旁一个点一个点搭起来的二维码。"
+          ]
+        ]
+      }
+    }
+  },
+  "published": "2026-12-02",
+  "updated": "2026-12-02",
+  "en": {
+    "keyword": "QR Code Animation",
+    "demand": {
+      "source": "autocomplete",
+      "note": "Google autocomplete for \"qr code animation\": qr code animation after effects; qr code animation gif; qr code animation generator; qr code animation css; qr scanner animation",
+      "checked": "2026-12-02"
+    },
+    "title": "QR Code Animation: Example and Code Recipe",
+    "description": "A download end card where a real, scannable QR code builds in module by module, gets its mark and a scan beam. Make it with Claude Code or Codex.",
+    "lede": "A light end card for Tide: the mark, the name, a two-line pitch and two store buttons on the left, a large white card on the right. The three corner squares of a QR code land, the rest of the code fills in along a diagonal, the Tide mark pops in at its centre, and one scan beam sweeps it from top to bottom before the card holds still. The code is real and opens motionboard.app; the Linear card in the original is static, so the build-in is our recreation.",
+    "name": "QR Code Animation",
+    "ownName": "QR End Card",
+    "body": [
+      {
+        "h2": "How to make a QR Code Animation with Claude Code or Codex",
+        "body": "Build the code from its real matrix. Generate a QR code for your URL with error correction H (29x29 modules here), paste its rows into the file as 29 strings of 0 and 1, and draw each dark module as an 18px rounded square on a 20px grid inside a 700x700px white card with 56px corners. That leaves a quiet zone of 3 modules, 580x580px of code, and a code that still scans. The Linear Mobile card in the original is static, so the build-in is our recreation: the three 7x7 finder patterns each scale in from 0.2 at 1.4s, 1.55s and 1.7s (0.6s, back.out(1.8)), then every other module scales from 0 over 0.3s (back.out(2)) from 2.4s plus its row and column distance, a diagonal wave that finishes at about 3.65s.\n\nAdd the centre and the scan. At 4.1s a 128px white tile with the Tide mark pops in over 0.7s (back.out(2.2)); keep it inside the middle 7x7 modules, which error correction H can cover. At 5.2s a 240px band with a teal gradient and a 5px edge line sweeps from above the card to below it in 2.0s (power1.inOut). At 7.1s one 5px teal ring scales to 1.07 and fades in 0.9s. Put the mark and Tide (132px), a two-line pitch (54px) and two pill buttons (104px high, 32px labels, no store logos) in the left column, and let the card hold still from 8.0s.\n\nPress the copy button to send this recipe to Claude Code or Codex, or install the skill once with npx skills add krisyangdev/motionboard. The agent generates the matrix, builds the card and writes the timeline. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
+      }
+    ],
+    "alt": "A light download card for Tide with a pitch and two buttons on the left and a QR code with the mark at its centre.",
+    "faq": [
+      [
+        "Is the QR code in the film real?",
+        "Yes. It is a 29x29 matrix with error correction H that encodes https://motionboard.app, drawn as rounded squares on white with a 3-module quiet zone, so a phone camera can scan it once it is built. The Linear Mobile card in the original is a static image, so the build-in order and the scan beam are our recreation."
+      ],
+      [
+        "How do you animate a QR code so it still scans?",
+        "Animate how the code appears, never its shape. Build it from the real matrix, land the three finder patterns first, fill the other modules in on a diagonal, and keep dark modules on a white card with a quiet zone of at least 2 modules. A centre logo is safe with error correction H as long as it covers no more than the middle 7x7 modules, and the finished card should hold still for about 2.5s."
+      ],
+      [
+        "Is it free to use?",
+        "Yes. Motionboard is free and MIT licensed, so you can use and modify the recipes and the films they produce in personal and commercial projects. The licence asks only that copies of the recipe files keep the copyright notice."
+      ]
+    ]
+  },
+  "zh": {
+    "keyword": "二维码动画",
+    "demand": {
+      "source": "autocomplete",
+      "note": "Google autocomplete for \"二维码动画\" returned no suggestions",
+      "checked": "2026-12-02"
+    },
+    "title": "二维码动画：示例与代码配方",
+    "description": "下载结束卡：一个真实、能扫的二维码一个点一个点搭起来，再弹出标志、扫过一道光。用 Claude Code 或 Codex 按免费配方做出这个效果。",
+    "lede": "Tide 的浅色结束卡：左边是标志、名字、两行文案和两个商店按钮，右边是一张大的白色卡片。二维码的三个角先落下，其余的点沿对角线填满，Tide 标志在中心弹出，一道扫描光从上到下扫过一次，然后整张卡片定住。码是真的，能打开 motionboard.app；原片 Linear 的卡片是静态的，所以这个搭起来的过程是我们自己的重现。",
+    "name": "二维码动画",
+    "ownName": "二维码结束卡",
+    "body": [
+      {
+        "h2": "用 Claude Code 或 Codex 做二维码动画",
+        "body": "用真实矩阵搭这个码。给你的网址生成纠错等级 H 的二维码（这里是 29x29 个点），把每一行以 29 个由 0 和 1 组成的字符串写进文件，每个深色点画成 20px 网格里的 18px 圆角方块，放在 700x700px、圆角 56px 的白色卡片里。四周留 3 个点的空白边，码本身 580x580px，仍然能扫。原片 Linear Mobile 的卡片是静态的，所以这个搭起来的过程是我们自己的重现：三个 7x7 的定位角在 1.4s、1.55s、1.7s 各从 0.2 缩放到 1（0.6s，back.out(1.8)），然后其余每个点从 2.4s 起按行列距离错开，各用 0.3s 从 0 缩放到 1（back.out(2)），一道对角线波浪约 3.65s 结束。\n\n再加中心和扫描。4.1s 一个 128px 的白色小块带着 Tide 标志用 0.7s 弹出（back.out(2.2)），保持在中间 7x7 个点以内，纠错等级 H 能容下这块遮挡。5.2s 一条 240px 高、青绿渐变加 5px 边线的光带用 2.0s 从卡片上方扫到卡片下方（power1.inOut）。7.1s 一个 5px 的青绿光环放大到 1.07，同时用 0.9s 淡出。左栏放标志和 Tide（132px）、两行文案（54px）、两个胶囊按钮（高 104px，标签 32px，不放商店标志），卡片从 8.0s 起定住。\n\n点击复制按钮，把配方发给 Claude Code 或 Codex，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会生成矩阵、搭好卡片并写出时间线。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
+      }
+    ],
+    "alt": "Tide 的浅色下载卡，左边是文案和两个按钮，右边是中心带标志的二维码。",
+    "faq": [
+      [
+        "片里的二维码是真的吗？",
+        "是真的。它是 29x29 的矩阵，纠错等级 H，编码 https://motionboard.app，用白底圆角方块绘制，留 3 个点的空白边，搭好之后手机相机能扫出来。原片 Linear Mobile 的卡片是一张静态图，所以搭起来的顺序和扫描光是我们自己的重现。"
+      ],
+      [
+        "怎样做二维码动画才不影响扫码？",
+        "动的是码出现的方式，码的形状不变。用真实矩阵搭，先落下三个定位角，再把其余的点沿对角线填满，深色点始终落在白色卡片上，空白边至少 2 个点。纠错等级 H 下，中心放标志是安全的，前提是它只盖住中间 7x7 个点以内；搭完的卡片要定住约 2.5s。"
+      ],
+      [
+        "可以免费使用吗？",
+        "可以。Motionboard 免费，使用 MIT 许可证，你可以在个人和商业项目里使用、修改配方和它生成的视频。许可证只要求复制配方文件时保留版权声明。"
+      ]
+    ]
+  }
+}

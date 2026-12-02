@@ -1,0 +1,190 @@
+{
+  "slug": "product-turntable",
+  "category": [
+    "reveal"
+  ],
+  "media": {
+    "kind": "video",
+    "src": "https://media.motionboard.app/turntable.mp4",
+    "poster": "https://media.motionboard.app/turntable.jpg",
+    "width": 1920,
+    "height": 1080,
+    "duration": 10.8
+  },
+  "data": {
+    "n": 89,
+    "cat": "A",
+    "star": false,
+    "video": "turntable",
+    "samples": [
+      {
+        "t": "Apple AirPods Pro 3",
+        "id": "EMmKs8vMKhU",
+        "at": "0:06–0:08",
+        "s": 6
+      }
+    ],
+    "text": {
+      "en": {
+        "why": "The silhouette makes the viewer read the shape before the material: a flat black pebble on white has no detail, so the light that comes up across it is the first event of the film. Gloss and highlights only start once a region is more than half lit, so the form appears first as soft grey and the plastic appears after it. The turn is a real 3D rotation: the case is a mesh that is rotated and projected every frame, so the silhouette changes (a 700px-wide case becomes a 300px-deep edge at the side), the highlights slide across the surface and the groove at the seam moves with the angle. The back view shows the hinge and the pairing button, which tells the viewer the object is solid all the way round. The camera sits 10° above the case and rises to 21°, so the open lid and the two earbuds inside are visible from above. The lid opens only after the turn has ended, and the status light turns green during that opening, so the single accent colour marks the moment the product comes alive. Then the case slides left and holds still, and the lockup arrives beside it, which keeps the product on screen to the end.",
+        "spec": [
+          [
+            "Timing",
+            "Film 10.8s. Black silhouette 0–0.4s; light sweeps up left to right 0.4–2.7s (2.3s); turn 1.9–6.0s (4.1s, yaw 8°→394°: front, side, back, side, front three-quarter); camera pitch 10°→15° over the turn, then to 21° at 5.9–7.0s; lid opens 0°→46° at 6.0–7.1s; status light turns green at 6.05–6.55s; case slides left at 6.9–7.9s (1.0s) and stays still; lockup mark 7.5s (0.8s), wordmark 7.6s (0.9s), tagline 7.8s (0.8s), all settled by 8.6s and held to the end"
+          ],
+          [
+            "Easing",
+            "Light sweep and pitch change power2.inOut; the turn sine.inOut (peak about 148°/s, average 94°/s); lid opening power3.out; slide power3.inOut; status light smoothstep; lockup rises expo.out"
+          ],
+          [
+            "Camera",
+            "Locked frame with no zoom, perspective distance 2800px, looking down at the case: pitch 10° at the start, 15° at the end of the turn, 21° with the lid open. The case is centred at (960, 520) until it slides to x=700 and scales 1→0.9"
+          ],
+          [
+            "Subject",
+            "Pebble case 700x530x300px (superellipsoid, exponent 0.5 in profile and 0.8 in plan) cut by a seam 79.5px above centre into a base and a lid, groove 5px deep over 8px on each side; hinge barrel radius 22px and half-length 95px on the back wall; status light radius 8px, 46px below the seam; pairing button radius 21px on the back, 74px below the seam; two earbuds with 116x104x120px heads and 40px-wide stems lying toward the hinge, each with a 14px-radius mid-grey grille. About 17,000 cells, 112 around"
+          ],
+          [
+            "Sync",
+            "Gloss and highlights appear only once a region is past half lit, so the material arrives after the shape; the turn starts at 1.9s, 0.8s before the light finishes; the status light turns green inside the lid opening (6.05–6.55s within 6.0–7.1s); the slide starts at 6.9s, 0.2s before the lid is fully open, and the lockup starts at 7.5s when the case is past the middle of its slide, so the two never overlap"
+          ],
+          [
+            "Style",
+            "White seamless <code>#f5f6f8</code> (radial gradient <code>#fcfcfd</code> to <code>#eef0f3</code>), ink <code>#0f1115</code>, grey <code>#6b7079</code>, one accent green <code>#1fc98a</code> used only on the status light and the dot in the mark; the silhouette is flat black <code>rgb(14,14,17)</code>; Inter 700 wordmark at 208px with -0.055em tracking and a 48px tagline; soft floor shadow and a faint vignette, no grain"
+          ]
+        ],
+        "prompt": "Build a 10.8-second, 1920x1080, 30 fps product turntable film called Product Turntable for a fictional product, Drift (wireless earbuds in a charging case). The frame is a white seamless: a radial gradient #fcfcfd to #f5f6f8 to #eef0f3 with a faint vignette, ink #0f1115, grey #6b7079 and one accent green #1fc98a. WebGL is not available on the render box, so draw the 3D product with a software renderer on one 1920x1080 canvas 2D, redrawn in one render(t) function from the timeline time (one linear proxy tween, no CSS animations, no random). Model the case as a superellipsoid pebble 700px wide, 530px tall and 300px deep (half sizes 350, 265, 150; exponent 0.5 in profile, 0.8 in plan), split by a seam 79.5px above the centre into a base and a lid. Inset both lips by up to 5px over 8px to cut a groove, add a hinge barrel along x (radius 22px, half-length 95px) on the back wall at seam height, a status light (radius 8px) 46px below the seam on the front and a pairing button (radius 21px) on the back. Tessellate 112 segments around and about 60 rows per half, with extra rows near the seam, and compute vertex normals from the grid. Each frame: rotate the vertices (yaw, then pitch; the lid also rotates about the hinge axis), project with a perspective distance of 2800px, cull back faces, sort cells back to front and fill each cell with a linear gradient between its left and right edge colours, stroked at 1.6px with the same gradient so no seams show. Shade every vertex: a key light from upper left, a weaker fill from the right, a cool shadow tone rgb(168,176,194) up to rgb(244,245,248), a Fresnel term, a reflected environment made of a top strip, a key softbox, a right kicker and two dark side cards for crisp edge reflections, darker edges and a darker groove. Timeline: 0–0.4s a flat black silhouette rgb(14,14,17) with no shadow; 0.4–2.7s the light sweeps from left to right with power2.inOut, each region going from black to grey diffuse first and to gloss and highlights once it is more than half lit, while a soft floor shadow fades in; 1.9–6.0s the case turns from 8° to 394° of yaw with sine.inOut (front, side, back, side, front three-quarter) while the camera pitch rises from 10° to 15°; 5.9–7.0s the pitch goes to 21°; 6.0–7.1s the lid opens 46° about the hinge with power3.out, showing two earbuds (116x104x120px heads, 40px stems pointing to the hinge, a 14px mid-grey grille on each head), and the status light fades from grey to green over 6.05–6.55s; 6.9–7.9s the case slides to x=700 and scales to 0.9 with power3.inOut, then stays still; the lockup sits to the right of it: a 104px mark at 7.5s, the wordmark Drift at 208px in Inter 700 at 7.6s and the tagline Quiet you can carry. at 48px at 7.8s, each rising 18–26px with expo.out over 0.8–0.9s, settled by 8.6s and held to 10.8s. For your own product, replace the case proportions, the seam height, the small features and the lockup; keep the order of beats: silhouette, light, turn, open, slide, lockup.",
+        "says": [
+          "A black silhouette lights up on white and turns all the way round",
+          "The product spins in space, then the lid opens to show what is inside",
+          "A 360 view of a product on a white background, ending on its logo"
+        ],
+        "vs": [
+          [
+            "light-reveal",
+            "Light Reveal uses a sweeping light to bring out the material of a product on black; here the light first lifts a flat black silhouette on white, and the product then turns through a full 3D rotation and opens."
+          ],
+          [
+            "exploded-view-animation",
+            "Exploded View separates the layers of a device and flies the camera into them; the Product Turntable keeps the product whole, turns it through 394° and opens only its lid."
+          ]
+        ]
+      },
+      "zh": {
+        "why": "黑色剪影让观众先读形状、再读材质：白底上一个纯黑的鹅卵石形盒子没有任何细节，所以从它身上扫过的那道光就是全片的第一个事件。高光和光泽要等一个区域亮到一半以上才出现，形体先以柔和的灰色出现，塑料质感随后到来。旋转是真正的 3D 旋转：盒子是一张网格，每一帧都旋转再投影，所以轮廓会变（正面 700px 宽，侧面只剩 300px 的厚度），高光在表面上滑动，盒缝上的凹槽也随角度移动。背面能看到铰链和配对按钮，观众由此知道这是一个从各个方向都做实了的物体。镜头在盒子上方 10°，之后升到 21°，所以盒盖打开后能从上方看到里面的两只耳机。盖子在转完之后才打开，状态灯在打开的过程中变绿，唯一的强调色标出产品被唤醒的那一刻。之后盒子向左滑开并保持不动，字标出现在它旁边，产品一直留在画面里。",
+        "spec": [
+          [
+            "时长",
+            "全片 10.8s。黑色剪影 0–0.4s；光从左到右扫上来 0.4–2.7s（2.3s）；旋转 1.9–6.0s（4.1s，偏航 8°→394°：正面、侧面、背面、侧面、正面四分之三）；镜头俯角在旋转中 10°→15°，5.9–7.0s 再到 21°；盖子 6.0–7.1s 从 0°开到 46°；状态灯 6.05–6.55s 变绿；盒子 6.9–7.9s（1.0s）向左滑开并保持不动；字标图形 7.5s（0.8s），字标 7.6s（0.9s），标语 7.8s（0.8s），8.6s 全部到位并保持到片尾"
+          ],
+          [
+            "缓动",
+            "扫光和俯角变化 power2.inOut；旋转 sine.inOut（峰值约 148°/s，平均 94°/s）；开盖 power3.out；滑开 power3.inOut；状态灯 smoothstep；字标上升 expo.out"
+          ],
+          [
+            "镜头",
+            "画面锁定、不缩放，透视距离 2800px，从上往下看盒子：开始俯角 10°，转完 15°，开盖时 21°。盒子中心在 (960, 520)，之后滑到 x=700，缩放 1→0.9"
+          ],
+          [
+            "主体",
+            "鹅卵石形盒子 700x530x300px（超椭球，侧面轮廓指数 0.5，俯视指数 0.8），在中心上方 79.5px 处用盒缝分成盒身和盒盖，凹槽深 5px、两侧各宽 8px；铰链圆柱半径 22px、半长 95px，在背面壁上；状态灯半径 8px，在盒缝下方 46px；配对按钮半径 21px，在背面盒缝下方 74px；两只耳机，头部 116x104x120px，柄宽 40px，朝铰链方向平放，每只有半径 14px 的中灰色网孔。约 17,000 个网格单元，一圈 112 段"
+          ],
+          [
+            "同步",
+            "光泽和高光要等一个区域亮到一半以上才出现，所以材质在形体之后到来；旋转 1.9s 开始，比光扫完早 0.8s；状态灯在开盖过程中变绿（6.05–6.55s，在 6.0–7.1s 之内）；滑开 6.9s 开始，比盖子完全打开早 0.2s，字标 7.5s 开始，此时盒子已滑过一半以上，两者不会重叠"
+          ],
+          [
+            "风格",
+            "白色无缝背景 <code>#f5f6f8</code>（径向渐变 <code>#fcfcfd</code> 到 <code>#eef0f3</code>），墨色 <code>#0f1115</code>，灰色 <code>#6b7079</code>，唯一强调色绿色 <code>#1fc98a</code>，只用在状态灯和图形里的小圆点上；剪影是纯黑 <code>rgb(14,14,17)</code>；字标 Inter 700、208px、字距 -0.055em，标语 48px；柔和的地面阴影和很淡的暗角，没有颗粒"
+          ]
+        ],
+        "prompt": "用「产品 360 度旋转（Product Turntable）」做一支 10.8 秒、1920x1080、30fps 的产品片，虚构产品 Drift（带充电盒的无线耳机）。画面是白色无缝背景：径向渐变 #fcfcfd 到 #f5f6f8 再到 #eef0f3，加很淡的暗角，墨色 #0f1115，灰色 #6b7079，唯一强调色绿色 #1fc98a。渲染机上没有 WebGL，所以用软件渲染在一块 1920x1080 的 canvas 2D 上画 3D 产品，所有画面由一个 render(t) 函数按时间线时间重画（一个线性代理 tween，不用 CSS 动画，不用随机数）。盒子是一个超椭球鹅卵石形：700px 宽、530px 高、300px 厚（半尺寸 350、265、150，侧面轮廓指数 0.5，俯视指数 0.8），在中心上方 79.5px 处用盒缝分成盒身和盒盖。两侧唇口各向内收最多 5px、宽 8px 做出凹槽；背面壁上盒缝高度处加一个沿 x 轴的铰链圆柱（半径 22px、半长 95px）；正面盒缝下方 46px 放一个状态灯（半径 8px），背面放一个配对按钮（半径 21px）。网格一圈 112 段，每半约 60 行，盒缝附近加密，顶点法线由网格计算。每一帧：旋转顶点（先偏航、再俯角；盖子再绕铰链轴转动），用 2800px 的透视距离投影，剔除背面，把单元按从后到前排序，每个单元用左右两条边的颜色做线性渐变填充，并用同一个渐变描 1.6px 的边，这样不会出现接缝。逐顶点着色：左上方的主光，右侧较弱的补光，冷色阴影 rgb(168,176,194) 到 rgb(244,245,248)，菲涅尔项，由顶部灯条、主柔光箱、右侧轮廓光和两块深色侧板组成的反射环境（让边缘反光清晰），边缘更暗，凹槽更暗。光的扫动按屏幕位置计算：0.7 份水平位置加 0.3 份垂直位置，进度越大，亮区越往右下推进，边缘有 0.5 的过渡带。状态灯、配对按钮和耳机网孔画成小圆片，按法线朝向压扁，背向镜头时不画；状态灯变绿后在周围加一圈半径约 5 倍的淡绿光晕。地面阴影用两层径向渐变：外层透明度 0.17，内层 0.30，随光的进度淡入，位置在盒子底部接触点下方，宽度跟着偏航角变化。时间线：0–0.4s 纯黑剪影 rgb(14,14,17)，没有阴影；0.4–2.7s 光从左到右扫过，缓动 power2.inOut，每个区域先从黑变成灰色漫反射，亮到一半以上后才出现光泽和高光，同时柔和的地面阴影淡入；1.9–6.0s 盒子用 sine.inOut 从 8° 转到 394°（正面、侧面、背面、侧面、正面四分之三），镜头俯角从 10° 升到 15°；5.9–7.0s 俯角到 21°；6.0–7.1s 盖子绕铰链用 power3.out 打开 46°，露出两只耳机（头部 116x104x120px，柄宽 40px 指向铰链，头上各有一个 14px 的中灰色网孔），状态灯 6.05–6.55s 从灰色渐变到绿色；6.9–7.9s 盒子用 power3.inOut 滑到 x=700 并缩放到 0.9，然后保持不动；字标在它右边：7.5s 104px 的图形，7.6s 字标 Drift（Inter 700，208px），7.8s 标语 Quiet you can carry.（48px），各自上升 18–26px，expo.out，用 0.8–0.9s，8.6s 全部到位并保持到 10.8s。换成你自己的产品时，替换盒子的比例、盒缝高度、小部件和字标内容，保持节拍顺序：剪影、亮光、旋转、打开、滑开、字标。",
+        "says": [
+          "黑色剪影在白底上亮起来，然后整圈转一遍",
+          "产品在空间里转动，然后掀开盖子给你看里面",
+          "白底上的产品 360 度展示，最后停在它的标志上"
+        ],
+        "vs": [
+          [
+            "light-reveal",
+            "暗场显影用扫过的光在黑场里显出实物材质；产品 360 度旋转先在白底上把一个纯黑剪影照亮，再让产品做完整的 3D 旋转并打开。"
+          ],
+          [
+            "exploded-view-animation",
+            "爆炸视图把设备拆成几层并把镜头推进去；产品 360 度旋转让产品保持完整，转 394°，只掀开盖子。"
+          ]
+        ]
+      }
+    }
+  },
+  "published": "2026-12-02",
+  "updated": "2026-12-02",
+  "en": {
+    "keyword": "Product Turntable",
+    "demand": {
+      "source": "autocomplete",
+      "note": "Google autocomplete for \"product turntable\": product turntable for video; product turntable 360; product turntable animation",
+      "checked": "2026-12-02"
+    },
+    "title": "Product Turntable: Example and Code Recipe",
+    "description": "A charging case lights up from a black silhouette on white, turns through a full 360° and opens its lid. Make it with Claude Code or Codex.",
+    "lede": "A flat black earbud case sits on a white background. Light comes up across it, it turns in space from front to side to back and to a three-quarter view, the lid opens to show two earbuds and a green status light, and the case slides left beside the Drift lockup.",
+    "name": "Product Turntable",
+    "ownName": "Product Turntable",
+    "body": [
+      {
+        "h2": "How to make a Product Turntable with Claude Code or Codex",
+        "body": "Draw the product as a mesh and redraw it from the timeline time on a canvas 2D, because WebGL is not available when rendering. The case here is a superellipsoid pebble 700px wide, 530px tall and 300px deep (exponent 0.5 in profile, 0.8 in plan) with a seam 79.5px above the centre that splits it into a base and a lid. Each frame rotate the vertices, project them with a perspective distance of 2800px, cull back faces, sort the cells back to front and fill each one with a gradient between the colours of its two edges, so the surface reads as one smooth shape. Shade every vertex with a key light from upper left, a fill from the right, a Fresnel term and a small environment of softboxes and dark cards for the edge reflections.\n\nBuild the film in four beats. From 0 to 0.4s the case is a flat black silhouette on white. From 0.4 to 2.7s the light sweeps across it from left to right with power2.inOut: first soft grey, then gloss and highlights once a region is more than half lit, and a floor shadow fades in. From 1.9 to 6.0s the case turns from 8° to 394° with sine.inOut, so the viewer sees the front, the side, the back with the hinge barrel and the pairing button, the other side and a front three-quarter view; the camera pitch rises from 10° to 15° during the turn and to 21° by 7.0s. From 6.0 to 7.1s the lid opens 46° about the hinge with power3.out, two earbuds lie inside with their stems pointing to the hinge, and the 8px status light turns from grey to green.\n\nThen the case slides to x=700 and scales to 0.9 over 6.9–7.9s with power3.inOut and holds still. The lockup comes in on the right: a 104px mark at 7.5s, the word Drift at 208px in Inter 700 at 7.6s and the tagline Quiet you can carry. at 48px at 7.8s, all settled by 8.6s. Press the copy button to send this recipe to Claude Code or Codex, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the mesh, the shading and the timeline. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
+      }
+    ],
+    "alt": "A white earbud charging case with its lid open on a white background, two earbuds inside and a green status light.",
+    "faq": [
+      [
+        "What is a product turntable in a launch film?",
+        "A product turntable shows a product turning in space on a clean background so the viewer sees it from every side. In a launch film it is the shot that proves the object is real and shows its form, its materials and its details such as a hinge, a seam or a status light."
+      ],
+      [
+        "How do you render a 3D turn without WebGL?",
+        "Build the product as a mesh and draw it yourself on a canvas 2D from the timeline time: rotate the vertices, project them with perspective, remove back faces, sort the cells back to front and shade each vertex. This film uses about 17,000 cells with a linear gradient fill per cell, which keeps the surface smooth, and it renders the same way on every frame."
+      ],
+      [
+        "Is it free to use?",
+        "Yes. Motionboard is free and MIT licensed, so you can use and modify the recipes and the films they produce in personal and commercial projects. The licence asks only that copies of the recipe files keep the copyright notice."
+      ]
+    ]
+  },
+  "zh": {
+    "keyword": "产品 360 度旋转",
+    "demand": {
+      "source": "autocomplete",
+      "note": "Google autocomplete for \"产品360旋转\" returned no suggestions",
+      "checked": "2026-12-02"
+    },
+    "title": "产品 360 度旋转：示例与代码配方",
+    "description": "白底上的充电盒从黑色剪影亮起，转一整圈后掀开盖子。用 Claude Code 或 Codex 按免费配方做出这个产品 360 度旋转。",
+    "lede": "白色背景上有一个纯黑的耳机盒，光从它身上扫过，它在空间里从正面转到侧面、背面再到四分之三视角，盖子打开露出两只耳机和一盏绿色状态灯，然后盒子向左滑开，Drift 字标出现在它旁边。",
+    "name": "产品 360 度旋转",
+    "ownName": "产品 360 度旋转",
+    "body": [
+      {
+        "h2": "用 Claude Code 或 Codex 做产品 360 度旋转",
+        "body": "把产品画成一张网格，用 canvas 2D 按时间线时间重画，因为渲染时没有 WebGL。这里的盒子是一个超椭球鹅卵石形，700px 宽、530px 高、300px 厚（侧面轮廓指数 0.5，俯视指数 0.8），中心上方 79.5px 处有一道盒缝，把它分成盒身和盒盖。每一帧旋转顶点，用 2800px 的透视距离投影，剔除背面，把单元按从后到前排序，每个单元用两条边的颜色做渐变填充，表面就读成一个光滑的整体。逐顶点着色：左上方的主光、右侧的补光、菲涅尔项，再加一个由柔光箱和深色板组成的小环境，用来做边缘反光。\n\n全片分四个节拍。0–0.4s 盒子是白底上的纯黑剪影。0.4–2.7s 光用 power2.inOut 从左到右扫过：先是柔和的灰色，亮到一半以上后才出现光泽和高光，地面阴影淡入。1.9–6.0s 盒子用 sine.inOut 从 8° 转到 394°，观众依次看到正面、侧面、带铰链圆柱和配对按钮的背面、另一侧和正面四分之三；转动过程中镜头俯角从 10° 升到 15°，7.0s 前升到 21°。6.0–7.1s 盖子绕铰链用 power3.out 打开 46°，两只耳机柄朝铰链平放在里面，8px 的状态灯从灰色变绿。\n\n然后盒子在 6.9–7.9s 用 power3.inOut 滑到 x=700、缩放到 0.9，并保持不动。字标在右边出现：7.5s 104px 的图形，7.6s 208px 的 Drift（Inter 700），7.8s 48px 的标语 Quiet you can carry.，8.6s 全部到位。点击复制按钮，把配方发给 Claude Code 或 Codex，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会做出网格、着色和时间线。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
+      }
+    ],
+    "alt": "白色背景上一个白色耳机充电盒，盖子打开，里面有两只耳机和一盏绿色状态灯。",
+    "faq": [
+      [
+        "产品片里的产品 360 度旋转是什么？",
+        "产品 360 度旋转让产品在干净的背景上在空间里转动，观众能从每一面看到它。在发布片里，它是证明这个东西是实物的镜头，展示形体、材质，以及铰链、盒缝、状态灯这样的细节。"
+      ],
+      [
+        "没有 WebGL 怎么渲染 3D 旋转？",
+        "把产品做成网格，按时间线时间在 canvas 2D 上自己画：旋转顶点，用透视投影，剔除背面，把单元从后到前排序，再逐顶点着色。这支片子用约 17,000 个单元，每个单元用线性渐变填充，表面才光滑，每一帧的渲染结果也完全一致。"
+      ],
+      [
+        "可以免费使用吗？",
+        "可以。Motionboard 免费，使用 MIT 许可证，你可以在个人和商业项目里使用、修改配方和它生成的视频。许可证只要求复制配方文件时保留版权声明。"
+      ]
+    ]
+  }
+}

@@ -1,0 +1,190 @@
+{
+  "slug": "app-icon-animation",
+  "category": [
+    "close"
+  ],
+  "media": {
+    "kind": "video",
+    "src": "https://media.motionboard.app/app-icon-crop.mp4",
+    "poster": "https://media.motionboard.app/app-icon-crop.jpg",
+    "width": 1920,
+    "height": 1080,
+    "duration": 10.5
+  },
+  "data": {
+    "n": 80,
+    "cat": "A",
+    "star": false,
+    "video": "app-icon-crop",
+    "samples": [
+      {
+        "t": "Raycast",
+        "id": "yjZBteRD4vs",
+        "at": "0:00–0:05",
+        "s": 0
+      }
+    ],
+    "text": {
+      "en": {
+        "why": "The icon is a stack of layers in real 3D, so tilt changes what the eye sees: a bevelled rim, eight thin slabs behind it that read as thickness, a body, the keys raised in front of the body, a soft reflection band and a top gloss. A big object that is cut by the frame edge looks larger than it is, and the viewer reads it as a thing that fills the room. The icon is cropped on the left, so the right two thirds carry the whole glyph and the text has a clear space beside it. Three things move on the face at different speeds: the tilt drifts slowly, the reflection band slides across the whole beat, and a sharp specular band sweeps twice, so the surface always changes a little and never looks printed. The copy comes in after the icon has landed: a mint kicker first, then a two-line title in two steps, and the title is readable for 1.4s or more before the icon leaves. Then the same object becomes the lockup mark, which keeps one idea on screen from start to end. The palette is near-black #09090b, indigo glass and one accent, mint #4de3b0, used for the kicker, the equals key and the display cursor.",
+        "spec": [
+          [
+            "Timing",
+            "Film 10.5s. Icon rises 0.1–2.1s (2.0s); reflection band slides 0.1–4.3s; kicker rises at 1.5s (0.9s), title line 1 at 1.75s and line 2 at 1.95s (1.0s each); sweep 1 1.5–2.9s, sweep 2 3.2–4.4s; drift 2.1–4.4s; copy fades out 4.3–4.85s; icon slides to centre and levels 4.3–5.5s (1.2s); icon moves into the lockup slot 5.7–7.0s (1.3s) while the wordmark is uncovered; tagline rises at 6.6s (0.9s); last sweep 6.6–7.9s; lockup holds still from 7.9s to the end (2.6s)"
+          ],
+          [
+            "Easing",
+            "Rise, text rise and the move into the lockup <code>expo.out</code>; slide to centre and levelling power3.inOut; sweeps power2.inOut; tilt drift and reflection band linear (none); copy exit power2.in"
+          ],
+          [
+            "Camera",
+            "Locked flat camera. The motion is the icon's own 3D tilt inside a 1800px perspective: it starts at rotateZ -16°, rotateX 30° and rotateY -32° below the frame, settles to -4°, -5° and -17° at 2.1s, drifts to 3°, 4° and -9° by 4.4s, then levels to 0° while it slides to centre"
+          ],
+          [
+            "Subject",
+            "Tally icon 760x760px, rim radius 170px with a body inset 14px (radius 156px), a 3px dark gap ring, eight slabs 6px apart behind it (48px of depth), keys on a 558x602px layer 26px in front of the body, a 732x330px gloss at 30px and a 230x980px specular band skewed -20°. Display 558x140px (radius 32px) showing (48 + 80) × 10 in 30px and 1,280 in 84px with an 8x66px mint cursor; keys 170x130px (radius 38px, gap 24px) in a 3x3 grid: light row − + ×, mid row ÷ % ±, then 0 and a mint = key that spans two columns. At rest the icon centre is at (165, 540), so 215px (28%) is off frame. Kicker NEW EXTENSION 30px with 0.24em tracking at (700, 372); title 124px weight 700 in two lines at x=696. Lockup: mark 260px (scale 0.342) centred at (682, 470), wordmark Tally 230px at x=868, tagline 52px at y=640"
+          ],
+          [
+            "Sync",
+            "The kicker lands while the first sweep is still crossing the icon (1.5s), so light and text arrive together; the copy has fully settled by 2.95s and the second sweep crosses the icon while the title is held; the wordmark starts to show the moment the mark starts moving left (5.7s), and the last sweep crosses the small mark after it has landed"
+          ],
+          [
+            "Style",
+            "Background <code>#09090b</code> with an indigo glow at the left and two faint diagonal beams; icon indigo glass <code>#4c54a6</code> to <code>#15183b</code> with a white-to-indigo rim; keys <code>#f6f7ff</code>, <code>#5a63a8</code> and mint <code>#8bf7d6</code>; one accent <code>#4de3b0</code>; Inter throughout, white <code>#f5f5f7</code> title and wordmark at weight 700, tagline <code>#9aa0b8</code>; vignette to 55% at the edges, no grain"
+          ]
+        ],
+        "prompt": "Build a 10.5-second, 1920x1080, 30 fps dark film called Cropped App Icon for a fictional product, Tally (a calculator and unit-converter launcher). Background #09090b with a soft indigo glow at the left and two faint diagonal beams; one accent color, mint #4de3b0; font Inter. Build the icon as stacked layers inside a 760x760px box with perspective 1800px and transform-style preserve-3d: eight rounded slabs (radius 170px) 6px apart behind it for thickness (dark indigo, getting darker with depth); a rim (radius 170px) with a gradient from white through indigo to near-black and back to white; a body inset 14px (radius 156px, indigo gradient #4c54a6 to #15183b, a 3px dark ring around it, an inset top highlight, an inset bottom shadow); a keys layer 26px in front of the body; a reflection band layer (a wide diagonal gradient, background-size 280%) at 28px; a top gloss 732x330px at 30px; and a clipped layer at 32px holding a 230x980px specular band skewed -20° (white at 38% opacity, no blend modes). Keys layer 558x602px: a display 558x140px (radius 32px, dark inset) with (48 + 80) × 10 in 30px and 1,280 in 84px bold, with an 8x66px mint cursor; below it a 3x3 grid of keys 170x130px (radius 38px, gap 24px, each with a hard 10px lower edge and a soft shadow): a light row (− + ×), a mid indigo row (÷ % ±) and then 0 and a mint = key spanning two columns. Draw the key glyphs as 13px round-cap strokes. Beat 1, 0–4.3s: the icon starts below the frame with rotateZ -16°, rotateX 30°, rotateY -32° and rises 0.1–2.1s (expo.out) to a centre of (165, 540), so 215px of it is cropped by the left edge, settling to rotateZ -4°, rotateX -5°, rotateY -17°. From 2.1 to 4.4s the tilt drifts linearly to 3°, 4° and -9°. The reflection band slides across 0.1–4.3s. The specular band sweeps 1.5–2.9s and 3.2–4.4s (power2.inOut). At 1.5s the kicker NEW EXTENSION (30px, 600 weight, 0.24em tracking, mint) rises 26px and fades in over 0.9s; the title Math, right / where you type. (124px, 700, -0.035em, two lines at x=696) rises 34px and fades in at 1.75s and 1.95s over 1.0s each (expo.out). Beat 2, 4.3–7.9s: the copy fades out and rises 14px over 0.45s (power2.in, 0.05s apart). The icon slides to (960, 500), scales to 0.55 and levels its tilt to 0° over 1.2s (power3.inOut). At 5.7s it moves to (682, 470) at scale 0.342 (a 260px mark) over 1.3s (expo.out), while the wordmark Tally (230px, 700, left x=868) is uncovered: put a clip-path inset on the wordmark whose left edge follows the mark's right edge, from 301px to -56px, and set its opacity to 1 over the first 0.12s. The tagline Every sum, one keystroke. (52px, #9aa0b8) rises 16px and fades in at 6.6s over 0.9s. A last specular sweep crosses the mark 6.6–7.9s. After 7.9s nothing moves until 10.5s. Drive everything from one paused GSAP timeline with no CSS animation or random numbers, and add a vignette to 55% at the edges with no grain.",
+        "says": [
+          "A big glossy icon sits cropped at the edge while the title fades in beside it",
+          "The icon drifts and a light band sweeps across its face",
+          "The icon slides to the centre and shrinks into the logo"
+        ],
+        "vs": [
+          [
+            "logo-wordmark-reveal",
+            "Logo Wordmark Reveal starts from a flat vector mark and unfolds the wordmark from behind it; here a 3D app icon is cropped by the frame, carries a title, and only then shrinks into the lockup mark."
+          ],
+          [
+            "dock-arrival",
+            "Dock Arrival grows a small icon into a macOS Dock and opens a window with a click; here one large icon fills the frame, is cropped at the edge and turns into the lockup."
+          ]
+        ]
+      },
+      "zh": {
+        "why": "图标是真 3D 的一叠图层，所以倾斜会改变观众看到的东西：斜面边框、后面八片薄片读成厚度、图标本体、凸在本体前面的按键、一条柔和的反光带和顶部高光。大物体被画面边缘裁掉一截会显得比实际更大，观众读到的是一个占满空间的东西。图标在左侧被裁掉，右边三分之二仍能看到完整的符号，旁边留出一块干净的位置放文字。面上有三样东西以不同速度在动：倾斜缓慢漂移，反光带在整个第一段里滑过，一道锐利的高光带扫过两次，表面总有一点变化，不会像印上去的。文字在图标落稳之后才进来：先是青绿小标题，然后两行标题分两步进入，标题在图标离开前能读 1.4s 以上。接着同一个物体变成字标里的标志，一个想法从头到尾都在画面上。色板是近黑 #09090b、靛蓝玻璃和一个强调色青绿 #4de3b0，用在小标题、等号键和显示屏光标上。",
+        "spec": [
+          [
+            "时长",
+            "全片 10.5s。图标 0.1–2.1s 升起（2.0s）；反光带 0.1–4.3s 滑过；小标题 1.5s 升起（0.9s），标题第 1 行 1.75s、第 2 行 1.95s（各 1.0s）；高光扫过第 1 次 1.5–2.9s、第 2 次 3.2–4.4s；漂移 2.1–4.4s；文字 4.3–4.85s 淡出；图标 4.3–5.5s 滑到中央并回正（1.2s）；5.7–7.0s 移进字标位置（1.3s），字标同时被露出；标语 6.6s 升起（0.9s）；最后一次高光 6.6–7.9s；字标从 7.9s 起完全静止，保持到片尾（2.6s）"
+          ],
+          [
+            "缓动",
+            "升起、文字升起和移进字标 <code>expo.out</code>；滑到中央和回正 power3.inOut；高光扫过 power2.inOut；倾斜漂移和反光带线性（none）；文字退出 power2.in"
+          ],
+          [
+            "镜头",
+            "固定的平面镜头。动的是图标自己在 1800px 透视里的 3D 倾斜：从画面下方以 rotateZ −16°、rotateX 30°、rotateY −32° 起步，2.1s 落到 −4°、−5°、−17°，到 4.4s 漂到 3°、4°、−9°，滑向中央时回正到 0°"
+          ],
+          [
+            "主体",
+            "Tally 图标 760x760px，边框圆角 170px，本体内缩 14px（圆角 156px），中间一圈 3px 深色缝，后面八片薄片每片间隔 6px（共 48px 厚），按键层 558x602px 在本体前 26px，732x330px 的顶部高光在 30px，230x980px 的高光带斜切 −20°。显示屏 558x140px（圆角 32px），30px 的 (48 + 80) × 10 和 84px 的 1,280，旁边 8x66px 的青绿光标；按键 170x130px（圆角 38px，间距 24px），3x3：浅色一排 − + ×，中间色一排 ÷ % ±，最后是 0 和跨两列的青绿等号键。静止时图标中心在 (165, 540)，215px（28%）在画面外。小标题 NEW EXTENSION 30px，字距 0.24em，位置 (700, 372)；标题 124px、字重 700，两行，x=696。字标：标志 260px（缩放 0.342），中心 (682, 470)，Tally 230px，x=868，标语 52px，y=640"
+          ],
+          [
+            "同步",
+            "第一道高光还在图标上扫过时（1.5s）小标题落下，光和文字同时到；2.95s 文字全部落稳，第二道高光在标题停住时扫过图标；标志向左移动的那一刻（5.7s）字标开始露出，最后一道高光在小标志落定之后扫过它"
+          ],
+          [
+            "风格",
+            "背景 <code>#09090b</code>，左侧一团靛蓝光晕和两条很淡的斜光束；图标靛蓝玻璃 <code>#4c54a6</code> 到 <code>#15183b</code>，白到靛蓝的边框；按键 <code>#f6f7ff</code>、<code>#5a63a8</code> 和青绿 <code>#8bf7d6</code>；唯一强调色 <code>#4de3b0</code>；全程 Inter，标题和字标白色 <code>#f5f5f7</code>、字重 700，标语 <code>#9aa0b8</code>；边缘暗角到 55%，没有颗粒"
+          ]
+        ],
+        "prompt": "用「裁切应用图标（Cropped App Icon）」做一支 10.5 秒、1920x1080、30fps 的暗色片子，虚构产品 Tally（计算器和单位换算启动器）。背景 #09090b，左侧一团柔和的靛蓝光晕，加两条很淡的斜光束；唯一强调色青绿 #4de3b0；字体 Inter。图标用叠层做，放在一个 760x760px 的盒子里，透视 1800px，transform-style: preserve-3d：后面八片圆角薄片（圆角 170px）每片间隔 6px 做厚度（深靛蓝，越深越暗）；一层边框（圆角 170px），渐变从白经靛蓝到近黑再回到白；本体内缩 14px（圆角 156px，靛蓝渐变 #4c54a6 到 #15183b，外圈 3px 深色环，内侧顶部高光，内侧底部阴影）；本体前 26px 是按键层；28px 处一层反光带（宽斜向渐变，background-size 280%）；30px 处 732x330px 的顶部高光；32px 处一个裁切层，里面是 230x980px、斜切 −20° 的高光带（白色 38% 不透明度，不用混合模式）。按键层 558x602px：显示屏 558x140px（圆角 32px，深色内陷），30px 的 (48 + 80) × 10 和 84px 粗体 1,280，旁边 8x66px 青绿光标；下面是 3x3 按键，每个 170x130px（圆角 38px，间距 24px，下缘有 10px 硬边和一层柔和阴影）：浅色一排（− + ×）、中间靛蓝色一排（÷ % ±），最后是 0 和跨两列的青绿等号键。按键符号用 13px 圆头描边画。第一段 0–4.3s：图标从画面下方出发，rotateZ −16°、rotateX 30°、rotateY −32°，0.1–2.1s 升起（expo.out），中心落在 (165, 540)，所以左边裁掉 215px，倾斜落到 rotateZ −4°、rotateX −5°、rotateY −17°。2.1–4.4s 倾斜线性漂到 3°、4°、−9°。反光带 0.1–4.3s 滑过。高光带 1.5–2.9s 和 3.2–4.4s 各扫一次（power2.inOut）。1.5s 小标题 NEW EXTENSION（30px、字重 600、字距 0.24em、青绿）上升 26px 并用 0.9s 淡入；标题 Math, right / where you type.（124px、700、−0.035em、两行，x=696）在 1.75s 和 1.95s 各用 1.0s 上升 34px 并淡入（expo.out）。第二段 4.3–7.9s：文字用 0.45s 淡出并上移 14px（power2.in，间隔 0.05s）。图标用 1.2s（power3.inOut）滑到 (960, 500)，缩放到 0.55，倾斜回到 0°。5.7s 用 1.3s（expo.out）移到 (682, 470)，缩放 0.342（260px 的标志），同时露出字标 Tally（230px、700、左边 x=868）：给字标加 clip-path inset，左边缘跟着标志右边缘，从 301px 到 −56px，透明度在前 0.12s 变 1。标语 Every sum, one keystroke.（52px，#9aa0b8）6.6s 用 0.9s 上升 16px 并淡入。最后一道高光 6.6–7.9s 扫过标志。7.9s 之后到 10.5s 什么都不动。全部由一条暂停的 GSAP 时间线驱动，不用 CSS 动画和随机数，边缘加到 55% 的暗角，不加颗粒。",
+        "says": [
+          "一个又大又亮的图标裁在画面边缘，标题在旁边淡入",
+          "图标缓慢漂移，一道光带扫过表面",
+          "图标滑到中央，缩成标志"
+        ],
+        "vs": [
+          [
+            "logo-wordmark-reveal",
+            "标志字标展开从一个扁平矢量标志出发，字标从它后面展开；这里是被画面裁切的 3D 应用图标，旁边带标题，之后才缩成字标里的标志。"
+          ],
+          [
+            "dock-arrival",
+            "Dock 抵达让一个小图标长进 macOS Dock，再点击打开窗口；这里是一个大图标占满画面、被边缘裁切，最后变成字标。"
+          ]
+        ]
+      }
+    }
+  },
+  "published": "2026-12-02",
+  "updated": "2026-12-02",
+  "en": {
+    "keyword": "App Icon Animation",
+    "demand": {
+      "source": "dataforseo",
+      "note": "US monthly search volume 210 for \"app icon animation\" (DataForSEO keyword overview, KD 13)",
+      "checked": "2026-11-26"
+    },
+    "title": "App Icon Animation: Example and Code Recipe",
+    "description": "A glossy 3D app icon rises into frame cropped by the left edge, then slides to centre and becomes the lockup mark. Make it with Claude Code or Codex.",
+    "lede": "A large glossy calculator icon rises from below and settles with a third of it cropped by the left edge, drifting slowly while a light band sweeps its face. A kicker and a two-line title fade in beside it, then the icon slides to centre and shrinks into the Tally lockup.",
+    "name": "App Icon Animation",
+    "ownName": "Cropped App Icon",
+    "body": [
+      {
+        "h2": "How to make an App Icon Animation with Claude Code or Codex",
+        "body": "Build the icon as stacked layers in a 760px box with perspective 1800px: eight slabs 6px apart for thickness, a rim, a body inset 14px, a keys layer 26px in front of it, a reflection band and a top gloss 732x330px. Put the display (1,280 in 84px with a mint cursor) and a 3x3 grid of 170x130px keys on the keys layer, with a mint = key spanning two columns. Crop it by placing its centre at (165, 540), so 215px (28%) is off the left edge.\n\nRise the icon from below at 0.1s over 2.0s with expo.out, from rotateZ -16°, rotateX 30° and rotateY -32° to -4°, -5° and -17°, then drift the tilt linearly to 3°, 4° and -9° by 4.4s. Sweep a 230px specular band across the face at 1.5–2.9s and 3.2–4.4s. Bring in the kicker at 1.5s and the 124px title in two steps at 1.75s and 1.95s, and hold the title for about 2.4s before the copy fades out at 4.3s.\n\nSlide the icon to the centre and level it over 1.2s with power3.inOut, then at 5.7s move it to (682, 470) at scale 0.342 over 1.3s with expo.out. Uncover the 230px wordmark with a clip edge that follows the mark's right edge from 301px to -56px, and raise the tagline at 6.6s. Press the copy button to send this recipe to Claude Code or Codex, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the layers, the keys and the timeline. Hold the lockup still from 7.9s to the end, and render an MP4 with HyperFrames or port the GSAP timeline to your website."
+      }
+    ],
+    "alt": "A glossy indigo calculator app icon cropped by the left edge, with a title in white beside it.",
+    "faq": [
+      [
+        "Why crop the app icon at the edge of the frame?",
+        "A cropped object reads as larger than the frame, so the icon feels like a big, solid thing without shrinking the text. Here 215px of the 760px icon (28%) sits off the left edge and the full glyph is still readable on the right two thirds, which leaves clean space for the kicker and title."
+      ],
+      [
+        "How do you make a flat icon look like a real object?",
+        "Build it from layers in 3D space: a rim, eight thin slabs for thickness, a body, raised keys, a reflection band and a top gloss. Tilt it inside a perspective of 1800px and drift the angle slowly, then sweep a specular band across the face, so the highlights change as the angle changes."
+      ],
+      [
+        "Is it free to use?",
+        "Yes. Motionboard is free and MIT licensed, so you can use and modify the recipes and the films they produce in personal and commercial projects. The licence asks only that copies of the recipe files keep the copyright notice."
+      ]
+    ]
+  },
+  "zh": {
+    "keyword": "应用图标动画",
+    "demand": {
+      "source": "autocomplete",
+      "note": "Google autocomplete for \"应用图标动画\" returned no suggestions",
+      "checked": "2026-12-02"
+    },
+    "title": "应用图标动画：示例与代码配方",
+    "description": "一个有立体层次的光泽应用图标从下方升起，左侧被画面边缘裁掉一截，随后滑到中央变成字标里的标志。用 Claude Code 或 Codex 按免费配方做出来。",
+    "lede": "一个很大的光泽计算器图标从下方升起，落稳时左边被画面裁掉三分之一，缓慢漂移，一道光带扫过图标表面。小标题和两行标题在它旁边淡入，然后图标滑到中央，缩小成 Tally 字标里的标志。",
+    "name": "应用图标动画",
+    "ownName": "裁切应用图标",
+    "body": [
+      {
+        "h2": "用 Claude Code 或 Codex 做应用图标动画",
+        "body": "图标用叠层做，放在 760px 的盒子里，透视 1800px：八片间隔 6px 的薄片做厚度，一层边框，内缩 14px 的本体，本体前 26px 的按键层，一条反光带和 732x330px 的顶部高光。显示屏（84px 的 1,280，带青绿光标）和 3x3 的 170x130px 按键放在按键层上，等号键是青绿色、跨两列。把图标中心放在 (165, 540) 来裁切，左边有 215px（28%）在画面外。\n\n图标 0.1s 从下方升起，用 2.0s、expo.out，倾斜从 rotateZ −16°、rotateX 30°、rotateY −32° 落到 −4°、−5°、−17°，到 4.4s 线性漂到 3°、4°、−9°。230px 的高光带在 1.5–2.9s 和 3.2–4.4s 各扫过一次。小标题 1.5s 进入，124px 的标题分两步在 1.75s 和 1.95s 进入，4.3s 文字淡出之前标题停留约 2.4s。\n\n图标用 1.2s、power3.inOut 滑到中央并回正，5.7s 再用 1.3s、expo.out 移到 (682, 470)，缩放 0.342。230px 的字标用一条跟着标志右边缘的裁切边露出，范围从 301px 到 −56px，标语 6.6s 升起。点击复制按钮，把配方发给 Claude Code 或 Codex，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会做出图层、按键和时间线。字标从 7.9s 起保持静止到片尾，可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
+      }
+    ],
+    "alt": "一个有光泽的靛蓝计算器应用图标被左边缘裁掉一截，旁边是白色标题。",
+    "faq": [
+      [
+        "为什么要把应用图标裁在画面边缘？",
+        "被裁掉的物体读起来比画面还大，图标显得又大又实，同时不用把文字缩小。这里 760px 的图标有 215px（28%）在左边缘之外，右边三分之二仍能看清完整符号，给小标题和标题留出干净的位置。"
+      ],
+      [
+        "怎么让扁平图标看起来像真实物体？",
+        "用 3D 空间里的图层来做：一圈边框、八片薄片做厚度、本体、凸起的按键、一条反光带和顶部高光。在 1800px 的透视里倾斜，并让角度缓慢漂移，再让一道高光带扫过表面，高光就会随角度变化。"
+      ],
+      [
+        "可以免费使用吗？",
+        "可以。Motionboard 免费，使用 MIT 许可证，你可以在个人和商业项目里使用、修改配方和它生成的视频。许可证只要求复制配方文件时保留版权声明。"
+      ]
+    ]
+  }
+}

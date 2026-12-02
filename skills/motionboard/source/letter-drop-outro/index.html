@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --bg: #0a0a0b;
+        --ink: #f3f0ea;
+        --muted: #9d9a93;
+        --accent: #ff6a2b;
+        --font-ui: "Inter", sans-serif;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--bg); }
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--bg);
+        font-family: var(--font-ui);
+        color: var(--ink);
+        -webkit-font-smoothing: antialiased;
+      }
+      .full { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+
+      #stage { z-index: 1; }
+
+      /* lockup row: mark + wordmark, centred as one unit */
+      #lock {
+        position: absolute; left: 0; top: 390px; width: 1920px; height: 220px;
+        display: flex; align-items: center; justify-content: center; gap: 56px;
+        white-space: nowrap;
+      }
+      #mk { position: relative; flex: none; width: 220px; height: 220px; z-index: 2; }
+      #glow {
+        position: absolute; left: -290px; top: -290px; width: 800px; height: 800px;
+        border-radius: 50%; opacity: 0;
+        background: radial-gradient(circle at center, rgba(255, 106, 43, 0.22) 0%, rgba(255, 106, 43, 0.08) 34%, rgba(255, 106, 43, 0) 66%);
+      }
+      #mks { position: absolute; left: 0; top: 0; width: 220px; height: 220px; display: block; overflow: visible; opacity: 0; }
+      #wm {
+        position: relative; top: -6px; z-index: 1; flex: none;
+        font-size: 184px; line-height: 1; font-weight: 700; letter-spacing: -0.03em; color: var(--ink);
+      }
+      .lt { display: inline-block; opacity: 0; }
+
+      #tag {
+        position: absolute; left: 0; top: 650px; width: 1920px; text-align: center;
+        font-size: 50px; line-height: 60px; font-weight: 500; letter-spacing: 0.01em; color: var(--muted);
+        opacity: 0; white-space: nowrap;
+      }
+
+      #vig { z-index: 2; pointer-events: none; background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, 0.45) 100%); }
+      #cut { z-index: 3; background: #000; opacity: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="10.2" data-width="1920" data-height="1080">
+      <div id="stage" class="clip full" data-start="0" data-duration="10.2" data-track-index="0">
+        <div id="lock" data-layout-allow-overlap></div>
+        <div id="tag" data-layout-allow-overlap>Write less. Ship more.</div>
+      </div>
+
+      <div id="vig" class="clip full" data-start="0" data-duration="10.2" data-track-index="1" data-layout-ignore></div>
+      <div id="cut" class="clip full" data-start="0" data-duration="10.2" data-track-index="2" data-layout-ignore></div>
+    </div>
+
+    <script>
+      /* ---------- brand: Cinder. A diamond ring with a glowing ember core ---------- */
+      const MARK =
+        '<path class="ring" fill-rule="evenodd" fill="#f3f0ea" d="M100 8L192 100L100 192L8 100ZM100 52L148 100L100 148L52 100Z"/>' +
+        '<path class="core" fill="#ff6a2b" d="M100 74L126 100L100 126L74 100Z"/>';
+
+      const GAP = 56;
+      const WORD = "Cinder";
+
+      let lk = '<div id="mk" data-layout-allow-overlap><div id="glow"></div><svg id="mks" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">' + MARK + "</svg></div>";
+      lk += '<div id="wm" data-layout-allow-overlap>';
+      WORD.split("").forEach((c) => { lk += '<span class="lt">' + c + "</span>"; });
+      lk += "</div>";
+      document.getElementById("lock").innerHTML = lk;
+
+      /* ---------- geometry measured once from the laid-out lockup ---------- */
+      const wmEl = document.getElementById("wm");
+      const WM_W = wmEl.offsetWidth || 600;
+      const D = (GAP + WM_W) / 2;          // mark offset that centres it alone
+      const EDGE = D - GAP;                // mark's right edge in wordmark-local x
+      const letters = Array.prototype.slice.call(document.querySelectorAll(".lt"));
+
+      gsap.set("#mk", { x: D });
+      gsap.set("#mks", { scale: 0.55, transformOrigin: "50% 50%" });
+      gsap.set(".ring", { scale: 1, svgOrigin: "100 100" });
+      gsap.set(".core", { scale: 0.01, svgOrigin: "100 100" });
+      gsap.set("#tag", { y: 16 });
+      gsap.set("#wm", { clipPath: "inset(-80px -80px -80px " + EDGE + "px)" });
+      letters.forEach((el) => {
+        gsap.set(el, { x: EDGE - el.offsetLeft - el.offsetWidth, y: 0, filter: "blur(12px)" });
+      });
+
+      const tl = gsap.timeline({ paused: true });
+      const EXPO = "expo.out";
+
+      /* ===== beat 1 (0.3 - 3.0): the mark alone ===== */
+      tl.to("#mks", { opacity: 1, scale: 1, duration: 1.0, ease: EXPO }, 0.3);
+      tl.to(".core", { scale: 1, duration: 0.7, ease: "back.out(2)" }, 0.7);
+      tl.to("#glow", { opacity: 1, duration: 1.2, ease: "power2.out" }, 0.7);
+      // the ember breathes while the mark holds
+      tl.to(".core", { scale: 1.22, duration: 0.5, ease: "sine.inOut" }, 1.7);
+      tl.to(".core", { scale: 1, duration: 0.5, ease: "sine.inOut" }, 2.2);
+      tl.to("#glow", { opacity: 0.55, duration: 0.5, ease: "sine.inOut" }, 1.7);
+      tl.to("#glow", { opacity: 1, duration: 0.5, ease: "sine.inOut" }, 2.2);
+
+      /* ===== beat 2 (2.8 - 5.5): wordmark slides out of the mark, lockup forms, tagline ===== */
+      tl.to(".core", { scale: 1.3, duration: 0.22, ease: "power2.out" }, 2.8);
+      tl.to(".core", { scale: 1, duration: 0.6, ease: "power2.inOut" }, 3.02);
+      tl.to("#mk", { x: 0, duration: 1.3, ease: EXPO }, 3.0);
+      tl.to("#wm", { clipPath: "inset(-80px -80px -80px -80px)", duration: 1.3, ease: EXPO }, 3.0);
+      letters.forEach((el, i) => {
+        const at = 3.05 + i * 0.08;
+        tl.to(el, { x: 0, filter: "blur(0px)", duration: 1.25, ease: EXPO }, at);
+        tl.to(el, { opacity: 1, duration: 0.4, ease: "power1.out" }, at);
+      });
+      tl.to("#tag", { opacity: 1, y: 0, duration: 0.9, ease: EXPO }, 4.6);
+
+      /* lockup holds still from about 5.5 to 8.0 */
+
+      /* ===== beat 3 (8.0 - 9.4): letters drop from the last backwards, tagline fades, mark shrinks to a point ===== */
+      for (let i = letters.length - 1; i >= 0; i--) {
+        const at = 8.0 + (letters.length - 1 - i) * 0.09;
+        tl.to(letters[i], { y: 60, opacity: 0, duration: 0.4, ease: "power2.in" }, at);
+      }
+      tl.to("#tag", { opacity: 0, duration: 0.45, ease: "power2.in" }, 8.15);
+      tl.to("#glow", { opacity: 0, duration: 0.5, ease: "power2.in" }, 8.6);
+      tl.to("#mks", { scale: 0.02, duration: 0.6, ease: "power3.in" }, 8.8);
+
+      /* hard cut to pure black, holds to the end */
+      tl.set("#cut", { opacity: 1 }, 9.4);
+
+      tl.set({}, {}, 10.2);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

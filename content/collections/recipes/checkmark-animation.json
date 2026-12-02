@@ -1,0 +1,190 @@
+{
+  "slug": "checkmark-animation",
+  "category": [
+    "close"
+  ],
+  "media": {
+    "kind": "video",
+    "src": "https://media.motionboard.app/success-check.mp4",
+    "poster": "https://media.motionboard.app/success-check.jpg",
+    "width": 1920,
+    "height": 1080,
+    "duration": 11
+  },
+  "data": {
+    "n": 85,
+    "cat": "E",
+    "star": false,
+    "video": "success-check",
+    "samples": [
+      {
+        "t": "Apple TV 4K",
+        "id": "bNdmGYamiWM",
+        "at": "1:08–1:10",
+        "s": 68
+      }
+    ],
+    "text": {
+      "en": {
+        "why": "A device icon with pulse rings reads as a connection in progress, and a solid green circle with a check reads as the end of it, so the whole story fits in one centred object. The cross-fade happens on one frame at 3.0s and the circle lands at the same position and about the same size, so the eye stays on the same spot. The squash 1 → 0.92 → 1.04 → 1 gives the circle weight, and the check starts drawing at 3.5s while the circle is still rebounding, so the stroke seems to push it back to rest. One ring pulses out at 3.62s as the circle peaks, which marks the moment without confetti. The status line changes with the picture: a 36px grey line while connecting, then a 76px bold You're all set, so the result is readable from across a room. The step row at the bottom confirms the same result in a second place. Everything sits on a locked frame inside a TV bezel, so the only motion is the object and the text. There is one accent colour, green #1fcf5a.",
+        "spec": [
+          [
+            "Timing",
+            "Film 11s. Screen fades in 0–0.7s; device icon pops in 0.3–1.0s; status line Connecting to Living Room… fades in 0.55–1.05s; four pulse rings start at 0.5, 1.0, 1.5 and 2.0s and each grows for 1.8s; rings fade out 2.9–3.2s; icon cross-fades to the green circle 3.0–3.3s; squash 3.3–3.84s; check strokes in 3.5–3.85s; one ring pulses out 3.62–4.52s; You're all set rises 3.5–4.1s and the sub-line 3.75–4.35s; steps complete 3.1–4.1s; hold to 6.4s; screen clears 6.4–7.0s; lockup builds 7.0–8.2s and holds still to 11s"
+          ],
+          [
+            "Easing",
+            "Screen fade-in and sub-line fades power2.out; icon pop, status rise and lockup rises expo.out; rings grow with power1.out and fade with power1.in; icon beat power2.out then power2.inOut; green circle scales in with power3.out, then squashes with power2.in to 0.92, power2.out to 1.04 and power2.inOut back to 1; check stroke power2.out; the one-off ring grows with power2.out and fades with power1.in; screen clear power2.in; glass sheen power1.inOut"
+          ],
+          [
+            "Camera",
+            "Locked camera. The only scale on the screen is a 1.02 → 1 settle over 0.7s at the start and a 1 → 0.97 shrink while it clears at 6.4–7.0s"
+          ],
+          [
+            "Subject",
+            "TV screen 1760x960px at (80, 60) with 34px corners and a 14px near-black bezel; title Setting up Halo at 56px, weight 600; a Home-5G chip and a SETUP label in the top corners at 28px; device icon a 220px white circle holding a streaming box glyph with a blinking green LED; four rings of 220px with a 5px green stroke, growing to 2.1x; green circle 280px with a white check drawn with a 22px stroke and round caps; status Connecting to Living Room… at 36px, then You're all set at 76px, weight 800, and Living Room is ready to stream. at 36px; step row Network, Pairing, Finish with 38px dots and 30px labels; lockup mark 176px, wordmark Halo at 188px weight 800, tagline Plug in. Press play. at 56px"
+          ],
+          [
+            "Sync",
+            "The icon fades out as the green circle fades in on the same frame (3.0s); the check starts at 3.5s while the circle rebounds from 0.92 to 1.04; the ring pulses out at 3.62s when the circle peaks at 1.04; You're all set arrives 0.5s after the circle lands, with the Pairing and Finish steps turning green around it; while connecting, a ring starts every 0.5s and the icon gives a 1.045 beat 0.45s after each one"
+          ],
+          [
+            "Style",
+            "Paper background <code>#eceef1</code> with a soft radial wash and a 10% edge vignette; screen gradient <code>#fbfcfd</code> to <code>#f0f3f7</code>; one accent green <code>#1fcf5a</code> (circle gradient <code>#3be57a</code> to <code>#12b04a</code>); ink <code>#101522</code>, grey text <code>#4a5163</code> and <code>#868da0</code>; Inter throughout; a faint diagonal sheen on the glass at 35% opacity; no grain"
+          ]
+        ],
+        "prompt": "Build an 11-second, 1920x1080, 30 fps light product film called Checkmark Animation for a fictional product, Halo (a streaming box). Background paper #eceef1, one accent green #1fcf5a (gradient #3be57a to #12b04a), ink #101522, font Inter. Draw a TV setup screen: a 1760x960px rounded rectangle (34px corners, gradient #fbfcfd to #f0f3f7) at (80, 60) with a 14px #15181e bezel and a soft shadow; the title Setting up Halo at 56px, weight 600, in #868da0 at the top; a Home-5G chip and a SETUP label in the two top corners at 28px; and a step row near the bottom (Network done, Pairing active, Finish pending: 38px dots, 30px labels, 110px connectors). At the centre (960, 480) put a 220px white circle holding a streaming box glyph with a green LED, and four 220px rings with a 5px green stroke behind it. Beat 1, 0.5–3.0s: start a ring every 0.5s (0.5, 1.0, 1.5, 2.0s), each scaling to 2.1x over 1.8s with power1.out while its opacity goes 0.5 → 0 with power1.in, and give the icon a 1.045 beat 0.45s after each ring starts. Show the status line Connecting to Living Room… at 36px. Beat 2 at 3.0s: fade the rings, fade the icon out over 0.22s while a 280px green circle fades in and scales 0.786 → 1 (0.3s, power3.out), then squash 1 → 0.92 (0.14s, power2.in) → 1.04 (0.18s, power2.out) → 1 (0.22s, power2.inOut). Hide the check in CSS (opacity 0) and set it visible at 3.5s; it is an SVG path with pathLength 100, dasharray 100, white, 22px stroke, round caps, and stroke-dashoffset 100 → 0 over 0.35s with power2.out. At 3.62s one 280px ring with a 7px green stroke starts at opacity 0.6 and scales to 1.9x while fading to 0 over 0.9s. Swap the status: Connecting fades out at 3.0s, then You're all set rises in at 3.5–4.1s at 76px, weight 800 (expo.out, 18px up), then Living Room is ready to stream. at 36px at 3.75–4.35s. Fill the Pairing step at 3.1s and the Finish step at 3.9s. Hold until 6.4s, then fade the screen out and scale it to 0.97 over 0.6s (power2.in). Lockup at 7.0–8.2s: a 176px green rounded-square mark (a white ring with a gap and a centre dot) scales 0.82 → 1 with expo.out while an echo outline expands to 1.8x; the wordmark Halo at 188px, weight 800, slides in from 60px left at 7.15s; the tagline Plug in. Press play. at 56px rises at 7.5s. Everything holds still from 8.2s to 11s. Drive it all from one paused GSAP timeline, set hidden start states in CSS, and use no CSS animations, no random values and no film grain.",
+        "says": [
+          "A pairing screen with pulse rings turns into a green circle with a check",
+          "The check draws itself and one ring pulses out of the circle",
+          "Setup ends on a big You're all set"
+        ],
+        "vs": [
+          [
+            "confetti-success-animation",
+            "Confirmation Burst shows a tap and a payment seal with flying fragments over a phone; Checkmark Animation is one centred object that goes from connecting to done, with a stroke-drawn check and a single ring."
+          ],
+          [
+            "ripple-effect",
+            "Ripple Effect sends rings out from a headline to reveal the product; in Checkmark Animation the rings mean a connection in progress and then one ring marks the result."
+          ]
+        ]
+      },
+      "zh": {
+        "why": "带脉冲圈的设备图标表示正在连接，实心绿圆加对勾表示连接完成，整个故事放在画面中央的一个物体上。交叉淡化在 3.0s 的同一帧发生，绿圆落在同一位置、大小接近，视线不用移动。1 → 0.92 → 1.04 → 1 的挤压让圆有分量，对勾在 3.5s 开始画，那时圆还在回弹，笔画看起来像是把圆推回静止。一个光圈在 3.62s 圆到达峰值时扩散出去，不用彩纸也标出了这个时刻。状态文字跟着画面变：连接时是 36px 的灰色小字，完成后是 76px 的粗体 You're all set，隔着房间也能读到结果。底部的步骤行在第二个位置确认同一个结果。整个画面在电视边框里保持固定，只有物体和文字在动。全片只用一个强调色绿色 #1fcf5a。",
+        "spec": [
+          [
+            "时长",
+            "全片 11s。屏幕 0–0.7s 淡入；设备图标 0.3–1.0s 弹出；状态行 Connecting to Living Room… 0.55–1.05s 淡入；4 个脉冲圈分别在 0.5、1.0、1.5、2.0s 出发，每个扩散 1.8s；脉冲圈 2.9–3.2s 淡出；图标 3.0–3.3s 交叉淡化成绿圆；挤压 3.3–3.84s；对勾 3.5–3.85s 画出；一个光圈 3.62–4.52s 扩散；You're all set 3.5–4.1s 升起，副行 3.75–4.35s；步骤 3.1–4.1s 依次完成；保持到 6.4s；屏幕 6.4–7.0s 退场；字标 7.0–8.2s 搭好，静止保持到 11s"
+          ],
+          [
+            "缓动",
+            "屏幕淡入和副行淡入用 power2.out；图标弹出、状态文字升起、字标升起用 expo.out；脉冲圈扩散用 power1.out，淡出用 power1.in；图标跳动先 power2.out 再 power2.inOut；绿圆放大用 power3.out，挤压依次是 power2.in 到 0.92、power2.out 到 1.04、power2.inOut 回到 1；对勾笔画 power2.out；单个光圈扩散 power2.out，淡出 power1.in；屏幕退场 power2.in；玻璃反光 power1.inOut"
+          ],
+          [
+            "镜头",
+            "机位固定。屏幕上唯一的缩放是开头 0.7s 的 1.02 → 1 落定，以及 6.4–7.0s 退场时的 1 → 0.97"
+          ],
+          [
+            "主体",
+            "电视屏幕 1760x960px，左上角 (80, 60)，圆角 34px，外围 14px 近黑边框；标题 Setting up Halo 56px、字重 600；左右上角各一个 28px 的 SETUP 标签和 Home-5G 标签；设备图标是 220px 白色圆，里面是流媒体盒子图形和一个闪烁的绿色指示灯；4 个 220px 的圆环，描边 5px 绿色，扩散到 2.1 倍；绿圆 280px，白色对勾用 22px 圆头描边画成；状态行先是 36px 的 Connecting to Living Room…，随后是 76px、字重 800 的 You're all set，以及 36px 的 Living Room is ready to stream.；步骤行 Network、Pairing、Finish，圆点 38px，标签 30px；字标 Logo 176px，Halo 188px、字重 800，标语 Plug in. Press play. 56px"
+          ],
+          [
+            "同步",
+            "3.0s 同一帧图标淡出、绿圆淡入；对勾 3.5s 开始画，此时圆正从 0.92 回弹到 1.04；光圈 3.62s 圆到达 1.04 峰值时扩散；圆落稳 0.5s 后 You're all set 出现，Pairing 和 Finish 两个步骤同时变绿；连接阶段每 0.5s 出发一个脉冲圈，图标在每个圈出发 0.45s 后跳动 1.045 倍"
+          ],
+          [
+            "风格",
+            "纸色背景 <code>#eceef1</code>，带柔和径向渐变和 10% 的边缘暗角；屏幕渐变 <code>#fbfcfd</code> 到 <code>#f0f3f7</code>；唯一强调色绿色 <code>#1fcf5a</code>（圆的渐变 <code>#3be57a</code> 到 <code>#12b04a</code>）；墨色 <code>#101522</code>，灰字 <code>#4a5163</code> 和 <code>#868da0</code>；全片 Inter；玻璃上有 35% 不透明度的斜向淡反光；没有颗粒"
+          ]
+        ],
+        "prompt": "用「对勾动画」做一支 11 秒、1920x1080、30fps 的浅色产品片，虚构产品 Halo（流媒体盒子）。背景纸色 #eceef1，唯一强调色绿色 #1fcf5a（渐变 #3be57a 到 #12b04a），墨色 #101522，字体 Inter。画一个电视设置界面：1760x960px 的圆角矩形（圆角 34px，渐变 #fbfcfd 到 #f0f3f7），左上角在 (80, 60)，外围 14px 的 #15181e 边框和柔和阴影；顶部标题 Setting up Halo，56px、字重 600、颜色 #868da0；左右上角各一个 28px 的 SETUP 标签和 Home-5G 标签；靠下一行步骤（Network 已完成、Pairing 进行中、Finish 未开始：圆点 38px，标签 30px，连接线 110px）。画面中心 (960, 480) 放一个 220px 白色圆，里面是流媒体盒子图形和绿色指示灯，后面放 4 个 220px 的圆环，描边 5px 绿色。第一拍 0.5–3.0s：每 0.5s 出发一个圆环（0.5、1.0、1.5、2.0s），每个 1.8s 内用 power1.out 放大到 2.1 倍，同时不透明度用 power1.in 从 0.5 降到 0，图标在每个圆环出发 0.45s 后跳动 1.045 倍。状态行 Connecting to Living Room… 36px。第二拍 3.0s：圆环淡出，图标 0.22s 淡出，同时 280px 的绿圆淡入并从 0.786 放大到 1（0.3s，power3.out），随后挤压 1 → 0.92（0.14s，power2.in）→ 1.04（0.18s，power2.out）→ 1（0.22s，power2.inOut）。对勾先在 CSS 里隐藏（opacity 0），3.5s 才设为可见；它是 SVG 路径，pathLength 100，dasharray 100，白色，描边 22px，圆头，stroke-dashoffset 用 power2.out 在 0.35s 内从 100 走到 0。3.62s 一个 280px、描边 7px 的绿色圆环从不透明度 0.6 出发，0.9s 内放大到 1.9 倍并淡出到 0。状态行切换：Connecting 在 3.0s 淡出，3.5–4.1s 升起 76px、字重 800 的 You're all set（expo.out，从下方 18px），3.75–4.35s 出现 36px 的 Living Room is ready to stream.。Pairing 步骤 3.1s 变绿，Finish 步骤 3.9s 变绿。保持到 6.4s，然后屏幕 0.6s 内淡出并缩到 0.97（power2.in）。字标 7.0–8.2s：176px 绿色圆角方块 Logo（白色带缺口的圆环加中心点）用 expo.out 从 0.82 放大到 1，同时一圈外轮廓扩散到 1.8 倍；字标 Halo 188px、字重 800，7.15s 从左侧 60px 外滑入；标语 Plug in. Press play. 56px，7.5s 升起。8.2s 到 11s 全部静止。机位固定：屏幕入场时从 1.02 倍用 power2.out 在 0.7s 内落到 1，同时一道 35% 不透明度的斜向反光在 0.2–2.6s 内扫过玻璃，四周加 10% 的边缘暗角。设备图标 0.3–1.0s 用 expo.out 从 0.8 倍弹出，状态行 0.55–1.05s 淡入。全部由一条暂停的 GSAP 时间线驱动，隐藏的初始状态写在 CSS 里，不用 CSS 动画、随机数和颗粒。",
+        "says": [
+          "带脉冲圈的配对画面变成一个带对勾的绿圆",
+          "对勾自己画出来，圆上扩散出一个光圈",
+          "设置完成，画面停在一句大号的 You're all set"
+        ],
+        "vs": [
+          [
+            "confetti-success-animation",
+            "确认爆发是手机上的点按和支付印章带飞散碎片；对勾动画是画面中央一个物体从连接中变成完成，对勾用描边画出，只有一个光圈。"
+          ],
+          [
+            "ripple-effect",
+            "涟漪效果让光圈从标题向外扩散来揭示产品；对勾动画里的光圈先表示正在连接，最后只用一个光圈标出完成的结果。"
+          ]
+        ]
+      }
+    }
+  },
+  "published": "2026-12-02",
+  "updated": "2026-12-02",
+  "en": {
+    "keyword": "Checkmark Animation",
+    "demand": {
+      "source": "autocomplete",
+      "note": "Google autocomplete for \"checkmark animation\": checkmark animation gif; checkmark animation css; checkmark animation figma; checkmark animation after effects; checkmark animation svg",
+      "checked": "2026-12-02"
+    },
+    "title": "Checkmark Animation: Example and Code Recipe",
+    "description": "A pairing icon with pulse rings becomes a green circle, the check strokes in and one ring pulses out. Make it with Claude Code or Codex from the free recipe.",
+    "lede": "A TV setup screen titled Setting up Halo shows a streaming box icon with pulse rings and the line Connecting to Living Room…. The icon turns into a large green circle, a check draws in, one ring pulses out and the line changes to You're all set, before the Halo lockup.",
+    "name": "Checkmark Animation",
+    "ownName": "Setup Complete Check",
+    "body": [
+      {
+        "h2": "How to make a Checkmark Animation with Claude Code or Codex",
+        "body": "Build the setup screen first: a 1760x960px TV screen with a 14px near-black bezel, the title Setting up Halo at 56px and a step row of Network, Pairing and Finish at the bottom. Put a 220px device icon at the centre and start a 220px ring behind it every 0.5s (0.5, 1.0, 1.5 and 2.0s), each growing to 2.1x over 1.8s with power1.out while it fades. Show Connecting to Living Room… at 36px. At 3.0s cross-fade the icon into a 280px green circle and squash it 1 → 0.92 → 1.04 → 1 over 0.54s.\n\nDraw the check as an SVG path with pathLength 100, a dasharray of 100 and a 22px round-capped stroke, and animate stroke-dashoffset from 100 to 0 over 0.35s with power2.out starting at 3.5s. Hide the path in CSS until it starts, because a round cap leaves a dot at full offset. At 3.62s send one 7px ring from the circle to 1.9x while it fades over 0.9s. Replace the status line with You're all set at 76px, weight 800, at 3.5–4.1s, and turn the Pairing and Finish steps green. Hold until 6.4s, long enough to read every line.\n\nPress the copy button to send this recipe to Claude Code or Codex, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the screen, the rings and the check timing. Clear the screen at 6.4–7.0s, then build the lockup at 7.0–8.2s: a 176px green mark, the word Halo at 188px and a 56px tagline, and keep it still to 11s. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
+      }
+    ],
+    "alt": "A TV setup screen with a large green circle and white check, You're all set below it and three completed steps.",
+    "faq": [
+      [
+        "How do you animate a checkmark drawing itself?",
+        "Use an SVG path with pathLength 100 and a dasharray of 100, then animate stroke-dashoffset from 100 to 0. In this film it takes 0.35s with power2.out and starts at 3.5s. Hide the path with opacity 0 until it starts, because a round line cap shows a dot at full offset."
+      ],
+      [
+        "How do you make a success check feel solid?",
+        "Squash the circle after it lands: 1 → 0.92 → 1.04 → 1 over about 0.54s, start the check while it rebounds and send out a single ring as it peaks. One ring marks the moment and keeps the frame calm, and a 76px status line states the result."
+      ],
+      [
+        "Is it free to use?",
+        "Yes. Motionboard is free and MIT licensed, so you can use and modify the recipes and the films they produce in personal and commercial projects. The licence asks only that copies of the recipe files keep the copyright notice."
+      ]
+    ]
+  },
+  "zh": {
+    "keyword": "对勾动画",
+    "demand": {
+      "source": "autocomplete",
+      "note": "Google autocomplete for \"对勾动画\" returned no suggestions",
+      "checked": "2026-12-02"
+    },
+    "title": "对勾动画：示例与代码配方",
+    "description": "配对图标带着脉冲圈，变成绿色圆，对勾一笔画出，光圈扩散一次。用 Claude Code 或 Codex 按免费配方做出这个对勾动画。",
+    "lede": "电视设置界面的标题是 Setting up Halo，一个流媒体盒子图标带着脉冲圈，状态行是 Connecting to Living Room…。图标变成一个大绿圆，对勾画出，一个光圈扩散出去，状态行换成 You're all set，最后是 Halo 字标。",
+    "name": "对勾动画",
+    "ownName": "设置完成对勾",
+    "body": [
+      {
+        "h2": "用 Claude Code 或 Codex 做对勾动画",
+        "body": "先做设置界面：1760x960px 的电视屏幕，14px 近黑边框，顶部标题 Setting up Halo 56px，底部一行 Network、Pairing、Finish 步骤。中心放一个 220px 的设备图标，每隔 0.5s（0.5、1.0、1.5、2.0s）在它后面放出一个 220px 的圆环，每个用 power1.out 在 1.8s 内放大到 2.1 倍并淡出。状态行 Connecting to Living Room… 36px。3.0s 把图标交叉淡化成 280px 的绿圆，并在 0.54s 内挤压 1 → 0.92 → 1.04 → 1。\n\n对勾用 SVG 路径画：pathLength 100、dasharray 100、22px 圆头描边，3.5s 起用 power2.out 在 0.35s 内把 stroke-dashoffset 从 100 动画到 0。路径在 CSS 里先隐藏，因为圆头在完整偏移时会留下一个点。3.62s 从圆上放出一个 7px 的光圈，放大到 1.9 倍并在 0.9s 内淡出。3.5–4.1s 把状态行换成 76px、字重 800 的 You're all set，同时 Pairing 和 Finish 两个步骤变绿。保持到 6.4s，足够读完每一行字。\n\n点击复制按钮，把配方发给 Claude Code 或 Codex，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会做出屏幕、圆环和对勾的时间点。6.4–7.0s 清掉屏幕，7.0–8.2s 搭好字标：176px 的绿色 Logo、188px 的 Halo 和 56px 的标语，之后静止到 11s。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
+      }
+    ],
+    "alt": "电视设置界面上一个大绿圆和白色对勾，下方是 You're all set 和三个已完成的步骤。",
+    "faq": [
+      [
+        "怎样让对勾自己画出来？",
+        "用 pathLength 为 100、dasharray 为 100 的 SVG 路径，再把 stroke-dashoffset 从 100 动画到 0。这支片里用 power2.out，耗时 0.35s，从 3.5s 开始。路径要先用 opacity 0 隐藏到开始画，因为圆头线帽在完整偏移时会露出一个点。"
+      ],
+      [
+        "怎样让完成的对勾有分量？",
+        "圆落稳后做挤压：约 0.54s 内 1 → 0.92 → 1.04 → 1，在回弹时开始画对勾，圆到达峰值时放出一个光圈。一个光圈标出这个时刻，画面保持安静，再用 76px 的状态行说出结果。"
+      ],
+      [
+        "可以免费使用吗？",
+        "可以。Motionboard 免费，使用 MIT 许可证，你可以在个人和商业项目里使用、修改配方和它生成的视频。许可证只要求复制配方文件时保留版权声明。"
+      ]
+    ]
+  }
+}

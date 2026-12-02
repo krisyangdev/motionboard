@@ -1,0 +1,190 @@
+{
+  "slug": "glow-logo-animation",
+  "category": [
+    "close"
+  ],
+  "media": {
+    "kind": "video",
+    "src": "https://media.motionboard.app/glow-lockup.mp4",
+    "poster": "https://media.motionboard.app/glow-lockup.jpg",
+    "width": 1920,
+    "height": 1080,
+    "duration": 11
+  },
+  "data": {
+    "n": 82,
+    "cat": "D",
+    "star": false,
+    "video": "glow-lockup",
+    "samples": [
+      {
+        "t": "Apple Watch Series 12",
+        "id": "MO9HJsUxEEk",
+        "at": "1:30–1:31",
+        "s": 90
+      }
+    ],
+    "text": {
+      "en": {
+        "why": "The sub-line is the only element on screen for the first four seconds, so the viewer sees one thing change: a soft colour cloud rises first, the crisp letters resolve inside it, and the cloud swells once before it settles. Because the cloud comes first, the glow reads as light given off by the letters. The text keeps a sharp gradient fill and the glow sits behind it in two blurred copies, one wide and one tight, so the letters stay legible and the colour never turns white. The sub-line then slides down to its place before anything else appears, so nothing crosses it; the mark, the wordmark, the kicker and the tagline arrive above and below it one after another, each fading in from a short rise. The breathing and the hue drift fade out by 8.5s, so the lockup holds completely still for the last 2.5s and the glow is the only warm colour on a pure black frame. White type and a grey kicker and tagline keep the three-colour glow as the one accent.",
+        "spec": [
+          [
+            "Timing",
+            "Film 11s. Bloom rises 0.5–2.6s; crisp letters resolve 1.3–3.4s; bloom swells around 3.7s; sub-line scales 1.3→1 and slides down 4.1–4.8s; bloom settles 4.4–7.4s; mark ring draws 4.8–5.6s and the pulse line 5.1–5.7s; Pulse rises 4.8–5.6s; kicker fades in 5.4–6.3s; tagline 6.2–7.2s; breathing and hue drift fade out 5.8–8.5s; lockup holds still from 8.5s to the end"
+          ],
+          [
+            "Easing",
+            "Bloom and letter resolve power2.out; the sub-line move power3.inOut; bloom settle power2.inOut; mark and Pulse rise power2.out, ring draw power2.inOut; kicker and tagline power2.out; breathing and hue drift are sine curves damped by a half cosine over 5.8–8.5s"
+          ],
+          [
+            "Camera",
+            "Locked frame on pure black <code>#000</code>. The only scale change is the sub-line, which starts at 1.3x centred 70px above its final spot and ends at 1x"
+          ],
+          [
+            "Subject",
+            "Sub-line Series 3 at 130px, weight 700, letter-spacing 0.01em, filled with a 90° gradient <code>#ff4a3a</code> → <code>#ff2d8c</code> at 48% → <code>#b04dff</code>, background size 125% so the window slides 50% ±30% with the drift. Two blurred copies behind it: 58px blur at 66% opacity and 17px blur at 78%, with saturate 1.35 and 1.25 and a hue rotation of up to ±26deg; blur is 2.4x larger while the cloud forms. Pulse at 200px, weight 800, letter-spacing −0.035em, white, beside a 150px mark (ring r44, stroke 8, with a pulse line, stroke 7). Kicker Introducing 36px, weight 500, letter-spacing 0.14em, <code>#85858c</code>. Tagline Know your heart. 46px, weight 500, <code>#a2a2a8</code>"
+          ],
+          [
+            "Sync",
+            "The cloud forms before the letters so the glow leads; the sub-line lands at 4.8s, the same moment the ring starts to draw and Pulse starts to rise; Pulse starts 20px below its final spot and stays clear of the sub-line; the kicker and tagline follow after the wordmark has landed"
+          ],
+          [
+            "Style",
+            "Pure black, white type, grey secondary text, one glow in red, magenta and violet; Inter throughout; no grain, no vignette, no fade-out"
+          ]
+        ],
+        "prompt": "Build an 11-second, 1920x1080, 30 fps pure-black end card called Glow Logo Animation for a fictional product, Pulse (a smartwatch line). Background #000, font Inter, one glow in red, magenta and violet. Use one paused GSAP 3.14.2 timeline and compute the glow in a single render(t) function driven by one linear proxy tween from 0 to 11s, with no CSS animations and no randomness. Hide every element in CSS with opacity 0 and tween to explicit end values.\n\nLayout, all centred on x=960: kicker Introducing (top 276px, 36px, weight 500, letter-spacing 0.14em, #85858c); a row with a 150px mark (white ring r44 stroke 8 and a pulse line stroke 7 in a 100-unit viewBox) and the wordmark Pulse (200px, weight 800, letter-spacing -0.035em, white, 36px gap), top 344px; the sub-line Series 3 (130px, weight 700, top 545px); tagline Know your heart. (top 720px, 46px, weight 500, #a2a2a8).\n\nThe glow is three stacked copies of Series 3 in one inline-block. Each copy is filled with linear-gradient(90deg, #ff4a3a 0%, #ff2d8c 48%, #b04dff 100%) at background-size 125% using background-clip text. The front copy is crisp. Two copies behind it carry the bloom: a wide one with blur 58px at 66% opacity and saturate 1.35, and a tight one with blur 17px at 78% opacity and saturate 1.25, both with hue-rotate. Cap every opacity at 1 and never use additive blending, so the glow never turns white.\n\nBeat 1 (0.5–4s): only the sub-line is on screen, scaled 1.3 and centred 70px above its final spot. The bloom rises 0.5–2.6s (power2.out), with its blur 2.4x larger at the start and shrinking to its final value. The crisp letters resolve inside it 1.3–3.4s (power2.out, from blur 16px to sharp). The bloom swells about 28% around 3.7s (a gaussian bump 0.85s wide).\n\nBeat 2: the sub-line scales to 1 and slides to its final position 4.1–4.8s (power3.inOut) and nothing else moves until it lands. Then, from 4.8s, the mark fades in and rises from 20px below its spot, the ring draws with stroke-dashoffset 4.8–5.6s (power2.inOut) and the pulse line 5.1–5.7s (hide both paths with opacity 0 until they start); Pulse fades in and rises 20px 4.8–5.6s (power2.out); the kicker fades in with a 14px rise 5.4–6.3s; the tagline with a 16px rise 6.2–7.2s. The bloom settles down by 22% over 4.4–7.4s (power2.inOut).\n\nMotion in the glow: breathing is 10% of the glow level on a 2.8s sine, hue drift is a sine of up to 26deg with a 5.6s period, and the gradient window slides 50% ±30%. Multiply both by a damping that is 1 until 5.8s and eases to 0 by 8.5s with a half cosine, so everything is perfectly still from 8.5s to the end at 11s. No fade-out at the end, no grain, no vignette. Replace Pulse, Series 3, the kicker and the tagline with your own product's copy and mark.",
+        "says": [
+          "The product name glows in soft colour on a black screen",
+          "A glowing logo end card with a white wordmark above it",
+          "The sub-line lights up first and then the logo builds around it"
+        ],
+        "vs": [
+          [
+            "gradient-text-animation",
+            "Gradient Text Animation sweeps a colour gradient across a big headline on a light screen; Glow Logo Animation keeps a still gradient in one sub-line and adds a blurred bloom behind it on pure black."
+          ],
+          [
+            "logo-wordmark-reveal",
+            "Logo Wordmark Reveal moves a mark into a wordmark; in Glow Logo Animation the lockup is built around a glowing sub-line that arrives first."
+          ]
+        ]
+      },
+      "zh": {
+        "why": "前四秒画面上只有副标题，观众只看到一件事在变化：先升起一团柔和的色晕，清晰的字母在色晕里显现，色晕涨一次再回落。因为色晕先出现，发光读起来像是字母本身发出的光。文字保持清晰的渐变填充，光晕放在后面的两层模糊副本里，一层宽、一层窄，字母始终可读，颜色也不会变白。副标题随后先滑到自己的位置，别的元素才出现，所以没有东西从它上面穿过；标志、字标、引导语和标语依次从上下两侧淡入，每个都带一小段上升。呼吸和色相漂移在 8.5s 前淡出，所以最后 2.5s 的字卡完全静止，纯黑画面上只有这一团发光是暖色。字标用白色，引导语和标语用灰色，让红到紫的发光成为唯一的强调。",
+        "spec": [
+          [
+            "时长",
+            "全片 11s。色晕 0.5–2.6s 升起；清晰字母 1.3–3.4s 显现；3.7s 前后色晕涨大；副标题 4.1–4.8s 从 1.3 倍缩到 1 倍并下滑；色晕 4.4–7.4s 回落；标志圆环 4.8–5.6s 画出，脉搏线 5.1–5.7s；Pulse 4.8–5.6s 升起；引导语 5.4–6.3s 淡入；标语 6.2–7.2s；呼吸和色相漂移 5.8–8.5s 淡出；字卡从 8.5s 起完全静止到片尾"
+          ],
+          [
+            "缓动",
+            "色晕和字母显现用 power2.out；副标题移动用 power3.inOut；色晕回落用 power2.inOut；标志和 Pulse 用 power2.out，圆环绘制用 power2.inOut；引导语和标语用 power2.out；呼吸和色相漂移是正弦曲线，在 5.8–8.5s 由半个余弦衰减到零"
+          ],
+          [
+            "镜头",
+            "机位锁定，背景纯黑 <code>#000</code>。唯一的缩放是副标题：起始 1.3 倍，中心在最终位置上方 70px，最终 1 倍"
+          ],
+          [
+            "主体",
+            "副标题 Series 3，130px，字重 700，字距 0.01em，用 90° 渐变 <code>#ff4a3a</code> → 48% 处 <code>#ff2d8c</code> → <code>#b04dff</code> 填充，背景尺寸 125%，渐变窗口随漂移在 50% ±30% 间滑动。后面两层模糊副本：模糊 58px、不透明度 66%，模糊 17px、不透明度 78%，饱和度 1.35 和 1.25，色相最多旋转 ±26 度；色晕形成时模糊半径是最终的 2.4 倍。Pulse 200px，字重 800，字距 −0.035em，白色，旁边是 150px 的标志（圆环半径 44、线宽 8，加一条脉搏线，线宽 7）。引导语 Introducing 36px，字重 500，字距 0.14em，<code>#85858c</code>。标语 Know your heart. 46px，字重 500，<code>#a2a2a8</code>"
+          ],
+          [
+            "同步",
+            "色晕先于字母出现，让发光领先；副标题 4.8s 落位，同一时刻圆环开始画、Pulse 开始升起；Pulse 从最终位置下方 20px 起步，始终不碰副标题；引导语和标语在字标落定之后才出现"
+          ],
+          [
+            "风格",
+            "纯黑背景，白色字标，灰色次要文字，唯一的发光是红、品红、紫；全片 Inter；没有颗粒，没有暗角，片尾不淡出"
+          ]
+        ],
+        "prompt": "用「发光 Logo 动画」做一支 11 秒、1920x1080、30fps 的纯黑片尾字卡，虚构产品 Pulse（智能手表系列）。背景 #000，字体 Inter，唯一的发光色是红、品红、紫。用一条暂停的 GSAP 3.14.2 时间线，发光效果全部放在一个 render(t) 函数里，由一条 0 到 11s 的线性代理补间驱动，不用 CSS 动画，也不用随机数。所有元素在 CSS 里先设 opacity 0，再补间到明确的终值。\n\n布局，全部以 x=960 居中：引导语 Introducing（top 276px，36px，字重 500，字距 0.14em，#85858c）；一行由 150px 标志（100 单位 viewBox 里的白色圆环半径 44、线宽 8，加一条线宽 7 的脉搏线）和字标 Pulse（200px，字重 800，字距 -0.035em，白色，间距 36px）组成，top 344px；副标题 Series 3（130px，字重 700，top 545px）；标语 Know your heart.（top 720px，46px，字重 500，#a2a2a8）。\n\n发光由同一个 inline-block 里叠放的三份 Series 3 组成。每份都用 linear-gradient(90deg, #ff4a3a 0%, #ff2d8c 48%, #b04dff 100%)，背景尺寸 125%，用 background-clip text 填色。最前面一份保持清晰。后面两份承担色晕：一份宽的，模糊 58px、不透明度 66%、饱和度 1.35；一份窄的，模糊 17px、不透明度 78%、饱和度 1.25；两份都加 hue-rotate。所有不透明度封顶 1，不用叠加混合，发光不会变白。\n\n第一拍（0.5–4s）：画面上只有副标题，放大 1.3 倍，中心在最终位置上方 70px。色晕 0.5–2.6s 升起（power2.out），起始模糊半径是最终的 2.4 倍并逐渐收到最终值。清晰字母在色晕里 1.3–3.4s 显现（power2.out，从模糊 16px 到清晰）。3.7s 前后色晕涨大约 28%（宽 0.85s 的高斯形凸起）。\n\n第二拍：副标题 4.1–4.8s 缩到 1 倍并滑到最终位置（power3.inOut），它落位之前别的元素都不动。从 4.8s 起，标志从自己位置下方 20px 淡入上升，圆环用 stroke-dashoffset 在 4.8–5.6s 画出（power2.inOut），脉搏线 5.1–5.7s 画出（两条路径在开始前用 opacity 0 藏起来）；Pulse 4.8–5.6s 淡入并上升 20px（power2.out）；引导语 5.4–6.3s 淡入并上升 14px；标语 6.2–7.2s 淡入并上升 16px。色晕在 4.4–7.4s 回落 22%（power2.inOut）。\n\n发光里的动态：呼吸是发光强度的 10%，周期 2.8s 的正弦；色相漂移是最多 26 度、周期 5.6s 的正弦；渐变窗口在 50% ±30% 之间滑动。两者都乘以一个衰减量，5.8s 前为 1，用半个余弦在 8.5s 前降到 0，所以从 8.5s 到 11s 片尾画面完全静止。片尾不淡出，不加颗粒，不加暗角。把 Pulse、Series 3、引导语和标语换成你自己产品的文案和标志。\n\n实现细节：副标题那个 inline-block 外面再包一层，由时间线对这一层做缩放和位移，不要在被 GSAP 动画的元素上写 CSS transform；三份副本的盒子完全重叠，后面两份用绝对定位。光晕的模糊半径、不透明度和渐变窗口位置都在 render(t) 里按时间算，再写进 style。标志的圆环和脉搏线都设 pathLength 为 1、stroke-dasharray 为 1，用 stroke-dashoffset 从 1 画到 0；因为圆头线帽在偏移为 1 时会留一个点，所以开始画之前把路径的不透明度设为 0。检查帧：1s 只有一团柔和的色晕，3s 只有清晰的发光副标题，6s 白色字标已经就位、副标题仍在发光，9s 全部静止。",
+        "says": [
+          "黑屏上产品名发出柔和的彩色光",
+          "一张发光 logo 的片尾字卡，上面是白色字标",
+          "副标题先亮起来，logo 再围着它搭出来"
+        ],
+        "vs": [
+          [
+            "gradient-text-animation",
+            "渐变文字动画是让一道色彩渐变扫过浅色画面上的大标题；发光 Logo 动画在纯黑画面上让渐变停在一行副标题里，再在后面加一层模糊的光晕。"
+          ],
+          [
+            "logo-wordmark-reveal",
+            "字标揭示是把标志移动成字标；发光 Logo 动画的字卡围绕先出现的发光副标题搭建。"
+          ]
+        ]
+      }
+    }
+  },
+  "published": "2026-12-02",
+  "updated": "2026-12-02",
+  "en": {
+    "keyword": "Glow Logo Animation",
+    "demand": {
+      "source": "dataforseo",
+      "note": "US monthly search volume 170 for \"glow logo\" (DataForSEO keyword overview)",
+      "checked": "2026-11-26"
+    },
+    "title": "Glow Logo Animation: Example and Code Recipe",
+    "description": "A black end card where a glowing Series 3 sub-line blooms in and the Pulse wordmark joins it. Make this glow logo animation with Claude Code or Codex.",
+    "lede": "On pure black, the sub-line Series 3 blooms up alone in a soft red to violet glow. It slides down to its place, the Pulse mark and wordmark rise above it, then the kicker Introducing and the tagline Know your heart. arrive and the lockup holds still.",
+    "name": "Glow Logo Animation",
+    "ownName": "Glow Lockup",
+    "body": [
+      {
+        "h2": "How to make a Glow Logo Animation with Claude Code or Codex",
+        "body": "Build the glow from three stacked copies of one line of text. Fill each with a gradient, #ff4a3a to #ff2d8c to #b04dff, using background-clip text. Keep the front copy crisp and blur the two behind it: 58px at 66% opacity for the wide cloud and 17px at 78% for the tight one, with saturation and a hue rotation of up to 26deg. Cap every opacity at 1 and avoid additive blending, so the colour stays a colour and never turns white.\n\nUse two beats. In beat 1 the 130px sub-line is alone, scaled 1.3 at frame centre: the cloud rises 0.5–2.6s, the crisp letters resolve 1.3–3.4s and the cloud swells around 3.7s. In beat 2 the sub-line slides to its place 4.1–4.8s with power3.inOut, and only then does the rest arrive: the 150px mark and the 200px Pulse wordmark rise 20px at 4.8–5.6s, the kicker Introducing fades in at 5.4s and the tagline Know your heart. at 6.2s. Keep the wordmark clear of the sub-line while it rises.\n\nCompute breathing and hue drift from timeline time and fade them to zero between 5.8s and 8.5s, so the lockup holds perfectly still for the last 2.5s. Press the copy button to send this recipe to Claude Code or Codex, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the glow, the mark and the timeline. Replace Pulse, Series 3 and the tagline with your own product, then render an MP4 with HyperFrames or port the GSAP timeline to your website."
+      }
+    ],
+    "alt": "A black end card: Introducing, a white ring-and-pulse mark with Pulse, and Series 3 glowing red to violet.",
+    "faq": [
+      [
+        "What is a glow logo animation?",
+        "A glow logo animation lights a logo or product name with a soft colour bloom on a dark background. The text stays crisp while one or two blurred copies behind it give the glow, and a slow breathing or hue drift keeps it alive before the lockup settles."
+      ],
+      [
+        "How do you make a text glow without it turning white?",
+        "Do not add the glow on top of the letters. Put blurred, saturated copies behind a crisp gradient-filled front copy, and cap every opacity at 1 with no additive blending. A 58px wide blur plus a 17px tight blur gives a soft edge and a tight halo while the letters keep their colour."
+      ],
+      [
+        "Is it free to use?",
+        "Yes. Motionboard is free and MIT licensed, so you can use and modify the recipes and the films they produce in personal and commercial projects. The licence asks only that copies of the recipe files keep the copyright notice."
+      ]
+    ]
+  },
+  "zh": {
+    "keyword": "发光 Logo 动画",
+    "demand": {
+      "source": "autocomplete",
+      "note": "Google autocomplete for \"发光logo\": 发光logo; 发光logo 英文",
+      "checked": "2026-12-02"
+    },
+    "title": "发光 Logo 动画：示例与代码配方",
+    "description": "黑色片尾字卡：副标题 Series 3 先亮起一团红到紫的光晕，再搭出 Pulse 字标。用 Claude Code 或 Codex 按免费配方做出这个发光 Logo 动画。",
+    "lede": "纯黑画面上，副标题 Series 3 独自升起一团由红到紫的柔和光晕。它下滑到自己的位置，Pulse 标志和字标从上方升起，接着引导语 Introducing 和标语 Know your heart. 出现，字卡最后保持静止。",
+    "name": "发光 Logo 动画",
+    "ownName": "发光字卡",
+    "body": [
+      {
+        "h2": "用 Claude Code 或 Codex 做发光 Logo 动画",
+        "body": "用同一行文字叠三份来做发光。每份都用 background-clip text 填渐变：#ff4a3a 到 #ff2d8c 再到 #b04dff。最前面一份保持清晰，后面两份做模糊：宽的光晕模糊 58px、不透明度 66%，窄的模糊 17px、不透明度 78%，再加饱和度和最多 26 度的色相旋转。所有不透明度封顶 1，不用叠加混合，颜色就一直是颜色，不会变白。\n\n分两拍。第一拍里 130px 的副标题独自放大 1.3 倍，居于画面中央：光晕 0.5–2.6s 升起，清晰字母 1.3–3.4s 显现，3.7s 前后光晕涨大。第二拍里副标题 4.1–4.8s 用 power3.inOut 滑到自己的位置，之后其余元素才出现：150px 的标志和 200px 的 Pulse 字标在 4.8–5.6s 上升 20px，引导语 Introducing 5.4s 淡入，标语 Know your heart. 6.2s 淡入。字标上升时不碰副标题。\n\n呼吸和色相漂移由时间线时间计算，在 5.8s 到 8.5s 之间淡到零，所以字卡最后 2.5s 完全静止。点击复制按钮，把配方发给 Claude Code 或 Codex，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会做出发光、标志和时间线。把 Pulse、Series 3 和标语换成你自己的产品，再用 HyperFrames 渲染成 MP4，或把 GSAP 时间线移植到网站上。"
+      }
+    ],
+    "alt": "黑色片尾字卡：Introducing、白色圆环脉搏标志加 Pulse 字标，下方 Series 3 发出红到紫的光。",
+    "faq": [
+      [
+        "发光 Logo 动画是什么？",
+        "发光 Logo 动画是在深色背景上，让 logo 或产品名带一团柔和的彩色光晕。文字保持清晰，后面一到两份模糊副本形成光晕，缓慢的呼吸或色相漂移让它在字卡落定之前一直有变化。"
+      ],
+      [
+        "怎样让文字发光又不变白？",
+        "不要把光加在字母上面。把模糊、高饱和的副本放在清晰的渐变填充文字后面，所有不透明度封顶 1，不用叠加混合。58px 的宽模糊加 17px 的窄模糊，给出柔和的外缘和紧凑的光环，字母本身保持原色。"
+      ],
+      [
+        "可以免费使用吗？",
+        "可以。Motionboard 免费，使用 MIT 许可证，你可以在个人和商业项目里使用、修改配方和它生成的视频。许可证只要求复制配方文件时保留版权声明。"
+      ]
+    ]
+  }
+}

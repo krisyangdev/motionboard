@@ -1,6 +1,6 @@
 # Motionboard recipes
 
-79 recipes, grouped by where they sit in a launch film. Each line: English name, slug (the file is `./<slug>.md`), what the shot does, film length. Each recipe page on https://motionboard.app shows the preview film next to the original.
+89 recipes, grouped by where they sit in a launch film. Each line: English name, slug (the file is `./<slug>.md`), what the shot does, film length. Each recipe page on https://motionboard.app shows the preview film next to the original.
 
 ## Opening
 
@@ -40,6 +40,9 @@
 - **Skeleton Loading Animation** `skeleton-loading-animation`: A cursor opens the Updated menu on a sales dashboard and clicks Refresh now. The numbers, chart bars and list bars cross-fade to grey blocks in the same layout while a light band sweeps across them, then the new KPI values fade in, the chart bars grow from the baseline and the list bars grow from the left, before the Sable lockup. (10.8s)
 - **Dither Effect** `dither-effect`: Two image cards sit beside a prompt box. When Turn these images into halftone dots is sent, both images dissolve into coarse dots in four colours, and a second prompt brings back the full-colour pictures. A dithered mark then resolves into the Halo lockup. (11s)
 - **Before and After Slider** `before-and-after-slider`: A flat, noisy lake photo sits under a Before tag while a cursor takes the handle of a divider, drags it to the right edge to reveal the graded After, pulls it back part way and leaves it in the middle with two result chips, then the Prism lockup appears. (11s)
+- **Siri Animation** `siri-animation`: A dark device screen shows a dimmed calendar. A small glowing orb pulses as if listening, stretches into a wide capsule with a rotating rainbow edge, types Move my 3pm with Dana to tomorrow, and grows into an answer card reading Done. Moved to Thu 3:00 PM before the Iris lockup. (11s)
+- **Thermal Camera Effect** `thermal-camera-effect`: A phone seen from the back at a slight angle glows in false colour: a white-hot spot at the chip spreads through the cooling chamber while a large readout falls from about 46°C to about 40°C. The heat layer wipes away top to bottom, the plain phone slides right, the caption Cooler under load. appears, and the Ember lockup follows. (11s)
+- **Product Turntable** `product-turntable`: A flat black earbud case sits on a white background. Light comes up across it, it turns in space from front to side to back and to a three-quarter view, the lid opens to show two earbuds and a green status light, and the case slides left beside the Drift lockup. (10.8s)
 
 ## Features
 
@@ -83,6 +86,7 @@
 - **Whip Pan Transition** `whip-pan-transition`: A blush laptop sits on a white seamless with Hello Wren on its screen. It whips out to the left in a horizontal smear while an indigo laptop with a different screen swings in from the right and lands. A second whip brings in a closed graphite lid seen from above, and a third brings in the Wren lockup. (10.6s)
 - **Slide Transition** `slide-transition`: A headline and six app icons shrink toward it, then a coral panel pushes in from the right carrying a Folio doc window while the first scene is shoved out left. A second, indigo panel brings an answer card, and a third pushes in the Folio lockup. (11s)
 - **Process Animation** `process-animation`: A large ring has four labels at its quarter points: Draft, Segment, Send and Measure. A dot with a short trail travels from step to step, and at each stop a card pops out: a draft email, an audience filter, a scheduled send, an open rate. After the last card the ring closes in the accent colour, then the Relay lockup. (11s)
+- **Logo Carousel** `logo-carousel`: A headline, Connects to the tools you already use., sits above two rows of white integration cards that rise in one by one. Then row 1 scrolls left and row 2 scrolls right at constant speed with soft fades at the edges, before the Hatch lockup. (11s)
 
 ## Ending
 
@@ -95,3 +99,9 @@
 - **Rolling Credits** `rolling-credits`: A column of credits rises on black: section headings with a short mint bar, each followed by role and name pairs split around a centre gutter. The roll runs at constant speed, slows to a stop, and the Release 3.0 line, the Juniper mark and the wordmark settle in the centre of the frame. (10.6s)
 - **Sticker Animation** `sticker-animation`: A closed slate laptop lid sits on white. Twelve die-cut stickers drop onto it one by one, each squashing on contact and leaving a soft shadow, until the lid is nearly covered. A white card with the Nimbus mark, wordmark and tagline slaps on last and holds still. (10.4s)
 - **Shooting Star Animation** `shooting-star-animation`: On blue-black, a bright point with a long trail travels a curved path and lights the words see, hear, understand and create as it passes. It then streaks diagonally across the frame and bursts into the Orbit mark, which settles into the wordmark and tagline. (11s)
+- **App Icon Animation** `app-icon-animation`: A large glossy calculator icon rises from below and settles with a third of it cropped by the left edge, drifting slowly while a light band sweeps its face. A kicker and a two-line title fade in beside it, then the icon slides to centre and shrinks into the Tally lockup. (10.5s)
+- **Glow Logo Animation** `glow-logo-animation`: On pure black, the sub-line Series 3 blooms up alone in a soft red to violet glow. It slides down to its place, the Pulse mark and wordmark rise above it, then the kicker Introducing and the tagline Know your heart. arrive and the lockup holds still. (11s)
+- **Logo Outro** `logo-outro`: A mark appears alone, the wordmark slides out of it to form a lockup with a tagline, and the lockup holds. Then the letters drop out one by one from the last backwards, the mark shrinks to a point and the frame cuts to black. (10.2s)
+- **Checkmark Animation** `checkmark-animation`: A TV setup screen titled Setting up Halo shows a streaming box icon with pulse rings and the line Connecting to Living Room…. The icon turns into a large green circle, a check draws in, one ring pulses out and the line changes to You're all set, before the Halo lockup. (11s)
+- **QR Code Animation** `qr-code-animation`: A light end card for Tide: the mark, the name, a two-line pitch and two store buttons on the left, a large white card on the right. The three corner squares of a QR code land, the rest of the code fills in along a diagonal, the Tide mark pops in at its centre, and one scan beam sweeps it from top to bottom before the card holds still. The code is real and opens motionboard.app; the Linear card in the original is static, so the build-in is our recreation. (10.5s)
+- **Coming Soon Animation** `coming-soon-animation`: On black with a faint dot grid, a monospace teaser types NEW KESTREL and COMING 2027, each letter flickering through random glyphs before it settles. After a pause the text glitches once, the Kestrel mark appears above it and the line kestrel.app/waitlist types underneath. (11s)

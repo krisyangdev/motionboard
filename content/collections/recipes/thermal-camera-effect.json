@@ -1,0 +1,196 @@
+{
+  "slug": "thermal-camera-effect",
+  "category": [
+    "reveal"
+  ],
+  "media": {
+    "kind": "video",
+    "src": "https://media.motionboard.app/thermal-scan.mp4",
+    "poster": "https://media.motionboard.app/thermal-scan.jpg",
+    "width": 1920,
+    "height": 1080,
+    "duration": 11
+  },
+  "data": {
+    "n": 88,
+    "cat": "D",
+    "star": false,
+    "video": "thermal-scan",
+    "samples": [
+      {
+        "t": "Apple iPhone 17 Pro",
+        "id": "TNhX1uR2vO8",
+        "at": "0:17–0:19",
+        "s": 17
+      },
+      {
+        "t": "Apple iPhone 18 Pro",
+        "id": "Q3zwkxqh1t0",
+        "at": "0:38–0:40",
+        "s": 38
+      }
+    ],
+    "text": {
+      "en": {
+        "why": "The heat map is computed from one temperature field that is redrawn every frame, so the spread follows physics. A hot spot at the chip rises first, then a front travels through the L-shaped vapour chamber and fills it with an even plateau while the chip's own peak falls. The viewer reads the cooling from three places that agree: the colour moves from white-hot to yellow-orange, the large readout drops from about 46°C to about 40°C, and the marker on the scale bar slides down. A thin 28–46°C scale and a THERMAL pill make the layer look like an instrument, and the false colour is clipped to the phone outline so the device stays the subject on a dark frame. The wipe back to the plain render runs top to bottom with a thin scan line, so the same phone appears again as a product. The caption Cooler under load. enters only after the phone has slid to the right and cleared the left half, so text and phone never overlap. The phone is a CSS 3D slab seen at a slight angle that turns slowly, which keeps it a solid object under the overlay. There is one accent color, ember orange #ff6a2b, used on the THERMAL dot and the lockup mark; the heat palette is the only other color.",
+        "spec": [
+          [
+            "Timing",
+            "Film 11s. Phone rises 0.1–1.2s; thermal layer fades in 0.65–1.25s; readout and scale bar rise 0.7–1.5s; chip heats 0.7–2.4s (readout 28.3°C to about 46°C); status Hot spot at the chip 0.95–2.4s; chamber spreads the heat and the peak cools 2.4–5.0s (to about 40°C) with the status Chamber spreading the heat at 2.6–4.2s and Heat spread. Peak down. at 4.4–5.4s; readout and scale fade 5.4–5.8s; wipe to the plain render 5.6–6.4s while the phone slides right 5.6–6.3s; caption rises from 6.15s; phone and caption clear 8.0–8.3s; lockup 8.3–8.75s and holds to 11s"
+          ],
+          [
+            "Easing",
+            "Phone rise, readout, caption and lockup use expo.out; the slow phone turn and the glass sheen use sine.inOut; the slide to the right uses power3.inOut; the wipe is power2.inOut; exits use power2.in; the status lines fade in with power2.out. The heat model is not tweened: every value is a smoothstep curve of timeline time"
+          ],
+          [
+            "Camera",
+            "Locked camera. The phone turns slowly in CSS 3D with perspective 2400px: rotationY −20° to −10° and rotationX 6° to 3° over 0.1–6.0s, then to −22° and 5° over 6.0–7.8s, rotationZ fixed at −2.5°. It rises 50px from scale 0.95 to 1 on entry"
+          ],
+          [
+            "Subject",
+            "Phone back 436x900px with a 76px corner radius, centred at x 960 before the slide, with 16 slabs 1.8px apart behind the face for the edge, three side buttons and a 190x190px camera plateau with three 70px lenses. Heat canvas 872x1800px drawn from a 146x300 field with bilinear upscaling, clipped to the outline. Field: chip hot spot 13.2°C with σ 34px plus a 2.5°C core with σ 16px; cooling drops the chip term by 88% and widens σ to 104px; vapour chamber is two rounded rectangles (226x528px r36 and 182x170px r32) with a front travelling 40→760px and a 9°C plateau; body glow 0.3→1.2°C, camera module 2.6°C and one wandering source 3.2°C with σ 30px. Palette of 8 stops over 28–46°C: navy rgb(5,8,52), blue, cyan, green, yellow, orange, red, white-hot rgb(255,248,230). Readout 128px weight 800 with a 72px unit; scale bar 26x580px with 30px labels; status lines 32px; caption 124px weight 700; lockup mark 156px, wordmark 200px, tagline 56px"
+          ],
+          [
+            "Sync",
+            "The hot spot and the readout rise together over 0.7–2.4s and the readout peaks at about 46°C at 2.4s, the moment cooling starts and the plateau begins to fill. The scale marker, the readout colour and a warm glow behind the phone all follow the peak computed from the field on each frame, so number, colour and marker agree. The wipe and the slide to the right start together at 5.6s; the caption waits until 6.15s, when the phone has cleared x 950, before any text enters; the lockup starts at 8.3s, after the phone and caption are gone"
+          ],
+          [
+            "Style",
+            "Background <code>#09090b</code> with a radial lift to <code>#151920</code> and a vignette reaching 55% black; one accent ember orange <code>#ff6a2b</code>; graphite phone back with a 14% white inner rim and a diagonal glass sheen; Inter throughout, weight 800 for the readout and 700 for caption and wordmark; no grain"
+          ]
+        ],
+        "prompt": "Build an 11-second, 1920x1080, 30 fps dark product film called Thermal Camera Effect for a fictional product, Ember (a phone with a vapour-chamber cooling system). Background #09090b with a radial lift to #151920 and a vignette, one accent color ember orange #ff6a2b, font Inter, and the heat palette as the only other color. Use one GSAP timeline plus one render(t) function driven by a linear proxy tween, with canvas 2D and no WebGL, no CSS animations, no random numbers and no grain. Draw the phone back in DOM and CSS 3D: a 436x900px face with a 76px corner radius and a graphite gradient, 16 stacked slabs 1.8px apart behind it for the edge, a 190x190px camera plateau with three 70px lenses, and a diagonal glass sheen. Put it in a wrapper with perspective 2400px and turn it slowly: rotationY −20° to −10° over 0.1–6.0s (sine.inOut), then to −22° over 6.0–7.8s. Add a 872x1800px canvas over the face, clipped to the outline. Each frame compute a 146x300 temperature field in °C from timeline time and map it through an 8-stop palette over 28–46°C: navy rgb(5,8,52), blue, cyan, green, yellow, orange, red, white-hot rgb(255,248,230); upscale it with bilinear smoothing and draw static component outlines, a chip square and dimple texture on top. Field: a chip hot spot of 13.2°C with σ 34px plus a 2.5°C core, rising over 0.7–2.4s; then 2.4–5.0s the chip term falls 88% and widens to σ 104px while a front travels from the chip through an L-shaped vapour chamber (two rounded rectangles) and builds a 9°C plateau; add a 0.3→1.2°C body glow, a 2.6°C camera warmth and one wandering 3.2°C source. Show a 128px weight 800 readout of the computed peak (28.3°C rising to about 46°C at 2.4s, then falling to about 40°C), coloured from the palette, with a 28px PEAK TEMPERATURE label, a 32px status line (Hot spot at the chip, Chamber spreading the heat, Heat spread. Peak down.), a THERMAL pill, and a 26x580px scale bar with 30px labels 46°C, 37°C, 28°C and a marker that follows the peak. Fade the thermal layer in at 0.65–1.25s and the readout and scale out at 5.4–5.8s. At 5.6–6.4s wipe the canvas away top to bottom (power2.inOut, 100px soft edge, thin orange scan line) to show the plain phone while it slides 250px right (power3.inOut, 5.6–6.3s). At 6.15s the caption Cooler / under load. rises in at 124px weight 700 on the left (expo.out); clear caption and phone at 8.0–8.3s. Lockup 8.3–8.75s: a drop-shaped 156px mark, Ember at 200px, the tagline Cool by design. at 56px, held still to 11s.",
+        "says": [
+          "A false-colour heat map glows over the phone and the hot spot spreads out",
+          "The temperature reading drops while the colours cool from white to yellow",
+          "The thermal layer wipes away to the plain phone and the caption says Cooler under load."
+        ],
+        "vs": [
+          [
+            "x-ray-effect",
+            "X-Ray Effect dissolves between a chip and the phone shell from one camera position; Thermal Camera Effect keeps the phone outside view and lays a computed heat map over it, with a readout and scale that change as the heat spreads."
+          ],
+          [
+            "exploded-view-animation",
+            "Exploded View separates the phone into layers to show its parts; here the phone stays one solid body and the only layer that changes is the temperature colour map clipped to its outline."
+          ]
+        ]
+      },
+      "zh": {
+        "why": "热图由一个温度场逐帧重画得到，所以热量的扩散符合物理过程：先是芯片处的热点升起，然后一个前沿穿过 L 形的均热板，把它填成均匀的平台，同时芯片自己的峰值下降。观众从三处一致的信号读到降温：颜色从白热变成黄橙，大号读数从约 46°C 降到约 40°C，色标上的游标向下滑。一条细的 28–46°C 色标和一个 THERMAL 标签让这一层像一台仪器，伪彩色被裁在手机轮廓内，所以暗色画面里主体仍然是设备。回到普通渲染的擦除从上到下，带一条细扫描线，同一台手机重新以产品的样子出现。字幕 Cooler under load. 要等手机滑到右侧、让出左半边之后才进入，文字和手机从不重叠。手机是一块以小角度看的 CSS 3D 厚板，缓慢转动，在热图下仍然是一个实体。全片只有一个强调色，熔岩橙 #ff6a2b，用在 THERMAL 圆点和字标图形上；热力色阶是仅有的另一组颜色。",
+        "spec": [
+          [
+            "时长",
+            "全片 11s。手机 0.1–1.2s 升起；热成像层 0.65–1.25s 淡入；读数和色标 0.7–1.5s 升起；芯片 0.7–2.4s 升温（读数 28.3°C 升到约 46°C）；状态行 Hot spot at the chip 0.95–2.4s；均热板扩散热量、峰值回落 2.4–5.0s（降到约 40°C），状态行 Chamber spreading the heat 在 2.6–4.2s，Heat spread. Peak down. 在 4.4–5.4s；读数和色标 5.4–5.8s 淡出；擦除回普通渲染 5.6–6.4s，同时手机 5.6–6.3s 向右滑；字幕 6.15s 起升起；手机和字幕 8.0–8.3s 清场；字标 8.3–8.75s 落定并保持到 11s"
+          ],
+          [
+            "缓动",
+            "手机升起、读数、字幕和字标用 expo.out；手机缓慢转动和玻璃反光用 sine.inOut；向右滑动用 power3.inOut；擦除用 power2.inOut；退场用 power2.in；状态行淡入用 power2.out。热力模型不做补间，每个量都是时间轴时间的 smoothstep 曲线"
+          ],
+          [
+            "镜头",
+            "机位不动。手机在 CSS 3D 里缓慢转动，透视 2400px：0.1–6.0s 内 rotationY 从 −20° 到 −10°、rotationX 从 6° 到 3°，6.0–7.8s 再到 −22° 和 5°，rotationZ 固定 −2.5°。入场时从 50px 下方、缩放 0.95 升到 1"
+          ],
+          [
+            "主体",
+            "手机背面 436x900px，圆角 76px，滑动前中心在 x 960，面板后面叠 16 层间隔 1.8px 的厚板做边缘，另有三个侧键和一个 190x190px 的相机凸台（三颗 70px 镜头）。热图画布 872x1800px，由 146x300 的温度场双线性放大得到，裁在手机轮廓内。温度场：芯片热点 13.2°C、σ 34px，加一个 2.5°C、σ 16px 的核心；降温时芯片项减 88%，σ 扩到 104px；均热板是两个圆角矩形（226x528px r36 和 182x170px r32），前沿 40→760px 推进，平台 9°C；机身辉光 0.3→1.2°C，相机模组 2.6°C，另有一个游走热源 3.2°C、σ 30px。28–46°C 上的 8 档色阶：海军蓝 rgb(5,8,52)、蓝、青、绿、黄、橙、红、白热 rgb(255,248,230)。读数 128px、字重 800，单位 72px；色标 26x580px，刻度字 30px；状态行 32px；字幕 124px、字重 700；字标图形 156px、字标 200px、标语 56px"
+          ],
+          [
+            "同步",
+            "热点和读数在 0.7–2.4s 同时升高，读数在 2.4s 达到约 46°C，正是降温开始、平台开始填充的时刻。色标游标、读数颜色和手机背后的暖色辉光每一帧都跟随由温度场算出的峰值，所以数字、颜色和游标一致。擦除和向右滑动在 5.6s 同时开始；字幕等到 6.15s、手机已经让出 x 950 之后才出现任何文字；字标 8.3s 才开始，此时手机和字幕已经离场"
+          ],
+          [
+            "风格",
+            "背景 <code>#09090b</code>，中心径向提亮到 <code>#151920</code>，暗角边缘 55% 黑；唯一强调色熔岩橙 <code>#ff6a2b</code>；石墨色手机背面，14% 白色内边和一道斜向玻璃反光；全片 Inter，读数字重 800，字幕和字标 700；不加颗粒"
+          ]
+        ],
+        "prompt": "用「热成像效果」做一支 11 秒、1920x1080、30fps 的深色产品片，虚构产品 Ember（带均热板散热的手机）。背景 #09090b，中心径向提亮到 #151920 并加暗角，唯一强调色熔岩橙 #ff6a2b，字体 Inter，热力色阶是仅有的另一组颜色。用一条 GSAP 时间线加一个由线性代理 tween 驱动的 render(t) 函数，canvas 2D，不用 WebGL、CSS 动画、随机数和颗粒。手机背面用 DOM 和 CSS 3D 画：436x900px 的面板，圆角 76px，石墨渐变；后面叠 16 层间隔 1.8px 的厚板做边缘；一个 190x190px 的相机凸台，三颗 70px 镜头；再加一道斜向玻璃反光。放进透视 2400px 的容器里缓慢转动：0.1–6.0s 内 rotationY 从 −20° 到 −10°（sine.inOut），6.0–7.8s 再到 −22°。面板上盖一块 872x1800px 的画布，裁在轮廓内。每一帧按时间轴时间算一个 146x300 的温度场（单位 °C），用 28–46°C 上的 8 档色阶映射：海军蓝 rgb(5,8,52)、蓝、青、绿、黄、橙、红、白热 rgb(255,248,230)；双线性放大后，再叠静态的元件轮廓、芯片方框和蜂窝纹理。温度场：芯片热点 13.2°C、σ 34px，加 2.5°C 的核心，0.7–2.4s 升起；2.4–5.0s 内芯片项下降 88%、σ 扩到 104px，同时一个前沿从芯片穿过 L 形均热板（两个圆角矩形）并形成 9°C 的平台；再加 0.3→1.2°C 的机身辉光、2.6°C 的相机发热和一个游走的 3.2°C 热源。显示按温度场算出的峰值读数，128px、字重 800（28.3°C 升到 2.4s 的约 46°C，再降到约 40°C），颜色取自色阶，上方 28px 的 PEAK TEMPERATURE 标签，下方 32px 的状态行（Hot spot at the chip、Chamber spreading the heat、Heat spread. Peak down.），一个 THERMAL 标签，以及 26x580px 的色标，刻度 46°C、37°C、28°C 用 30px，游标跟随峰值。热成像层 0.65–1.25s 淡入，读数和色标 5.4–5.8s 淡出。5.6–6.4s 把画布从上到下擦掉（power2.inOut，100px 柔边，一条细橙色扫描线），露出普通手机，同时手机向右滑 250px（power3.inOut，5.6–6.3s）。6.15s 起左侧字幕 Cooler / under load. 以 124px、字重 700 升起（expo.out）；8.0–8.3s 字幕和手机清场。字标 8.3–8.75s 落定：水滴形 156px 图形、Ember 200px、标语 Cool by design. 56px，静止保持到 11s。补充细节：状态行 32px，Hot spot at the chip 在 0.95–2.4s，Chamber spreading the heat 在 2.6–4.2s，Heat spread. Peak down. 在 4.4–5.4s，每次切换用 0.3–0.35s 的淡入淡出和 10px 的上下位移。THERMAL 标签是一个 52px 高的描边胶囊，左侧是 12px 的熔岩橙圆点，文字 28px、字间距 0.18em，放在色标上方。色标 28–46°C 的渐变和手机上用的是同一组 8 档色阶，顶端白热、底端海军蓝，游标是一条 46x4px 的白线，位置 = 580 × (1 − (峰值 − 28) / 18)。手机背后放两层径向辉光：一层冷蓝（rgba(80,120,200,0.2)），一层暖橙（rgba(255,110,40,0.34)），暖橙层的不透明度随峰值从 33°C 到 46°C 线性升到 1，并在 5.6–6.4s 内淡出。热成像叠加层上方再放一条宽 200px 的斜向玻璃反光，0.3–2.6s 扫过一次，6.0–7.7s 在普通手机上再扫一次。所有数值只依赖时间轴时间，拖到任意帧都能得到同样的画面。",
+        "says": [
+          "一层伪彩色热图亮在手机上，热点慢慢扩散开",
+          "温度读数下降，颜色从白热降到黄色",
+          "热成像层擦掉，露出普通手机，字幕写着 Cooler under load."
+        ],
+        "vs": [
+          [
+            "x-ray-effect",
+            "X 光效果用同一机位在芯片和手机外壳之间交叉溶解；热成像效果始终看手机外观，在上面叠一层算出来的热图，读数和色标随热量扩散变化。"
+          ],
+          [
+            "exploded-view-animation",
+            "爆炸图把手机拆成多层来展示零件；这里手机始终是一个完整的实体，唯一变化的一层是裁在轮廓内的温度色图。"
+          ]
+        ]
+      }
+    }
+  },
+  "published": "2026-12-02",
+  "updated": "2026-12-02",
+  "en": {
+    "keyword": "Thermal Camera Effect",
+    "demand": {
+      "source": "autocomplete",
+      "note": "Google autocomplete for \"thermal camera effect\": thermal camera effect photoshop; thermal camera effect online; thermal camera effect davinci resolve; thermal camera effect premiere pro; thermal camera effect video",
+      "checked": "2026-12-02"
+    },
+    "title": "Thermal Camera Effect: Example and Code Recipe",
+    "description": "A thermal camera effect on a phone: a hot spot spreads across the chamber, the peak drops, then it wipes to the render. Make it with Claude Code or Codex.",
+    "lede": "A phone seen from the back at a slight angle glows in false colour: a white-hot spot at the chip spreads through the cooling chamber while a large readout falls from about 46°C to about 40°C. The heat layer wipes away top to bottom, the plain phone slides right, the caption Cooler under load. appears, and the Ember lockup follows.",
+    "name": "Thermal Camera Effect",
+    "ownName": "Thermal Scan",
+    "body": [
+      {
+        "h2": "How to make a Thermal Camera Effect with Claude Code or Codex",
+        "body": "Draw the phone back in DOM and CSS 3D: a 436x900px face with a 76px corner radius, 16 slabs 1.8px apart behind it for the edge and a 190x190px camera plateau. Turn it slowly at perspective 2400px, rotationY −20° to −10° over 0.1–6.0s. Put a 872x1800px canvas over the face, clipped to the outline, and each frame compute a 146x300 temperature field from timeline time. The chip hot spot (13.2°C, σ 34px) rises over 0.7–2.4s; from 2.4s a front travels through an L-shaped vapour chamber and builds a 9°C plateau while the chip term falls 88% and widens to σ 104px. Map the field through an 8-stop palette over 28–46°C (navy, blue, cyan, green, yellow, orange, red, white-hot) and upscale it with bilinear smoothing, which keeps the gradients free of banding and noise.\n\nTie every readout to the same computed peak. The 128px number goes from 28.3°C to about 46°C at 2.4s and back to about 40°C, coloured from the palette, and a marker on the 26x580px scale bar follows it. Add a 28px THERMAL label and a 32px status line that changes at 0.95s, 2.6s and 4.4s. At 5.6–6.4s wipe the canvas away top to bottom with a thin scan line to show the plain phone while it slides 250px right. Bring the caption Cooler under load. in at 6.15s at 124px, after the phone has cleared the left half, and keep it readable until 8.0s.\n\nPress the copy button to send this recipe to Claude Code or Codex, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the phone, the heat model and the scale. Start the lockup at 8.3s with the mark, the word Ember and a tagline, and hold it still to 11s. Render an MP4 with HyperFrames, or port the GSAP timeline and the canvas function to your website."
+      }
+    ],
+    "alt": "A phone back covered by a false-colour heat map with a hot spot at the chip, a 46°C readout and a temperature scale.",
+    "faq": [
+      [
+        "What is a thermal camera effect in a product film?",
+        "It is a false-colour heat map laid over a device to show where it gets hot. Launch films use it to show cooling: a hot spot appears at the chip, spreads through the heat spreader and the peak temperature falls, then the layer wipes away to the plain product."
+      ],
+      [
+        "How do you build the heat map in code?",
+        "Compute a temperature field in °C on a small grid each frame from timeline time, map it through a palette of about 8 colour stops (navy, blue, cyan, green, yellow, orange, red, white-hot) and upscale it with bilinear smoothing, which avoids banding. Draw it on a canvas 2D layer clipped to the device outline and read the readout and scale marker from the same peak value."
+      ],
+      [
+        "Is it free to use?",
+        "Yes. Motionboard is free and MIT licensed, so you can use and modify the recipes and the films they produce in personal and commercial projects. The licence asks only that copies of the recipe files keep the copyright notice."
+      ]
+    ]
+  },
+  "zh": {
+    "keyword": "热成像效果",
+    "demand": {
+      "source": "autocomplete",
+      "note": "Google autocomplete for \"热成像效果\" returned no suggestions",
+      "checked": "2026-12-02"
+    },
+    "title": "热成像效果：示例与代码配方",
+    "description": "手机上的热成像效果：伪彩色热点扩散到整块均热板，峰值回落，再擦回普通渲染。用 Claude Code 或 Codex 按免费配方做出来。",
+    "lede": "从背面略带角度看的手机亮起伪彩色：芯片处一个白热的热点扩散到整块均热板，大号读数从约 46°C 降到约 40°C。热成像层从上到下擦掉，普通手机滑向右侧，字幕 Cooler under load. 出现，接着是 Ember 字标。",
+    "name": "热成像效果",
+    "ownName": "热成像扫描",
+    "body": [
+      {
+        "h2": "用 Claude Code 或 Codex 做热成像效果",
+        "body": "手机背面用 DOM 和 CSS 3D 画：436x900px 的面板，圆角 76px，后面叠 16 层间隔 1.8px 的厚板做边缘，再加一个 190x190px 的相机凸台。透视 2400px 下缓慢转动，0.1–6.0s 内 rotationY 从 −20° 到 −10°。面板上盖一块 872x1800px 的画布，裁在轮廓内，每一帧按时间轴时间算一个 146x300 的温度场。芯片热点（13.2°C，σ 34px）0.7–2.4s 升起；2.4s 起一个前沿穿过 L 形均热板，形成 9°C 的平台，同时芯片项下降 88%，σ 扩到 104px。把温度场按 28–46°C 的 8 档色阶（海军蓝、蓝、青、绿、黄、橙、红、白热）映射，再用双线性放大，这样渐变平滑，没有色带和噪点。\n\n所有读数都来自同一个算出的峰值。128px 的数字从 28.3°C 升到 2.4s 的约 46°C，再降到约 40°C，颜色取自色阶，26x580px 色标上的游标跟着它走。再加一个 28px 的 THERMAL 标签和一行 32px 的状态行，在 0.95s、2.6s、4.4s 切换。5.6–6.4s 把画布从上到下擦掉，带一条细扫描线，露出普通手机，同时手机向右滑 250px。字幕 Cooler under load. 在 6.15s、手机让出左半边之后以 124px 进入，保持可读到 8.0s。\n\n点击复制按钮，把配方发给 Claude Code 或 Codex，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会做出手机、热力模型和色标。8.3s 开始字标：图形、Ember 文字和一行标语，静止保持到 11s。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线和画布函数移植到网站上。"
+      }
+    ],
+    "alt": "手机背面盖着伪彩色热图，芯片处有热点，旁边是 46°C 读数和温度色标。",
+    "faq": [
+      [
+        "产品片里的热成像效果是什么？",
+        "它是盖在设备上的一层伪彩色热图，用来显示设备哪里发热。发布片用它展示散热：芯片处出现热点，热量穿过均热板扩散，峰值温度回落，然后这一层擦掉，露出普通产品。"
+      ],
+      [
+        "怎样用代码做出热图？",
+        "每一帧按时间轴时间在小网格上算出一个以 °C 为单位的温度场，用约 8 档色阶（海军蓝、蓝、青、绿、黄、橙、红、白热）映射，再用双线性放大，避免色带。画在裁到设备轮廓内的 canvas 2D 图层上，读数和色标游标取自同一个峰值。"
+      ],
+      [
+        "可以免费使用吗？",
+        "可以。Motionboard 免费，使用 MIT 许可证，你可以在个人和商业项目里使用、修改配方和它生成的视频。许可证只要求复制配方文件时保留版权声明。"
+      ]
+    ]
+  }
+}
