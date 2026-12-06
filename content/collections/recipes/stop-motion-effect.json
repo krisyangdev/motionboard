@@ -1,0 +1,190 @@
+{
+  "slug": "stop-motion-effect",
+  "category": [
+    "reveal"
+  ],
+  "media": {
+    "kind": "video",
+    "src": "https://media.motionboard.app/clay-build.mp4",
+    "poster": "https://media.motionboard.app/clay-build.jpg",
+    "width": 1920,
+    "height": 1080,
+    "duration": 11
+  },
+  "data": {
+    "n": 107,
+    "cat": "A",
+    "star": false,
+    "video": "clay-build",
+    "samples": [
+      {
+        "t": "Mac mini M6",
+        "id": "3WpzNmY35S4",
+        "at": "0:06–0:12",
+        "s": 6
+      }
+    ],
+    "text": {
+      "en": {
+        "why": "Stop motion reads as stop motion because of three things, and the film uses all of them. Every pose is held for 2–3 frames (12 poses a second, even though the film plays at 30fps), every pose carries a small hand-placed error in position and angle, and the clay surface changes slightly from pose to pose. The jitter and the wobble filter re-seed on each step, so a ball sitting still still boils a little, the way a real puppet does between frames. The motion has the weight of clay: balls roll in and squash when they hit, the neighbour squashes a beat later, and the hero lands from each hop with a damped squash. The five balls give the build a clear story, a pile of separate colours that is pressed into one coral object; the coral ball is replaced by the speaker body at the moment it is flattest, so the swap hides inside the squish, and colour streaks inside the body show where the other balls went. The speaker has a fabric band with pressed dimples and a lighter clay ring, so it reads as a product made of clay, and the two hops with sound arcs say what the product does. The letters have their own, much weaker wobble so the counters of e and b stay open and the word stays legible. Jitter, boil and flicker stop at 8.6s, so the lockup holds completely still on a paper sweep.",
+        "spec": [
+          [
+            "Timing",
+            "Film 11s at 30fps with poses held at 12 steps per second. Balls roll in 0–2.2s (coral 0–1.15s, teal 0.6–1.5s, yellow 1.0–1.9s, blue 0.7–1.6s, plum 1.3–2.2s); stretch 2.35–2.5s; squish 2.5–3.0s; speaker grows 3.0–4.0s while the balls shrink 3.2–4.1s; colour streaks shrink 3.7–4.5s; fabric band pressed in 4.3–4.8s; ring groove 4.55s and lit ring 4.8–5.05s; hop 1 crouch 5.0–5.25s, flight 5.25–5.65s, landing 5.65s; hop 2 crouch 5.95–6.15s, flight 6.15–6.5s, landing 6.5s; arcs pop at 5.65s and 6.5s and shrink 6.9–7.15s; speaker moves left 6.9–7.3s; letters drop from 7.35s, one every 0.14s, the last landing at 8.32s; tagline steps in 8.2–8.55s; lockup still from 8.75s to 11s"
+          ],
+          [
+            "Easing",
+            "All motion is quantized to 12 steps per second (<code>floor(t × 12) / 12</code>). Rolls use <code>1 − (1 − k)^1.5</code>; squash and landings are damped cosines, <code>amp × exp(−7dt) × cos(15dt)</code>; letters land with <code>0.25 × exp(−9dt) × cos(14dt)</code>; the speaker grows with ease-out-back (about 10% overshoot); the squish and the move left use quadratic ease-in-out; hops are parabolas; letters fall with a quadratic ease-in over 0.27s"
+          ],
+          [
+            "Camera",
+            "Locked front camera with no move, everything standing on a floor line at y=720. The backdrop is a vertical gradient from #d9d5cf to #f0eeea with a soft white glow behind the set. The only change in the light is a studio flicker, a #fffaf0 overlay at 1.2–4.2% opacity that changes on every step and stops at 8.6s"
+          ],
+          [
+            "Subject",
+            "Five balls: coral #ff6b4a r100, teal #2fb59f r85, yellow #ffc233 r80, blue #4a86e8 r90, plum #9a5fd0 r95, each with four thumbprint dimples. Pebble speaker: egg-shaped body 512x420px in coral, a darker coral band from 255 to 85px above the floor (#d9593d to #a23519) with 6 rows of dimples 30px apart, a ring of r46 at 338px height with a lit ring in #ffe0b5 (12px stroke). Sound arcs: yellow R330 and teal R420, 24px stroke, centred at (960, 470). Letters P e b b l e in Inter 800 at 170px with a 5px rounded stroke, centred at x 977–1525; tagline Sound you can hold. at 52px, Inter 500, #3a3330, centred at x=1250 with its baseline at y=822"
+          ],
+          [
+            "Sync",
+            "At each bump the arriving ball squashes 15%, its neighbour 10% 0.083s later and the next one 5% 0.17s later; at 3.0s the coral ball, flattened to 1.3 × 0.62, is swapped for the speaker body at 0.5 × 0.3 (the same 260px width), so the swap hides inside the squish; the arcs pop on the landing steps, 5.65s and 6.5s, and the ring brightens on the same steps; the letters wait until the speaker has landed at 7.3s; the last letter lands at 8.32s and the tagline is complete at 8.55s"
+          ],
+          [
+            "Style",
+            "Warm paper sweep <code>#d9d5cf</code> to <code>#f0eeea</code>, five clay colours with one coral hero <code>#ff6b4a</code>; matte radial-gradient shading with no gloss; one wobble filter (displacement scale 8, base frequency 0.021 and 0.027, 2 octaves, fine surface grain) switched between 8 seeds every step, scale 2 on the letters; hand jitter of ±1.5px, ±1.2px and ±0.6° per object per step; floor shadows blurred 14px with a 4px contact shadow; static paper grain and a vignette at 20% at the edges; Inter 500 tagline"
+          ]
+        ],
+        "prompt": "Build an 11-second, 1920x1080, 30 fps stop-motion clay film called Clay Build for a fictional product, Pebble (a smart speaker). Backdrop: a warm paper sweep, a vertical gradient from #d9d5cf at the top to #f0eeea near the floor, a 20% vignette and a static paper grain (480x270 canvas, scaled up). Floor line y=720; every object gets a 14px blurred shadow and a 4px contact shadow. Draw everything as plasticine in one SVG: matte radial gradients, no gloss, a few thumbprint dimples, and an feTurbulence plus feDisplacementMap filter (baseFrequency 0.021 0.027, 2 octaves, scale 8, fine surface grain) switched between 8 seeds on every step. Drive the film from one draw(t) called from a paused GSAP timeline's onUpdate, with t quantized to 12 steps per second (step = floor(t × 12), t = step / 12), so each pose holds 2–3 frames. Each step adds seeded hand jitter to every object: ±1.5px x, ±1.2px y, ±0.6°. Stop jitter and filter changes at 8.6s. No Math.random, no CSS animations.\nBeat 1, 0–2.5s: five balls roll in. Coral #ff6b4a (r100) from the left 0–1.15s to x=960; teal #2fb59f (r85) from the left 0.6–1.5s to x=775; yellow #ffc233 (r80) from the left 1.0–1.9s to x=610; blue #4a86e8 (r90) from the right 0.7–1.6s to x=1150; plum #9a5fd0 (r95) from the right 1.3–2.2s to x=1335. Ease out with 1 − (1 − k)^1.5, rotating by distance / radius. At each arrival squash the arriving ball by 15%, its neighbour by 10% 0.083s later and the next by 5% 0.17s later, as amp × exp(−7dt) × cos(15dt) over 0.7s, and push the neighbour 12px.\nBeat 2, 2.5–5.0s: stretch the balls up 5% at 2.35–2.5s, then squish them toward the centre to 40% of their distance (width ×1.3, height ×0.62) over 2.5–3.0s. At 3.0s swap the coral ball for the Pebble body (egg-shaped, 512x420px, flat bottom, coral) at scale 0.5 × 0.3 and grow it with ease-out-back over 3.0–4.0s, while the other four balls slide to 12% of their distance and shrink away over 3.2–4.1s. Four colour streaks inside it shrink away over 3.7–4.5s. Press in a darker coral fabric band (255 to 85px above the floor, #d9593d to #a23519, 6 rows of dimples 30px apart) by scaling it from 0 to 1 vertically over 4.3–4.8s; show a dark groove ring (r46, 338px above the floor) at 4.55s and pop a lighter clay ring (#ffe0b5, 12px stroke) into it over 4.8–5.05s.\nBeat 3, 5.0–6.9s: crouch 14% at 5.0–5.25s, hop 170px at 5.25–5.65s (stretch up to 10% in flight), land with a 20% squash (same damped cosine over 0.4s). Crouch 12% at 5.95–6.15s, hop 130px at 6.15–6.5s, land with 16%. A yellow sound arc (radius 330, ±32°, 24px stroke) pops out beside the speaker at 5.65s and a teal one (radius 420, ±28°) at 6.5s, each popping with ease-out-back over 0.3s; the ring brightens to #fff6dc on each landing. Both arcs shrink away over 6.9–7.15s.\nLockup, 6.9–8.75s: the speaker hops 40px high and moves left to x=598 over 6.9–7.3s, then lands with a 12% squash. After it lands, six letters spelling Pebble (Inter 800, 170px, 5px rounded stroke, clay gradient fills in coral, yellow, teal, blue, plum, coral, centred at x = 977, 1097, 1217, 1339, 1433, 1525) drop 420px onto the floor from 7.35s, one every 0.14s, each falling for 0.27s and landing with a 25% squash. Give the letters their own group with displacement scale 2 so the counters of e and b stay open. Step the tagline Sound you can hold. (Inter 500, 52px, #3a3330, centred at x=1250, baseline y=822) in over 8.2–8.55s. Nothing moves from 8.75s to the end at 11s.",
+        "says": [
+          "Clay balls roll in, bump, and squash together into a little speaker",
+          "It looks like frame-by-frame stop motion, with the clay wobbling a little on every pose",
+          "The speaker hops twice and then clay letters plop down to spell the name"
+        ],
+        "vs": [
+          [
+            "line-boil-effect",
+            "Line Boil Effect redraws line art on a low frame rate so the outlines shake; Stop Motion Effect holds shaded clay objects for 2–3 frames and moves them in squashed, stepped poses with a lumpy surface."
+          ],
+          [
+            "dispense-line-up",
+            "Dispense Line-up is a smooth 3D render of adapters sliding out of a dock on a white sweep; here the objects are hand-posed clay at 12 poses a second, and they roll, merge and hop."
+          ]
+        ]
+      },
+      "zh": {
+        "why": "定格动画靠三件事被认出来，这支片子三件都做了：每个姿势保持 2–3 帧（全片 30fps，但每秒只有 12 个姿势）；每个姿势都带一点手摆出来的位置和角度误差；黏土表面在姿势之间轻微变化。抖动和抖形滤镜每一步都换随机种子，所以静止的球也会轻轻“沸腾”，像真人偶在两帧之间那样。动作有黏土的重量：球滚进来撞上就压扁，邻居晚一拍压扁，主角每次跳完落地都带一个衰减的压扁。五个球让“造”这件事有了故事：几团分开的颜色被压成一个珊瑚色的物体；珊瑚球在最扁的那一步被换成音箱本体，替换藏在挤压里，身体里的彩色条纹说明其他球去了哪里。音箱有带压痕的织物带和一圈更浅的黏土亮环，看起来是用黏土做的产品，两次跳跃加声波弧线说明它是做什么的。字母用另一套弱得多的抖形，e 和 b 的内孔保持张开，单词一直清楚可读。抖动、沸腾和闪光 8.6s 停下，字标落在纸背景上完全静止。",
+        "spec": [
+          [
+            "时长",
+            "全片 11s，30fps，姿势按每秒 12 步保持。球 0–2.2s 滚入（珊瑚 0–1.15s，青绿 0.6–1.5s，黄 1.0–1.9s，蓝 0.7–1.6s，紫 1.3–2.2s）；拉伸 2.35–2.5s；挤压 2.5–3.0s；音箱 3.0–4.0s 长出，球 3.2–4.1s 缩没；彩色条纹 3.7–4.5s 缩没；织物带 4.3–4.8s 压入；凹槽环 4.55s 出现，亮环 4.8–5.05s 弹入；第 1 跳下蹲 5.0–5.25s，腾空 5.25–5.65s，5.65s 落地；第 2 跳下蹲 5.95–6.15s，腾空 6.15–6.5s，6.5s 落地；声波弧线在 5.65s 和 6.5s 弹出，6.9–7.15s 缩回；音箱 6.9–7.3s 向左移动；字母从 7.35s 起每 0.14s 掉一个，最后一个 8.32s 落地；标语 8.2–8.55s 逐步出现；字标 8.75s 到 11s 完全静止"
+          ],
+          [
+            "缓动",
+            "所有动作量化为每秒 12 步（<code>floor(t × 12) / 12</code>）。滚动用 <code>1 − (1 − k)^1.5</code>；压扁和落地用衰减余弦 <code>amp × exp(−7dt) × cos(15dt)</code>；字母落地用 <code>0.25 × exp(−9dt) × cos(14dt)</code>；音箱长出用 ease-out-back（约 10% 过冲）；挤压和向左移动用二次 ease-in-out；跳跃是抛物线；字母用二次 ease-in 下落 0.27s"
+          ],
+          [
+            "镜头",
+            "机位固定在正面，不运动，所有东西站在 y=720 的地面线上。背景是 #d9d5cf 到 #f0eeea 的纵向渐变，布景后有一团柔和的白光。光线唯一的变化是摄影棚闪光：一层 #fffaf0 叠色，不透明度 1.2–4.2%，每一步变化一次，8.6s 停止"
+          ],
+          [
+            "主体",
+            "五个球：珊瑚 #ff6b4a r100、青绿 #2fb59f r85、黄 #ffc233 r80、蓝 #4a86e8 r90、紫 #9a5fd0 r95，每个带四个指纹压痕。Pebble 音箱：蛋形主体 512x420px，珊瑚色，离地 255 到 85px 之间一条更深的珊瑚色织物带（#d9593d 到 #a23519），6 排间距 30px 的压痕；离地 338px 处一个 r46 的环，亮环 #ffe0b5，描边 12px。声波弧线：黄 R330 和青绿 R420，描边 24px，圆心 (960, 470)。字母 P e b b l e，Inter 800，170px，5px 圆角描边，中心 x 为 977–1525；标语 Sound you can hold. 52px，Inter 500，#3a3330，中心 x=1250，基线 y=822"
+          ],
+          [
+            "同步",
+            "每次碰撞，撞来的球压扁 15%，邻居 0.083s 后压扁 10%，再下一个 0.17s 后压扁 5%；3.0s 把压成 1.3 × 0.62 的珊瑚球换成 0.5 × 0.3 的音箱主体（宽度同为 260px），替换藏在挤压里；声波弧线在落地的那一步 5.65s 和 6.5s 弹出，亮环在同一步变亮；字母等音箱 7.3s 落稳后才开始掉；最后一个字母 8.32s 落地，标语 8.55s 完整"
+          ],
+          [
+            "风格",
+            "暖色纸背景 <code>#d9d5cf</code> 到 <code>#f0eeea</code>，五种黏土色加一个珊瑚色主角 <code>#ff6b4a</code>；哑光径向渐变着色，没有高光；一个抖形滤镜（位移 8，基础频率 0.021 和 0.027，2 个倍频，细小表面颗粒）每步在 8 个种子之间切换，字母上用 2；每个物体每步手工抖动 ±1.5px、±1.2px、±0.6°；地面阴影模糊 14px 加 4px 接触阴影；静态纸张颗粒，暗角边缘 20%；标语 Inter 500"
+          ]
+        ],
+        "prompt": "用「定格动画效果（Stop Motion）」做一支 11 秒、1920x1080、30fps 的黏土定格片，虚构产品 Pebble（一款小型智能音箱），片名 Clay Build。背景是暖色浅灰的纸背景：纵向渐变，顶部 #d9d5cf，靠近地面 #f0eeea，布景后一团柔和的白光，20% 的暗角，加一层静态纸张颗粒（在 480x270 的画布上画好再放大）。地面线 y=720，每个物体下面有 14px 模糊的阴影和 4px 的接触阴影。全部用一个 SVG 画成橡皮泥：哑光径向渐变（亮、基础、暗），没有高光，加几个指纹压痕，再套一个 feTurbulence 加 feDisplacementMap 滤镜（baseFrequency 0.021 0.027，2 个倍频，scale 8）并带细小表面颗粒，每一步在 8 个种子之间切换。全片由一个 draw(t) 函数驱动，从暂停的 GSAP 时间线的 onUpdate 里调用，t 量化为每秒 12 步（step = floor(t × 12)，t = step / 12），每个姿势保持 2–3 帧。每一步给每个物体加手摆的抖动，随机数由步数和物体编号决定：x ±1.5px，y ±1.2px，角度 ±0.6°；8.6s 起停止抖动和滤镜切换。不用 Math.random，不用 CSS 动画。\n第 1 段 0–2.5s：五个品牌色的球滚入。珊瑚 #ff6b4a（r100）0–1.15s 从左边到 x=960；青绿 #2fb59f（r85）0.6–1.5s 从左边到 x=775；黄 #ffc233（r80）1.0–1.9s 从左边到 x=610；蓝 #4a86e8（r90）0.7–1.6s 从右边到 x=1150；紫 #9a5fd0（r95）1.3–2.2s 从右边到 x=1335，最后一排紧挨。用 1 − (1 − k)^1.5 减速，球按位移除以半径旋转。每次到达时撞来的球压扁 15%（变窄变高），邻居 0.083s 后压扁 10%，再下一个 0.17s 后压扁 5%，公式 amp × exp(−7dt) × cos(15dt)，持续 0.7s，并把邻居推开 12px。\n第 2 段 2.5–5.0s：2.35–2.5s 球向上拉伸 5%，2.5–3.0s 向中心挤压到原距离的 40%（宽 ×1.3，高 ×0.62）。3.0s 把珊瑚球换成 Pebble 主体（蛋形路径，宽 512px，高 420px，平底，珊瑚色渐变），起始缩放 0.5 × 0.3，3.0–4.0s 用 ease-out-back 过冲长到完整大小，同时另外四个球滑到原距离的 12% 并在 3.2–4.1s 缩没。主体里裁切的四条彩色条纹 3.7–4.5s 缩没。4.3–4.8s 把更深的珊瑚色织物带（离地 255 到 85px，#d9593d 到 #a23519，6 排压痕，间距 30px）纵向从 0 缩放到 1 压入；4.55s 出现深色凹槽环（r46，离地 338px），4.8–5.05s 弹入更浅的黏土亮环（#ffe0b5，描边 12px）。\n第 3 段 5.0–6.9s：5.0–5.25s 下蹲 14%，5.25–5.65s 跳起 170px（腾空时最多拉长 10%），落地压扁 20%（amp × exp(−7dt) × cos(15dt)，0.4s）；5.95–6.15s 下蹲 12%，6.15–6.5s 跳起 130px，落地压扁 16%。5.65s 音箱旁弹出黄色声波弧线（半径 330，±32°，描边 24px，三层黏土着色），6.5s 弹出青绿弧线（半径 420，±28°），各用 0.3s 的 ease-out-back 弹出；每次落地环亮成 #fff6dc。两道弧线 6.9–7.15s 缩回。\n字标 6.9–8.75s：音箱 6.9–7.3s 带一个 40px 的小跳向左移到 x=598，落地压扁 12%。落稳之后，六个字母 Pebble（Inter 800，170px，5px 圆角描边，渐变黏土填充，颜色依次是珊瑚、黄、青绿、蓝、紫、珊瑚，中心 x 为 977、1097、1217、1339、1433、1525）从 7.35s 起每 0.14s 掉一个，从 420px 高处落到地面，下落 0.27s，落地压扁 25%。字母放在单独的分组里，位移滤镜只用 2，让 e 和 b 的内孔保持张开。8.2–8.55s 标语 Sound you can hold.（Inter 500，52px，#3a3330，中心 x=1250，基线 y=822）逐步出现。8.75s 到 11s 片尾，画面完全静止。",
+        "says": [
+          "黏土球滚进来，撞在一起，压成一台小音箱",
+          "像一格一格拍出来的定格动画，黏土每个姿势都有一点抖",
+          "音箱跳了两下，然后黏土字母一个个掉下来拼出名字"
+        ],
+        "vs": [
+          [
+            "line-boil-effect",
+            "线条沸腾效果用低帧率重画线稿，让轮廓抖动；定格动画效果让带着色的黏土物体每个姿势保持 2–3 帧，用压扁和分步姿势运动，表面是凹凸的。"
+          ],
+          [
+            "dispense-line-up",
+            "依次吐出是白色背景上的平滑 3D 渲染，适配器从底座里滑出来；这里是手摆的黏土，每秒 12 个姿势，会滚动、融合和跳跃。"
+          ]
+        ]
+      }
+    }
+  },
+  "published": "2026-12-06",
+  "updated": "2026-12-06",
+  "en": {
+    "keyword": "Stop Motion Effect",
+    "demand": {
+      "source": "dataforseo",
+      "note": "US monthly search volume 18100 for \"claymation\", 9900 for \"stop motion animation\" and 70 for \"stop motion effect\" (DataForSEO keyword overview)",
+      "checked": "2026-12-05"
+    },
+    "title": "Stop Motion Effect: Example and Code Recipe",
+    "description": "Clay balls roll in, press into a speaker, hop and spell its name in clay letters at 12 poses a second. Make it with Claude Code or Codex.",
+    "lede": "Five clay balls roll onto a paper backdrop, bump together and press into one coral clay speaker. The speaker hops twice and two sound arcs pop out, then the clay letters of Pebble drop in beside it and the tagline Sound you can hold. appears.",
+    "name": "Stop Motion Effect",
+    "ownName": "Clay Build",
+    "body": [
+      {
+        "h2": "How to make a Stop Motion Effect with Claude Code or Codex",
+        "body": "Quantize time, not the tweens. Compute every pose in one draw(t) function and call it from the onUpdate of a paused GSAP timeline with t = floor(t × 12) / 12, so every pose holds for 2–3 frames at 30fps. On each step add a seeded hand-placed jitter to every object (±1.5px, ±1.2px, ±0.6°) and switch an feTurbulence plus feDisplacementMap filter (scale 8, 2 octaves) between 8 seeds, so even a still object boils a little. Draw the clay as matte radial gradients with a few thumbprint dimples and no gloss, on a #d9d5cf to #f0eeea paper sweep with a floor line at y=720.\n\nGive the motion the weight of clay. Five balls roll in 0–2.2s with 1 − (1 − k)^1.5 and squash by 15% where they arrive, the neighbour by 10% 0.083s later, using amp × exp(−7dt) × cos(15dt). From 2.5s they squish to 1.3 × 0.62; at 3.0s swap the flat coral ball for a 512x420px speaker body at 0.5 × 0.3 and grow it with ease-out-back over 3.0–4.0s while the other balls shrink. Press in a darker fabric band and light a #ffe0b5 ring by 5.05s, then hop 170px at 5.25–5.65s and 130px at 6.15–6.5s with a squash on each landing, popping a yellow and a teal sound arc on the landing steps.\n\nPress the copy button to send this recipe to Claude Code or Codex, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the clay shapes, the wobble filter and the stepped timeline. Move the speaker left over 6.9–7.3s and start the letters only after it has landed: six 170px letters drop from 7.35s, one every 0.14s, with their own displacement of 2 so the counters of e and b stay open, and the tagline at 52px steps in by 8.55s. Stop the jitter at 8.6s so the lockup holds still. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
+      }
+    ],
+    "alt": "Coral clay speaker with a fabric band and a lit ring on a light paper backdrop, with two sound arcs beside it.",
+    "faq": [
+      [
+        "What is a stop motion effect in a product film?",
+        "A stop motion effect makes objects look like they were moved by hand and photographed one frame at a time. In a product film it is usually clay or paper objects posed at 8–12 poses a second, with a small positional error on every pose, so the shot reads as handmade."
+      ],
+      [
+        "How do you fake stop motion in code?",
+        "Quantize time to 12 steps per second so every pose holds for 2–3 frames, add a seeded jitter of about ±1.5px and ±0.6° on each step, and re-seed a small displacement filter on each step so the clay surface changes. Give the motion squash and stretch with a damped cosine, amp × exp(−7dt) × cos(15dt), so the objects feel heavy."
+      ],
+      [
+        "Is it free to use?",
+        "Yes. Motionboard is free and MIT licensed, so you can use and modify the recipes and the films they produce in personal and commercial projects. The licence asks only that copies of the recipe files keep the copyright notice."
+      ]
+    ]
+  },
+  "zh": {
+    "keyword": "定格动画效果",
+    "demand": {
+      "source": "autocomplete",
+      "note": "Google autocomplete for \"定格动画\": 定格动画app; 定格动画教学; 定格动画软件; and for \"黏土动画\": 黏土动画 卡通",
+      "checked": "2026-12-06"
+    },
+    "title": "定格动画效果：示例与代码配方",
+    "description": "黏土球滚进画面、压成一台音箱、跳两下，再用黏土字母拼出名字，全片每秒 12 格。用 Claude Code 或 Codex 按免费配方做出这个定格动画效果。",
+    "lede": "五个黏土球滚到纸背景上，撞在一起，压成一台珊瑚色的黏土音箱；音箱跳两下，弹出两道声波弧线，接着 Pebble 的黏土字母落在它旁边，标语 Sound you can hold. 出现。",
+    "name": "定格动画效果",
+    "ownName": "黏土音箱成形",
+    "body": [
+      {
+        "h2": "用 Claude Code 或 Codex 做定格动画效果",
+        "body": "量化的是时间，不是补间。把每个姿势放进一个 draw(t) 函数，从暂停的 GSAP 时间线的 onUpdate 里调用，t = floor(t × 12) / 12，这样 30fps 下每个姿势保持 2–3 帧。每一步给每个物体加一个带种子的手摆抖动（±1.5px、±1.2px、±0.6°），并让 feTurbulence 加 feDisplacementMap 滤镜（scale 8，2 个倍频）在 8 个种子之间切换，这样静止的物体也会轻轻“沸腾”。黏土用哑光径向渐变加几个指纹压痕来画，不要高光，背景是 #d9d5cf 到 #f0eeea 的纸背景，地面线在 y=720。\n\n动作要有黏土的重量。五个球用 1 − (1 − k)^1.5 在 0–2.2s 滚入，到达处压扁 15%，邻居 0.083s 后压扁 10%，公式 amp × exp(−7dt) × cos(15dt)。2.5s 起它们挤压到 1.3 × 0.62；3.0s 把压扁的珊瑚球换成 0.5 × 0.3 的 512x420px 音箱主体，3.0–4.0s 用 ease-out-back 长出来，同时其他球缩没。压入一条更深的织物带，5.05s 前点亮 #ffe0b5 的环，然后 5.25–5.65s 跳 170px，6.15–6.5s 跳 130px，每次落地压扁，并在落地那一步弹出黄色和青绿色的声波弧线。\n\n点击复制按钮，把配方发给 Claude Code 或 Codex，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会做出黏土形体、抖形滤镜和分步时间线。6.9–7.3s 把音箱移到左边，等它落稳之后才开始放字母：六个 170px 的字母从 7.35s 起每 0.14s 掉一个，用单独的位移 2，让 e 和 b 的内孔保持张开，52px 的标语 8.55s 前出现。8.6s 停止抖动，让字标静止。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
+      }
+    ],
+    "alt": "浅色纸背景上的珊瑚色黏土音箱，带织物带和亮环，旁边是两道声波弧线。",
+    "faq": [
+      [
+        "产品片里的定格动画效果是什么？",
+        "定格动画效果让物体看起来像用手摆动、一帧一帧拍出来的。产品片里通常是黏土或纸做的物体，每秒 8–12 个姿势，每个姿势都有一点位置误差，所以画面有手工感。"
+      ],
+      [
+        "怎样用代码做出定格动画？",
+        "把时间量化为每秒 12 步，让每个姿势保持 2–3 帧，每一步加一个约 ±1.5px、±0.6° 的带种子抖动，并在每一步重新换一个小位移滤镜的种子，让黏土表面发生变化。用衰减余弦 amp × exp(−7dt) × cos(15dt) 给动作加挤压和拉伸，物体才有重量感。"
+      ],
+      [
+        "可以免费使用吗？",
+        "可以。Motionboard 免费，使用 MIT 许可证，你可以在个人和商业项目里使用、修改配方和它生成的视频。许可证只要求复制配方文件时保留版权声明。"
+      ]
+    ]
+  }
+}

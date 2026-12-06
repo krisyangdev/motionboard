@@ -9,6 +9,7 @@ A handwritten hello writes itself in white over a warm, softly blurred room, str
 - Preview video: https://media.motionboard.app/script-write.mp4
 - Recipe page (preview film and original side by side): https://motionboard.app/recipes/signature-animation/
 - Film length: 11s, 1920x1080
+- Original reference: Dia (YouTube, 0:00) https://www.youtube.com/watch?v=4KSEnh5GUDA
 
 ## How to use this recipe
 

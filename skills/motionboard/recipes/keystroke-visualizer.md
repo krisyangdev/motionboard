@@ -9,6 +9,7 @@ Keycap chips pop in at the bottom left as each shortcut runs. ⌘ K opens a comm
 - Preview video: https://media.motionboard.app/keycap-chips.mp4
 - Recipe page (preview film and original side by side): https://motionboard.app/recipes/keystroke-visualizer/
 - Film length: 11s, 1920x1080
+- Original reference: Raycast (YouTube, 0:23) https://www.youtube.com/watch?v=yjZBteRD4vs&t=23s
 
 ## How to use this recipe
 

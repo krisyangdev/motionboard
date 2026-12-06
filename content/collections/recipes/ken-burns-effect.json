@@ -1,0 +1,183 @@
+{
+  "slug": "ken-burns-effect",
+  "category": [
+    "reveal"
+  ],
+  "media": {
+    "kind": "video",
+    "src": "https://media.motionboard.app/photo-pan.mp4",
+    "poster": "https://media.motionboard.app/photo-pan.jpg",
+    "width": 1920,
+    "height": 1080,
+    "duration": 11
+  },
+  "data": {
+    "n": 106,
+    "cat": "A",
+    "star": false,
+    "video": "photo-pan",
+    "samples": [],
+    "text": {
+      "en": {
+        "why": "Each photo gets one slow, constant move, and the eye follows the drift through the whole shot. The three moves differ in direction: a push-in toward the sea at the top right, a pull-out that pans left to right across a lake, and an upward pan along a street toward the lanterns. A viewer reads them as three different camera moves even in a contact sheet, because the first and last frame of each photo are clearly framed differently. The cross-dissolves are 0.6s and the moves keep running through them, so the picture never stops while it changes. The place name sits on a white label at the bottom left, and each label leaves completely before the next one enters, so two labels never show together. The last photo then shrinks into the hero slot of a trip card on a phone that rises from below, which turns the travel pictures into the product itself, and the Wayfare lockup sits beside the phone. The film uses the photos' own colours on a warm paper ground with one accent, coral #ff6a4d.",
+        "spec": [
+          [
+            "Timing",
+            "Film 11s. Photo 1 moves 0–3.0s; photo 2 dissolves in 2.4–3.0s and moves 2.4–5.4s; photo 3 dissolves in 4.8–5.4s and moves 4.8–7.5s; captions enter at 0.45s, 2.75s and 5.2s (0.5s each) and leave at 2.3–2.55s, 4.8–5.05s and 6.95–7.2s; brand bug and progress segments clear 6.8–7.1s, vignette 6.9–7.3s; phone rises 7.0–7.9s; photo 3 docks into the phone 7.1–8.05s; Lantern Row chip lands 8.15–8.6s; lockup 7.9–8.7s, then everything holds still to 11s"
+          ],
+          [
+            "Easing",
+            "The three Ken Burns drifts are linear (ease none) on scale, x and y; the cross-dissolves use sine.inOut; captions enter with power3.out and leave with power2.in; the phone rise uses expo.out; the dock uses power3.inOut; the chip uses power3.out; the mark uses back.out(1.5), the wordmark expo.out and the tagline power2.out"
+          ],
+          [
+            "Camera",
+            "Each photo is a 1920x1080 image with a base scale of 1.08 for pan room, and |x| ≤ 960 × (scale − 1) and |y| ≤ 540 × (scale − 1) at every moment so no edge shows. Photo 1: zoom 1.00→1.16 (scale 1.08→1.253), x 0→−229px, y −22→81px, drifting toward the sea at the top right. Photo 2: zoom 1.18→1.02 (scale 1.274→1.102), x 250→−95px, y 40→30px, a pull-out panning left to right across the lake. Photo 3: zoom 1.10→1.20 (scale 1.188→1.296, about 1.18 at 7.0s), x 20→−118px, y −95→142px, panning upward along the street toward the lanterns"
+          ],
+          [
+            "Subject",
+            "Three 2400x1350px photos (coastal village at golden hour, cabin by an alpine lake, lantern night market); caption labels at the bottom left, 80px from the left and 76px from the bottom, white at 96% with 32px corners, a 64px coral pin circle, place name 40px bold and a line such as Day 1 · 3 nights at 28px in #5a6b6f; brand bug at the top left (48px mark, Wayfare at 34px bold white) and three 84x8px progress segments at the top right; a 460x940px phone at x=350, y=70 (bezel radius 70px, screen 432x912px, radius 56px) with the header Your trip · 9 days at 32px, a 396x344px hero slot with 28px corners, three 28px rows, Est. total $2,140 and a teal Open itinerary button; lockup right of the phone from x=930: a 108px mark, Wayfare at 124px, Every trip, beautifully planned. at 40px"
+          ],
+          [
+            "Sync",
+            "Each label finishes leaving 0.2s or 0.15s before the next enters; the progress segments fill 0.3–2.9s, 2.9–5.3s and 5.2–6.9s with the photos; the phone starts rising at 7.0s, 0.1s before photo 3 starts to shrink; the dock ends at 8.05s and the chip lands 0.1s later; the mark starts at 7.9s as the phone finishes rising, and the tagline settles at 8.7s, so the lockup holds still for 2.3s"
+          ],
+          [
+            "Style",
+            "Warm paper ground <code>#f3ede1</code> with a faint static grain, ink <code>#0f2f35</code>, teal <code>#0f3d44</code>, one accent coral <code>#ff6a4d</code>; Inter throughout, wordmark weight 700; a vignette on the photos (radial, 42% dark at the edges) and a soft drop shadow <code>0 26px 44px</code> on the docking photo; the film fades up from 80% black over 0.7s"
+          ]
+        ],
+        "prompt": "Build an 11-second, 1920x1080, 30 fps product film called Photo Pan for a fictional product, Wayfare (a travel planning app). Paper background #f3ede1, ink #0f2f35, teal #0f3d44, one accent coral #ff6a4d, font Inter. Use three of the user's own landscape photos (16:9, at least 2400px wide) in place of any generated image, and name the places on the captions after them (here Calla Steps, Lake Varen, Lantern Row). Each photo is a 1920x1080 image inside a wrapper with overflow hidden. Move it with GSAP tweens on scale, x and y with ease none and the default centre origin, from a base scale of 1.08 so there is room to pan; keep |x| ≤ 960 × (scale − 1) and |y| ≤ 540 × (scale − 1) at every moment so no edge shows. Photo 1 runs 0–3.0s: zoom 1.00→1.16 (scale 1.08→1.253), x 0→−229, y −22→81, drifting toward the sea at the top right. Photo 2 runs 2.4–5.4s: zoom 1.18→1.02 (scale 1.274→1.102), x 250→−95, y 40→30, a pull-out that pans left to right across a lake. Photo 3 runs 4.8–7.5s: zoom 1.10→1.20 (scale 1.188→1.296), x 20→−118, y −95→142, panning upward along a street toward lanterns. Photo 2 fades in over photo 1 at 2.4–3.0s and photo 3 over photo 2 at 4.8–5.4s (opacity, sine.inOut); every photo keeps moving through its dissolve. Add a radial vignette (42% dark at the edges), fade the film up from 80% black over 0.7s, a Wayfare brand bug at the top left (48px mark, 34px bold white word) and three 84x8px progress segments at the top right that fill linearly over 0.3–2.9s, 2.9–5.3s and 5.2–6.9s. Each photo has a white caption label at the bottom left (80px from the left, 76px from the bottom, 96% white, 32px corners, shadow): a 64px coral pin circle, the place name at 40px bold and a line such as Day 1 · 3 nights at 28px in #5a6b6f. Captions enter at 0.45s, 2.75s and 5.2s (0.5s, power3.out, rising from 28px) and each leaves completely, with a 14px drop over 0.25s, at 2.3s, 4.8s and 6.95s, so two labels never show together. Clear the bug, segments and vignette at 6.8–7.3s. From 7.0s a 460x940px phone (bezel radius 70px, screen 432x912px with radius 56px) rises 300px from below at x=350, y=70 (expo.out, 0.9s) under the photo layer. Its screen is a trip card: the header Your trip · 9 days at 32px, a 396x344px hero slot with 28px corners, three 28px rows (Calla Steps Days 1–3, Lake Varen Days 4–6, Lantern Row Days 7–9), Est. total $2,140 and a teal Open itinerary button. Drive the dock from one function of timeline time called from the onUpdate of a linear proxy tween: at 7.1–8.05s (power3.inOut) scale photo 3 down to 0.3185 about its centre, move its centre to the slot centre (580, 380 plus the phone's remaining rise offset) and clip it with an inset that ends at 396x344px with 28px corners, so it becomes the hero image. A white Lantern Row chip (28px text) lands on it at 8.15–8.6s. The lockup sits right of the phone from x=930: a 108px mark (teal rounded square, dotted route, coral pin) scales in with back.out at 7.9–8.55s, the word Wayfare at 124px weight 700 slides in at 8.0–8.7s and Every trip, beautifully planned. at 40px rises at 8.15–8.7s. Everything holds still from 8.7s to 11s. Use one paused GSAP timeline, no CSS animations and no Math.random.",
+        "says": [
+          "A slow zoom and drift across a still photo",
+          "Each photo keeps moving while it dissolves into the next one",
+          "The last photo shrinks into a phone screen as the trip card"
+        ],
+        "vs": [
+          [
+            "device-push-in-focus",
+            "Device Push-in Focus moves the camera across one device and its keys; Ken Burns Effect pans and zooms across still photos and ends with the last photo docking into a phone."
+          ],
+          [
+            "photo-collage-animation",
+            "Photo Collage Animation shuffles a stack of cards and scatters them to the frame edges; Ken Burns Effect shows one photo at a time full frame and moves slowly across each."
+          ]
+        ]
+      },
+      "zh": {
+        "why": "每张照片只做一个缓慢、匀速的运动，眼睛跟着漂移看完整个镜头。三个运动方向各不相同：朝右上角的海面推进、横向掠过湖面的拉远、顺着街道向灯笼上摇。哪怕是联系表上的几帧，也能看出三张照片是三种不同的镜头运动，因为每张照片的首帧和末帧构图明显不同。交叉溶解 0.6s，运动在溶解期间不停，画面换图时从不静止。地名放在左下角的白色标签上，每张标签完全离开后下一张才进来，两张标签不会同时出现。最后一张照片缩进从下方升起的手机行程卡片的主图位置，旅行照片由此变成产品本身，Wayfare 字标放在手机旁边。全片使用照片自己的颜色，底色是暖纸色，只有一个强调色珊瑚红 #ff6a4d。",
+        "spec": [
+          [
+            "时长",
+            "全片 11s。照片 1 在 0–3.0s 运动；照片 2 在 2.4–3.0s 溶入并在 2.4–5.4s 运动；照片 3 在 4.8–5.4s 溶入并在 4.8–7.5s 运动；标签在 0.45s、2.75s、5.2s 进入（各 0.5s），在 2.3–2.55s、4.8–5.05s、6.95–7.2s 离开；品牌角标和进度条 6.8–7.1s 清掉，暗角 6.9–7.3s 清掉；手机 7.0–7.9s 升起；照片 3 在 7.1–8.05s 缩进手机；Lantern Row 小标签 8.15–8.6s 落下；字标 7.9–8.7s，之后全部静止到 11s"
+          ],
+          [
+            "缓动",
+            "三段 Ken Burns 漂移都是线性（ease none），作用在 scale、x、y 上；交叉溶解用 sine.inOut；标签进入用 power3.out，离开用 power2.in；手机升起用 expo.out；缩进手机用 power3.inOut；小标签用 power3.out；标志用 back.out(1.5)，字标用 expo.out，标语用 power2.out"
+          ],
+          [
+            "镜头",
+            "每张照片是 1920x1080 的图，基础缩放 1.08 留出平移余量，任何时刻都满足 |x| ≤ 960 × (scale − 1)、|y| ≤ 540 × (scale − 1)，不露边。照片 1：zoom 1.00→1.16（scale 1.08→1.253），x 0→−229px，y −22→81px，朝右上角的海面漂移。照片 2：zoom 1.18→1.02（scale 1.274→1.102），x 250→−95px，y 40→30px，一边拉远一边从左向右掠过湖面。照片 3：zoom 1.10→1.20（scale 1.188→1.296，7.0s 时约 1.18），x 20→−118px，y −95→142px，沿街道向灯笼上摇"
+          ],
+          [
+            "主体",
+            "三张 2400x1350px 的照片（黄昏的海边村庄、高山湖边的木屋、灯笼夜市）；标签在左下角，距左 80px、距底 76px，白色 96% 不透明度，32px 圆角，64px 珊瑚红定位圆点，地名 40px 粗体，一行 Day 1 · 3 nights 28px、颜色 #5a6b6f；品牌角标在左上（48px 标志，Wayfare 34px 白色粗体），右上三条 84x8px 进度条；460x940px 手机放在 x=350、y=70（机身圆角 70px，屏幕 432x912px，圆角 56px），屏幕上有标题 Your trip · 9 days 32px、396x344px 的主图位置（28px 圆角）、三行 28px 文字、Est. total $2,140 和青绿色 Open itinerary 按钮；字标在手机右侧从 x=930 开始：108px 标志、Wayfare 124px、Every trip, beautifully planned. 40px"
+          ],
+          [
+            "同步",
+            "每张标签离开后 0.2s 或 0.15s，下一张才进来；进度条在 0.3–2.9s、2.9–5.3s、5.2–6.9s 随照片填充；手机 7.0s 开始升起，比照片 3 开始缩小早 0.1s；缩进在 8.05s 结束，0.1s 后小标签落下；标志在 7.9s 手机升到位时开始出现，标语 8.7s 落定，字标静止 2.3s"
+          ],
+          [
+            "风格",
+            "暖纸色底 <code>#f3ede1</code>，带很淡的静态颗粒，墨色 <code>#0f2f35</code>，青绿色 <code>#0f3d44</code>，唯一强调色珊瑚红 <code>#ff6a4d</code>；全片 Inter，字标 700；照片上有暗角（径向，边缘 42% 变暗），缩进的照片带 <code>0 26px 44px</code> 的柔和投影；片头从 80% 黑色在 0.7s 内淡入"
+          ]
+        ],
+        "prompt": "用「Ken Burns 效果」做一支 11 秒、1920x1080、30fps 的产品片，虚构产品 Wayfare（旅行规划 App）。纸色背景 #f3ede1，墨色 #0f2f35，青绿 #0f3d44，唯一强调色珊瑚红 #ff6a4d，字体 Inter。用用户自己的三张横幅照片（16:9，宽度至少 2400px）代替任何生成图，标签上的地名按照片内容起（这里是 Calla Steps、Lake Varen、Lantern Row）。每张照片是放在 overflow hidden 容器里的 1920x1080 图片，用 GSAP 对 scale、x、y 做 ease none 的 tween，变换原点用默认中心，基础缩放 1.08 留出平移余量，任何时刻都保证 |x| ≤ 960 × (scale − 1)、|y| ≤ 540 × (scale − 1)，不露边。照片 1 在 0–3.0s：zoom 1.00→1.16（scale 1.08→1.253），x 0→−229，y −22→81，朝右上角的海面漂移。照片 2 在 2.4–5.4s：zoom 1.18→1.02（scale 1.274→1.102），x 250→−95，y 40→30，一边拉远一边从左向右掠过湖面。照片 3 在 4.8–7.5s：zoom 1.10→1.20（scale 1.188→1.296），x 20→−118，y −95→142，沿街道向灯笼上摇。照片 2 在 2.4–3.0s 淡入到照片 1 上面，照片 3 在 4.8–5.4s 淡入到照片 2 上面（opacity，sine.inOut），溶解期间每张照片继续运动。再加径向暗角（边缘 42% 变暗），片头用 0.7s 从 80% 黑色淡入，左上放 Wayfare 品牌角标（48px 标志加 34px 白色粗体文字），右上放三条 84x8px 的进度条，分别在 0.3–2.9s、2.9–5.3s、5.2–6.9s 线性填满。每张照片左下有一张白色标签（距左 80px、距底 76px，96% 白色，32px 圆角，带阴影）：64px 珊瑚红定位圆点、40px 粗体地名、一行 28px、颜色 #5a6b6f 的 Day 1 · 3 nights。标签在 0.45s、2.75s、5.2s 进入（0.5s，power3.out，从下方 28px 升起），并分别在 2.3s、4.8s、6.95s 完全离开（0.25s，下沉 14px），两张标签不会同时出现。6.8–7.3s 清掉角标、进度条和暗角。7.0s 起，一部 460x940px 的手机（机身圆角 70px，屏幕 432x912px、圆角 56px）从下方 300px 处升起，位置 x=350、y=70（expo.out，0.9s），层级在照片下面。屏幕是行程卡片：标题 Your trip · 9 days 32px，396x344px 的主图位置（28px 圆角），三行 28px 文字（Calla Steps Days 1–3、Lake Varen Days 4–6、Lantern Row Days 7–9），Est. total $2,140，以及青绿色的 Open itinerary 按钮。缩进动作由一个时间线时间的函数驱动，在一个线性代理 tween 的 onUpdate 里调用：7.1–8.05s（power3.inOut）把照片 3 以中心为基准缩小到 0.3185，中心移到主图位置的中心（580, 380 再加手机剩余的上升偏移），并用 inset 裁剪到 396x344px、28px 圆角，让它变成主图。8.15–8.6s 一个白色 Lantern Row 小标签（28px 文字）落在照片上。字标在手机右侧从 x=930 开始：108px 标志（青绿圆角方块、点状路线、珊瑚红定位点）在 7.9–8.55s 用 back.out 放大出现，Wayfare 124px、字重 700，在 8.0–8.7s 滑入，Every trip, beautifully planned. 40px，在 8.15–8.7s 升起。8.7s 到 11s 全部静止。用一条暂停的 GSAP 时间线，不用 CSS 动画，不用 Math.random。",
+        "says": [
+          "一张静态照片慢慢推近、缓缓漂移",
+          "照片在溶解到下一张时仍然在动",
+          "最后一张照片缩进手机屏幕，变成行程卡片"
+        ],
+        "vs": [
+          [
+            "device-push-in-focus",
+            "实物推进聚焦让镜头在一个设备和它的按键上移动；Ken Burns 效果在静态照片上推拉平移，最后一张照片缩进手机。"
+          ],
+          [
+            "photo-collage-animation",
+            "照片拼贴动画把一叠卡片洗牌后散到画面边缘；Ken Burns 效果一次只显示一张满屏照片，并在每张照片上缓慢运动。"
+          ]
+        ]
+      }
+    }
+  },
+  "published": "2026-12-06",
+  "updated": "2026-12-06",
+  "en": {
+    "keyword": "Ken Burns Effect",
+    "demand": {
+      "source": "dataforseo",
+      "note": "US monthly search volume 4400 for \"ken burns effect\" and 320 for \"ken burns effect premiere pro\" (DataForSEO keyword overview)",
+      "checked": "2026-12-05"
+    },
+    "title": "Ken Burns Effect: Example and Code Recipe",
+    "description": "Ken Burns effect: a slow pan and zoom across three still photos, each dissolving into the next. Make it with Claude Code or Codex.",
+    "lede": "A coastal village street at golden hour pushes in slowly toward the sea while a label names it Calla Steps. A lake with an alpine cabin pulls out and pans across the water, and a lantern market street pans upward. The last photo shrinks into the trip card of a phone beside the Wayfare lockup.",
+    "name": "Ken Burns Effect",
+    "ownName": "Photo Pan",
+    "body": [
+      {
+        "h2": "How to make a Photo Pan with Claude Code or Codex",
+        "body": "Put each 2400x1350px photo in a 1920x1080 frame with a base scale of 1.08 and move it with a constant drift: scale, x and y with ease none. Keep |x| ≤ 960 × (scale − 1) and |y| ≤ 540 × (scale − 1) at every moment so no edge shows. Give each photo its own direction: photo 1 pushes in 1.00→1.16 toward the sea at the top right over 0–3.0s, photo 2 pulls out 1.18→1.02 while panning left to right over 2.4–5.4s, and photo 3 pans upward at 1.10→1.20 toward the lanterns over 4.8–7.5s.\n\nCross-dissolve the photos over 0.6s (2.4–3.0s and 4.8–5.4s) with sine.inOut, and let every move keep running through the dissolve. Add a white caption label at the bottom left of each photo: the place name at 40px and a line such as Day 1 · 3 nights at 28px. Each label enters in 0.5s and leaves 0.25s before the next enters, so two labels never show at once. Use your own photos and name the places after them.\n\nPress the copy button to send this recipe to Claude Code or Codex, or install the skill once with npx skills add krisyangdev/motionboard. At 7.0s a 460x940px phone rises under photo 3, and from 7.1–8.05s the photo scales down into the 396x344px hero slot of a trip card. Settle the lockup beside the phone by 8.7s with a 108px mark, Wayfare at 124px and a 40px tagline, then hold still to 11s. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
+      }
+    ],
+    "alt": "A golden-hour coastal village street with a white label reading Calla Steps, Day 1 · 3 nights, at the bottom left.",
+    "faq": [
+      [
+        "What is the Ken Burns effect?",
+        "The Ken Burns effect is a slow, constant pan and zoom across a still photo. It gives the picture motion and tells the viewer where to look,."
+      ],
+      [
+        "How do you keep a Ken Burns move smooth and free of edges?",
+        "Scale the photo to a base of about 1.08 and keep x within 960 × (scale − 1) and y within 540 × (scale − 1) at every moment, so no edge shows. Use ease none for the drift, and keep the photos moving through each 0.6s dissolve so the picture never stops."
+      ],
+      [
+        "Is it free to use?",
+        "Yes. Motionboard is free and MIT licensed, so you can use and modify the recipes and the films they produce in personal and commercial projects. The licence asks only that copies of the recipe files keep the copyright notice."
+      ]
+    ]
+  },
+  "zh": {
+    "keyword": "Ken Burns 效果",
+    "demand": {
+      "source": "autocomplete",
+      "note": "Google autocomplete for \"Ken Burns效果\": ken burns 效果",
+      "checked": "2026-12-06"
+    },
+    "title": "Ken Burns 效果：示例与代码配方",
+    "description": "照片上缓慢推拉和平移的 Ken Burns 效果：三张静态照片依次交叉溶解，最后缩进手机屏幕。用 Claude Code 或 Codex 按免费配方做出来。",
+    "lede": "黄昏的海边村庄街道缓缓推向海面，左下角的标签写着 Calla Steps；高山湖边的木屋一边拉远一边掠过湖面；灯笼夜市的街道向上摇。最后一张照片缩进手机的行程卡片，旁边是 Wayfare 字标。",
+    "name": "Ken Burns 效果",
+    "ownName": "照片推拉",
+    "body": [
+      {
+        "h2": "用 Claude Code 或 Codex 做照片推拉",
+        "body": "把每张 2400x1350px 的照片放进 1920x1080 的画框，基础缩放 1.08，用匀速漂移让它运动：scale、x、y 都用 ease none。任何时刻都保证 |x| ≤ 960 × (scale − 1)、|y| ≤ 540 × (scale − 1)，不露边。每张照片给一个不同的方向：照片 1 在 0–3.0s 以 1.00→1.16 朝右上角的海面推近，照片 2 在 2.4–5.4s 以 1.18→1.02 一边拉远一边从左向右平移，照片 3 在 4.8–7.5s 以 1.10→1.20 向灯笼上摇。\n\n照片之间用 sine.inOut 做 0.6s 的交叉溶解（2.4–3.0s 和 4.8–5.4s），溶解期间每个运动继续。每张照片左下角放一张白色标签：地名 40px，一行 Day 1 · 3 nights 28px。每张标签 0.5s 进入，在下一张进入前 0.25s 离开，两张标签不会同时出现。用你自己的照片，地名按照片内容起。\n\n点击复制按钮，把配方发给 Claude Code 或 Codex，也可以用 npx skills add krisyangdev/motionboard 安装 skill。7.0s 一部 460x940px 的手机从照片 3 下方升起，7.1–8.05s 照片缩小到行程卡片 396x344px 的主图位置。8.7s 前让字标落定在手机旁边：108px 标志、124px 的 Wayfare 和 40px 的标语，再静止到 11s。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
+      }
+    ],
+    "alt": "黄昏的海边村庄街道，左下角白色标签写着 Calla Steps，Day 1 · 3 nights。",
+    "faq": [
+      [
+        "什么是 Ken Burns 效果？",
+        "Ken Burns 效果是在一张静态照片上做缓慢、匀速的平移和缩放。它让画面有了运动，并告诉观众该看哪里，一组照片因此有了镜头的节奏。"
+      ],
+      [
+        "怎样让 Ken Burns 运动平滑又不露边？",
+        "把照片放大到约 1.08 的基础缩放，任何时刻都让 x 不超过 960 × (scale − 1)、y 不超过 540 × (scale − 1)，不露边。漂移用 ease none，每次 0.6s 的溶解期间照片继续运动，画面从不停下。"
+      ],
+      [
+        "可以免费使用吗？",
+        "可以。Motionboard 免费，使用 MIT 许可证，你可以在个人和商业项目里使用、修改配方和它生成的视频。许可证只要求复制配方文件时保留版权声明。"
+      ]
+    ]
+  }
+}

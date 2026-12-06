@@ -16,7 +16,14 @@
     "cat": "C",
     "star": false,
     "video": "split-word",
-    "samples": [],
+    "samples": [
+      {
+        "t": "ElevenLabs Huedini",
+        "id": "xEeTA9I8W4k",
+        "at": "0:02–0:08",
+        "s": 2
+      }
+    ],
     "text": {
       "en": {
         "why": "The word is cut in the middle, so the gap is the only place the eye has to look, and the cards rise into exactly that space. The two halves keep their baseline and move only along x by the same 200px, so the word still reads as one word with a hole in it. The cards are 360x460px with a hairline ring and a soft shadow, so the stack reads as physical objects on flat white, and each card is its own colour world (sunset, portrait, neon city, flower, sea), so every lift away shows something new. Four lifts of 0.35s each give a steady beat while the stack stays in place. The burst sends each card up or down out of the word's band first and only then sideways, so no card crosses the letters while the halves are still apart, and the halves close only after the cards are clear. The closed word is replaced by Imagine anything. once the collage is placed, so the headline has the centre of the frame to itself. There is one accent colour, violet #5b3dff, used on the word anything. and the mark; the images supply all the other colour.",
@@ -111,7 +118,7 @@
     }
   },
   "published": "2026-12-03",
-  "updated": "2026-12-03",
+  "updated": "2026-12-06",
   "en": {
     "keyword": "Split Text Effect",
     "demand": {

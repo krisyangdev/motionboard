@@ -2,13 +2,13 @@
   "id": "product-reveal",
   "kind": "hub",
   "path": "/product-reveal/",
-  "updated": "2026-12-02",
+  "updated": "2026-12-06",
   "en": {
     "title": "Product Reveal Animation and Launch Video Examples",
-    "description": "21 product reveal animation recipes from launch films: light reveal, product turntable, thermal camera, x-ray, exploded view and more, built with HyperFrames.",
+    "description": "22 product reveal animation recipes from launch films: light reveal, product turntable, clay stop motion, x-ray, exploded view and more, built with HyperFrames.",
     "h1": "Product reveal examples from launch films",
-    "short": "21 product reveals from real launch films. Open one and copy it to your agent.",
-    "lede": "A product reveal is the shot where a launch video first shows the product. These 21 recipes cover product turntables, thermal camera effects, phone mockups, stickers, bar charts, before and after sliders, dither and halftone reveals, light reveals, macro pull-outs, x-ray dissolves, accessory line-ups, fluted glass, dolly zoom, light beams, lens flare, count-up numbers, rack focus and exploded views, taken from product launch videos. Each film runs 10 to 12 seconds at 1920x1080, is built in code with HyperFrames and is shown next to the original clip, with camera and timing numbers for every move.",
+    "short": "22 product reveals from real launch films. Open one and copy it to your agent.",
+    "lede": "A product reveal is the shot where a launch video first shows the product. These 22 recipes cover product turntables, thermal camera effects, phone mockups, stickers, bar charts, before and after sliders, dither and halftone reveals, light reveals, macro pull-outs, x-ray dissolves, accessory line-ups, fluted glass, dolly zoom, light beams, lens flare, count-up numbers, rack focus, exploded views and clay stop motion, taken from product launch videos. Each film runs 10 to 12 seconds at 1920x1080, is built in code with HyperFrames and is shown next to the original clip, with camera and timing numbers for every move.",
     "blocks": [
       {
         "t": "films",
@@ -33,7 +33,8 @@
           "bar-chart-animation",
           "before-and-after-slider",
           "thermal-camera-effect",
-          "product-turntable"
+          "product-turntable",
+          "stop-motion-effect"
         ]
       },
       {
@@ -58,7 +59,7 @@
       },
       {
         "t": "h2",
-        "text": "The 21 product reveal recipes"
+        "text": "The 22 product reveal recipes"
       },
       {
         "t": "ul",
@@ -116,10 +117,10 @@
   },
   "zh": {
     "title": "产品揭示动画与发布视频示例",
-    "description": "21 个来自发布片的产品揭示动画配方，包括光线揭示、产品 360 度旋转、热成像效果、微距拉出、X 光透视、棱镜玻璃、镜头光晕、爆炸图等，用 HyperFrames 写代码做出。",
+    "description": "22 个来自发布片的产品揭示动画配方，包括光线揭示、产品 360 度旋转、黏土定格动画、热成像效果、微距拉出、X 光透视、棱镜玻璃、镜头光晕、爆炸图等，用 HyperFrames 写代码做出。",
     "h1": "发布片里的产品揭示示例",
-    "short": "21 个发布片产品揭示。点开一个，复制给你的 agent。",
-    "lede": "产品揭示是发布视频第一次展示产品的镜头。这 21 个配方来自产品发布视频，覆盖产品 360 度旋转、热成像效果、手机样机、贴纸、柱状图、前后对比滑块、半色调显现、光线揭示、微距拉出、X 光叠化、配件排列、棱镜玻璃、希区柯克变焦、光束、镜头光晕、数字滚动、拉焦和爆炸图。每个都是用 HyperFrames 写代码做出的 10 到 12 秒 1920x1080 短片，旁边附上原片，并标出每个运镜和动作的时间数据。",
+    "short": "22 个发布片产品揭示。点开一个，复制给你的 agent。",
+    "lede": "产品揭示是发布视频第一次展示产品的镜头。这 22 个配方来自产品发布视频，覆盖产品 360 度旋转、热成像效果、手机样机、贴纸、柱状图、前后对比滑块、半色调显现、光线揭示、微距拉出、X 光叠化、配件排列、棱镜玻璃、希区柯克变焦、光束、镜头光晕、数字滚动、拉焦、爆炸图和黏土定格动画。每个都是用 HyperFrames 写代码做出的 10 到 12 秒 1920x1080 短片，旁边附上原片，并标出每个运镜和动作的时间数据。",
     "blocks": [
       {
         "t": "films",
@@ -144,7 +145,8 @@
           "bar-chart-animation",
           "before-and-after-slider",
           "thermal-camera-effect",
-          "product-turntable"
+          "product-turntable",
+          "stop-motion-effect"
         ]
       },
       {
@@ -169,7 +171,7 @@
       },
       {
         "t": "h2",
-        "text": "21 个产品揭示配方"
+        "text": "22 个产品揭示配方"
       },
       {
         "t": "ul",

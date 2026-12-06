@@ -1,0 +1,183 @@
+{
+  "slug": "speed-lines-animation",
+  "category": [
+    "reveal"
+  ],
+  "media": {
+    "kind": "video",
+    "src": "https://media.motionboard.app/speed-slam.mp4",
+    "poster": "https://media.motionboard.app/speed-slam.jpg",
+    "width": 1920,
+    "height": 1080,
+    "duration": 11
+  },
+  "data": {
+    "n": 109,
+    "cat": "A",
+    "star": false,
+    "video": "speed-slam",
+    "samples": [],
+    "text": {
+      "en": {
+        "why": "Horizontal speed lines tell the eye that something moves fast, and radial focus lines pull the eye to one point. Switching from the first to the second on the frame the phone slams toward the camera turns arriving into hitting. Two inverted frames (black ground, white lines) sit on the phone's largest scale, as an impact panel does in manga, and a shake decays over the next 0.7s while the phone settles. The lines are redrawn every 2 frames (15 times a second) with small changes in length and thickness, which gives the flicker of hand-inked pages, and they come from a seeded generator keyed on the frame index, so any seeked frame looks the same. Every line is drawn behind the phone, so the phone stays the sharpest thing in the frame, and the focus lines keep a clean white circle around it. The caption 12 MIN! lands 0.1s after the phone reaches its left position, with a white halo and a hard black shadow so it reads over a field of black lines. The lines then retract, a quiet halftone fades in and the lockup follows. There is one accent colour, red #ff3b30.",
+        "spec": [
+          [
+            "Timing",
+            "Film 11.0s. Horizontal lines run 0–2.4s; phone slides in 0.3–1.3s and holds; pull-back 1.0→0.8 at 2.1–2.4s; radial lines start and the slam 0.8→1.12 runs 2.4–2.667s; two inverted frames at 2.667–2.733s (frames 80 and 81); settle to 1.0 at 2.733–3.3s with the shake ending at 3.4s; phone slides 260px left at 4.55–5.1s; 12 MIN! slams in 5.0–5.2s and holds to 6.7s; lines retract 6.6–7.3s; phone leaves 6.65–7.15s; caption leaves 6.7–6.95s; halftone fades in 7.0–8.2s; mark 7.35–7.85s, wordmark 7.55–8.15s, tagline 8.0–8.5s; the lockup holds still from 8.5s to 11.0s"
+          ],
+          [
+            "Easing",
+            "Phone entry uses a quartic ease-out; pull-back uses quadratic in-out; slam uses cubic ease-in; settle uses cubic ease-out; the side shift uses cubic in-out and the exit cubic ease-in; the caption comes in on a quadratic ease-in and then a damped-cosine overshoot; halftone fade is quadratic in-out; lockup mark power4.out, wordmark and tagline power3.out; the line streams move at constant speed and are redrawn in 2-frame steps with no easing"
+          ],
+          [
+            "Camera",
+            "Locked frame. The only camera move is a shake of the whole layer: 26px from 2.667s decaying with exp(−6.5t) until 3.4s, and 14px from 5.2s decaying with exp(−11t) until 5.7s, random per frame with 80% as much vertical as horizontal. The slam is carried by the phone scale (0.8 → 1.12 → 1.0) and the frame itself stays at 1.0x. The canvas has an 80px bleed on every side so a shake never shows an edge"
+          ],
+          [
+            "Subject",
+            "Dash phone 420x860px with a black body, 66px corners, a 14px bezel, a 9px white outline and a red screen: On the way at 56px, Arrives in 12 min at 30px, a scooter card, a route bar with a moving marker and a black courier card (Marco, Order #4827 at 28px); 64 horizontal streaks 2–11px thick and 160–1060px long running at 2800–8200px/s, 5 of them red, plus up to 10 trail streaks of up to 900px behind the phone while it slides in; 132 radial wedges with tips at 440px × the phone scale from its centre, 7 of them red; caption 12 MIN! at 150px, weight 800 italic, red fill with a 16px black stroke, an 11px black offset shadow and a 40px white halo, centred near (1330, 520); halftone grid of 30px spacing, black at 17% opacity, dot radius 1.6px at the centre growing to about 9.8px at the corners; lockup with a 160px red mark, Dash at 140px and Hot food, fast. at 44px"
+          ],
+          [
+            "Sync",
+            "The horizontal lines stop and the radial lines start on the same frame (2.4s); the wedges converge from twice their radius while the phone scales up, so they arrive with it; the inverted frames and the shake start on the frame where the phone is at its largest, 1.12; the caption's impact and its 14px shake land together at 5.2s, 0.1s after the phone reaches its left position; the lines retract while the phone and caption leave at 6.6–7.3s, and the lockup starts at 7.35s only after the frame is clear; the halftone is complete at 8.2s, before the lockup settles at 8.5s"
+          ],
+          [
+            "Style",
+            "White <code>#ffffff</code> paper, black ink <code>#111111</code>, one accent red <code>#ff3b30</code> (phone screen, caption fill, mark, 5 horizontal streaks and 7 radial wedges); inverted frames on <code>#0a0a0a</code>; Inter throughout, weight 800 italic for the caption and the wordmark; every line is a tapered triangle drawn on a canvas; no grain and no vignette"
+          ]
+        ],
+        "prompt": "Build an 11-second, 1920x1080, 30 fps manga-style film called Speed Lines Animation for a fictional product, Dash (a food delivery app). White background, black ink #111111, one accent color red #ff3b30, font Inter. Draw all lines on one canvas of 2080x1240px (80px bleed on each side). Put all state in one render(t) function called from the onUpdate of a linear proxy tween on a paused GSAP timeline, with no CSS animations and no Math.random: take the frame index f = floor(t × 30) and seed a mulberry32 PRNG from f>>1 and the line index, so the lines are redrawn every 2 frames and every seeked frame is identical. The Dash phone is a 420x860px DOM element positioned from render(t): black body, 66px corners, 14px bezel, 9px white outline, red screen with On the way at 56px, Arrives in 12 min at 30px, a scooter illustration card, a route bar with a marker that moves along it and a black courier card (Marco, Order #4827 at 28px). Beat 1, 0–2.4s: 64 tapered horizontal streaks (triangles), 2–11px thick and 160–1060px long, run right to left at 2800–8200px/s, 5 of them red. The phone slides in from 1500px to the right over 0.3–1.3s with a quartic ease-out and a horizontal-only SVG Gaussian blur of 0.014 × its speed in px/s (cap 80px), with up to 10 black trail streaks behind it, and holds at the centre. Beat 2, 2.4–4.6s: the phone scales from 1.0 to 0.8 over 2.1–2.4s; at 2.4s the background switches to 132 radial wedges (7 red) that converge on the phone, with tips at 440px × the phone scale from its centre, widening out past the frame edge and leaving a clean white circle, redrawn every 2 frames. The phone slams from 0.8 to 1.12 over 2.4–2.667s with a cubic ease-in while the wedges rush in from twice their radius. On frames 80 and 81 invert the canvas: background #0a0a0a, white wedges 1.6x wider. Then settle the phone to 1.0 over 2.733–3.3s with a cubic ease-out and a damped 3° rotation, and shake the whole layer by 26px × exp(−6.5 × time since the hit) until 3.4s, with random offsets per frame. From 3.4s let the phone scale ±1.2% and the wedge radius ±4% as a slow breath. Beat 3, 4.6–6.6s: the phone slides 260px left over 4.55–5.1s and the wedge centre follows it; at 5.0–5.2s a caption 12 MIN! (150px, weight 800 italic, red fill, 16px black stroke, 11px black offset shadow, 40px white halo) scales from 2.8x to 0.92x on a quadratic ease-in, rotates to −7°, overshoots with a damped cosine and shakes the layer 14px. Over 6.6–7.3s multiply the wedge radius by 1 + 2.6u² until the lines leave the frame, slide the phone 1100px left over 6.65–7.15s and shrink the caption away over 6.7–6.95s. Over 7.0–8.2s fade in a halftone grid on the white (30px spacing on a 45° lattice, black at 17%, dot radius 1.6px at the centre up to about 9.8px at the corners). Lockup: a 160px red rounded-square mark with a black offset shadow and a white italic D with three speed streaks scales from 1.8x to 1 at 7.35–7.85s (power4.out); Dash at 140px, weight 800 italic, wipes in left to right at 7.55–8.15s (power3.out); the tagline Hot food, fast. at 44px rises at 8.0–8.5s. Everything holds completely still from 8.5s to 11s.",
+        "says": [
+          "Black speed lines rush past while a phone flies in from the side",
+          "The phone slams at the camera and the background turns into radial focus lines",
+          "A comic-style 12 MIN! caption lands next to the phone"
+        ],
+        "vs": [
+          [
+            "crash-zoom",
+            "Crash Zoom moves the camera, punching into a number and back out with a shake; in Speed Lines Animation the frame stays put and the phone slams toward it, with hand-inked streaks that turn from horizontal to radial."
+          ],
+          [
+            "whip-pan-transition",
+            "Whip Pan Transition swaps one product for another with a horizontal motion smear; here one phone arrives behind a field of ink streaks, hits, and the film ends on radial focus lines and a caption."
+          ]
+        ]
+      },
+      "zh": {
+        "why": "横向速度线告诉眼睛主体在高速移动，放射状集中线把视线收向一个点；在手机撞向镜头的那一帧把前者换成后者，飞来就变成了撞到。两帧反相（黑底白线）放在手机最大的那一帧上，和漫画里的冲击格一样，随后抖动在 0.7s 内衰减，手机回落。线条每 2 帧重画一次（每秒 15 次），长短粗细每次略有变化，有手绘墨线页面的闪动感；线用按帧号取种子的随机数生成，所以任何时间点抽帧结果都一样。所有线都画在手机后面，手机始终是画面里最清楚的东西，集中线在手机周围留一圈干净的白色。手机移到左侧 0.1s 后，「12 MIN!」撞入，加白色外边和黑色硬阴影，在满是黑线的背景上也读得清。线条随后收回，淡淡的网点浮出，再落字标。全片只有一个强调色红色 #ff3b30。",
+        "spec": [
+          [
+            "时长",
+            "全片 11.0s。横向速度线 0–2.4s；手机 0.3–1.3s 滑入并停住；2.1–2.4s 后撤 1.0→0.8；2.4–2.667s 放射线出现，同时手机撞出 0.8→1.12；2.667–2.733s 两帧反相（第 80、81 帧）；2.733–3.3s 回落到 1.0，抖动 3.4s 结束；4.55–5.1s 手机向左移 260px；5.0–5.2s「12 MIN!」撞入，保持到 6.7s；6.6–7.3s 线条收回；6.65–7.15s 手机离开；6.7–6.95s 文字离开；7.0–8.2s 网点淡入；7.35–7.85s 标志、7.55–8.15s 字标、8.0–8.5s 标语；8.5s 到 11.0s 字标完全静止"
+          ],
+          [
+            "缓动",
+            "手机入场用四次方缓出；后撤用二次方缓入缓出；撞击用三次方缓入；回落用三次方缓出；侧移用三次方缓入缓出，离场用三次方缓入；文字先用二次方缓入，再接衰减余弦的过冲；网点淡入用二次方缓入缓出；标志 power4.out，字标和标语 power3.out；线条流动是匀速，按 2 帧一步重画，不加缓动"
+          ],
+          [
+            "镜头",
+            "画面固定。唯一的镜头动作是整层抖动：2.667s 起 26px，按 exp(−6.5t) 衰减到 3.4s；5.2s 起 14px，按 exp(−11t) 衰减到 5.7s；每帧随机，纵向为横向的 80%。撞击靠手机的缩放（0.8 → 1.12 → 1.0）完成，画面本身不缩放。画布四边各留 80px 出血，抖动时不会露边"
+          ],
+          [
+            "主体",
+            "Dash 手机 420x860px，黑色机身，66px 圆角，14px 边框，9px 白色外沿，红色屏幕：On the way 56px，Arrives in 12 min 30px，一张摩托车插画卡、一条带移动标记的路线条、一张黑色骑手卡（Marco，Order #4827，28px）；64 条横向速度线，粗 2–11px、长 160–1060px，速度 2800–8200px/s，其中 5 条红色，手机滑入时身后另有最多 10 条长达 900px 的拖尾；132 条放射楔形线，尖端在距手机中心 440px × 手机缩放处，其中 7 条红色；文字「12 MIN!」150px，800 粗斜体，红色填充加 16px 黑色描边、11px 黑色偏移阴影和 40px 白色外边，中心约在 (1330, 520)；网点网格间距 30px，黑色 17% 不透明度，圆点半径中心 1.6px、到四角约 9.8px；字标由 160px 红色标志、140px 的 Dash 和 44px 的 Hot food, fast. 组成"
+          ],
+          [
+            "同步",
+            "横向线停止和放射线开始在同一帧（2.4s）；楔形线从两倍半径向内收，和手机放大同步到位；反相帧和抖动从手机最大的那一帧（1.12）开始；文字的落点和它的 14px 抖动同在 5.2s，手机到达左侧位置后 0.1s；线条收回和手机、文字离场同在 6.6–7.3s，字标 7.35s 画面清空后才开始；网点 8.2s 完成，早于字标 8.5s 落定"
+          ],
+          [
+            "风格",
+            "白色 <code>#ffffff</code> 纸面，黑色墨线 <code>#111111</code>，唯一强调色红色 <code>#ff3b30</code>（手机屏幕、文字填充、标志、5 条横向线和 7 条放射线）；反相帧用 <code>#0a0a0a</code>；全片 Inter，文字和字标用 800 粗斜体；每条线都是画在 canvas 上的渐细三角形；无颗粒、无暗角"
+          ]
+        ],
+        "prompt": "用「速度线动画（Speed Lines Animation）」做一支 11 秒、1920x1080、30fps 的漫画风产品片，虚构产品 Dash（外卖 App）。白色背景，黑色墨线 #111111，唯一强调色红色 #ff3b30，字体 Inter。所有线条画在一个 2080x1240px 的 canvas 上（四边各留 80px 出血）。把所有状态放进一个 render(t) 函数，由暂停的 GSAP 时间线上一个线性代理 tween 的 onUpdate 调用，不用 CSS 动画，不用 Math.random：取帧号 f = floor(t × 30)，用 f>>1 和线条序号给 mulberry32 随机数播种，这样线条每 2 帧重画一次，任何时间点抽帧结果都相同。Dash 手机是一个 420x860px 的 DOM 元素，位置由 render(t) 设置：黑色机身，66px 圆角，14px 边框，9px 白色外沿，红色屏幕，内容有 On the way 56px、Arrives in 12 min 30px、一张摩托车插画卡、一条带沿路线移动的标记的路线条和一张黑色骑手卡（Marco，Order #4827，28px）。第 1 段 0–2.4s：64 条渐细的横向速度线（三角形），粗 2–11px、长 160–1060px，以 2800–8200px/s 从右向左流过，其中 5 条红色；手机 0.3–1.3s 从右侧 1500px 外滑入，四次方缓出，加仅横向的 SVG 高斯模糊，模糊量 = 0.014 × 速度（px/s），上限 80px，身后有最多 10 条黑色拖尾，然后停在中央。第 2 段 2.4–4.6s：2.1–2.4s 手机从 1.0 缩到 0.8；2.4s 背景切换为 132 条放射楔形线（7 条红色）向手机收束，尖端在距手机中心 440px × 手机缩放处，向外变宽并越过画面边缘，中间留一圈干净的白色，每 2 帧重画；手机在 2.4–2.667s 用三次方缓入从 0.8 撞到 1.12，同时楔形线从两倍半径冲向内圈。第 80、81 帧反相：背景 #0a0a0a，白色楔形线加宽到 1.6 倍。之后手机在 2.733–3.3s 用三次方缓出回落到 1.0，带 3° 衰减旋转，整层按 26px × exp(−6.5 × 撞击后时间) 抖动到 3.4s，每帧随机偏移。3.4s 起手机缩放 ±1.2%、楔形线半径 ±4% 缓慢呼吸。第 3 段 4.6–6.6s：4.55–5.1s 手机向左滑 260px，楔形线中心跟随；5.0–5.2s 文字「12 MIN!」（150px，800 粗斜体，红色填充，16px 黑色描边，11px 黑色偏移阴影，40px 白色外边）用二次方缓入从 2.8 倍缩到 0.92 倍，转到 −7°，用衰减余弦过冲，并让整层抖动 14px。6.6–7.3s 把楔形线半径乘以 1 + 2.6u²，直到线条离开画面；6.65–7.15s 手机向左滑出 1100px；6.7–6.95s 文字缩小消失。7.0–8.2s 在白底上淡入网点网格（间距 30px，45° 排列，黑色 17%，圆点半径中心 1.6px、到四角约 9.8px）。字标：160px 红色圆角方块标志，带黑色偏移阴影，白色斜体 D 加三条速度线，7.35–7.85s 从 1.8 倍缩到 1（power4.out）；140px、800 粗斜体的 Dash 在 7.55–8.15s 从左向右擦出（power3.out）；44px 的标语 Hot food, fast. 在 8.0–8.5s 升起。8.5s 到 11s 全部完全静止。",
+        "says": [
+          "黑色速度线飞掠而过，手机从侧面冲进来",
+          "手机撞向镜头，背景变成向中心收束的放射线",
+          "手机旁边撞出一个漫画风的 12 MIN! 字样"
+        ],
+        "vs": [
+          [
+            "crash-zoom",
+            "急推镜头移动镜头，冲进一个数字再退出并抖动；速度线动画的画面固定，撞向镜头的是手机本身，墨线从横向变成放射状。"
+          ],
+          [
+            "whip-pan-transition",
+            "甩镜转场用横向拖影把一个产品换成另一个；这里始终是一部手机，在一片墨线后飞来、撞击，最后以放射线和拟声字收尾。"
+          ]
+        ]
+      }
+    }
+  },
+  "published": "2026-12-06",
+  "updated": "2026-12-06",
+  "en": {
+    "keyword": "Speed Lines Animation",
+    "demand": {
+      "source": "dataforseo",
+      "note": "US monthly search volume 3600 for \"speed lines\", 1300 for \"action lines\" and 1000 for \"anime speed lines\" (DataForSEO keyword overview)",
+      "checked": "2026-12-05"
+    },
+    "title": "Speed Lines Animation: Example and Code Recipe",
+    "description": "Manga speed lines and radial focus lines around a phone that slams at the camera, with an inverted impact frame. Make it with Claude Code or Codex.",
+    "lede": "On white paper, black speed lines stream right to left while a red Dash phone streaks in from the right and stops in the centre. The phone pulls back and slams forward into a burst of radial focus lines, with two inverted frames and a shake at the hit. A 12 MIN! caption lands beside it, the lines retract, a halftone dot field fades in and the Dash lockup settles.",
+    "name": "Speed Lines Animation",
+    "ownName": "Speed Slam",
+    "body": [
+      {
+        "h2": "How to make a Speed Lines Animation with Claude Code or Codex",
+        "body": "Draw the lines on one canvas from a seeded random generator keyed on the frame index, and redraw them every 2 frames so they flicker like inked pages. Beat 1 (0–2.4s) is 64 tapered horizontal streaks, 2–11px thick and 160–1060px long, running right to left at 2800–8200px/s, with the 420x860px Dash phone sliding in over 0.3–1.3s on a quartic ease-out and a horizontal blur of 0.014 × its speed. Beat 2 starts at 2.4s: the background switches to 132 radial wedges with tips at 440px × the phone scale from its centre, and the phone slams from 0.8 to 1.12 over 2.4–2.667s on a cubic ease-in while the wedges rush in from twice the radius.\n\nPut two inverted frames (background #0a0a0a, white lines 1.6x wider) on the largest scale, frames 80 and 81, then settle the phone to 1.0 over 2.733–3.3s and shake the whole layer by 26px with exp(−6.5t) decay. Let the lines breathe ±4% from 3.4s. At 4.55–5.1s slide the phone 260px left and let the line centre follow, then slam the caption 12 MIN! (150px, weight 800 italic, red with a black stroke, shadow and white halo) at 5.0–5.2s from 2.8x to 0.92x and hold it to 6.7s. Retract the lines over 6.6–7.3s, take the phone and caption out, and fade in a halftone grid over 7.0–8.2s.\n\nPress the copy button to send this recipe to Claude Code or Codex, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the phone screen, the canvas lines and the render function. Start the lockup at 7.35s with a red mark scaling from 1.8x, the word Dash at 140px and a 44px tagline, all settled by 8.5s. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
+      }
+    ],
+    "alt": "A red Dash phone reading On the way inside a ring of black radial focus lines, with a red 12 MIN! caption beside it.",
+    "faq": [
+      [
+        "What are speed lines in a product film?",
+        "Speed lines are manga-style streaks that show fast movement. Horizontal lines show something travelling sideways, and radial focus lines converge on a subject to mark an impact or a point of attention. In a launch film they give a product a hit moment with no 3D and no particles."
+      ],
+      [
+        "How do you keep hand-inked lines identical on every render?",
+        "Draw them on a canvas from a seeded random generator keyed on the frame index, and redraw every 2 frames. Use tapered triangles: 64 horizontal streaks 2–11px thick, and 132 radial wedges starting 440px × the subject scale from its centre. The same frame always gives the same lines, wherever you seek."
+      ],
+      [
+        "Is it free to use?",
+        "Yes. Motionboard is free and MIT licensed, so you can use and modify the recipes and the films they produce in personal and commercial projects. The licence asks only that copies of the recipe files keep the copyright notice."
+      ]
+    ]
+  },
+  "zh": {
+    "keyword": "速度线动画",
+    "demand": {
+      "source": "autocomplete",
+      "note": "Google autocomplete for \"速度线\": 速度线产生器; 速度线特效; 速度线条; and for \"集中线\": 集中线 素材; 集中线产生器",
+      "checked": "2026-12-06"
+    },
+    "title": "速度线动画：示例与代码配方",
+    "description": "漫画速度线和集中线配合手机撞向镜头：横线飞过，放射线收束，两帧反相冲击。用 Claude Code 或 Codex 按免费配方做出速度线动画。",
+    "lede": "白纸上，黑色速度线从右向左飞过，红色的 Dash 手机从右侧冲进来停在中央。手机后撤再撞向镜头，背景换成放射状集中线，撞击时有两帧反相和一次抖动。「12 MIN!」撞到手机旁边，线条收回，网点淡入，Dash 字标落定。",
+    "name": "速度线动画",
+    "ownName": "速度线冲击",
+    "body": [
+      {
+        "h2": "用 Claude Code 或 Codex 做速度线动画",
+        "body": "把线条画在一个 canvas 上，用按帧号取种子的随机数生成，每 2 帧重画一次，让它们像墨线页面那样闪动。第 1 段（0–2.4s）是 64 条渐细的横向速度线，粗 2–11px、长 160–1060px，以 2800–8200px/s 从右向左流过，420x860px 的 Dash 手机 0.3–1.3s 用四次方缓出滑入，并加上等于速度 0.014 倍的横向模糊。第 2 段从 2.4s 开始：背景切换为 132 条放射楔形线，尖端在距手机中心 440px × 手机缩放处，手机在 2.4–2.667s 用三次方缓入从 0.8 撞到 1.12，楔形线同时从两倍半径向内收。\n\n在最大缩放处放两帧反相（第 80、81 帧，背景 #0a0a0a，白线加宽到 1.6 倍），然后手机在 2.733–3.3s 回落到 1.0，整层按 26px、exp(−6.5t) 衰减抖动。3.4s 起让线条 ±4% 呼吸。4.55–5.1s 手机向左移 260px，线条中心跟着移，5.0–5.2s 文字「12 MIN!」（150px，800 粗斜体，红色加黑色描边、阴影和白色外边）从 2.8 倍撞到 0.92 倍，保持到 6.7s。6.6–7.3s 收回线条，让手机和文字离场，7.0–8.2s 淡入网点网格。\n\n点击复制按钮，把配方发给 Claude Code 或 Codex，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会做出手机界面、canvas 线条和 render 函数。7.35s 开始字标：红色标志从 1.8 倍缩入，140px 的 Dash 和 44px 的标语，8.5s 前全部落定。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
+      }
+    ],
+    "alt": "红色的 Dash 手机显示 On the way，周围是一圈黑色放射集中线，旁边有红色的 12 MIN! 字样。",
+    "faq": [
+      [
+        "产品片里的速度线是什么？",
+        "速度线是漫画风格的线条，用来表现快速移动。横向线表示物体横向飞过，放射状集中线向主体收束，标出撞击或视线焦点。在发布片里，它不用 3D 和粒子，就能给产品一个撞击时刻。"
+      ],
+      [
+        "怎样让手绘墨线每次渲染都一样？",
+        "用按帧号取种子的随机数在 canvas 上画线，每 2 帧重画一次。线用渐细三角形：64 条横向线粗 2–11px，132 条放射楔形线从距主体中心 440px × 主体缩放处开始。同一帧永远得到同样的线条，不管从哪里抽帧。"
+      ],
+      [
+        "可以免费使用吗？",
+        "可以。Motionboard 免费，使用 MIT 许可证，你可以在个人和商业项目里使用、修改配方和它生成的视频。许可证只要求复制配方文件时保留版权声明。"
+      ]
+    ]
+  }
+}

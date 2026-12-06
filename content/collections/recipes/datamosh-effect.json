@@ -1,0 +1,183 @@
+{
+  "slug": "datamosh-effect",
+  "category": [
+    "bridge"
+  ],
+  "media": {
+    "kind": "video",
+    "src": "https://media.motionboard.app/mosh-smear.mp4",
+    "poster": "https://media.motionboard.app/mosh-smear.jpg",
+    "width": 1920,
+    "height": 1080,
+    "duration": 11
+  },
+  "data": {
+    "n": 103,
+    "cat": "E",
+    "star": false,
+    "video": "mosh-smear",
+    "samples": [],
+    "text": {
+      "en": {
+        "why": "A datamosh happens when a decoder loses the keyframe of a new shot: it keeps the old picture and moves its blocks by the new shot's motion vectors. This film simulates exactly that, so it is block motion compensation without a new keyframe and never a crossfade. The last clean frame of the editor is stepped down to 480x270 and split into 8x8 blocks; each frame after the start applies one more step, and in every step each block copies from where its motion vector points, using the orb's own velocity where the orb is and a small drift with a slight swirl elsewhere. The old pixels therefore stream along the orb's route and melt into coloured trails in the shape of its motion. The orb's colour bleeds into its footprint a little more each step, so its silhouette starts to show through the smear before the picture changes. The end is a single hard cut to the clean new shot, which is the I-frame arriving, and the contrast between a coarse torn frame and a sharp one is what sells the cut. Every step is a pure function of the timeline time with seeded rounding, so any frame can be rendered on its own. There is one accent gradient, orange to pink, against a dark editor and a teal scene.",
+        "spec": [
+          [
+            "Timing",
+            "Film 11s. Editor UI fades in 0–0.6s, clips grow 0.4–1.7s, title Spool rises 0.9–1.6s, playhead runs 0.2–3.2s; the frame steps down to 480x270 at 3.0–3.2s; smear 3.2–5.4s (66 steps at 30 fps); hard cut to the clean scene B at 5.4s; orb returns to centre 5.4–6.5s; headline rises 5.6–6.05s and leaves 7.5–7.8s; orb is drawn into the mark spot 7.45–7.8s; lockup arrives 7.85–8.6s and holds to the end"
+          ],
+          [
+            "Easing",
+            "The orb's sweep uses a quarter sine, x = −150 + 1650 × sin(u·π/2), with the arc y = 540 − 150 × sin(u·π), so its speed is highest at 3.2s and zero at 5.4s; the return uses cubic in-out over 1.1s; headline, mark, wordmark and tagline use expo.out; the headline exit uses power2.in; panels and clips grow with cubic ease-out; the smear has no easing because it is a step-by-step simulation"
+          ],
+          [
+            "Camera",
+            "Locked camera. The smear buffer is 480x270 with 8x8 blocks (a 60x34 grid), drawn to the 1920x1080 canvas at 4x with smoothing off, so each block reads as a 32x32px tile. Block vector = orb velocity per step × a weight that is 1 inside the orb's 65px radius and falls with smoothstep to 0 at 1.9 radii, plus a drift of 0.35 + 0.35 × sin(row × 0.45 + step × 0.21) px in x and 0.18 × sin(column × 0.31 − step × 0.17) px in y, plus a swirl of 0.5 + 0.12 × speed px. The preview inside scene A zooms 1.00 to 1.04 over 0–3.2s"
+          ],
+          [
+            "Subject",
+            "Scene A: a dark editor with a 76px top bar, a 420px media bin of six gradient thumbnails, a 1000x562px sunset preview with Spool at 150px, a 420px inspector with four sliders, and a timeline of V2, V1 and A1 tracks with 84px clips. Scene B: a glossy orange-pink orb of 520px diameter (65px in the buffer) with a white play mark that rolls with it, a floor shadow and six soft bokeh circles on a teal gradient. Headline Make it move. at 124px; lockup mark 150px, wordmark 140px, tagline 44px"
+          ],
+          [
+            "Sync",
+            "The smear starts on the frame the orb's path starts (3.2s) and its footprint is the orb's own 520px circle, so the melted trail follows the orb across the frame; the orb's colour bleeds in as the steps grow (alpha 0.06 rising to 0.40) and a teal tint reaches 16% by the end; the clean cut at 5.4s lands when the orb's speed is zero; the headline rises 0.2s after the cut; the lockup starts 0.05s after the orb has gone"
+          ],
+          [
+            "Style",
+            "Editor background <code>#09090c</code> with one orange-pink accent gradient <code>#ff8a3d</code> to <code>#ff3d86</code>; scene B teal <code>#0b8a92</code>, <code>#08737f</code>, <code>#065766</code>; Inter throughout, headline and wordmark weight 800; grain on a 480x270 canvas at 6% opacity, re-rolled every 1/15s and frozen after 8.6s; vignette reaching 24% black at the edges"
+          ]
+        ],
+        "prompt": "Build an 11-second, 1920x1080, 30 fps product film called Mosh Smear for a fictional product, Spool (a video editing app). Draw everything on one 1920x1080 canvas that is redrawn from timeline time in an onUpdate of a paused GSAP timeline; seed all randomness from an integer hash, never Math.random. Scene A (0–3.2s) is a dark editor on #09090c: a top bar with the Spool mark, a 420px media bin of six gradient thumbnails, a 1000x562px sunset preview with the title Spool at 150px, a 420px inspector with four sliders and colour swatches, and a timeline with V2, V1 and A1 tracks of colourful clips that grow in over 0.4–1.7s while a playhead runs from x=220 to x=1120. Scene B is a teal gradient (#0b8a92, #08737f, #065766) with a glossy orange-pink orb of 520px diameter, a floor shadow and a white play mark that rolls with it. The orb path for 3.2–5.4s is x = −150 + 1650 × sin(u·π/2), y = 540 − 150 × sin(u·π), u from 0 to 1; after 5.4s it returns to (960, 450) over 1.1s with cubic in-out. The transition is a real motion-vector smear and never a crossfade. At 3.0–3.2s step the frame down to a 480x270 copy of scene A. From 3.2s, for frame k = round((t − 3.2) × 30), start from that copy and apply k steps (recompute from the start, or continue from the cached previous frame). In each step split the 480x270 buffer into 8x8 blocks (60x34) and copy every block from the previous buffer at (x − vx, y − vy), clamped at the edges. The vector is the orb's velocity for that step (its position at the step's time minus one step earlier, divided by 4) times a weight that is 1 inside the orb's 65px radius and falls with smoothstep to 0 at 1.9 radii, plus a drift of 0.35 + 0.35 × sin(row × 0.45 + step × 0.21) px in x and 0.18 × sin(column × 0.31 − step × 0.17) px in y, plus a swirl around the orb of 0.5 + 0.12 × speed px. Round vectors with a seeded hash so fractions average out. After each step blend the orb's shaded colour into the pixels inside its footprint with alpha 0.06 + 0.34 × (step / 66)^1.4, and tint the displayed frame toward teal (14, 150, 156) by up to 16%. Draw the buffer to the canvas at 4x with image smoothing off. At 5.4s hard-cut to the clean full-resolution scene B. The headline Make it move. (124px, weight 800, white) rises in at 5.6–6.05s with expo.out and leaves at 7.5–7.8s. At 7.45–7.8s the orb shrinks to nothing while moving to the lockup's mark position. The lockup (mark 150px, Spool at 140px, tagline Edit at the speed of thought. at 44px) arrives 7.85–8.6s with expo.out and then holds completely still to 11s. Add a 480x270 grain canvas scaled up at 6% opacity (new pattern every 1/15s, frozen after 8.6s) and a vignette reaching 24% black.",
+        "says": [
+          "The old screen melts and streams along the path of the ball that sweeps in",
+          "It looks like a corrupted video where the previous shot gets dragged by the next shot's movement",
+          "A smeared, blocky cut that snaps clean when the new shot lands"
+        ],
+        "vs": [
+          [
+            "pixel-transition",
+            "Pixel Transition flips square blocks on a fixed schedule, and each block shows scene A or scene B. In Mosh Smear the old picture's pixels are copied along the new shot's motion, so its colours stream and melt before one clean cut."
+          ],
+          [
+            "whip-pan-transition",
+            "Whip Pan Transition is one camera move with a horizontal motion blur between two devices. Mosh Smear leaves blocky, torn pixel trails that follow a moving object, and it ends in a hard cut to a clean frame."
+          ]
+        ]
+      },
+      "zh": {
+        "why": "Datamosh 的成因是解码器丢了新镜头的关键帧：它保留旧画面，再用新镜头的运动矢量去移动旧画面的色块。这支片子就是在模拟这一过程，用的是没有新关键帧的块运动补偿，中间没有任何交叉淡化。编辑器的最后一帧干净画面先降到 480x270 并切成 8x8 的块；起点之后每过一帧就多做一步，每一步里每个块都从运动矢量指向的位置复制像素，光球所在的块用光球自己的速度，其他位置只有一点漂移和轻微的旋涡。旧画面的像素就沿着光球走过的路线流动，融成和它运动形状一致的彩色拖影。光球的颜色每一步多渗入一点，在画面变化之前，它的轮廓已经从拖影里透出来。结尾是一次硬切到干净的新镜头，也就是 I 帧到达，粗糙撕裂的画面和清晰画面之间的反差让这一切成立。每一步都是时间线时间的纯函数，取整用固定种子，所以任何一帧都能单独渲染。全片只有一条橙到粉的强调渐变，搭配深色编辑器和青绿色场景。",
+        "spec": [
+          [
+            "时长",
+            "全片 11s。编辑器界面 0–0.6s 淡入，片段 0.4–1.7s 生长，标题 Spool 0.9–1.6s 升起，播放头 0.2–3.2s 移动；3.0–3.2s 画面降到 480x270；拖影 3.2–5.4s（30fps 下 66 步）；5.4s 硬切到干净的场景 B；光球 5.4–6.5s 回到中心；标题 5.6–6.05s 升起，7.5–7.8s 离开；光球 7.45–7.8s 被吸进标志的位置；字标 7.85–8.6s 到位并保持到片尾"
+          ],
+          [
+            "缓动",
+            "光球的横扫用四分之一正弦，x = −150 + 1650 × sin(u·π/2)，弧线 y = 540 − 150 × sin(u·π)，所以速度在 3.2s 最大、5.4s 为零；回中心用 1.1s 的三次 in-out；标题、标志、字标和标语用 expo.out；标题离开用 power2.in；面板和片段生长用三次 ease-out；拖影本身没有缓动，因为它是逐步模拟"
+          ],
+          [
+            "镜头",
+            "机位不动。拖影缓冲区 480x270，8x8 的块（60x34 网格），以 4 倍、关闭平滑画到 1920x1080 画布上，每个块是 32x32px 的方砖。块的矢量 = 每步光球速度 × 权重（光球 65px 半径内为 1，用 smoothstep 在 1.9 倍半径处降到 0），加上漂移：x 方向 0.35 + 0.35 × sin(行 × 0.45 + 步 × 0.21) px，y 方向 0.18 × sin(列 × 0.31 − 步 × 0.17) px，再加 0.5 + 0.12 × 速度 px 的旋涡。场景 A 里的预览窗口 0–3.2s 从 1.00 放大到 1.04"
+          ],
+          [
+            "主体",
+            "场景 A：深色编辑器，76px 顶栏，420px 素材库放 6 张渐变缩略图，1000x562px 日落预览窗口，标题 Spool 150px，420px 检查器带 4 个滑块，时间线有 V2、V1、A1 三轨，片段高 84px。场景 B：直径 520px（缓冲区里 65px）的橙粉色光泽球体，白色播放标志随球滚动，带地面阴影，青绿色渐变背景上有 6 个柔和光斑。标题 Make it move. 124px；字标：标志 150px，文字 140px，标语 44px"
+          ],
+          [
+            "同步",
+            "拖影从光球路径开始的那一帧（3.2s）起算，它的覆盖范围就是光球自己 520px 的圆，所以融化的拖尾沿着光球穿过画面的路线；光球颜色随步数渗入（透明度从 0.06 升到 0.40），青绿色色调到结尾达到 16%；5.4s 的干净硬切落在光球速度为零的时刻；标题在硬切后 0.2s 升起；字标在光球消失后 0.05s 开始"
+          ],
+          [
+            "风格",
+            "编辑器背景 <code>#09090c</code>，唯一强调渐变橙粉 <code>#ff8a3d</code> 到 <code>#ff3d86</code>；场景 B 青绿 <code>#0b8a92</code>、<code>#08737f</code>、<code>#065766</code>；全片 Inter，标题和字标 800；颗粒画在 480x270 画布上，6% 不透明度，每 1/15s 重新取一次，8.6s 后冻结；暗角边缘 24% 黑"
+          ]
+        ],
+        "prompt": "用「Datamosh（运动矢量拖影）」做一支 11 秒、1920x1080、30fps 的产品片，虚构产品 Spool（视频剪辑 App）。所有画面画在一块 1920x1080 的 canvas 上，由暂停状态的 GSAP 时间线的 onUpdate 按时间线时间重画；所有随机数都由整数哈希得到，不用 Math.random。场景 A（0–3.2s）是 #09090c 的深色编辑器：带 Spool 标志的顶栏，420px 的素材库放 6 张渐变缩略图，1000x562px 的日落预览窗口，标题 Spool 150px，420px 的检查器带 4 个滑块和色板，时间线有 V2、V1、A1 三轨彩色片段，0.4–1.7s 逐个长出来，播放头从 x=220 走到 x=1120。场景 B 是青绿渐变（#0b8a92、#08737f、#065766），中间一个直径 520px 的橙粉色光泽球体，带地面阴影和随球滚动的白色播放标志。光球路径：3.2–5.4s 内 x = −150 + 1650 × sin(u·π/2)，y = 540 − 150 × sin(u·π)，u 从 0 到 1；5.4s 之后用三次 in-out 在 1.1s 内回到 (960, 450)。转场必须是真正的运动矢量拖影，绝不用交叉淡化。3.0–3.2s 把画面降到场景 A 的 480x270 副本。从 3.2s 起，对第 k 帧（k = round((t − 3.2) × 30））从这份副本出发做 k 步（每次从头算，或接着缓存的上一帧继续）。每一步把 480x270 缓冲区切成 8x8 的块（60x34），每个块从上一份缓冲区的 (x − vx, y − vy) 复制，超出边缘就夹到边缘。矢量 = 该步光球速度（该步时刻的位置减去前一步的位置，再除以 4）× 权重（光球 65px 半径内为 1，用 smoothstep 在 1.9 倍半径处降到 0），加上漂移：x 方向 0.35 + 0.35 × sin(行 × 0.45 + 步 × 0.21) px，y 方向 0.18 × sin(列 × 0.31 − 步 × 0.17) px，再加绕光球的旋涡 0.5 + 0.12 × 速度 px。矢量用固定种子的哈希取整，让小数部分平均掉。每一步之后，把光球的明暗颜色混入它覆盖范围内的像素，透明度 0.06 + 0.34 × (步 / 66)^1.4，并把显示的画面向青绿色 (14, 150, 156) 偏最多 16%。缓冲区以 4 倍、关闭图像平滑画到 canvas 上。5.4s 硬切到干净的全分辨率场景 B。标题 Make it move.（124px，字重 800，白色）5.6–6.05s 用 expo.out 升起，7.5–7.8s 离开。7.45–7.8s 光球一边缩小到消失，一边移向字标里标志的位置。字标（标志 150px，Spool 140px，标语 Edit at the speed of thought. 44px）7.85–8.6s 用 expo.out 到位，之后完全静止直到 11s。最后加 480x270 的颗粒画布放大铺满，6% 不透明度（每 1/15s 换一次图案，8.6s 后冻结），再加边缘 24% 黑的暗角。细节：场景 A 的预览窗口 0–3.2s 从 1.00 缓慢放大到 1.04，标题 Spool 0.9–1.6s 升起；顶栏 76px，时间线片段高 84px，所有界面文字至少 26px；拖影阶段画面只来自缓冲区，不再叠加任何 DOM；字标阶段背景和颗粒都不再变化，保证最后 2.4s 完全静止。",
+        "says": [
+          "旧画面顺着扫进来的那个球的路线融化流动",
+          "像一段损坏的视频，前一个镜头被后一个镜头的运动拖着走",
+          "带色块的拖影一路拖过去，新镜头一到就立刻变清楚"
+        ],
+        "vs": [
+          [
+            "pixel-transition",
+            "像素转场按固定顺序翻转方块，每个方块只显示场景 A 或场景 B；Datamosh 是旧画面的像素沿着新镜头的运动被复制，颜色先流动、融化，再一次干净地切过去。"
+          ],
+          [
+            "whip-pan-transition",
+            "甩镜转场是两个设备之间一次带水平运动模糊的镜头移动；Datamosh 留下的是带色块的撕裂像素拖影，跟着一个运动物体走，结尾是硬切到干净画面。"
+          ]
+        ]
+      }
+    }
+  },
+  "published": "2026-12-06",
+  "updated": "2026-12-06",
+  "en": {
+    "keyword": "Datamosh Effect",
+    "demand": {
+      "source": "dataforseo",
+      "note": "US monthly search volume 4400 for \"datamosh\", 4400 for \"datamoshing\" and 320 for \"datamosh effect\" (DataForSEO keyword overview)",
+      "checked": "2026-12-05"
+    },
+    "title": "Datamosh Effect: Example and Code Recipe",
+    "description": "A datamosh effect: an editor frame smears along a moving orb's motion until a clean teal shot cuts in. Make it with Claude Code or Codex.",
+    "lede": "A dark Spool editor with a sunset preview and a colourful timeline drops to coarse blocks while a large orange-pink orb sweeps in from the left. The editor's pixels melt and stream along the orb's path in coloured trails until a clean teal frame cuts in, the orb settles under the headline Make it move., and the Spool lockup follows.",
+    "name": "Datamosh Effect",
+    "ownName": "Mosh Smear",
+    "body": [
+      {
+        "h2": "How to make a Mosh Smear with Claude Code or Codex",
+        "body": "A datamosh is block motion compensation without a new keyframe, so compute it and never fade between the scenes. Keep scene A's last clean frame (3.2s) as a 480x270 buffer, split into 8x8 blocks (60x34). For frame k after 3.2s, apply k steps from that buffer: in each step every block copies from the previous buffer at (x − vx, y − vy). Where the orb is, the vector is its velocity for that step (weight 1 inside a 65px radius, smoothstep to 0 at 1.9 radii); elsewhere it is a drift of 0.35 + 0.35 × sin(row × 0.45 + step × 0.21) px in x with a swirl of 0.5 + 0.12 × speed px. Round the vectors with a seeded hash, and draw the buffer at 4x with smoothing off so the blocks stay square.\n\nThe orb is a 520px glossy orange-pink sphere on a teal gradient that sweeps with x = −150 + 1650 × sin(u·π/2) over 3.2–5.4s. Blend its colour into its footprint with alpha 0.06 + 0.34 × (step / 66)^1.4 so its silhouette shows through, and tint the frame toward teal by up to 16%. Run 66 steps (2.2s at 30 fps), then hard-cut at 5.4s to the clean scene B and let the orb return to the centre over 1.1s with cubic in-out. Recompute from the start for each frame, or continue from the cached previous frame, so any frame can be rendered alone.\n\nPress the copy button to send this recipe to Claude Code or Codex, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the editor screen, the orb and the block simulation. Bring in the headline at 5.6s, draw the orb into the mark spot at 7.45–7.8s and start the lockup at 7.85s with the mark, the word Spool and a tagline, still from 8.6s to the end. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
+      }
+    ],
+    "alt": "A teal frame with a glossy orange-pink orb carrying a play mark above the headline Make it move.",
+    "faq": [
+      [
+        "What is a datamosh effect?",
+        "A datamosh looks like a corrupted video: a new shot arrives without a fresh keyframe, so the decoder keeps the old picture and moves its blocks by the new shot's motion. The old image smears and melts along the new movement until a clean keyframe cuts in."
+      ],
+      [
+        "How do you fake a datamosh in code?",
+        "Render the last clean frame at 480x270, split it into 8x8 blocks and, for each frame k after the cut, apply k steps in which every block copies from the previous buffer at (x − vx, y − vy), using the new object's velocity where it is and a small drift elsewhere. Recompute from the start for each frame so it stays seek-safe, then hard-cut to the clean shot after 66 steps (2.2s)."
+      ],
+      [
+        "Is it free to use?",
+        "Yes. Motionboard is free and MIT licensed, so you can use and modify the recipes and the films they produce in personal and commercial projects. The licence asks only that copies of the recipe files keep the copyright notice."
+      ]
+    ]
+  },
+  "zh": {
+    "keyword": "Datamosh 效果",
+    "demand": {
+      "source": "autocomplete",
+      "note": "Google autocomplete for \"datamosh\" (zh-CN): datamoshing; datamosher pro; datamosh video; datamosh effect",
+      "checked": "2026-12-06"
+    },
+    "title": "Datamosh 效果：示例与代码配方",
+    "description": "编辑器画面被一颗移动的光球沿运动方向拖成色块拖影，再切到干净的青绿色镜头。用 Claude Code 或 Codex 按免费配方做出这个 Datamosh 效果。",
+    "lede": "深色的 Spool 编辑器里有日落预览和彩色时间线，画面降成粗糙的色块，同时一颗橙粉色大光球从左边扫进来。编辑器的像素沿着光球的路线融化、流成彩色拖影，直到干净的青绿色画面切进来，光球落在标题 Make it move. 上方，接着是 Spool 字标。",
+    "name": "Datamosh 效果",
+    "ownName": "运动矢量拖影",
+    "body": [
+      {
+        "h2": "用 Claude Code 或 Codex 做运动矢量拖影",
+        "body": "Datamosh 就是没有新关键帧的块运动补偿，所以要靠计算，场景之间不做淡化。把场景 A 的最后一帧干净画面（3.2s）存成 480x270 的缓冲区，切成 8x8 的块（60x34）。3.2s 之后的第 k 帧，从这份缓冲区出发做 k 步：每一步里每个块都从上一份缓冲区的 (x − vx, y − vy) 复制。光球所在的位置，矢量就是它这一步的速度（65px 半径内权重为 1，用 smoothstep 在 1.9 倍半径处降到 0）；其他位置是漂移，x 方向 0.35 + 0.35 × sin(行 × 0.45 + 步 × 0.21) px，再加 0.5 + 0.12 × 速度 px 的旋涡。矢量用固定种子的哈希取整，缓冲区以 4 倍、关闭平滑画出，让方块保持方正。\n\n光球是青绿渐变背景上直径 520px 的橙粉色光泽球体，3.2–5.4s 按 x = −150 + 1650 × sin(u·π/2) 横扫过去。把它的颜色以 0.06 + 0.34 × (步 / 66)^1.4 的透明度混进它覆盖的范围，让轮廓从拖影里透出来，再把整帧向青绿色偏最多 16%。共做 66 步（30fps 下 2.2s），5.4s 硬切到干净的场景 B，光球用三次 in-out 在 1.1s 内回到中心。每一帧从头重算，或接着缓存的上一帧继续，这样任何一帧都可以单独渲染。\n\n点击复制按钮，把配方发给 Claude Code 或 Codex，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会做出编辑器画面、光球和块模拟。5.6s 带出标题，7.45–7.8s 把光球吸进标志的位置，7.85s 开始字标：标志、Spool 文字和一行标语，8.6s 起保持静止到片尾。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
+      }
+    ],
+    "alt": "青绿色画面里一颗带播放标志的橙粉色光泽球体，下方是标题 Make it move.",
+    "faq": [
+      [
+        "Datamosh 效果是什么？",
+        "Datamosh 看起来像损坏的视频：新镜头到来时没有新的关键帧，解码器就保留旧画面，用新镜头的运动去移动旧画面的色块。旧图像顺着新的运动被拖开、融化，直到一个干净的关键帧切进来。"
+      ],
+      [
+        "怎样用代码做出 Datamosh？",
+        "把最后一帧干净画面渲染成 480x270，切成 8x8 的块；切换之后的第 k 帧做 k 步，每一步里每个块都从上一份缓冲区的 (x − vx, y − vy) 复制，新物体所在的位置用它的速度，其他位置用一点漂移。每一帧从头重算，保证可以随意跳转，66 步（2.2s）之后硬切到干净的镜头。"
+      ],
+      [
+        "可以免费使用吗？",
+        "可以。Motionboard 免费，使用 MIT 许可证，你可以在个人和商业项目里使用、修改配方和它生成的视频。许可证只要求复制配方文件时保留版权声明。"
+      ]
+    ]
+  }
+}

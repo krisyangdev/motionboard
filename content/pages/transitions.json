@@ -2,13 +2,13 @@
   "id": "transitions",
   "kind": "hub",
   "path": "/transitions/",
-  "updated": "2026-12-03",
+  "updated": "2026-12-06",
   "en": {
     "title": "Transition Effects and Match Cuts Made with Code",
-    "description": "21 transition recipes from launch films: match cut, morph, wipe, pixel transition, photo collage, whip pan, crash zoom and more, made with HyperFrames.",
+    "description": "28 transition recipes from launch films: match cut, glitch, datamosh, VHS, TV static, Ken Burns, film grain, whip pan and more, made with HyperFrames.",
     "h1": "Transition effects from launch films",
-    "short": "21 transitions from real launch films. Open one and copy it to your agent.",
-    "lede": "A transition carries the viewer from one scene to the next in a launch film. These 21 recipes cover the match cut, morph transition, wipe transition, iris transition, infinite zoom, flipbook animation, ripple effect, light leak, rack focus, smash cut, whip pan, crash zoom, slide transition, shooting star and several others. Each film runs 10 to 11 seconds at 1920x1080, is built in code with HyperFrames and is shown next to the original clip, with exact frame timing for every cut, sweep and dissolve.",
+    "short": "28 transitions from real launch films. Open one and copy it to your agent.",
+    "lede": "A transition carries the viewer from one scene to the next in a launch film. These 28 recipes cover the match cut, morph transition, wipe transition, iris transition, infinite zoom, flipbook animation, ripple effect, light leak, rack focus, smash cut, whip pan, crash zoom, slide transition, shooting star, glitch, datamosh, VHS, TV static, Ken Burns, film grain, speed lines and several others. Each film runs 10 to 11 seconds at 1920x1080, is built in code with HyperFrames and is shown next to the original clip, with exact frame timing for every cut, sweep and dissolve.",
     "blocks": [
       {
         "t": "films",
@@ -33,7 +33,14 @@
           "slide-transition",
           "shooting-star-animation",
           "pixel-transition",
-          "photo-collage-animation"
+          "photo-collage-animation",
+          "glitch-effect",
+          "datamosh-effect",
+          "vhs-effect",
+          "tv-static-effect",
+          "ken-burns-effect",
+          "film-grain-effect",
+          "speed-lines-animation"
         ]
       },
       {
@@ -58,7 +65,7 @@
       },
       {
         "t": "h2",
-        "text": "The 21 transition recipes"
+        "text": "The 28 transition recipes"
       },
       {
         "t": "ul",
@@ -117,10 +124,10 @@
   },
   "zh": {
     "title": "转场效果与匹配剪辑示例",
-    "description": "21 个来自发布片的转场配方，包括匹配剪辑、形变、擦除、像素转场、照片拼贴、甩镜、急推等。每个都是用 HyperFrames 做出的短片，并与原片对照。",
+    "description": "28 个来自发布片的转场配方，包括匹配剪辑、故障效果、Datamosh、VHS、电视雪花屏、Ken Burns、胶片颗粒、甩镜等。每个都是用 HyperFrames 做出的短片，并与原片对照。",
     "h1": "发布片里的转场效果示例",
-    "short": "21 个发布片转场效果。点开一个，复制给你的 agent。",
-    "lede": "转场负责把观众从一个场景带到下一个场景。这 21 个配方覆盖匹配剪辑、形变转场、擦除转场、光圈转场、无限缩放、翻页动画、波纹效果、漏光、拉焦、Smash Cut 硬切、甩镜转场、急推镜头、滑动转场、流星动画等做法。每个都是用 HyperFrames 写代码做出的 10 到 11 秒 1920x1080 短片，旁边附上原片，每一次切换、横扫和叠化都标出了精确的帧时间。",
+    "short": "28 个发布片转场效果。点开一个，复制给你的 agent。",
+    "lede": "转场负责把观众从一个场景带到下一个场景。这 28 个配方覆盖匹配剪辑、形变转场、擦除转场、光圈转场、无限缩放、翻页动画、波纹效果、漏光、拉焦、Smash Cut 硬切、甩镜转场、急推镜头、滑动转场、流星动画、故障效果、Datamosh、VHS、电视雪花屏、Ken Burns、胶片颗粒、速度线等做法。每个都是用 HyperFrames 写代码做出的 10 到 11 秒 1920x1080 短片，旁边附上原片，每一次切换、横扫和叠化都标出了精确的帧时间。",
     "blocks": [
       {
         "t": "films",
@@ -145,7 +152,14 @@
           "slide-transition",
           "shooting-star-animation",
           "pixel-transition",
-          "photo-collage-animation"
+          "photo-collage-animation",
+          "glitch-effect",
+          "datamosh-effect",
+          "vhs-effect",
+          "tv-static-effect",
+          "ken-burns-effect",
+          "film-grain-effect",
+          "speed-lines-animation"
         ]
       },
       {
@@ -170,7 +184,7 @@
       },
       {
         "t": "h2",
-        "text": "21 个转场配方"
+        "text": "28 个转场配方"
       },
       {
         "t": "ul",

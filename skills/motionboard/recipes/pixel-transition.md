@@ -9,6 +9,7 @@ A white stats card sits on a dark screen with four counting numbers. Square bloc
 - Preview video: https://media.motionboard.app/pixel-flip.mp4
 - Recipe page (preview film and original side by side): https://motionboard.app/recipes/pixel-transition/
 - Film length: 11s, 1920x1080
+- Original reference: Webflow Campaigns (YouTube, 1:17) https://www.youtube.com/watch?v=MWbSTVGM-Ws&t=77s
 
 ## How to use this recipe
 

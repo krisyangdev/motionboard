@@ -16,7 +16,14 @@
     "cat": "E",
     "star": false,
     "video": "pixel-flip",
-    "samples": [],
+    "samples": [
+      {
+        "t": "Webflow Campaigns",
+        "id": "MWbSTVGM-Ws",
+        "at": "1:17–1:19",
+        "s": 77
+      }
+    ],
     "text": {
       "en": {
         "why": "The two scenes share nothing, so the eye can tell them apart on any frame: a small white card on near-black against one large white headline on saturated blue. The grid makes the cut something to watch. 60px blocks are large enough to read as squares at 1920x1080, and 576 of them give a front you can follow across the frame. The sweep runs on a 45° line from the top left to the bottom right, so a mid-sweep frame shows scene B behind the front, scene A ahead of it and a band of half-turned blocks between them, and the move reads in a contact sheet. About 37% of the diagonal is in flight at once, which keeps the band narrow enough to read as an edge. Each block is a flip (it narrows to nothing at its midpoint and widens again showing the other scene), and the colour changes exactly at the midpoint, so there is no cross-fade anywhere. A seeded jitter of ±0.04s breaks the ruler line into pixels. The gaps of narrowing blocks show a deep blue, #101a9c, which marks the front. The numbers on the card finish counting 1.3s before the sweep starts, so scene A is read before it is taken apart, and the headline already sits in its layer, so every block that lands shows real scene B pixels. The headline holds about 1.5s before the lockup begins on the same blue.",
@@ -111,7 +118,7 @@
     }
   },
   "published": "2026-12-03",
-  "updated": "2026-12-03",
+  "updated": "2026-12-06",
   "en": {
     "keyword": "Pixel Transition",
     "demand": {

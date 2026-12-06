@@ -9,6 +9,7 @@ Eleven tilted photo cards sit in a tight stack, turn slowly and shuffle. They th
 - Preview video: https://media.motionboard.app/collage-disperse.mp4
 - Recipe page (preview film and original side by side): https://motionboard.app/recipes/photo-collage-animation/
 - Film length: 11s, 1920x1080
+- Original reference: ElevenLabs SFX v3 (YouTube, 0:18) https://www.youtube.com/watch?v=O4662zuKj2A&t=18s
 
 ## How to use this recipe
 

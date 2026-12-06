@@ -16,7 +16,14 @@
     "cat": "B",
     "star": false,
     "video": "keycap-chips",
-    "samples": [],
+    "samples": [
+      {
+        "t": "Raycast",
+        "id": "yjZBteRD4vs",
+        "at": "0:23–0:27",
+        "s": 23
+      }
+    ],
     "text": {
       "en": {
         "why": "Each chip is a keycap with a real press: the cap travels 4px down while its base shadow shrinks from 8px to 4px and an accent overlay brightens it, so the viewer reads a physical key even at 120px. The press and the interface change start on the same frame, so the keys explain the screen: K goes down at 1.0s as the window opens, each ↓ moves the highlight at 3.3s and 4.1s, and ↵ at 6.0s flashes the row and raises the toast. One combo shows at a time, never more than two chips, and each set clears about 0.1–0.15s before the next one pops in, so the corner always shows the key being pressed now. Each label (Open Strata, Move down, Run) starts about 0.25s after its chip pops and sits 28px after the last chip, so chips and words read as one caption. The window stays centred and still while the chips live at the bottom left, so the eye can follow the highlight and the keys together. The result of ↵ arrives as a toast over the window footer, where the viewer is already looking. There is one accent color, violet #8a7bff.",
@@ -111,7 +118,7 @@
     }
   },
   "published": "2026-12-03",
-  "updated": "2026-12-03",
+  "updated": "2026-12-06",
   "en": {
     "keyword": "Keystroke Visualizer",
     "demand": {

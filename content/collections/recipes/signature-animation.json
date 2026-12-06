@@ -16,7 +16,14 @@
     "cat": "C",
     "star": false,
     "video": "script-write",
-    "samples": [],
+    "samples": [
+      {
+        "t": "Dia",
+        "id": "4KSEnh5GUDA",
+        "at": "0:00–0:02",
+        "s": 0
+      }
+    ],
     "text": {
       "en": {
         "why": "The word is one hand-drawn SVG path drawn with stroke-dashoffset, never a font outline, so the pen has a real centre line to follow: it climbs into the h, loops at the top of the h and both l, and joins every letter to the next without lifting. A font outline has no such line, and tracing it would draw each letter's edge twice. The path is split into five segments at natural pen points and each segment has its own duration and ease, so the pen slows on the loops and runs fast on the straight strokes, which is what makes it read as handwriting. The ascender loops are about 55px wide against a 20px stroke so they stay open, and the e and o are small and equal in height so the word reads hello. The footage look is built in code (a warm gradient, a blurred window glow, dark interior shapes, drifting bokeh and a slow push-in), so the white script has a moving, believable image behind it, and a soft shadow under the stroke keeps it legible over the brightest part. After the last stroke the film holds for a beat, a sans line fades up under the script, the plate darkens, and the script moves up and shrinks to sit above the lockup, so the signature stays on screen as part of the brand. There is one accent color, amber #ff9a3c, used only for the dot in the mark.",
@@ -111,7 +118,7 @@
     }
   },
   "published": "2026-12-03",
-  "updated": "2026-12-03",
+  "updated": "2026-12-06",
   "en": {
     "keyword": "Signature Animation",
     "demand": {

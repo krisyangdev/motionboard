@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --paper: #f3ede1;
+        --ink: #0f2f35;
+        --teal: #0f3d44;
+        --coral: #ff6a4d;
+        --sub: #5a6b6f;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--paper); }
+      #root {
+        position: relative; width: 1920px; height: 1080px; overflow: hidden; background: var(--paper);
+        font-family: "Inter", sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased;
+      }
+      .full { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+
+      /* ---------- paper background ---------- */
+      #bg {
+        background:
+          radial-gradient(1300px 900px at 72% 38%, #f8f3e9 0%, rgba(248, 243, 233, 0) 70%),
+          radial-gradient(1100px 800px at 18% 90%, #ece3d2 0%, rgba(236, 227, 210, 0) 70%),
+          #f1eadd;
+        z-index: 0;
+      }
+      #grain { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; z-index: 1; opacity: 0.55; }
+
+      /* ---------- photos ---------- */
+      .ph { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden; }
+      .kb { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+      .kb img { display: block; width: 1920px; height: 1080px; }
+      #p1 { z-index: 3; }
+      #p2 { z-index: 4; opacity: 0; }
+      #p3fade { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; z-index: 5; opacity: 0; filter: drop-shadow(0 26px 44px rgba(15, 47, 53, 0.32)); }
+      #p3 { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden; transform-origin: 960px 540px; }
+      #vig {
+        z-index: 6; pointer-events: none;
+        background: radial-gradient(ellipse 75% 70% at 50% 46%, rgba(8, 12, 14, 0) 55%, rgba(8, 12, 14, 0.42) 100%);
+      }
+      #blk { z-index: 20; background: #05080a; opacity: 0.8; pointer-events: none; }
+
+      /* ---------- brand bug and progress ---------- */
+      #bug { position: absolute; left: 80px; top: 58px; z-index: 8; display: flex; align-items: center; gap: 16px; opacity: 0; }
+      #bug svg { width: 48px; height: 48px; display: block; filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.35)); }
+      #bug span { font-size: 34px; font-weight: 700; letter-spacing: -0.02em; color: #fff; text-shadow: 0 2px 14px rgba(0, 0, 0, 0.5); }
+      #seg { position: absolute; right: 80px; top: 74px; z-index: 8; display: flex; gap: 12px; opacity: 0; }
+      .sg { position: relative; width: 84px; height: 8px; border-radius: 4px; background: rgba(255, 255, 255, 0.36); overflow: hidden; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25); }
+      .sg i { position: absolute; left: 0; top: 0; width: 84px; height: 8px; border-radius: 4px; background: #fff; transform-origin: 0 50%; }
+
+      /* ---------- captions ---------- */
+      .cap {
+        position: absolute; left: 80px; bottom: 76px; z-index: 8; opacity: 0;
+        display: flex; align-items: center; gap: 22px;
+        padding: 22px 38px 24px 24px; border-radius: 32px;
+        background: rgba(255, 255, 255, 0.96);
+        box-shadow: 0 18px 44px rgba(8, 18, 22, 0.35);
+      }
+      .cap .pin { width: 64px; height: 64px; border-radius: 50%; background: var(--coral); display: flex; align-items: center; justify-content: center; flex: none; }
+      .cap .pin svg { width: 30px; height: 30px; display: block; }
+      .cap .nm { font-size: 40px; line-height: 46px; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); white-space: pre; }
+      .cap .dy { font-size: 28px; line-height: 34px; font-weight: 500; color: var(--sub); white-space: pre; }
+
+      /* ---------- phone ---------- */
+      #phone { position: absolute; left: 350px; top: 70px; width: 460px; height: 940px; z-index: 2; transform: translateY(300px); }
+      #bezel {
+        position: absolute; left: 0; top: 0; width: 460px; height: 940px; border-radius: 70px; background: #101418;
+        box-shadow: 0 50px 90px rgba(15, 47, 53, 0.28), 0 14px 28px rgba(15, 47, 53, 0.2), inset 0 0 0 2px #2b3138;
+      }
+      .btn { position: absolute; width: 5px; background: #1b2026; border-radius: 3px; }
+      #screen { position: absolute; left: 14px; top: 14px; width: 432px; height: 912px; border-radius: 56px; background: #f8f4ec; overflow: hidden; }
+      #isl { position: absolute; left: 156px; top: 14px; width: 120px; height: 34px; border-radius: 17px; background: #101418; }
+      #trHead { position: absolute; left: 24px; top: 70px; font-size: 32px; line-height: 40px; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); white-space: pre; }
+      #slot { position: absolute; left: 18px; top: 124px; width: 396px; height: 344px; border-radius: 28px; background: #d8cfbc; }
+      .row { position: absolute; left: 24px; width: 384px; height: 70px; display: flex; align-items: center; border-bottom: 2px solid #e6dfd0; }
+      .row i { width: 16px; height: 16px; border-radius: 50%; margin-right: 18px; flex: none; }
+      .row b { font-size: 28px; line-height: 34px; font-weight: 600; letter-spacing: -0.01em; color: var(--ink); white-space: pre; }
+      .row em { margin-left: auto; font-style: normal; font-size: 28px; line-height: 34px; font-weight: 500; color: var(--sub); white-space: pre; }
+      #est { position: absolute; left: 24px; top: 738px; width: 384px; display: flex; align-items: baseline; }
+      #est span { font-size: 28px; line-height: 34px; font-weight: 500; color: var(--sub); }
+      #est b { margin-left: auto; font-size: 28px; line-height: 34px; font-weight: 700; color: var(--ink); }
+      #cta { position: absolute; left: 24px; top: 796px; width: 384px; height: 78px; border-radius: 39px; background: var(--teal); display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 600; letter-spacing: -0.01em; color: #fff; }
+
+      #phoneTop { z-index: 7; transform: translateY(300px); pointer-events: none; }
+      #chip {
+        position: absolute; left: 398px; top: 480px; height: 56px; padding: 0 22px 0 14px; border-radius: 28px;
+        display: flex; align-items: center; gap: 12px; background: rgba(255, 255, 255, 0.95);
+        box-shadow: 0 8px 20px rgba(8, 18, 22, 0.25); opacity: 0;
+        font-size: 28px; font-weight: 600; letter-spacing: -0.01em; color: var(--ink); white-space: pre;
+      }
+      #chip i { width: 18px; height: 18px; border-radius: 50%; background: var(--coral); display: block; }
+
+      /* ---------- lockup ---------- */
+      #lock { z-index: 9; pointer-events: none; }
+      #lkRow { position: absolute; left: 930px; top: 438px; height: 134px; display: flex; align-items: center; gap: 28px; }
+      #lkMark { width: 108px; height: 108px; display: block; opacity: 0; }
+      #lkWm { font-size: 124px; line-height: 134px; font-weight: 700; letter-spacing: -0.04em; color: var(--ink); opacity: 0; white-space: pre; }
+      #lkTag { position: absolute; left: 934px; top: 598px; font-size: 40px; line-height: 50px; font-weight: 500; letter-spacing: -0.01em; color: var(--sub); opacity: 0; white-space: pre; }
+    </style>
+  </head>
+  <body>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <symbol id="mk" viewBox="0 0 108 108">
+          <rect width="108" height="108" rx="31" fill="#0f3d44" />
+          <path d="M29 80 C29 58 56 66 56 46 S82 42 80 30" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-dasharray="0.1 13.5" />
+          <circle cx="29" cy="80" r="8.5" fill="#fff" />
+          <circle cx="80" cy="30" r="12" fill="#ff6a4d" />
+          <circle cx="80" cy="30" r="4.5" fill="#fff" />
+        </symbol>
+        <symbol id="pn" viewBox="0 0 24 24">
+          <path d="M12 2.5c-3.9 0-7 3-7 6.9 0 5.1 7 12.1 7 12.1s7-7 7-12.1c0-3.9-3.1-6.9-7-6.9zm0 9.4a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z" fill="#fff" />
+        </symbol>
+      </defs>
+    </svg>
+
+    <div id="root" data-composition-id="main" data-start="0" data-duration="11" data-width="1920" data-height="1080">
+      <div id="stage" class="clip full" data-start="0" data-duration="11" data-track-index="0" data-layout-allow-overlap>
+        <div id="bg" class="full"></div>
+        <canvas id="grain" width="480" height="270"></canvas>
+
+        <!-- trip-card phone (sits under the photos until the photo docks) -->
+        <div id="phone">
+          <div id="bezel"></div>
+          <div class="btn" style="left: -3px; top: 190px; height: 70px"></div>
+          <div class="btn" style="left: -3px; top: 280px; height: 70px"></div>
+          <div class="btn" style="left: 458px; top: 250px; height: 110px"></div>
+          <div id="screen">
+            <div id="isl"></div>
+            <div id="trHead">Your trip · 9 days</div>
+            <div id="slot"></div>
+            <div class="row" style="top: 488px"><i style="background: #ff6a4d"></i><b>Calla Steps</b><em>Days 1–3</em></div>
+            <div class="row" style="top: 558px"><i style="background: #3b8f9a"></i><b>Lake Varen</b><em>Days 4–6</em></div>
+            <div class="row" style="top: 628px; border-bottom: 0"><i style="background: #f2a93b"></i><b>Lantern Row</b><em>Days 7–9</em></div>
+            <div id="est"><span>Est. total</span><b>$2,140</b></div>
+            <div id="cta">Open itinerary</div>
+          </div>
+        </div>
+
+        <!-- photos -->
+        <div id="p1" class="ph"><div class="kb" id="k1"><img src="assets/kb1.jpg" alt="" /></div></div>
+        <div id="p2" class="ph"><div class="kb" id="k2"><img src="assets/kb2.jpg" alt="" /></div></div>
+        <div id="p3fade"><div id="p3"><div class="kb" id="k3"><img src="assets/kb3.jpg" alt="" /></div></div></div>
+        <div id="vig" class="full"></div>
+
+        <!-- hero chip on the docked photo -->
+        <div id="phoneTop" class="full">
+          <div id="chip"><i></i>Lantern Row</div>
+        </div>
+
+        <!-- brand bug + progress -->
+        <div id="bug"><svg><use href="#mk" /></svg><span>Wayfare</span></div>
+        <div id="seg">
+          <div class="sg"><i id="s1"></i></div>
+          <div class="sg"><i id="s2"></i></div>
+          <div class="sg"><i id="s3"></i></div>
+        </div>
+
+        <!-- captions -->
+        <div id="c1" class="cap"><div class="pin"><svg><use href="#pn" /></svg></div><div><div class="nm">Calla Steps</div><div class="dy">Day 1 · 3 nights</div></div></div>
+        <div id="c2" class="cap"><div class="pin"><svg><use href="#pn" /></svg></div><div><div class="nm">Lake Varen</div><div class="dy">Day 4 · 3 nights</div></div></div>
+        <div id="c3" class="cap"><div class="pin"><svg><use href="#pn" /></svg></div><div><div class="nm">Lantern Row</div><div class="dy">Day 7 · 3 nights</div></div></div>
+
+        <!-- lockup -->
+        <div id="lock" class="full">
+          <div id="lkRow"><svg id="lkMark"><use href="#mk" /></svg><div id="lkWm">Wayfare</div></div>
+          <div id="lkTag">Every trip, beautifully planned.</div>
+        </div>
+
+        <div id="blk" class="full"></div>
+      </div>
+    </div>
+
+    <script>
+      const DUR = 11;
+      const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+      const lerp = (a, b, t) => a + (b - a) * t;
+      const E_IO = gsap.parseEase("power3.inOut");
+      const E_OUT = gsap.parseEase("expo.out");
+
+      /* ---------- static paper grain (drawn once, seeded) ---------- */
+      function mulberry32(a) { return function () { a |= 0; a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+      (function () {
+        const cv = document.getElementById("grain"), cx = cv.getContext("2d");
+        const img = cx.createImageData(480, 270), r = mulberry32(7);
+        for (let i = 0; i < img.data.length; i += 4) {
+          const v = r() < 0.5 ? 255 : 90;
+          img.data[i] = img.data[i + 1] = img.data[i + 2] = v;
+          img.data[i + 3] = Math.floor(r() * 9);
+        }
+        cx.putImageData(img, 0, 0);
+      })();
+
+      /* ---------- Ken Burns baselines (scale = base 1.08 x zoom, x/y in px) ---------- */
+      const B = 1.08;
+      // photo 1: push in 1.00 -> 1.16, drift toward the sea (top right)
+      gsap.set("#k1", { scale: B * 1.0, x: 0, y: -22 });
+      // photo 2: pull out 1.18 -> 1.02, pan left to right across the lake
+      gsap.set("#k2", { scale: B * 1.18, x: 250, y: 40 });
+      // photo 3: pan upward along the street toward the lanterns, 1.10 -> 1.18
+      gsap.set("#k3", { scale: B * 1.1, x: 20, y: -95 });
+      gsap.set([".cap"], { y: 28 });
+      gsap.set(["#s1", "#s2", "#s3"], { scaleX: 0 });
+      gsap.set("#lkMark", { scale: 0.5, rotation: -14 });
+      gsap.set("#lkWm", { x: -44 });
+      gsap.set("#lkTag", { y: 14 });
+      gsap.set("#chip", { y: 12 });
+
+      /* ---------- hero hand-off: photo 3 shrinks into the phone's trip card ---------- */
+      const ph = document.getElementById("phone"), phTop = document.getElementById("phoneTop"), p3 = document.getElementById("p3");
+      const SF = Math.max(396 / 1920, 344 / 1080); // photo scale that covers the 396x344 slot
+      function hero(t) {
+        const e = E_IO(clamp((t - 7.1) / 0.95, 0, 1));
+        const d = 300 * (1 - E_OUT(clamp((t - 7.0) / 0.9, 0, 1))); // phone rises from below
+        const ty = "translateY(" + d.toFixed(2) + "px)";
+        ph.style.transform = ty;
+        phTop.style.transform = ty;
+        const S = Math.exp(Math.log(SF) * e);
+        const Tx = (580 - 960) * e, Ty = (380 + d - 540) * e;
+        const hw = lerp(960, 198, e), hh = lerp(540, 172, e);
+        const iL = Math.max(0, 960 - hw / S), iT = Math.max(0, 540 - hh / S);
+        const rad = (28 * e) / S;
+        p3.style.transform = "translate(" + Tx.toFixed(2) + "px," + Ty.toFixed(2) + "px) scale(" + S.toFixed(5) + ")";
+        p3.style.clipPath = "inset(" + iT.toFixed(2) + "px " + iL.toFixed(2) + "px " + iT.toFixed(2) + "px " + iL.toFixed(2) + "px round " + rad.toFixed(2) + "px)";
+      }
+      hero(0);
+
+      const tl = gsap.timeline({ paused: true });
+      tl.to({ v: 0 }, { v: 1, duration: DUR, ease: "none", onUpdate: () => hero(tl.time()) }, 0);
+
+      /* open: fade up from black, brand bug + progress */
+      tl.to("#blk", { opacity: 0, duration: 0.7, ease: "power2.out" }, 0);
+      tl.to("#bug", { opacity: 1, duration: 0.5, ease: "power2.out" }, 0.35);
+      tl.to("#seg", { opacity: 1, duration: 0.5, ease: "power2.out" }, 0.35);
+
+      /* ---------- Ken Burns moves (constant drift, linear) ---------- */
+      tl.to("#k1", { scale: B * 1.16, x: -229, y: 81, duration: 3.0, ease: "none" }, 0);
+      tl.to("#k2", { scale: B * 1.02, x: -95, y: 30, duration: 3.0, ease: "none" }, 2.4);
+      tl.to("#k3", { scale: B * 1.2, x: -118, y: 142, duration: 2.7, ease: "none" }, 4.8);
+
+      /* ---------- cross-dissolves (0.6 s, moves keep running) ---------- */
+      tl.to("#p2", { opacity: 1, duration: 0.6, ease: "sine.inOut" }, 2.4);
+      tl.set("#p1", { opacity: 0 }, 3.02);
+      tl.to("#p3fade", { opacity: 1, duration: 0.6, ease: "sine.inOut" }, 4.8);
+      tl.set("#p2", { opacity: 0 }, 5.42);
+
+      /* ---------- progress segments ---------- */
+      tl.to("#s1", { scaleX: 1, duration: 2.6, ease: "none" }, 0.3);
+      tl.to("#s2", { scaleX: 1, duration: 2.4, ease: "none" }, 2.9);
+      tl.to("#s3", { scaleX: 1, duration: 1.7, ease: "none" }, 5.2);
+
+      /* ---------- captions ---------- */
+      tl.to("#c1", { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }, 0.45);
+      tl.to("#c1", { opacity: 0, y: 14, duration: 0.25, ease: "power2.in" }, 2.3);
+      tl.to("#c2", { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 2.75);
+      tl.to("#c2", { opacity: 0, y: 14, duration: 0.25, ease: "power2.in" }, 4.8);
+      tl.to("#c3", { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 5.2);
+      tl.to("#c3", { opacity: 0, y: 14, duration: 0.25, ease: "power2.in" }, 6.95);
+
+      /* ---------- clear the photo chrome before the dock ---------- */
+      tl.to(["#bug", "#seg"], { opacity: 0, duration: 0.3, ease: "power1.in" }, 6.8);
+      tl.to("#vig", { opacity: 0, duration: 0.4, ease: "power1.in" }, 6.9);
+
+      /* ---------- chip lands on the docked photo ---------- */
+      tl.to("#chip", { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 8.15);
+
+      /* ---------- lockup beside the phone ---------- */
+      tl.to("#lkMark", { opacity: 1, scale: 1, rotation: 0, duration: 0.65, ease: "back.out(1.5)" }, 7.9);
+      tl.to("#lkWm", { opacity: 1, x: 0, duration: 0.7, ease: "expo.out" }, 8.0);
+      tl.to("#lkTag", { opacity: 1, y: 0, duration: 0.55, ease: "power2.out" }, 8.15);
+
+      tl.set({}, {}, DUR);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

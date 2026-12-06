@@ -16,8 +16,8 @@ export const SITE = {
   /** Home page <title> and meta description, per language. */
   title: { en: 'Launch-Film Motion Graphics with Claude Code & Codex', zh: '用 Claude Code 和 Codex 做宣传片动效' },
   description: {
-    en: 'A free HyperFrames skill and 100 shot recipes from Apple, Linear and Figma launch films, rebuilt in code. Copy one to your agent and make the same shot for your product.',
-    zh: '免费的 HyperFrames skill 和 100 个镜头配方，拆自苹果、Linear、Figma 等公司的宣传片，用代码复刻。复制一条给你的 Agent，给你的产品做同款镜头。',
+    en: 'A free HyperFrames skill and 110 shot recipes from Apple, Linear and Figma launch films, rebuilt in code. Copy one to your agent and make the same shot for your product.',
+    zh: '免费的 HyperFrames skill 和 110 个镜头配方，拆自苹果、Linear、Figma 等公司的宣传片，用代码复刻。复制一条给你的 Agent，给你的产品做同款镜头。',
   },
   /** Default Open Graph image (absolute URL or a path under public/). */
   ogImage: 'https://media.motionboard.app/hero-film.jpg',

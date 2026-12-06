@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: #e8e5e0; }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #e8e5e0; font-family: "Inter", sans-serif; }
+      .full { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+
+      /* warm paper sweep: wall darker at the top, lit floor, soft glow behind the set */
+      #bg {
+        z-index: 0;
+        background:
+          radial-gradient(ellipse 1000px 420px at 50% 70%, rgba(255, 253, 248, 0.6), rgba(255, 253, 248, 0) 100%),
+          linear-gradient(180deg, #d9d5cf 0%, #e3e0da 34%, #ebe8e3 58%, #f0eeea 74%, #e9e6e1 100%);
+      }
+      #stage { z-index: 1; }
+      #sv { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; display: block; }
+      #fx { z-index: 2; }
+      #grain { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; display: block; opacity: 0.9; }
+      #vig {
+        position: absolute; left: 0; top: 0; width: 1920px; height: 1080px;
+        background: radial-gradient(ellipse 78% 72% at 50% 50%, rgba(60, 45, 30, 0) 52%, rgba(60, 45, 30, 0.2) 100%);
+      }
+      #lite { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; background: #fffaf0; opacity: 0.02; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="11" data-width="1920" data-height="1080">
+      <div id="bg" class="clip full" data-start="0" data-duration="11" data-track-index="0"></div>
+
+      <div id="stage" class="clip full" data-start="0" data-duration="11" data-track-index="1" data-layout-allow-overlap data-layout-ignore>
+        <svg id="sv" width="1920" height="1080" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg">
+          <defs id="defs"></defs>
+          <g id="shSoft" filter="url(#blurSoft)"></g>
+          <g id="shCon" filter="url(#blurCon)"></g>
+          <g id="clay"></g>
+          <text id="tag" x="1250" y="822" text-anchor="middle" font-family="Inter, sans-serif" font-weight="500" font-size="52" letter-spacing="0.4" fill="#3a3330" opacity="0">Sound you can hold.</text>
+        </svg>
+      </div>
+
+      <div id="fx" class="clip full" data-start="0" data-duration="11" data-track-index="2" data-layout-allow-overlap data-layout-ignore>
+        <canvas id="grain" width="480" height="270"></canvas>
+        <div id="vig"></div>
+        <div id="lite"></div>
+      </div>
+    </div>
+
+    <script>
+      /* ================= helpers ================= */
+      const GROUND = 720, CX = 960;
+      const clamp01 = (x) => Math.min(1, Math.max(0, x));
+      const seg = (t, a, b) => clamp01((t - a) / (b - a));
+      const lerp = (a, b, k) => a + (b - a) * k;
+      const easeOutPow = (k, p) => 1 - Math.pow(1 - k, p);
+      const easeInOut = (k) => (k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2);
+      const easeIn = (k) => k * k;
+      const easeOutBack = (k) => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(k - 1, 3) + c1 * Math.pow(k - 1, 2); };
+      const f = (v) => Math.round(v * 100) / 100;
+      // seeded hash in [0,1): keyed on step index and object id, never on wall-clock time
+      function hash(a, b) {
+        let h = (Math.imul(a | 0, 374761393) + Math.imul(b | 0, 668265263)) | 0;
+        h = Math.imul(h ^ (h >>> 13), 1274126177);
+        h ^= h >>> 16;
+        return (h >>> 0) / 4294967296;
+      }
+      const jit = (step, id, k) => (hash(step * 31 + k, id * 97 + 13) - 0.5) * 2;
+      const NS = "http://www.w3.org/2000/svg";
+      function el(tag, attrs, parent) {
+        const e = document.createElementNS(NS, tag);
+        for (const k in attrs) e.setAttribute(k, attrs[k]);
+        if (parent) parent.appendChild(e);
+        return e;
+      }
+
+      /* ================= paper grain (static, small canvas scaled up) ================= */
+      (function () {
+        const c = document.getElementById("grain");
+        const g = c.getContext("2d");
+        const img = g.createImageData(480, 270);
+        let s = 0x1b2c3d4e;
+        const rnd = () => { s |= 0; s = (s + 0x6d2b79f5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+        for (let i = 0; i < 480 * 270; i++) {
+          const light = rnd() < 0.5;
+          img.data[i * 4] = light ? 255 : 70;
+          img.data[i * 4 + 1] = light ? 252 : 60;
+          img.data[i * 4 + 2] = light ? 245 : 50;
+          img.data[i * 4 + 3] = Math.round(rnd() * 15);
+        }
+        g.putImageData(img, 0, 0);
+      })();
+
+      /* ================= defs: clay gradients, dimples, shadows, wobble filters ================= */
+      const COL = {
+        coral: ["#ffa088", "#ff6b4a", "#d24526"],
+        yellow: ["#ffe08a", "#ffc233", "#d9981a"],
+        teal: ["#7adbc8", "#2fb59f", "#1a8574"],
+        blue: ["#8fb7f7", "#4a86e8", "#2d5db5"],
+        plum: ["#c79bec", "#9a5fd0", "#6c3a9e"],
+      };
+      const PEB = "M -256,-175 C -256,-335 -145,-420 0,-420 C 145,-420 256,-335 256,-175 C 256,-62 196,0 104,0 L -104,0 C -196,0 -256,-62 -256,-175 Z";
+      {
+        let d = "";
+        for (const n in COL) {
+          const c = COL[n];
+          d += `<radialGradient id="g_${n}" cx="0.36" cy="0.3" r="0.85" fx="0.3" fy="0.24"><stop offset="0" stop-color="${c[0]}"/><stop offset="0.45" stop-color="${c[1]}"/><stop offset="1" stop-color="${c[2]}"/></radialGradient>`;
+          d += `<linearGradient id="l_${n}" x1="0" y1="0" x2="0.2" y2="1"><stop offset="0" stop-color="${c[0]}"/><stop offset="0.42" stop-color="${c[1]}"/><stop offset="1" stop-color="${c[2]}"/></linearGradient>`;
+        }
+        d += `<linearGradient id="g_band" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9593d"/><stop offset="0.5" stop-color="#bf4529"/><stop offset="1" stop-color="#a23519"/></linearGradient>`;
+        d += `<linearGradient id="sideShade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff" stop-opacity="0.14"/><stop offset="0.35" stop-color="#ffffff" stop-opacity="0"/><stop offset="0.7" stop-color="#3a0c00" stop-opacity="0.06"/><stop offset="1" stop-color="#3a0c00" stop-opacity="0.34"/></linearGradient>`;
+        d += `<linearGradient id="botShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0.55" stop-color="#461200" stop-opacity="0"/><stop offset="1" stop-color="#461200" stop-opacity="0.3"/></linearGradient>`;
+        d += `<radialGradient id="dimDk" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#2a0e04" stop-opacity="0.34"/><stop offset="0.65" stop-color="#2a0e04" stop-opacity="0.14"/><stop offset="1" stop-color="#2a0e04" stop-opacity="0"/></radialGradient>`;
+        d += `<radialGradient id="dimHi" cx="0.5" cy="0.5" r="0.5"><stop offset="0.5" stop-color="#ffffff" stop-opacity="0.3"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient>`;
+        d += `<clipPath id="pebClip"><path d="${PEB}"/></clipPath>`;
+        d += `<filter id="blurSoft" filterUnits="userSpaceOnUse" x="0" y="560" width="1920" height="320"><feGaussianBlur stdDeviation="14"/></filter>`;
+        d += `<filter id="blurCon" filterUnits="userSpaceOnUse" x="0" y="560" width="1920" height="320"><feGaussianBlur stdDeviation="4"/></filter>`;
+        // lumpy plasticine: displacement + fine surface pits; the seed changes on every stop-motion step
+        [3, 11, 17, 23, 31, 41, 53, 67].forEach((seed, i) => {
+          d += `<filter id="clay${i}" filterUnits="userSpaceOnUse" x="0" y="80" width="1920" height="780" color-interpolation-filters="sRGB">
+            <feTurbulence type="fractalNoise" baseFrequency="0.021 0.027" numOctaves="2" seed="${seed}" result="n"/>
+            <feDisplacementMap in="SourceGraphic" in2="n" scale="8" xChannelSelector="R" yChannelSelector="G" result="d"/>
+            <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="1" seed="${seed + 7}" result="gr"/>
+            <feColorMatrix in="gr" type="matrix" values="0.33 0.33 0.33 0 0 0.33 0.33 0.33 0 0 0.33 0.33 0.33 0 0 0 0 0 0 1" result="gr2"/>
+            <feComposite in="d" in2="gr2" operator="arithmetic" k1="0.18" k2="0.91" k3="0" k4="0"/>
+          </filter>`;
+        });
+        // letters: very weak wobble so counters stay open
+        [5, 13, 19, 29, 37, 47, 59, 71].forEach((seed, i) => {
+          d += `<filter id="let${i}" filterUnits="userSpaceOnUse" x="880" y="100" width="760" height="760" color-interpolation-filters="sRGB">
+            <feTurbulence type="fractalNoise" baseFrequency="0.021 0.027" numOctaves="2" seed="${seed}" result="n"/>
+            <feDisplacementMap in="SourceGraphic" in2="n" scale="2" xChannelSelector="R" yChannelSelector="G" result="d"/>
+            <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="1" seed="${seed + 7}" result="gr"/>
+            <feColorMatrix in="gr" type="matrix" values="0.33 0.33 0.33 0 0 0.33 0.33 0.33 0 0 0.33 0.33 0.33 0 0 0 0 0 0 1" result="gr2"/>
+            <feComposite in="d" in2="gr2" operator="arithmetic" k1="0.18" k2="0.91" k3="0" k4="0"/>
+          </filter>`;
+        });
+        document.getElementById("defs").innerHTML = d;
+      }
+      const dimple = (cx, cy, rx, ry) =>
+        `<ellipse cx="${f(cx + rx * 0.18)}" cy="${f(cy + ry * 0.3)}" rx="${f(rx * 1.05)}" ry="${f(ry * 1.05)}" fill="url(#dimHi)"/><ellipse cx="${f(cx)}" cy="${f(cy)}" rx="${f(rx)}" ry="${f(ry)}" fill="url(#dimDk)"/>`;
+
+      const clay = document.getElementById("clay");
+      const shSoft = document.getElementById("shSoft");
+      const shCon = document.getElementById("shCon");
+
+      /* ---------- floor shadows (soft + contact), outside the wobble filter ---------- */
+      function mkShadow() {
+        return {
+          s: el("ellipse", { cx: 0, cy: GROUND + 9, rx: 0, ry: 0, fill: "#4a3a2c", "fill-opacity": 0.28 }, shSoft),
+          c: el("ellipse", { cx: 0, cy: GROUND + 2, rx: 0, ry: 0, fill: "#3a281a", "fill-opacity": 0.38 }, shCon),
+        };
+      }
+      function setShadow(o, cx, w, k) {
+        if (k <= 0 || w <= 0) { o.s.setAttribute("rx", 0); o.c.setAttribute("rx", 0); return; }
+        o.s.setAttribute("cx", f(cx + w * 0.07));
+        o.s.setAttribute("rx", f(w * 0.6));
+        o.s.setAttribute("ry", f(w * 0.09 + 3));
+        o.s.setAttribute("fill-opacity", f(0.28 * k));
+        o.c.setAttribute("cx", f(cx));
+        o.c.setAttribute("rx", f(w * 0.44));
+        o.c.setAttribute("ry", f(w * 0.035 + 1.5));
+        o.c.setAttribute("fill-opacity", f(0.38 * k));
+      }
+      const SH = [];
+      for (let i = 0; i < 12; i++) SH.push(mkShadow());
+
+      /* ================= balls ================= */
+      const BALL_DEF = [
+        { n: "coral", r: 100, from: -160, to: 960, t0: 0.0, t1: 1.15 },
+        { n: "teal", r: 85, from: -120, to: 775, t0: 0.6, t1: 1.5 },
+        { n: "yellow", r: 80, from: -110, to: 610, t0: 1.0, t1: 1.9 },
+        { n: "blue", r: 90, from: 2040, to: 1150, t0: 0.7, t1: 1.6 },
+        { n: "plum", r: 95, from: 2050, to: 1335, t0: 1.3, t1: 2.2 },
+      ];
+      // arriving ball a hits h (and h2 a little later); dir = direction of travel
+      const BUMPS = [
+        { t: 1.5, a: 1, h: 0, h2: null, dir: 1 },
+        { t: 1.6, a: 3, h: 0, h2: 1, dir: -1 },
+        { t: 1.9, a: 2, h: 1, h2: 0, dir: 1 },
+        { t: 2.2, a: 4, h: 3, h2: 0, dir: -1 },
+      ];
+      const ballEls = [];
+      [2, 4, 1, 3, 0].forEach((i) => {
+        const d = BALL_DEF[i];
+        const outer = el("g", {}, clay);
+        const inner = el("g", {}, outer);
+        let s = `<circle r="${d.r}" fill="url(#g_${d.n})"/>`;
+        [[0.5, -40], [0.58, 120], [0.38, 230], [0.62, 300]].forEach(([rr, deg], k) => {
+          const a = ((deg + i * 37 + k * 11) * Math.PI) / 180;
+          s += dimple(Math.cos(a) * rr * d.r, Math.sin(a) * rr * d.r, d.r * (0.15 + 0.03 * ((i + k) % 3)), d.r * (0.12 + 0.025 * ((i + k) % 3)));
+        });
+        inner.innerHTML = s;
+        ballEls[i] = { outer, inner };
+      });
+
+      function ballSquash(i, t) {
+        let a = 0, dx = 0;
+        for (const b of BUMPS) {
+          const ent = [[b.a, 0.15, 0], [b.h, 0.1, 0.083], [b.h2, 0.05, 0.17]];
+          for (const [id, amp, delay] of ent) {
+            if (id !== i) continue;
+            const dt = t - b.t - delay;
+            if (dt < 0 || dt > 0.7) continue;
+            a += amp * Math.exp(-7 * dt) * Math.cos(15 * dt);
+            if (id !== b.a) dx += b.dir * (id === b.h ? 12 : 5) * Math.exp(-8 * dt);
+          }
+        }
+        return { a, dx };
+      }
+      function ballState(i, t) {
+        const d = BALL_DEF[i];
+        const k = seg(t, d.t0, d.t1);
+        let x = d.from + (d.to - d.from) * easeOutPow(k, 1.5);
+        const rot = ((x - d.from) / d.r) * 57.2958;
+        const bq = ballSquash(i, t);
+        let sx = 1 - bq.a * 0.9, sy = 1 + bq.a * 0.8;
+        x += bq.dx;
+        let vis = t >= d.t0 + 0.02;
+        if (t >= 2.35 && t < 2.5) { sy *= 1.05; sx *= 0.97; }
+        if (t >= 2.5) {
+          const pk = easeInOut(seg(t, 2.5, 3.0));
+          x = 960 + (d.to - 960) * (1 - 0.6 * pk);
+          sx = lerp(sx, 1.3, pk);
+          sy = lerp(sy, 0.62, pk);
+          if (t >= 3.0) {
+            const p2 = easeInOut(seg(t, 3.0, 4.0));
+            x = 960 + (d.to - 960) * (0.4 - 0.28 * p2);
+            const fz = 1 - easeIn(seg(t, 3.2, 4.1));
+            sx *= fz; sy *= fz;
+            if (i === 0) vis = false;
+          }
+          if (t >= 4.1) vis = false;
+        }
+        return { x, sx, sy, rot, vis };
+      }
+
+      /* ================= arcs (sound waves) ================= */
+      const ARC_DEF = [
+        { R: 330, ang: 32, t0: 5.65, c: ["#b3860f", "#ffc233", "#ffeaa6"] },
+        { R: 420, ang: 28, t0: 6.5, c: ["#157466", "#2fb59f", "#a6efe0"] },
+      ];
+      const arcEls = ARC_DEF.map((a) => {
+        const g = el("g", {}, clay);
+        const th = (a.ang * Math.PI) / 180;
+        const x = f(a.R * Math.cos(th)), y = f(a.R * Math.sin(th));
+        const d = `M ${x},${-y} A ${a.R} ${a.R} 0 0 1 ${x},${y}`;
+        el("path", { d, fill: "none", stroke: a.c[0], "stroke-width": 30, "stroke-linecap": "round", transform: "translate(3,4)" }, g);
+        el("path", { d, fill: "none", stroke: a.c[1], "stroke-width": 24, "stroke-linecap": "round" }, g);
+        el("path", { d, fill: "none", stroke: a.c[2], "stroke-width": 7, "stroke-linecap": "round", "stroke-opacity": 0.6, transform: "translate(-3,-4)" }, g);
+        return g;
+      });
+      function arcScale(t, a, step) {
+        if (t < a.t0) return 0;
+        const dt = t - a.t0;
+        let s = easeOutBack(seg(dt, 0, 0.3));
+        if (dt > 0.3) s *= 1 + 0.025 * (step % 2 ? 1 : -1);
+        if (t >= 6.9) s *= 1 - easeIn(seg(t, 6.9, 7.15));
+        return s;
+      }
+
+      /* ================= the Pebble speaker ================= */
+      const pebG = el("g", {}, clay);
+      {
+        let s = `<path d="${PEB}" fill="url(#g_coral)"/><path d="${PEB}" fill="url(#botShade)"/>`;
+        s += `<g clip-path="url(#pebClip)"><g id="streaks">`;
+        s += `<ellipse id="st0" rx="150" ry="30" fill="#9a5fd0" fill-opacity="0.92"/><ellipse id="st1" rx="140" ry="26" fill="#2fb59f" fill-opacity="0.92"/><ellipse id="st2" rx="130" ry="24" fill="#ffc233" fill-opacity="0.92"/><ellipse id="st3" rx="120" ry="22" fill="#4a86e8" fill-opacity="0.92"/>`;
+        s += `</g><g id="bandW"><g id="bandT">`;
+        s += `<rect x="-270" y="-255" width="540" height="170" fill="url(#g_band)"/>`;
+        s += `<rect x="-270" y="-255" width="540" height="170" fill="url(#sideShade)"/>`;
+        s += `<rect x="-270" y="-259" width="540" height="8" fill="#ffc8a8" fill-opacity="0.38"/>`;
+        s += `<rect x="-270" y="-88" width="540" height="7" fill="#3c0f04" fill-opacity="0.36"/>`;
+        s += `<g id="bandDim">`;
+        for (let r = 0; r < 6; r++) {
+          for (let x = -270 + (r % 2 ? 15 : 0); x <= 270; x += 30) s += dimple(x, -236 + r * 26, 7.5, 6.5);
+        }
+        s += `</g></g></g></g>`;
+        [[-165, -300, 17, 13], [150, -312, 16, 12], [-95, -386, 13, 10], [122, -376, 14, 11], [195, -235, 15, 12], [-205, -228, 15, 12]].forEach((p) => { s += dimple(p[0], p[1], p[2], p[3]); });
+        s += `<g id="ringGr"><circle cx="0" cy="-338" r="46" fill="none" stroke="#a8381f" stroke-opacity="0.6" stroke-width="18"/></g>`;
+        s += `<g id="ringLit"><circle cx="2" cy="3" r="46" fill="none" stroke="#b27049" stroke-width="15"/><circle id="ringBase" cx="0" cy="0" r="46" fill="none" stroke="#ffe0b5" stroke-width="12"/><circle cx="-1" cy="-2" r="46" fill="none" stroke="#fff6e2" stroke-opacity="0.7" stroke-width="3"/></g>`;
+        pebG.innerHTML = s;
+      }
+      const $ = (id) => document.getElementById(id);
+      const stEls = [$("st0"), $("st1"), $("st2"), $("st3")];
+      const STK = [[-120, -210, -18], [110, -150, 14], [-60, -300, 8], [90, -290, -10]];
+      const bandWEl = $("bandW"), bandTEl = $("bandT"), bandDimEl = $("bandDim");
+      const ringGrEl = $("ringGr"), ringLitEl = $("ringLit"), ringBaseEl = $("ringBase");
+
+      function hopState(t) {
+        let x = CX, y = 0, sx = 1, sy = 1;
+        const land = (t0, amp) => { const dt = t - t0; return dt < 0.4 ? amp * Math.exp(-7 * dt) * Math.cos(15 * dt) : 0; };
+        const crouch = (a, b, amt) => { const c = easeOutPow(seg(t, a, b), 2) * amt; sy = 1 - c; sx = 1 + c * 0.7; };
+        const flight = (a, b, h) => { const u = seg(t, a, b); y = h * 4 * u * (1 - u); const st = Math.abs(1 - 2 * u); sy = 1 + 0.1 * st; sx = 1 - 0.06 * st; };
+        if (t >= 5.0 && t < 5.25) crouch(5.0, 5.25, 0.14);
+        else if (t >= 5.25 && t < 5.65) flight(5.25, 5.65, 170);
+        else if (t >= 5.65 && t < 5.95) { const a = land(5.65, 0.2); sy = 1 - a; sx = 1 + a * 0.75; }
+        else if (t >= 5.95 && t < 6.15) crouch(5.95, 6.15, 0.12);
+        else if (t >= 6.15 && t < 6.5) flight(6.15, 6.5, 130);
+        else if (t >= 6.5 && t < 6.9) { const a = land(6.5, 0.16); sy = 1 - a; sx = 1 + a * 0.75; }
+        else if (t >= 6.9 && t < 7.3) {
+          const k = seg(t, 6.9, 7.3);
+          x = 960 - 362 * easeInOut(k);
+          y = 40 * 4 * k * (1 - k);
+        } else if (t >= 7.3) {
+          x = 598;
+          const a = land(7.3, 0.12); sy = 1 - a; sx = 1 + a * 0.75;
+        }
+        return { x, y, sx, sy };
+      }
+
+      /* ================= clay letters ================= */
+      const LET = [
+        { ch: "P", c: "coral", cx: 977 },
+        { ch: "e", c: "yellow", cx: 1097 },
+        { ch: "b", c: "teal", cx: 1217 },
+        { ch: "b", c: "blue", cx: 1339 },
+        { ch: "l", c: "plum", cx: 1433 },
+        { ch: "e", c: "coral", cx: 1525 },
+      ];
+      const letG = el("g", {}, document.getElementById("sv"));
+      document.getElementById("sv").insertBefore(letG, document.getElementById("tag"));
+      const letEls = LET.map((L) => {
+        const g = el("g", {}, letG);
+        g.innerHTML = `<text x="0" y="0" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="170" fill="url(#l_${L.c})" stroke="url(#l_${L.c})" stroke-width="5" stroke-linejoin="round" paint-order="stroke fill">${L.ch}</text>`;
+        return g;
+      });
+
+      /* ================= per-frame state (pure function of timeline time) ================= */
+      const tagEl = $("tag"), liteEl = $("lite");
+      function draw(tRaw) {
+        const step = Math.floor(tRaw * 12 + 1e-6);
+        const t = step / 12; // stop-motion: every pose held for 2-3 output frames
+        const live = t < 8.6; // jitter and boil stop before the lockup holds
+        const J = live ? 1 : 0;
+        const jt = (id) => ({ x: 1.5 * J * jit(step, id, 0), y: 1.2 * J * jit(step, id, 1), r: 0.6 * J * jit(step, id, 2) });
+        clay.setAttribute("filter", `url(#clay${live ? (step * 3 + (step >> 2)) % 8 : 0})`);
+
+        letG.setAttribute("filter", `url(#let${live ? (step * 3 + (step >> 2)) % 8 : 0})`);
+
+        // balls
+        for (let i = 0; i < 5; i++) {
+          const s = ballState(i, t), e = ballEls[i], r = BALL_DEF[i].r;
+          if (!s.vis) { e.outer.setAttribute("display", "none"); setShadow(SH[i], 0, 0, 0); continue; }
+          e.outer.removeAttribute("display");
+          const j = jt(i);
+          const x = s.x + j.x, yb = GROUND + j.y;
+          e.outer.setAttribute("transform", `translate(${f(x)},${f(yb)}) scale(${f(s.sx)},${f(s.sy)})`);
+          e.inner.setAttribute("transform", `translate(0,${-r}) rotate(${f(s.rot + j.r)})`);
+          setShadow(SH[i], x, 2 * r * s.sx, 1);
+        }
+
+        // sound arcs
+        ARC_DEF.forEach((a, k) => {
+          const sc = arcScale(t, a, step);
+          if (sc <= 0.001) { arcEls[k].setAttribute("display", "none"); return; }
+          arcEls[k].removeAttribute("display");
+          const j = jt(6 + k);
+          arcEls[k].setAttribute("transform", `translate(${f(960 + j.x)},${f(GROUND - 250 + j.y)}) rotate(${f(j.r)}) scale(${f(sc)})`);
+        });
+
+        // pebble
+        if (t < 3.0) {
+          pebG.setAttribute("display", "none"); setShadow(SH[5], 0, 0, 0);
+        } else {
+          pebG.removeAttribute("display");
+          const u = seg(t, 3.0, 4.0), e = easeOutBack(u);
+          const h = hopState(t);
+          const sx = (0.5 + 0.5 * e) * h.sx, sy = (0.3 + 0.7 * e) * h.sy;
+          const j = jt(5);
+          pebG.setAttribute("transform", `translate(${f(h.x + j.x)},${f(GROUND - h.y + j.y)}) rotate(${f(j.r)}) scale(${f(sx)},${f(sy)})`);
+          const fh = clamp01(1 - h.y / 380);
+          setShadow(SH[5], h.x + j.x, 520 * sx * (0.85 + 0.15 * fh), 0.35 + 0.65 * fh);
+
+          // colour streaks of the absorbed balls
+          const ss = 1 - seg(t, 3.7, 4.5);
+          stEls.forEach((s, k) => {
+            if (ss <= 0) { s.setAttribute("display", "none"); return; }
+            s.removeAttribute("display");
+            s.setAttribute("transform", `translate(${STK[k][0]},${STK[k][1]}) rotate(${STK[k][2]}) scale(${f(ss)})`);
+          });
+          // fabric band is pressed in
+          const bk = easeOutPow(seg(t, 4.3, 4.8), 2);
+          if (bk <= 0) bandWEl.setAttribute("display", "none");
+          else {
+            bandWEl.removeAttribute("display");
+            bandTEl.setAttribute("transform", `translate(0,-170) scale(1,${f(bk)}) translate(0,170)`);
+            if (bk > 0.6) bandDimEl.removeAttribute("display"); else bandDimEl.setAttribute("display", "none");
+          }
+          // ring: groove first, then the lighter clay ring "lights"
+          if (t >= 4.55) ringGrEl.removeAttribute("display"); else ringGrEl.setAttribute("display", "none");
+          if (t < 4.8) ringLitEl.setAttribute("display", "none");
+          else {
+            ringLitEl.removeAttribute("display");
+            const pulse = (t >= 5.65 && t < 5.95) || (t >= 6.5 && t < 6.9);
+            const rs = easeOutBack(seg(t, 4.8, 5.05)) * (pulse ? 1.08 : 1);
+            ringLitEl.setAttribute("transform", `translate(0,-338) scale(${f(rs)})`);
+            ringBaseEl.setAttribute("stroke", pulse ? "#fff6dc" : "#ffe0b5");
+          }
+        }
+
+        // letters
+        LET.forEach((L, k) => {
+          const ts = 7.35 + 0.14 * k, tland = ts + 0.27, e = letEls[k];
+          if (t < ts) { e.setAttribute("display", "none"); setShadow(SH[6 + k], 0, 0, 0); return; }
+          e.removeAttribute("display");
+          let y = 0, sx = 1, sy = 1;
+          if (t < tland) {
+            const u = (t - ts) / 0.27;
+            y = -(1 - u * u) * 420;
+            sy = 1 + 0.06 * u; sx = 1 - 0.03 * u;
+          } else {
+            const dt = t - tland;
+            const a = dt < 0.4 ? 0.25 * Math.exp(-9 * dt) * Math.cos(14 * dt) : 0;
+            sy = 1 - a; sx = 1 + a * 0.8;
+          }
+          const j = jt(8 + k);
+          e.setAttribute("transform", `translate(${f(L.cx + j.x)},${f(GROUND + y + j.y)}) rotate(${f(j.r)}) scale(${f(sx)},${f(sy)})`);
+          const hk = clamp01(1 + y / 420);
+          setShadow(SH[6 + k], L.cx + j.x, 96 * (0.55 + 0.45 * hk), hk * hk);
+        });
+
+        // tagline (plain type, outside the clay filter) steps in
+        tagEl.setAttribute("opacity", f(seg(t, 8.2, 8.55)));
+        // studio light flicker
+        liteEl.style.opacity = live ? f(0.012 + 0.03 * hash(step, 99)) : 0.027;
+      }
+
+      /* ================= timeline ================= */
+      const DUR = 11;
+      draw(0);
+      const tl = gsap.timeline({ paused: true });
+      tl.to({ v: 0 }, { v: 1, duration: DUR, ease: "none", onUpdate: () => draw(tl.time()) }, 0);
+      tl.set({}, {}, DUR);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

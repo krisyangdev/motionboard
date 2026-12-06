@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --accent: #5b7cff;
+        --accent2: #7a4dff;
+        --ink: #f4f4f5;
+        --font-ui: "Inter", sans-serif;
+        --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, "DejaVu Sans Mono", monospace;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: #09090b; }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #09090b; font-family: var(--font-ui); color: var(--ink); -webkit-font-smoothing: antialiased; }
+      .full { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+
+      /* ================= scene A: living room + CRT ================= */
+      #sceneA { background: #0c0a09; overflow: hidden; }
+      #cam { transform-origin: 960px 540px; }
+      .wall { background:
+        repeating-linear-gradient(90deg, rgba(255, 235, 210, 0.028) 0 3px, rgba(0, 0, 0, 0) 3px 52px),
+        linear-gradient(180deg, #2a221d 0%, #1d1713 60%, #14100d 100%); }
+      .wains { position: absolute; left: 0; top: 770px; width: 1920px; height: 190px; background: linear-gradient(180deg, #2b211a, #1a130e); border-top: 6px solid #3a2c21; box-shadow: 0 -2px 0 rgba(0, 0, 0, 0.4); }
+      #lampglow { position: absolute; left: -150px; top: 0px; width: 800px; height: 800px; background: radial-gradient(circle at 50% 50%, rgba(255, 176, 90, 0.34) 0%, rgba(255, 150, 70, 0.1) 40%, rgba(255, 150, 70, 0) 68%); }
+      .lampshade { position: absolute; left: 148px; top: 318px; width: 164px; height: 116px; background: linear-gradient(180deg, #f6d08f, #d99c58); clip-path: polygon(18% 0, 82% 0, 100% 100%, 0 100%); opacity: 0.82; }
+      .lamppole { position: absolute; left: 226px; top: 434px; width: 8px; height: 530px; background: linear-gradient(90deg, #3a2e25, #1b1511); }
+      .lampbase { position: absolute; left: 180px; top: 940px; width: 100px; height: 24px; border-radius: 50%; background: #2a211b; }
+      .pframe { position: absolute; left: 1712px; top: 250px; width: 150px; height: 196px; border: 12px solid #5b3b22; background: linear-gradient(180deg, #243652 0%, #8a5b58 62%, #d49058 100%); box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5), inset 0 0 18px rgba(0, 0, 0, 0.45); }
+      .pframe i { position: absolute; left: 36px; top: 96px; width: 62px; height: 62px; border-radius: 50%; background: radial-gradient(circle, #ffe2a8, #f0a65c 70%); opacity: 0.9; }
+      .cab { position: absolute; left: 380px; top: 960px; width: 1360px; height: 140px; background:
+        repeating-linear-gradient(90deg, rgba(0, 0, 0, 0) 0 66px, rgba(0, 0, 0, 0.28) 66px 69px, rgba(0, 0, 0, 0) 69px 440px),
+        repeating-linear-gradient(91deg, rgba(255, 220, 170, 0.05) 0 2px, rgba(0, 0, 0, 0.0) 2px 19px),
+        linear-gradient(180deg, #5c3b22 0%, #3b2515 100%); border-top: 10px solid #7b5230; }
+      #wallglow { position: absolute; left: 160px; top: -60px; width: 1600px; height: 1220px; background: radial-gradient(ellipse at 50% 50%, rgba(196, 212, 238, 0.6) 0%, rgba(150, 172, 210, 0.2) 36%, rgba(0, 0, 0, 0) 66%); opacity: 0.18; }
+      #tvshadow { position: absolute; left: 470px; top: 938px; width: 1180px; height: 46px; background: radial-gradient(ellipse at 50% 50%, rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0) 70%); }
+
+      #tv { position: absolute; left: 510px; top: 160px; width: 1100px; height: 800px; border-radius: 56px; background:
+          repeating-linear-gradient(88deg, rgba(0, 0, 0, 0) 0 9px, rgba(40, 20, 8, 0.24) 9px 10px, rgba(0, 0, 0, 0) 10px 23px, rgba(255, 220, 170, 0.07) 23px 24px),
+          repeating-linear-gradient(91deg, rgba(0, 0, 0, 0) 0 31px, rgba(30, 14, 4, 0.2) 31px 33px, rgba(0, 0, 0, 0) 33px 57px),
+          linear-gradient(180deg, #8c5c35 0%, #6d4423 52%, #4f2f18 100%);
+        box-shadow: inset 0 4px 0 rgba(255, 220, 170, 0.28), inset 0 -14px 30px rgba(0, 0, 0, 0.5), inset 10px 0 24px rgba(0, 0, 0, 0.25), 0 30px 60px rgba(0, 0, 0, 0.6); }
+      .bezel { position: absolute; left: 38px; top: 46px; width: 824px; height: 668px; border-radius: 124px / 104px; background: linear-gradient(180deg, #2b2c30, #0f1011); box-shadow: inset 0 0 0 5px #050506, inset 0 10px 24px rgba(0, 0, 0, 0.9), 0 3px 0 rgba(255, 225, 180, 0.22); }
+      #screen { position: absolute; left: 60px; top: 68px; width: 780px; height: 624px; border-radius: 110px / 90px; overflow: hidden; background: #0a0b0a; }
+      #picA { position: absolute; left: 0; top: 0; width: 780px; height: 624px; background: linear-gradient(160deg, #6d746f 0%, #565c58 55%, #4a504c 100%); }
+      .ahead { position: absolute; left: 0; top: 0; width: 780px; height: 70px; padding: 0 30px 0 52px; display: flex; align-items: center; gap: 14px; font-size: 30px; font-weight: 700; color: #cdd2cd; border-bottom: 2px solid rgba(0, 0, 0, 0.18); }
+      .ahead i { width: 26px; height: 26px; border-radius: 8px; background: #98a09a; display: block; }
+      .agrid { position: absolute; left: 28px; top: 90px; width: 724px; height: 508px; }
+      .at { position: absolute; width: 350px; height: 244px; border-radius: 10px; background: #858c86; overflow: hidden; box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.28); }
+      .av { position: absolute; left: 0; top: 0; width: 350px; height: 244px; }
+      .ct { position: absolute; left: 0; top: 128px; width: 350px; text-align: center; font-size: 36px; font-weight: 500; color: #e3e7e2; }
+      .spin { position: absolute; left: 153px; top: 66px; width: 44px; height: 44px; border-radius: 50%; border: 5px solid rgba(255, 255, 255, 0.25); border-top-color: #e3e7e2; }
+      #gl3 { position: absolute; left: 0; top: 0; width: 350px; height: 10px; background: rgba(255, 255, 255, 0.2); opacity: 0; }
+      #stc { position: absolute; left: 0; top: 0; width: 780px; height: 624px; image-rendering: pixelated; opacity: 0; display: block; }
+      #osd { position: absolute; right: 38px; top: 26px; width: 250px; height: 70px; font-family: var(--font-mono); font-size: 56px; font-weight: 700; letter-spacing: 0.04em; color: #62ff82; text-shadow: 0 0 10px rgba(80, 255, 120, 0.85), 0 0 24px rgba(40, 220, 90, 0.5), 3px 3px 0 rgba(0, 20, 0, 0.7); text-align: right; line-height: 70px; }
+      #osd span { position: absolute; right: 0; top: 0; white-space: nowrap; }
+      #ch4 { opacity: 0; }
+      #glass { position: absolute; left: 0; top: 0; width: 780px; height: 624px; pointer-events: none; }
+      #crtv { position: absolute; left: 0; top: 0; width: 780px; height: 624px; background: radial-gradient(ellipse 70% 68% at 50% 50%, rgba(0, 0, 0, 0) 52%, rgba(0, 0, 0, 0.55) 100%); box-shadow: inset 0 0 70px rgba(0, 0, 0, 0.6); }
+      #scan { position: absolute; left: 0; top: 0; width: 780px; height: 624px; background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.2) 0 2px, rgba(0, 0, 0, 0) 2px 4px); }
+      #hlw { position: absolute; left: 46px; top: 30px; width: 330px; height: 140px; }
+      #hl { position: absolute; left: 0; top: 0; width: 330px; height: 140px; border-radius: 50%; background: radial-gradient(ellipse at 40% 40%, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.07) 55%, rgba(255, 255, 255, 0) 72%); transform: rotate(-12deg); }
+      .plate { position: absolute; left: 885px; top: 62px; width: 170px; height: 640px; border-radius: 26px; background: linear-gradient(180deg, #1c1c1e, #0e0e0f); box-shadow: inset 0 0 0 3px rgba(255, 255, 255, 0.05), inset 0 6px 14px rgba(0, 0, 0, 0.8); }
+      .slot { position: absolute; left: 30px; width: 110px; height: 7px; border-radius: 4px; background: #050505; box-shadow: 0 1px 0 rgba(255, 255, 255, 0.07); }
+      .knob { position: absolute; left: 35px; width: 100px; height: 100px; border-radius: 50%; background: conic-gradient(from 0deg, #4d4d50, #2b2b2e, #5d5d61, #2b2b2e, #4d4d50, #2b2b2e, #5d5d61, #2b2b2e, #4d4d50); box-shadow: 0 8px 14px rgba(0, 0, 0, 0.6), inset 0 0 0 4px #111; }
+      .knob::after { content: ""; position: absolute; left: 46px; top: 8px; width: 8px; height: 28px; border-radius: 4px; background: #e6e6e0; }
+      .led { position: absolute; left: 78px; top: 590px; width: 14px; height: 14px; border-radius: 50%; background: #ff5a48; box-shadow: 0 0 12px rgba(255, 70, 50, 0.9); }
+      #caseglow { position: absolute; left: 0; top: 0; width: 1100px; height: 800px; border-radius: 56px; background: radial-gradient(ellipse 62% 62% at 41% 47%, rgba(205, 220, 245, 0.42), rgba(205, 220, 245, 0) 100%); opacity: 0; pointer-events: none; }
+
+      /* ================= scene B: Relay call ================= */
+      #sceneB { background: #09090c; overflow: hidden; }
+      #bwrap { transform-origin: 960px 540px; }
+      #rollcol { position: absolute; left: 0; top: -1150px; width: 1920px; height: 2230px; filter: brightness(1.8) saturate(0.3); }
+      .bframe { position: absolute; left: 0; width: 1920px; height: 1080px; overflow: hidden; background: #0a0b10; }
+      .rbar { position: absolute; left: 0; top: 1080px; width: 1920px; height: 70px; background: #000; box-shadow: 0 0 30px 6px rgba(200, 220, 255, 0.5); }
+      .bbg { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; background:
+        radial-gradient(1100px 700px at 12% 0%, rgba(91, 124, 255, 0.28), rgba(91, 124, 255, 0) 70%),
+        radial-gradient(900px 700px at 100% 100%, rgba(236, 72, 153, 0.2), rgba(236, 72, 153, 0) 70%),
+        radial-gradient(700px 500px at 60% 40%, rgba(34, 211, 238, 0.07), rgba(34, 211, 238, 0) 70%), #0a0b10; }
+      .tb-left { position: absolute; left: 90px; top: 33px; height: 84px; display: flex; align-items: center; gap: 16px; font-size: 38px; font-weight: 700; letter-spacing: -0.02em; }
+      .pill { position: absolute; left: 660px; top: 30px; width: 600px; height: 90px; border-radius: 45px; display: flex; align-items: center; justify-content: center; gap: 18px; background: linear-gradient(135deg, #5b7cff, #7a4dff); font-size: 44px; font-weight: 700; letter-spacing: -0.01em; color: #fff; box-shadow: 0 12px 40px rgba(91, 124, 255, 0.5); opacity: 0; }
+      .dotlive { width: 22px; height: 22px; border-radius: 50%; background: #fff; display: block; box-shadow: 0 0 14px rgba(255, 255, 255, 0.8); }
+      .tb-right { position: absolute; right: 90px; top: 33px; height: 84px; display: flex; align-items: center; gap: 26px; font-size: 30px; font-weight: 600; color: rgba(255, 255, 255, 0.82); }
+      .tm { font-variant-numeric: tabular-nums; font-family: var(--font-mono); font-weight: 600; }
+      .tile { position: absolute; width: 700px; height: 350px; border-radius: 30px; overflow: hidden; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5); }
+      .tile svg { position: absolute; left: 0; top: 0; display: block; }
+      .ring { position: absolute; left: 0; top: 0; width: 700px; height: 350px; border-radius: 30px; border: 5px solid #9db0ff; box-shadow: inset 0 0 44px rgba(120, 150, 255, 0.55); opacity: 0; }
+      .name { position: absolute; left: 20px; bottom: 18px; padding: 6px 22px; border-radius: 999px; background: rgba(8, 9, 14, 0.58); font-size: 30px; font-weight: 600; line-height: 1.3; color: #fff; }
+      .ctl { position: absolute; left: 520px; top: 900px; width: 880px; height: 100px; border-radius: 50px; display: flex; align-items: center; justify-content: center; gap: 22px; background: rgba(255, 255, 255, 0.09); border: 2px solid rgba(255, 255, 255, 0.15); opacity: 0; }
+      .cb { width: 68px; height: 68px; border-radius: 50%; background: rgba(255, 255, 255, 0.13); display: flex; align-items: center; justify-content: center; color: #fff; }
+      .cb.on { background: linear-gradient(135deg, #5b7cff, #7a4dff); }
+      .leave { height: 68px; padding: 0 36px; border-radius: 34px; background: #ef4444; font-size: 28px; font-weight: 700; display: flex; align-items: center; margin-left: 14px; color: #fff; }
+
+      /* ================= lockup ================= */
+      #sceneL { background: #09090b; overflow: hidden; }
+      #lglow { position: absolute; left: 260px; top: 0; width: 1400px; height: 1080px; background: radial-gradient(ellipse at 50% 48%, rgba(91, 124, 255, 0.2), rgba(122, 77, 255, 0.07) 40%, rgba(0, 0, 0, 0) 70%); opacity: 0; }
+      #lockrow { position: absolute; left: 0; top: 372px; width: 1920px; height: 190px; display: flex; align-items: center; justify-content: center; gap: 38px; }
+      #lmark { width: 150px; height: 150px; flex: none; opacity: 0; }
+      #lmark svg { display: block; }
+      #wm { font-size: 140px; line-height: 170px; font-weight: 700; letter-spacing: -0.04em; color: #f4f4f5; white-space: nowrap; padding-bottom: 8px; }
+      #wm .lt { display: inline-block; opacity: 0; }
+      #tag { position: absolute; left: 0; top: 592px; width: 1920px; text-align: center; font-size: 44px; font-weight: 400; letter-spacing: -0.01em; color: rgba(244, 244, 245, 0.72); opacity: 0; }
+
+      /* ================= overlays ================= */
+      #vig { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; background: radial-gradient(ellipse at 50% 50%, rgba(0, 0, 0, 0) 58%, rgba(0, 0, 0, 0.5) 100%); }
+      #flash { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; background: #f2f6ff; opacity: 0; }
+      #fade { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; background: #000; opacity: 1; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="11" data-width="1920" data-height="1080">
+      <!-- ============ scene A: CRT ============ -->
+      <div id="sceneA" class="full clip" data-start="0" data-duration="4.5" data-track-index="0">
+        <div id="cam" class="full" data-layout-allow-overlap>
+          <div id="room" class="full" data-layout-ignore>
+            <div class="wall full"></div>
+            <div class="wains"></div>
+            <div id="lampglow"></div>
+            <div class="lampshade"></div>
+            <div class="lamppole"></div>
+            <div class="lampbase"></div>
+            <div class="pframe"><i></i></div>
+            <div class="cab"></div>
+            <div id="wallglow"></div>
+            <svg class="full" viewBox="0 0 1920 1080" width="1920" height="1080">
+              <g stroke="#c4c8ce" stroke-width="5" stroke-linecap="round" fill="none">
+                <path d="M1050 156 L900 44" />
+                <path d="M1070 156 L1210 52" />
+              </g>
+              <circle cx="900" cy="44" r="8" fill="#d8dce2" />
+              <circle cx="1210" cy="52" r="8" fill="#d8dce2" />
+              <ellipse cx="1060" cy="156" rx="56" ry="20" fill="#1d1d20" />
+            </svg>
+            <div id="tvshadow"></div>
+          </div>
+          <div id="tv" data-layout-allow-overlap>
+            <div class="bezel"></div>
+            <div id="screen">
+              <div id="picA">
+                <div class="ahead"><i></i>Relay</div>
+                <div class="agrid">
+                  <div class="at" style="left: 0; top: 0">
+                    <div class="av" id="av1">
+                      <svg width="350" height="244" viewBox="0 0 350 244"><circle cx="175" cy="96" r="44" fill="#5f6560" /><path d="M85 244 C90 172 130 156 175 156 C220 156 260 172 265 244 Z" fill="#5f6560" /></svg>
+                    </div>
+                  </div>
+                  <div class="at" style="left: 374px; top: 0"><div class="spin"></div><div class="ct">Connecting…</div></div>
+                  <div class="at" style="left: 0; top: 264px">
+                    <div class="av" id="av3">
+                      <svg width="350" height="244" viewBox="0 0 350 244"><circle cx="175" cy="100" r="44" fill="#5f6560" /><path d="M85 244 C90 176 130 160 175 160 C220 160 260 176 265 244 Z" fill="#5f6560" /></svg>
+                    </div>
+                    <div id="gl3"></div>
+                  </div>
+                  <div class="at" style="left: 374px; top: 264px"><div class="spin"></div><div class="ct">Connecting…</div></div>
+                </div>
+              </div>
+              <canvas id="stc" width="260" height="208" data-layout-ignore data-layout-allow-overlap></canvas>
+              <div id="osd"><span id="ch3">CH 03</span><span id="ch4">CH 04</span></div>
+              <div id="glass">
+                <div id="scan"></div>
+                <div id="crtv"></div>
+                <div id="hlw"><div id="hl"></div></div>
+              </div>
+            </div>
+            <div class="plate">
+              <div class="slot" style="top: 34px"></div><div class="slot" style="top: 54px"></div><div class="slot" style="top: 74px"></div><div class="slot" style="top: 94px"></div>
+              <div class="slot" style="top: 114px"></div><div class="slot" style="top: 134px"></div><div class="slot" style="top: 154px"></div><div class="slot" style="top: 174px"></div>
+              <div class="knob" style="top: 258px; transform: rotate(38deg)"></div>
+              <div class="knob" style="top: 398px; transform: rotate(-24deg)"></div>
+              <div class="led"></div>
+            </div>
+            <div id="caseglow"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============ scene B: Relay call (two copies for the vertical roll) ============ -->
+      <div id="sceneB" class="full clip" data-start="4.5" data-duration="3" data-track-index="1">
+        <div id="bwrap" class="full" data-layout-allow-overlap>
+          <div id="rollcol" data-layout-allow-overlap>
+            <div id="bf1" class="bframe" style="top: 0" data-layout-allow-overlap></div>
+            <div class="rbar"></div>
+            <div id="bf2" class="bframe" style="top: 1150px" data-layout-allow-overlap></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============ lockup ============ -->
+      <div id="sceneL" class="full clip" data-start="7.45" data-duration="3.55" data-track-index="0">
+        <div id="lglow" data-layout-ignore></div>
+        <div id="lockrow" data-layout-allow-overlap><div id="lmark"></div><div id="wm"></div></div>
+        <div id="tag">Every call, crystal clear.</div>
+      </div>
+
+      <!-- ============ overlays ============ -->
+      <div id="fx" class="full clip" data-start="0" data-duration="11" data-track-index="5" data-layout-ignore data-layout-allow-overlap>
+        <div id="vig"></div>
+        <div id="flash"></div>
+        <div id="fade"></div>
+      </div>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+
+      function mulberry(a) {
+        return function () {
+          a |= 0; a = (a + 0x6d2b79f5) | 0;
+          let t = Math.imul(a ^ (a >>> 15), 1 | a);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+
+      /* ---------- Relay mark (broadcast arcs from a dot) ---------- */
+      function markSVG(px, uid) {
+        const arc = (r, op) => {
+          const c = 0.643 * r, s = 0.766 * r;
+          return '<path d="M' + (44 + c).toFixed(1) + " " + (75 - s).toFixed(1) + " A" + r + " " + r + " 0 0 1 " + (44 + c).toFixed(1) + " " + (75 + s).toFixed(1) + '" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" opacity="' + op + '" />';
+        };
+        return '<svg width="' + px + '" height="' + px + '" viewBox="0 0 150 150"><defs><linearGradient id="mg' + uid + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6f8bff" /><stop offset="1" stop-color="#7a4dff" /></linearGradient></defs>' +
+          '<rect width="150" height="150" rx="38" fill="url(#mg' + uid + ')" /><circle cx="44" cy="75" r="11" fill="#fff" />' + arc(30, 1) + arc(51, 0.75) + arc(72, 0.5) + "</svg>";
+      }
+      document.getElementById("lmark").innerHTML = markSVG(150, "L");
+
+      /* ---------- wordmark letters ---------- */
+      (function () {
+        const wm = document.getElementById("wm");
+        "Relay".split("").forEach((ch) => { const s = document.createElement("span"); s.className = "lt"; s.textContent = ch; wm.appendChild(s); });
+      })();
+
+      /* ---------- scene B build ---------- */
+      const PEOPLE = [
+        { name: "Priya Nair", bg: ["#7c3aed", "#ec4899", "#f59e0b"], skin: "#c68a62", hair: "#1b1210", shirt: "#fde68a", style: "long" },
+        { name: "Marcus Webb", bg: ["#0ea5e9", "#14b8a6", "#22d3ee"], skin: "#8a5a3c", hair: "#0d0b0a", shirt: "#1e3a8a", style: "short" },
+        { name: "Aiko Tanaka", bg: ["#f97316", "#f43f5e", "#fbbf24"], skin: "#f0c9a4", hair: "#14100f", shirt: "#0f172a", style: "bob" },
+        { name: "Sofia Reyes", bg: ["#22c55e", "#06b6d4", "#a3e635"], skin: "#d9a07a", hair: "#4a2a17", shirt: "#fb7185", style: "bun" },
+      ];
+      function person(u, p, i) {
+        const id = u + i;
+        const top = '<path d="M290 128 C298 76 402 76 410 128 C384 102 316 102 290 128 Z" fill="' + p.hair + '" />';
+        let back = "", front = top;
+        if (p.style === "long") back = '<path d="M280 140 C270 60 430 60 420 140 C430 200 438 250 420 280 L280 280 C262 250 270 200 280 140 Z" fill="' + p.hair + '" />';
+        if (p.style === "bob") back = '<path d="M276 150 C272 64 428 64 424 150 C428 196 426 212 410 216 L290 216 C274 212 272 196 276 150 Z" fill="' + p.hair + '" />';
+        if (p.style === "bun") front = top + '<circle cx="350" cy="76" r="28" fill="' + p.hair + '" />';
+        return '<svg width="700" height="350" viewBox="0 0 700 350"><defs>' +
+          '<linearGradient id="lg' + id + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="' + p.bg[0] + '" /><stop offset="0.6" stop-color="' + p.bg[1] + '" /><stop offset="1" stop-color="' + p.bg[2] + '" /></linearGradient>' +
+          '<radialGradient id="ra' + id + '" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="' + p.bg[2] + '" stop-opacity="0.7" /><stop offset="1" stop-color="' + p.bg[2] + '" stop-opacity="0" /></radialGradient>' +
+          '<radialGradient id="rb' + id + '" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="' + p.bg[0] + '" stop-opacity="0.65" /><stop offset="1" stop-color="' + p.bg[0] + '" stop-opacity="0" /></radialGradient>' +
+          '<linearGradient id="sh' + id + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0.55" stop-color="#000" stop-opacity="0" /><stop offset="1" stop-color="#000" stop-opacity="0.3" /></linearGradient></defs>' +
+          '<rect width="700" height="350" fill="url(#lg' + id + ')" /><circle cx="130" cy="70" r="230" fill="url(#ra' + id + ')" /><circle cx="600" cy="320" r="250" fill="url(#rb' + id + ')" />' +
+          '<g class="pp pp' + i + '">' + back +
+          '<path d="M170 350 C176 268 250 240 350 240 C450 240 524 268 530 350 Z" fill="' + p.shirt + '" />' +
+          '<rect x="326" y="196" width="48" height="56" fill="' + p.skin + '" /><path d="M318 240 L350 284 L382 240 Z" fill="' + p.skin + '" /><rect x="326" y="196" width="48" height="56" fill="rgba(0,0,0,0.13)" />' +
+          '<ellipse cx="350" cy="148" rx="58" ry="68" fill="' + p.skin + '" />' + front +
+          '<circle cx="330" cy="152" r="5.5" fill="#2a1a14" /><circle cx="370" cy="152" r="5.5" fill="#2a1a14" /><path d="M332 178 Q350 192 368 178" fill="none" stroke="#2a1a14" stroke-width="4" stroke-linecap="round" />' +
+          '</g><rect width="700" height="350" fill="url(#sh' + id + ')" /></svg>';
+      }
+      const ICONS = {
+        mic: '<svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="4" width="10" height="17" rx="5" /><path d="M7 16 C7 23 11 26 17 26 C23 26 27 23 27 16" /><path d="M17 26 V31" /></svg>',
+        cam: '<svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="9" width="19" height="16" rx="4" /><path d="M23 15 L30 10 V24 L23 19 Z" /></svg>',
+        share: '<svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="6" width="26" height="18" rx="4" /><path d="M17 20 V11 M13 15 L17 11 L21 15" /><path d="M11 29 H23" /></svg>',
+        chat: '<svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8 C5 6 6 5 8 5 H26 C28 5 29 6 29 8 V20 C29 22 28 23 26 23 H14 L8 29 V23 C6 23 5 22 5 20 Z" /></svg>',
+        more: '<svg width="34" height="34" viewBox="0 0 34 34" fill="#fff"><circle cx="8" cy="17" r="3" /><circle cx="17" cy="17" r="3" /><circle cx="26" cy="17" r="3" /></svg>',
+      };
+      function buildB(u) {
+        const pos = [[250, 146], [970, 146], [250, 516], [970, 516]];
+        let tiles = "";
+        PEOPLE.forEach((p, i) => {
+          tiles += '<div class="tile" style="left:' + pos[i][0] + "px;top:" + pos[i][1] + 'px">' + person(u, p, i) + '<div class="ring r' + i + '"></div><div class="name">' + p.name + "</div></div>";
+        });
+        return '<div class="bbg"></div>' +
+          '<div class="tb-left">' + markSVG(52, u + "t") + "<span>Relay</span></div>" +
+          '<div class="pill"><span class="dotlive"></span><span>You\'re live</span></div>' +
+          '<div class="tb-right"><span>4 in call</span><span class="tm">00:41</span></div>' + tiles +
+          '<div class="ctl"><div class="cb on">' + ICONS.mic + '</div><div class="cb">' + ICONS.cam + '</div><div class="cb">' + ICONS.share + '</div><div class="cb">' + ICONS.chat + '</div><div class="cb">' + ICONS.more + '</div><div class="leave">Leave</div></div>';
+      }
+      document.getElementById("bf1").innerHTML = buildB("a");
+      document.getElementById("bf2").innerHTML = buildB("b");
+
+      /* ---------- TV static (small canvas, seeded per frame) ---------- */
+      const SW = 260, SH = 208, T0 = 3.0;
+      const stc = document.getElementById("stc");
+      const sx = stc.getContext("2d");
+      const img = sx.createImageData(SW, SH);
+      const u32 = new Uint32Array(img.data.buffer);
+      function drawStatic(t) {
+        const f = Math.floor(t * 30 + 0.001);
+        const r = mulberry(f * 7717 + 101);
+        const fg = 0.9 + 0.12 * r();
+        const barY = SH * (1.15 - (((t - T0) * 0.42) % 1.3));
+        let i = 0;
+        for (let y = 0; y < SH; y++) {
+          const dy = Math.abs(y - barY) / (SH * 0.17);
+          const bar = dy < 1 ? 1 - 0.62 * Math.pow(1 - dy, 1.5) : 1;
+          const hum = 1 + 0.07 * Math.sin(y * 0.55 + f * 0.9) - ((y + f * 2) % 17 === 0 ? 0.14 : 0);
+          const streak = r() < 0.05 ? 1.35 : 1;
+          const g = fg * bar * hum * streak;
+          let prev = 0.5;
+          for (let x = 0; x < SW; x++) {
+            let v = r();
+            if (r() < 0.2) v = prev;
+            prev = v;
+            v = v * v * (3 - 2 * v);
+            let lum = (24 + 236 * v) * g;
+            if (lum > 255) lum = 255;
+            const rr = (lum * 0.96) | 0, bb = Math.min(255, lum * 1.06) | 0, gg = lum | 0;
+            u32[i++] = (255 << 24) | (bb << 16) | (gg << 8) | rr;
+          }
+        }
+        sx.putImageData(img, 0, 0);
+      }
+      drawStatic(3.0);
+
+      /* ---------- per-time updates (seek-safe) ---------- */
+      const tmEls = Array.prototype.slice.call(document.querySelectorAll(".tm"));
+      let lastTm = "";
+      function onTime(t) {
+        if (t >= T0 - 0.01 && t <= 4.55) drawStatic(Math.max(t, T0));
+        if (t >= 4.4 && t <= 7.6) {
+          const s = 41 + Math.max(0, Math.floor(t - 4.5));
+          const txt = "00:" + (s < 10 ? "0" + s : s);
+          if (txt !== lastTm) { lastTm = txt; tmEls.forEach((e) => { e.textContent = txt; }); }
+        }
+      }
+
+      /* ---------- timeline ---------- */
+      const tl = gsap.timeline({ paused: true });
+      tl.to({ v: 0 }, { v: 1, duration: 11, ease: "none", onUpdate: () => onTime(tl.time()) }, 0);
+
+      // open from black
+      tl.to("#fade", { opacity: 0, duration: 0.6, ease: "power2.out" }, 0);
+
+      /* scene A: slow push on the dull picture */
+      tl.set("#cam", { scale: 1 }, 0);
+      tl.to("#cam", { scale: 1.06, duration: 3.0, ease: "none" }, 0);
+
+      // choppy frozen call: stepped jumps
+      tl.set("#av1", { x: 0, y: 0 }, 0);
+      [[0.5, -8, 2], [1.3, 10, -3], [1.45, -14, 0], [2.4, 6, 4], [2.75, -10, -2]].forEach((k) => tl.set("#av1", { x: k[1], y: k[2] }, k[0]));
+      tl.set("#av3", { x: 0, y: 0 }, 0);
+      [[0.9, 12, 0], [1.0, -6, 3], [1.9, 14, -2], [2.6, -12, 2]].forEach((k) => tl.set("#av3", { x: k[1], y: k[2] }, k[0]));
+      tl.set("#gl3", { opacity: 0, y: 0 }, 0);
+      [[0.7, 60], [1.55, 140], [2.3, 30], [2.7, 180]].forEach((k) => {
+        tl.set("#gl3", { opacity: 1, y: k[1] }, k[0]);
+        tl.set("#gl3", { opacity: 0 }, k[0] + 0.1);
+      });
+      tl.to(".spin", { rotation: 1080, duration: 3.0, ease: "steps(36)" }, 0);
+
+      // lamp / wall glow baseline, pre-flash of the dull picture
+      tl.set("#wallglow", { opacity: 0.18 }, 0);
+      tl.set("#caseglow", { opacity: 0 }, 0);
+      tl.set("#picA", { filter: "brightness(1)" }, 0);
+      tl.to("#picA", { filter: "brightness(1.9)", duration: 0.12, ease: "power2.in" }, 2.88);
+
+      /* channel change at 3.0: static, OSD flips, wall lights up */
+      tl.to("#stc", { opacity: 1, duration: 0.05, ease: "none" }, 3.0);
+      tl.to("#ch3", { opacity: 0, duration: 0.02, ease: "none" }, 3.0);
+      tl.to("#ch4", { opacity: 1, duration: 0.02, ease: "none" }, 3.04);
+      tl.to("#wallglow", { opacity: 0.95, duration: 0.08, ease: "none" }, 3.0);
+      tl.to("#caseglow", { opacity: 1, duration: 0.08, ease: "none" }, 3.0);
+      tl.to("#osd", { opacity: 0, duration: 0.2, ease: "power1.in" }, 3.7);
+
+      // push into the screen until the case is gone
+      tl.to("#cam", { scale: 2.9, duration: 0.9, ease: "power2.inOut" }, 3.0);
+      tl.to("#scan", { opacity: 0.3, duration: 0.8, ease: "power1.in" }, 3.1);
+      tl.to("#hlw", { opacity: 0, duration: 0.5, ease: "power1.in" }, 3.2);
+
+      /* lock-in at 4.5: flash, then a vertical roll onto scene B */
+      tl.to("#flash", { opacity: 0.9, duration: 0.05, ease: "none" }, 4.45);
+      tl.to("#flash", { opacity: 0, duration: 0.35, ease: "power2.out" }, 4.5);
+      tl.to("#rollcol", { y: 1150, duration: 0.6, ease: "power4.out" }, 4.5);
+      tl.to("#rollcol", { filter: "brightness(1) saturate(1)", duration: 0.6, ease: "power2.out" }, 4.5);
+
+      /* scene B: UI settles, speakers cycle, slow drift */
+      tl.set("#bwrap", { scale: 1, opacity: 1 }, 0);
+      tl.to("#bwrap", { scale: 1.03, duration: 2.95, ease: "none" }, 4.5);
+      tl.set(".pill", { scale: 0.7, y: -10 }, 0);
+      tl.to(".pill", { opacity: 1, scale: 1, y: 0, duration: 0.5, ease: "back.out(1.8)" }, 5.1);
+      tl.to(".dotlive", { scale: 1.35, duration: 0.3, ease: "sine.inOut", yoyo: true, repeat: 5 }, 5.5);
+      tl.set(".ctl", { y: 40 }, 0);
+      tl.to(".ctl", { opacity: 1, y: 0, duration: 0.55, ease: "expo.out" }, 5.0);
+      [[0, 5.15, 5.75], [2, 5.75, 6.35], [1, 6.35, 6.95]].forEach((s) => {
+        tl.to(".ring.r" + s[0], { opacity: 1, duration: 0.2, ease: "power2.out" }, s[1]);
+        tl.to(".ring.r" + s[0], { opacity: 0, duration: 0.2, ease: "power2.in" }, s[2] - 0.05);
+      });
+      [0, 1, 2, 3].forEach((i) => {
+        tl.set(".pp" + i, { y: 0 }, 0);
+        tl.to(".pp" + i, { y: -8, duration: 1.2, ease: "sine.inOut", yoyo: true, repeat: 1 }, 4.6 + i * 0.15);
+      });
+      tl.to("#bwrap", { opacity: 0, duration: 0.45, ease: "power2.in" }, 7.0);
+
+      /* lockup: clear first, then mark, wordmark, tagline; still from 8.65 s */
+      tl.set("#lmark", { opacity: 0, scale: 0.5 }, 0);
+      tl.set("#wm .lt", { opacity: 0, x: -50, filter: "blur(10px)" }, 0);
+      tl.set("#tag", { opacity: 0, y: 12 }, 0);
+      tl.to("#lglow", { opacity: 1, duration: 1.0, ease: "power2.out" }, 7.55);
+      tl.to("#lmark", { opacity: 1, scale: 1, duration: 0.8, ease: "expo.out" }, 7.55);
+      tl.to("#wm .lt", { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.7, ease: "expo.out", stagger: 0.05 }, 7.75);
+      tl.to("#tag", { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 8.15);
+
+      tl.set({}, {}, 11);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

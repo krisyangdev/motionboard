@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      :root { --font-ui: "Inter", sans-serif; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: #030305; }
+      #root {
+        position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #030305;
+        font-family: var(--font-ui); -webkit-font-smoothing: antialiased;
+      }
+      .full { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+      #cv { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; display: block; }
+      #grain { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; display: block; opacity: 0.1; }
+
+      /* canvas text faces: the same families and weights the canvas draws, so the fonts get bundled */
+      #faces { position: absolute; left: 0; top: 0; width: 1920px; opacity: 0; pointer-events: none; }
+      #faces span { display: block; font-family: "Inter", sans-serif; font-size: 20px; line-height: 1.2; white-space: nowrap; }
+      #faces .w4 { font-weight: 400; }
+      #faces .w5 { font-weight: 500; }
+      #faces .w6 { font-weight: 600; }
+      #faces .w7 { font-weight: 700; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="10" data-width="1920" data-height="1080">
+      <div id="stage" class="clip full" data-start="0" data-duration="10" data-track-index="0" data-layout-allow-overlap data-layout-ignore>
+        <div id="faces" aria-hidden="true">
+          <span class="w4">See every threat. Last 60 min</span>
+          <span class="w5">All systems normal</span>
+          <span class="w6">Threat monitor</span>
+          <span class="w7">Vanta 2.41M 99.99% Events scanned Open threats Uptime</span>
+        </div>
+        <canvas id="cv" width="1920" height="1080"></canvas>
+        <canvas id="grain" width="480" height="270"></canvas>
+      </div>
+    </div>
+
+    <script>
+      /* ============================================================
+         Glitch Out
+         Everything is drawn on one canvas from timeline time.
+         The product panel (or the lockup) is rendered into an offscreen
+         "source" canvas. A glitch frame re-composes that source: it is
+         cut into 14-22 horizontal bands that shift sideways in hard
+         steps, then 6-12 rectangular macroblocks are stamped on top
+         (a copy of another region, or a flat wrong colour). Band and
+         block layouts come from a seeded PRNG keyed on the frame index
+         and re-roll every 2-3 frames. Channel offset is used on exactly
+         three frames. Nothing is tweened between steps.
+         ============================================================ */
+      const FPS = 30;
+      const DUR = 10;
+      const W = 1920, H = 1080, TAU = Math.PI * 2;
+      const ACC = "#2ee6a6";
+      const FLAT = ["#00ffd0", "#ff2bd6", "#ffffff"];
+
+      function mb(a) {
+        return function () {
+          a |= 0; a = (a + 0x6d2b79f5) | 0;
+          let t = Math.imul(a ^ (a >>> 15), 1 | a);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+      const seeded = (k) => mb((Math.imul(k | 0, 2654435761) >>> 0) ^ 0x9e3779b9);
+      const cl = (x, a, b) => Math.min(b === undefined ? 1 : b, Math.max(a === undefined ? 0 : a, x));
+      const sstep = (a, b, t) => { const u = cl((t - a) / (b - a)); return u * u * (3 - 2 * u); };
+      const eo3 = (u) => 1 - Math.pow(1 - u, 3);
+
+      /* ---------- canvases ---------- */
+      const cv = document.getElementById("cv"), ctx = cv.getContext("2d");
+      const mk = () => { const c = document.createElement("canvas"); c.width = W; c.height = H; return c; };
+      const srcC = mk(), sctx = srcC.getContext("2d");
+      const cmpC = mk(), cctx = cmpC.getContext("2d");
+      const chRC = mk(), chR = chRC.getContext("2d");
+      const chCC = mk(), chC = chCC.getContext("2d");
+
+      /* static grain, drawn once from a seeded PRNG */
+      {
+        const g = document.getElementById("grain"), gx = g.getContext("2d");
+        const im = gx.createImageData(480, 270), r = mb(4242);
+        for (let i = 0; i < 480 * 270; i++) {
+          const a = Math.pow(r(), 3) * 0.5 * 255;
+          im.data[i * 4] = 255; im.data[i * 4 + 1] = 255; im.data[i * 4 + 2] = 255; im.data[i * 4 + 3] = a;
+        }
+        gx.putImageData(im, 0, 0);
+      }
+
+      /* ---------- helpers ---------- */
+      function rrect(c, x, y, w, h, r) {
+        c.beginPath();
+        c.moveTo(x + r, y);
+        c.arcTo(x + w, y, x + w, y + h, r);
+        c.arcTo(x + w, y + h, x, y + h, r);
+        c.arcTo(x, y + h, x, y, r);
+        c.arcTo(x, y, x + w, y, r);
+        c.closePath();
+      }
+      function txt(c, s, x, y, wt, size, color, align, ls) {
+        c.font = wt + " " + size + "px Inter, sans-serif";
+        c.fillStyle = color;
+        c.textAlign = align || "left";
+        c.textBaseline = "alphabetic";
+        c.letterSpacing = ls || "0px";
+        c.fillText(s, x, y);
+        c.letterSpacing = "0px";
+      }
+      function drawBg(c) {
+        const g = c.createRadialGradient(960, 470, 0, 960, 470, 1150);
+        g.addColorStop(0, "#0b0d12");
+        g.addColorStop(1, "#030305");
+        c.fillStyle = g;
+        c.fillRect(0, 0, W, H);
+      }
+      /* Vanta mark: an eclipse crescent with a small light inside the cut */
+      function drawMark(c, cx, cy, R) {
+        c.save();
+        const g = c.createLinearGradient(cx - R, cy - R, cx + R, cy + R);
+        g.addColorStop(0, "#7bf8d2");
+        g.addColorStop(1, "#1fcf98");
+        c.fillStyle = g;
+        c.beginPath();
+        c.arc(cx, cy, R, 0, TAU);
+        c.arc(cx + 0.3 * R, cy, 0.7 * R, 0, TAU);
+        c.fill("evenodd");
+        c.beginPath();
+        c.arc(cx + 0.3 * R, cy, 0.2 * R, 0, TAU);
+        c.fill();
+        c.restore();
+      }
+
+      /* ---------- scene A: the Vanta threat monitor ---------- */
+      function drawPanel(c, t) {
+        c.clearRect(0, 0, W, H);
+        const PX = 340, PY = 190, PW = 1240, PH = 700;
+        const a = eo3(cl(t / 0.9));
+        if (a <= 0) return;
+        c.save();
+        c.globalAlpha = a;
+        const sc = 0.965 + 0.035 * a;
+        c.translate(960, 540); c.scale(sc, sc); c.translate(-960, -540);
+
+        // card
+        const cg = c.createLinearGradient(0, PY, 0, PY + PH);
+        cg.addColorStop(0, "#14171e");
+        cg.addColorStop(1, "#0d0f14");
+        rrect(c, PX, PY, PW, PH, 22);
+        c.fillStyle = cg; c.fill();
+        c.lineWidth = 2; c.strokeStyle = "rgba(255,255,255,0.09)"; c.stroke();
+
+        // header
+        drawMark(c, PX + 74, PY + 60, 24);
+        txt(c, "Threat monitor", PX + 120, PY + 76, 600, 44, "#f2f4f8");
+        txt(c, "Last 60 min", PX + PW - 56, PY + 72, 400, 28, "#8a90a0", "right");
+
+        // status row
+        const sa = cl((t - 0.35) / 0.5);
+        c.globalAlpha = a * sa;
+        const ph = (t * 0.9) % 1;
+        c.beginPath(); c.arc(PX + 72, PY + 144, 16 + 14 * ph, 0, TAU);
+        c.strokeStyle = "rgba(46,230,166," + (0.35 * (1 - ph)).toFixed(3) + ")"; c.lineWidth = 3; c.stroke();
+        c.beginPath(); c.arc(PX + 72, PY + 144, 16, 0, TAU); c.fillStyle = ACC; c.fill();
+        txt(c, "All systems normal", PX + 104, PY + 156, 500, 34, "#dfe4ee");
+        c.globalAlpha = a;
+
+        // chart
+        const x0 = PX + 56, x1 = PX + PW - 56, y0 = PY + 206, y1 = PY + 430;
+        c.lineWidth = 2; c.strokeStyle = "rgba(255,255,255,0.06)";
+        for (let k = 0; k <= 4; k++) {
+          const gy = y0 + (k * (y1 - y0)) / 4;
+          c.beginPath(); c.moveTo(x0, gy); c.lineTo(x1, gy); c.stroke();
+        }
+        const val = (x) => {
+          const b = 0.5 + 0.16 * Math.sin(6.3 * x + 0.4) + 0.09 * Math.sin(17 * x + 1.1) + 0.05 * Math.sin(41 * x + 0.3) + 0.014 * Math.sin(3 * t + 25 * x);
+          return cl(b, 0.1, 0.92);
+        };
+        const u = cl((t - 0.5) / 2.3);
+        const prog = 1 - Math.pow(1 - u, 1.6);
+        if (prog > 0) {
+          const N = 220, n = Math.max(2, Math.round(N * prog));
+          const px = (i) => x0 + (i / N) * (x1 - x0);
+          const py = (i) => y1 - val(i / N) * (y1 - y0);
+          const hx = x0 + prog * (x1 - x0);
+          c.beginPath();
+          c.moveTo(x0, y1);
+          for (let i = 0; i <= n; i++) c.lineTo(Math.min(px(i), hx), py(i));
+          c.lineTo(hx, y1); c.closePath();
+          const ag = c.createLinearGradient(0, y0, 0, y1);
+          ag.addColorStop(0, "rgba(46,230,166,0.28)");
+          ag.addColorStop(1, "rgba(46,230,166,0)");
+          c.fillStyle = ag; c.fill();
+          c.beginPath();
+          for (let i = 0; i <= n; i++) { const X = Math.min(px(i), hx), Y = py(i); if (i === 0) c.moveTo(X, Y); else c.lineTo(X, Y); }
+          c.lineWidth = 4; c.lineJoin = "round"; c.lineCap = "round"; c.strokeStyle = ACC; c.stroke();
+          const hy = py(n);
+          c.beginPath(); c.arc(hx, hy, 14, 0, TAU); c.fillStyle = "rgba(46,230,166,0.22)"; c.fill();
+          c.beginPath(); c.arc(hx, hy, 7, 0, TAU); c.fillStyle = "#eafff7"; c.fill();
+        }
+
+        // stat tiles
+        const tiles = [
+          ["2.41M", "Events scanned"],
+          ["0", "Open threats"],
+          ["99.99%", "Uptime"],
+        ];
+        const ev = (2.38 + 0.03 * cl((t - 0.8) / 2.2)).toFixed(2) + "M";
+        const tw = (x1 - x0 - 40) / 3;
+        for (let i = 0; i < 3; i++) {
+          const ta = cl((t - 0.7 - 0.12 * i) / 0.4);
+          if (ta <= 0) continue;
+          c.globalAlpha = a * ta;
+          const tx = x0 + i * (tw + 20), ty = PY + 466;
+          rrect(c, tx, ty, tw, 180, 16);
+          c.fillStyle = "#171a22"; c.fill();
+          c.lineWidth = 2; c.strokeStyle = "rgba(255,255,255,0.06)"; c.stroke();
+          txt(c, i === 0 ? ev : tiles[i][0], tx + 32, ty + 90, 700, 56, "#f6f8fb");
+          txt(c, tiles[i][1], tx + 32, ty + 142, 400, 28, "#8a90a0");
+        }
+        c.restore();
+      }
+
+      /* ---------- lockup ---------- */
+      function drawLockup(c) {
+        c.clearRect(0, 0, W, H);
+        c.font = "700 150px Inter, sans-serif";
+        c.letterSpacing = "-4.5px";
+        const wmW = c.measureText("Vanta").width;
+        c.letterSpacing = "0px";
+        const R = 84, gap = 40;
+        const total = R * 2 + gap + wmW;
+        const left = 960 - total / 2;
+        drawMark(c, left + R, 500, R);
+        txt(c, "Vanta", left + R * 2 + gap, 553, 700, 150, "#f4f6fa", "left", "-4.5px");
+        txt(c, "See every threat.", 960, 656, 400, 48, "#9aa1b2", "center");
+      }
+
+      /* ---------- glitch composer ---------- */
+      function makeBands(key, y0, y1, hmin, hmax, pw) {
+        const r = seeded(key);
+        let bands = [];
+        for (let attempt = 0; attempt < 40; attempt++) {
+          bands = [];
+          let y = y0;
+          while (y < y1) {
+            let h = Math.round(hmin + Math.pow(r(), pw) * (hmax - hmin));
+            if (y + h > y1) h = y1 - y;
+            if (h < 6 && bands.length) { bands[bands.length - 1].h += h; break; }
+            bands.push({ y, h });
+            y += h;
+          }
+          if (bands.length >= 14 && bands.length <= 22) break;
+        }
+        return bands;
+      }
+
+      /* o: band region + params, block params; draws the result into cmpC */
+      function glitchCompose(o) {
+        cctx.clearRect(0, 0, W, H);
+        cctx.drawImage(srcC, 0, 0, W, o.y0, 0, 0, W, o.y0);
+        cctx.drawImage(srcC, 0, o.y1, W, H - o.y1, 0, o.y1, W, H - o.y1);
+        const bands = makeBands(o.bandKey, o.y0, o.y1, o.hmin, o.hmax, o.pw);
+        const rr = seeded(o.bandKey * 31 + 7);
+        for (const b of bands) {
+          const u1 = rr(), u2 = rr(), u3 = rr(), u4 = rr(), u5 = rr();
+          if (!o.vis(u4)) continue;
+          let dx = 0;
+          if (u1 < o.shiftProb) dx = (u2 < 0.5 ? -1 : 1) * (o.smin + u3 * (o.smax - o.smin));
+          const dy = o.vy ? (u5 - 0.5) * o.vy : 0;
+          cctx.drawImage(srcC, 0, b.y, W, b.h, dx, b.y + dy, W, b.h);
+        }
+        const rb = seeded(o.blockKey * 17 + 3);
+        for (let i = 0; i < o.nBlocks; i++) {
+          const w = Math.round(40 + rb() * 120), h = Math.round(40 + rb() * 90);
+          const x = Math.round(o.bx0 + rb() * (o.bx1 - o.bx0 - w)), y = Math.round(o.by0 + rb() * (o.by1 - o.by0 - h));
+          const kind = rb(), ox = (rb() < 0.5 ? -1 : 1) * (80 + rb() * 320), oy = (rb() - 0.5) * 260, ci = Math.floor(rb() * 3);
+          if (kind < o.copyShare) {
+            const sx = cl(x + ox, 0, W - w), sy = cl(y + oy, 0, H - h);
+            cctx.clearRect(x, y, w, h);
+            cctx.drawImage(srcC, sx, sy, w, h, x, y, w, h);
+          } else {
+            cctx.fillStyle = FLAT[ci];
+            cctx.fillRect(x, y, w, h);
+          }
+        }
+      }
+
+      /* ---------- frame plan ---------- */
+      const BURSTS = [
+        { id: 1, s: 91, e: 92, I: 0.35, step: 2, ch: [] },
+        { id: 2, s: 94, e: 99, I: 0.8, step: 3, ch: [95] },
+        { id: 3, s: 106, e: 111, I: 0.9, step: 2, ch: [107] },
+        { id: 4, s: 116, e: 121, I: 1.0, step: 3, ch: [118] },
+      ];
+      const HOLD = { 100: 99, 101: 99, 102: 99, 122: 121, 123: 121, 158: 157, 159: 157, 176: 175 };
+      const BLACK_DROP = 112, EXIT0 = 125, EXIT1 = 135, VOID1 = 146, LOCK0 = 147, LOCK1 = 204;
+
+      function planOf(f) {
+        if (f < 90) return { k: "panel" };
+        for (const b of BURSTS) if (f >= b.s && f <= b.e) return { k: "burst", b };
+        if (f === BLACK_DROP) return { k: "black" };
+        if (f >= EXIT0 && f <= EXIT1) return { k: "exit", r: f - EXIT0 };
+        if (f > EXIT1 && f <= VOID1) return { k: "void" };
+        if (f >= LOCK0 && f <= LOCK1) return { k: "lockg" };
+        if (f > LOCK1) return { k: "lock" };
+        return { k: "panel" };
+      }
+
+      function channelSplit(dx) {
+        for (const [c, col] of [[chR, "#ff0000"], [chC, "#00ffff"]]) {
+          c.globalCompositeOperation = "source-over";
+          c.fillStyle = "#000"; c.fillRect(0, 0, W, H);
+          c.drawImage(cv, 0, 0);
+          c.globalCompositeOperation = "multiply";
+          c.fillStyle = col; c.fillRect(0, 0, W, H);
+          c.globalCompositeOperation = "source-over";
+        }
+        ctx.fillStyle = "#000"; ctx.fillRect(0, 0, W, H);
+        ctx.globalCompositeOperation = "lighter";
+        ctx.drawImage(chRC, -dx, 0);
+        ctx.drawImage(chCC, dx, 0);
+        ctx.globalCompositeOperation = "source-over";
+      }
+
+      function render(t) {
+        const f = Math.floor(t * FPS + 1e-4);
+        const fe = HOLD[f] !== undefined ? HOLD[f] : f;
+        const p = planOf(fe);
+
+        if (p.k === "black") { ctx.fillStyle = "#000"; ctx.fillRect(0, 0, W, H); return; }
+        drawBg(ctx);
+
+        if (p.k === "panel") {
+          drawPanel(sctx, fe / FPS);
+          ctx.drawImage(srcC, 0, 0);
+        } else if (p.k === "burst") {
+          const b = p.b, rel = fe - b.s;
+          drawPanel(sctx, fe / FPS);
+          const I = b.I;
+          glitchCompose({
+            bandKey: b.id * 1000 + Math.floor(rel / b.step),
+            y0: 180, y1: 900, hmin: 8, hmax: 90, pw: 1.5,
+            vis: () => true, shiftProb: 0.4 + 0.5 * I, smin: 30, smax: 30 + 190 * (0.4 + 0.6 * I), vy: 0,
+            blockKey: b.id * 1000 + 500 + Math.floor(rel / 2),
+            nBlocks: 6 + Math.floor(seeded(b.id * 977 + Math.floor(rel / 2))() * (1 + 6 * I)),
+            bx0: 330, bx1: 1590, by0: 180, by1: 900, copyShare: 0.5,
+          });
+          ctx.drawImage(cmpC, 0, 0);
+          if (b.ch.indexOf(fe) >= 0) channelSplit(6 + Math.round(seeded(fe)() * 6));
+        } else if (p.k === "exit") {
+          if (p.r >= 10) return;
+          const q = p.r / 10;
+          drawPanel(sctx, 4.1);
+          const mag = 40 + 300 * q + 2400 * q * q * q;
+          glitchCompose({
+            bandKey: 7000 + Math.floor(p.r / 2),
+            y0: 180, y1: 900, hmin: 8, hmax: 90, pw: 1.5,
+            vis: (u) => u > q * 0.92, shiftProb: 1, smin: mag * 0.5, smax: mag, vy: 90 * q,
+            blockKey: 7500 + p.r,
+            nBlocks: p.r <= 7 ? 12 : 6,
+            bx0: 260, bx1: 1660, by0: 170, by1: 910, copyShare: 0.4,
+          });
+          ctx.drawImage(cmpC, 0, 0);
+        } else if (p.k === "void") {
+          if (fe === 144) {
+            const r = seeded(9001);
+            for (let i = 0; i < 3; i++) {
+              const w = 300 + r() * 400, h = 6 + r() * 8, x = 560 + r() * 600, y = 470 + r() * 170;
+              ctx.fillStyle = i === 1 ? "#00ffd0" : "#ffffff";
+              ctx.fillRect(x, y, w, h);
+            }
+          }
+        } else if (p.k === "lockg") {
+          drawLockup(sctx);
+          const q = (fe - LOCK0) / 58;
+          const I = Math.pow(1 - q, 1.3);
+          glitchCompose({
+            bandKey: 5000 + Math.floor((fe - LOCK0) / 2),
+            y0: 320, y1: 780, hmin: 8, hmax: 60, pw: 1.3,
+            vis: (u) => u < 0.1 + 0.9 * sstep(0, 0.62, q),
+            shiftProb: Math.min(0.9, Math.pow(I, 0.6) * 0.95), smin: 6, smax: 8 + 212 * I, vy: 0,
+            blockKey: 5500 + Math.floor((fe - LOCK0) / 2),
+            nBlocks: Math.round(12 * I),
+            bx0: 560, bx1: 1360, by0: 400, by1: 680, copyShare: 0.5,
+          });
+          ctx.drawImage(cmpC, 0, 0);
+        } else if (p.k === "lock") {
+          drawLockup(sctx);
+          ctx.drawImage(srcC, 0, 0);
+        }
+      }
+
+      /* ---------- timeline ---------- */
+      render(0);
+      const tl = gsap.timeline({ paused: true });
+      tl.to({ v: 0 }, { v: 1, duration: DUR, ease: "none", onUpdate: () => render(tl.time()) }, 0);
+      tl.set({}, {}, DUR);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => render(tl.time()));
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

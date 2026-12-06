@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --ink: #111111;
+        --red: #ff3b30;
+        --font-ui: "Inter", -apple-system, "SF Pro Text", "Helvetica Neue", sans-serif;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: #ffffff; }
+      #root {
+        position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #ffffff;
+        font-family: var(--font-ui); color: var(--ink); -webkit-font-smoothing: antialiased;
+      }
+      .full { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+      svg { display: block; flex: none; }
+
+      /* ---------- camera layer: canvas + phone + caption ---------- */
+      #cv { position: absolute; left: -80px; top: -80px; width: 2080px; height: 1240px; display: block; }
+
+      #phone {
+        position: absolute; left: 750px; top: 110px; width: 420px; height: 860px; border-radius: 66px; background: #111111;
+        box-shadow: 0 0 0 9px #ffffff; will-change: transform;
+      }
+      #scr { position: absolute; left: 14px; top: 14px; width: 392px; height: 832px; border-radius: 52px; background: var(--red); overflow: hidden; }
+      #notch { position: absolute; left: 141px; top: 14px; width: 110px; height: 30px; border-radius: 15px; background: #111111; }
+      #h1 { position: absolute; left: 30px; top: 64px; font-size: 56px; line-height: 62px; font-weight: 800; letter-spacing: -0.035em; color: #ffffff; white-space: nowrap; }
+      #h2 { position: absolute; left: 32px; top: 134px; font-size: 30px; line-height: 38px; font-weight: 600; color: rgba(255, 255, 255, 0.94); white-space: nowrap; }
+      #card { position: absolute; left: 30px; top: 196px; width: 332px; height: 236px; border-radius: 34px; background: #ffffff; border: 6px solid #111111; overflow: hidden; }
+      #card svg { position: absolute; left: 8px; top: 12px; }
+      #route { position: absolute; left: 30px; top: 452px; width: 332px; height: 130px; border-radius: 30px; background: #ffffff; border: 6px solid #111111; }
+      .rl { position: absolute; top: 12px; font-size: 28px; line-height: 34px; font-weight: 700; color: #111111; }
+      #rk { left: 20px; }
+      #ry { right: 22px; }
+      #rtrack { position: absolute; left: 22px; top: 64px; }
+      #marker { position: absolute; top: 56px; left: 22px; width: 42px; height: 42px; border-radius: 50%; background: var(--red); border: 5px solid #111111; }
+      #courier { position: absolute; left: 30px; top: 602px; width: 332px; height: 172px; border-radius: 34px; background: #111111; }
+      #av { position: absolute; left: 22px; top: 44px; width: 84px; height: 84px; border-radius: 50%; background: var(--red); border: 5px solid #ffffff; color: #ffffff; font-size: 42px; line-height: 74px; font-weight: 800; text-align: center; }
+      #cn { position: absolute; left: 126px; top: 38px; font-size: 38px; line-height: 44px; font-weight: 800; color: #ffffff; }
+      #co { position: absolute; left: 126px; top: 88px; font-size: 28px; line-height: 36px; font-weight: 500; color: #d0d0d0; white-space: nowrap; }
+      #home { position: absolute; left: 136px; top: 806px; width: 120px; height: 7px; border-radius: 4px; background: #ffffff; }
+
+      /* ---------- caption ---------- */
+      #cap { position: absolute; left: 880px; top: 420px; width: 900px; height: 200px; opacity: 0; will-change: transform; }
+      .cp {
+        position: absolute; left: 0; top: 0; width: 900px; height: 200px; text-align: center; font-size: 150px; line-height: 200px;
+        font-weight: 800; font-style: italic; letter-spacing: -0.02em; white-space: nowrap; paint-order: stroke fill;
+      }
+      #cpb { color: #ffffff; -webkit-text-stroke: 40px #ffffff; }
+      #cps { color: #111111; -webkit-text-stroke: 16px #111111; left: 11px; top: 11px; }
+      #cpf { color: var(--red); -webkit-text-stroke: 16px #111111; }
+
+      /* ---------- lockup ---------- */
+      #lrow { position: absolute; left: 0; top: 370px; width: 1920px; height: 170px; display: flex; justify-content: center; align-items: center; gap: 40px; }
+      #lmark { width: 160px; height: 160px; opacity: 0; }
+      #lwm {
+        font-size: 140px; line-height: 150px; font-weight: 800; font-style: italic; letter-spacing: -0.04em; color: var(--ink);
+        padding: 0 16px 8px 0; clip-path: inset(-12% 112% -12% -12%);
+      }
+      #ltag { position: absolute; left: 0; top: 570px; width: 1920px; text-align: center; font-size: 44px; line-height: 54px; font-weight: 600; letter-spacing: -0.01em; color: var(--ink); opacity: 0; }
+    </style>
+  </head>
+  <body>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <filter id="mbf" x="-60%" y="-5%" width="220%" height="110%" color-interpolation-filters="sRGB">
+        <feGaussianBlur id="mbg" stdDeviation="0 0" />
+      </filter>
+    </svg>
+
+    <div id="root" data-composition-id="main" data-start="0" data-duration="11" data-width="1920" data-height="1080">
+      <div id="cam" class="clip full" data-start="0" data-duration="11" data-track-index="0" data-layout-allow-overlap data-layout-ignore>
+        <canvas id="cv" width="2080" height="1240"></canvas>
+
+        <div id="phone" data-layout-allow-overlap data-layout-ignore>
+          <div id="scr">
+            <div id="notch"></div>
+            <div id="h1">On the way</div>
+            <div id="h2">Arrives in 12 min</div>
+            <div id="card">
+              <svg width="304" height="206" viewBox="0 0 300 190" xmlns="http://www.w3.org/2000/svg">
+                <g stroke="#111" stroke-linecap="round" fill="none">
+                  <path d="M10 62 H64" stroke-width="7" />
+                  <path d="M0 90 H46" stroke-width="5" />
+                  <path d="M18 118 H60" stroke-width="7" />
+                </g>
+                <path d="M92 102 H196 Q214 104 222 124 L228 134 H110 Q94 130 92 102 Z" fill="#111" />
+                <rect x="60" y="44" width="84" height="58" rx="10" fill="#ff3b30" stroke="#111" stroke-width="6" />
+                <path d="M74 62 H130" stroke="#fff" stroke-width="7" stroke-linecap="round" />
+                <path d="M152 92 L186 62" stroke="#ff3b30" stroke-width="26" stroke-linecap="round" />
+                <path d="M186 62 L208 56" stroke="#111" stroke-width="9" stroke-linecap="round" />
+                <circle cx="198" cy="38" r="16" fill="#111" />
+                <path d="M216 118 L202 56" stroke="#111" stroke-width="12" stroke-linecap="round" />
+                <path d="M188 52 H220" stroke="#111" stroke-width="10" stroke-linecap="round" />
+                <circle cx="100" cy="146" r="26" fill="#fff" stroke="#111" stroke-width="12" />
+                <circle cx="100" cy="146" r="6" fill="#111" />
+                <circle cx="238" cy="146" r="26" fill="#fff" stroke="#111" stroke-width="12" />
+                <circle cx="238" cy="146" r="6" fill="#111" />
+                <path d="M20 178 H290" stroke="#111" stroke-width="5" stroke-linecap="round" />
+              </svg>
+            </div>
+            <div id="route">
+              <div id="rk" class="rl">Kitchen</div>
+              <div id="ry" class="rl">You</div>
+              <svg id="rtrack" width="278" height="44" viewBox="0 0 278 44">
+                <path d="M21 36 H257" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 14" />
+                <circle cx="14" cy="36" r="9" fill="#111" />
+                <rect x="253" y="27" width="18" height="18" fill="#ff3b30" stroke="#111" stroke-width="4" />
+              </svg>
+              <div id="marker"></div>
+            </div>
+            <div id="courier">
+              <div id="av">M</div>
+              <div id="cn">Marco</div>
+              <div id="co">Order #4827</div>
+            </div>
+            <div id="home"></div>
+          </div>
+        </div>
+
+        <div id="cap" data-layout-allow-overlap data-layout-ignore>
+          <div id="cpb" class="cp">12 MIN!</div>
+          <div id="cps" class="cp">12 MIN!</div>
+          <div id="cpf" class="cp">12 MIN!</div>
+        </div>
+      </div>
+
+      <div id="lock" class="clip full" data-start="0" data-duration="11" data-track-index="1" data-layout-allow-overlap data-layout-ignore>
+        <div id="lrow">
+          <div id="lmark">
+            <svg width="160" height="160" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+              <rect x="6" y="6" width="94" height="94" rx="26" fill="#111" />
+              <rect x="0" y="0" width="94" height="94" rx="26" fill="#ff3b30" />
+              <g fill="#fff">
+                <g transform="translate(8 0) skewX(-10)">
+                  <path fill-rule="evenodd" d="M38 24 H54 C72 24 82 36 82 47 C82 58 72 70 54 70 H38 Z M51 36 V58 H54 C61 58 67 54 67 47 C67 40 61 36 54 36 Z" />
+                </g>
+                <rect x="10" y="34" width="18" height="6" rx="3" />
+                <rect x="16" y="44" width="12" height="6" rx="3" />
+                <rect x="10" y="54" width="18" height="6" rx="3" />
+              </g>
+            </svg>
+          </div>
+          <div id="lwm">Dash</div>
+        </div>
+        <div id="ltag">Hot food, fast.</div>
+      </div>
+    </div>
+
+    <script>
+      const DUR = 11;
+      const W = 1920, H = 1080, PAD = 80, CW = W + 2 * PAD, CH = H + 2 * PAD;
+      const TAU = Math.PI * 2;
+      const RED = "#ff3b30", INK = "#111111";
+      const HIT = 80;            // impact frame (t = 2.667 s); frames 80 and 81 are inverted
+      const TH = HIT / 30;
+
+      const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+      const seg = (t, a, b) => clamp((t - a) / (b - a), 0, 1);
+      const eOut3 = (u) => 1 - Math.pow(1 - u, 3);
+      const eOut4 = (u) => 1 - Math.pow(1 - u, 4);
+      const eIn2 = (u) => u * u;
+      const eIn3 = (u) => u * u * u;
+      const eIO2 = (u) => (u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2);
+      const eIO3 = (u) => (u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2);
+      const sm = (a, b, x) => { const u = clamp((x - a) / (b - a), 0, 1); return u * u * (3 - 2 * u); };
+
+      function mulberry32(a) {
+        return function () {
+          a |= 0; a = (a + 0x6d2b79f5) | 0;
+          let t = Math.imul(a ^ (a >>> 15), 1 | a);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+
+      /* ---------- fixed line designs (seeded once) ---------- */
+      const NH = 64, NR = 132;
+      const hBase = [], rBase = [];
+      (function () {
+        const r = mulberry32(4242);
+        for (let i = 0; i < NH; i++) {
+          hBase.push({
+            y: -PAD + ((i + r()) / NH) * CH,
+            th: 2 + Math.pow(r(), 2.2) * 9,
+            len: 160 + Math.pow(r(), 1.3) * 900,
+            sp: 2800 + r() * 5400,
+            ph: r() * 4000,
+            red: i % 13 === 5,
+          });
+        }
+        const q = mulberry32(9137);
+        for (let i = 0; i < NR; i++) {
+          rBase.push({
+            a: ((i + (q() - 0.5) * 0.8) / NR) * TAU,
+            hw: 0.0035 + Math.pow(q(), 1.8) * 0.0150,
+            k: q(),
+            red: i % 19 === 4,
+          });
+        }
+      })();
+
+      /* ---------- canvas ---------- */
+      const cv = document.getElementById("cv"), ctx = cv.getContext("2d");
+
+      function tri(x1, y1, x2, y2, x3, y3) {
+        ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.lineTo(x3, y3); ctx.closePath(); ctx.fill();
+      }
+
+      function hLines(f, ink) {
+        const step = f >> 1, tq = (step * 2) / 30;
+        for (let i = 0; i < NH; i++) {
+          const b = hBase[i], r = mulberry32(step * 7919 + i * 104729 + 17);
+          const th = b.th * (0.75 + 0.5 * r()), len = b.len * (0.7 + 0.6 * r()), y = b.y + (r() - 0.5) * 6;
+          const cyc = W + 200 + b.len * 1.3;
+          const s = (b.sp * tq + b.ph) % cyc;
+          const xl = W + 100 - s, xr = xl + len;
+          ctx.fillStyle = b.red ? RED : ink;
+          tri(xl, y - th / 2, xr, y, xl, y + th / 2);
+        }
+      }
+
+      function trails(f, px, py, ent) {
+        const L = clamp(ent * 0.6, 0, 900);
+        if (L < 20) return;
+        const step = f >> 1;
+        ctx.fillStyle = INK;
+        for (let k = 0; k < 10; k++) {
+          const r = mulberry32(step * 977 + k * 13 + 5);
+          const y = py + (k - 4.5) * 84 + (r() - 0.5) * 30, len = L * (0.5 + 0.5 * r()), th = 4 + r() * 7;
+          const xs = px + 190;
+          tri(xs, y - th / 2, xs + len, y, xs, y + th / 2);
+        }
+      }
+
+      function rLines(f, cx, cy, rIn, ink, wMul) {
+        const step = f >> 1, R2 = 1600;
+        for (let i = 0; i < NR; i++) {
+          const b = rBase[i], r = mulberry32(step * 6007 + i * 7561 + 11);
+          const a = b.a + (r() - 0.5) * 0.9 * (TAU / NR);
+          const hw = b.hw * (0.7 + 0.6 * r()) * wMul;
+          const r1 = rIn * (1 + b.k * 0.25 + r() * 0.08);
+          ctx.fillStyle = b.red && ink === INK ? RED : ink;
+          tri(
+            cx + r1 * Math.cos(a), cy + r1 * Math.sin(a),
+            cx + R2 * Math.cos(a - hw), cy + R2 * Math.sin(a - hw),
+            cx + R2 * Math.cos(a + hw), cy + R2 * Math.sin(a + hw)
+          );
+        }
+      }
+
+      function halftone(al) {
+        if (al <= 0) return;
+        const sp = 30;
+        ctx.fillStyle = "rgba(17,17,17," + (0.17 * al).toFixed(3) + ")";
+        ctx.beginPath();
+        for (let j = 0, y = 0; y <= H + 20; j++, y = j * sp * 0.5) {
+          for (let x = (j & 1) * sp * 0.5; x <= W + 20; x += sp) {
+            const d = Math.hypot((x - 960) / 1100, (y - 540) / 620);
+            const g = sm(0.3, 1.0, d);
+            const rr = 1.6 + 8.2 * g * g;
+            ctx.moveTo(x + rr, y);
+            ctx.arc(x, y, rr, 0, TAU);
+          }
+        }
+        ctx.fill();
+      }
+
+      /* ---------- state ---------- */
+      function entryOff(t) { return 1500 * (1 - eOut4(seg(t, 0.3, 1.3))); }
+
+      function phoneState(t) {
+        const bx = 960 + entryOff(t) - 260 * eIO3(seg(t, 4.55, 5.1));
+        const x = bx - 1100 * eIn3(seg(t, 6.65, 7.15));
+        let s;
+        if (t < 2.1) s = 1;
+        else if (t < 2.4) s = 1 - 0.2 * eIO2(seg(t, 2.1, 2.4));
+        else if (t < TH) s = 0.8 + 0.32 * eIn3(seg(t, 2.4, TH));
+        else if (t < TH + 2 / 30) s = 1.12;
+        else s = 1 + 0.12 * (1 - eOut3(seg(t, TH + 2 / 30, 3.3)));
+        if (t > 3.4) s *= 1 + 0.012 * Math.sin((TAU * (t - 3.4)) / 1.3);
+        const rot = t >= TH ? 3 * Math.exp(-(t - TH) * 7) * Math.cos((t - TH) * 22) : 0;
+        return { bx, x, y: 540, s, rot };
+      }
+
+      const camEl = document.getElementById("cam");
+      const phoneEl = document.getElementById("phone");
+      const capEl = document.getElementById("cap");
+      const markerEl = document.getElementById("marker");
+      const mbg = document.getElementById("mbg");
+      const cv0 = cv;
+
+      function render(t) {
+        const f = Math.floor(t * 30 + 1e-4);
+        const ps = phoneState(t);
+        const inv = f >= HIT && f <= HIT + 1;
+
+        /* camera shake */
+        let A = 0;
+        if (t >= TH && t < 3.4) A = 26 * Math.exp(-(t - TH) * 6.5);
+        else if (t >= 5.2 && t < 5.7) A = 14 * Math.exp(-(t - 5.2) * 11);
+        let sx = 0, sy = 0;
+        if (A > 0.3) { const q = mulberry32(f * 7919 + 3); sx = (q() * 2 - 1) * A; sy = (q() * 2 - 1) * A * 0.8; }
+        camEl.style.transform = "translate(" + sx.toFixed(2) + "px," + sy.toFixed(2) + "px)";
+
+        /* phone */
+        phoneEl.style.transform =
+          "translate(" + (ps.x - 960).toFixed(2) + "px," + (ps.y - 540).toFixed(2) + "px) rotate(" + ps.rot.toFixed(3) + "deg) scale(" + ps.s.toFixed(4) + ")";
+        const v = t > 1 / 60 ? (entryOff(t - 1 / 60) - entryOff(t)) * 60 : 0;
+        const blur = Math.min(80, v * 0.014);
+        if (blur > 0.4) { mbg.setAttribute("stdDeviation", blur.toFixed(2) + " 0"); phoneEl.style.filter = "url(#mbf)"; }
+        else phoneEl.style.filter = "none";
+        markerEl.style.left = (22 + (0.04 + 0.86 * seg(t, 1.3, 6.6)) * 236).toFixed(2) + "px";
+
+        /* caption */
+        let ca = 0;
+        if (t >= 5.0 && t < 6.95) {
+          const u1 = seg(t, 5.0, 5.2);
+          let cs = t < 5.2 ? 2.8 - 1.88 * eIn2(u1) : 1 - 0.08 * Math.exp(-(t - 5.2) * 9) * Math.cos((t - 5.2) * 16);
+          cs *= 1 - eIn3(seg(t, 6.7, 6.95));
+          const rot = -7 - 8 * (1 - u1);
+          capEl.style.transform = "rotate(" + rot.toFixed(2) + "deg) scale(" + Math.max(cs, 0.001).toFixed(4) + ")";
+          ca = seg(t, 5.0, 5.07);
+        }
+        capEl.style.opacity = ca.toFixed(3);
+
+        /* canvas */
+        ctx.setTransform(1, 0, 0, 1, PAD, PAD);
+        ctx.fillStyle = inv ? "#0a0a0a" : "#ffffff";
+        ctx.fillRect(-PAD, -PAD, CW, CH);
+        const ink = inv ? "#ffffff" : INK;
+        if (t < 2.4) {
+          hLines(f, ink);
+          if (t >= 0.3) trails(f, 960 + entryOff(t), 540, entryOff(t));
+        } else if (t < 7.35) {
+          let rIn = 440 * ps.s;
+          if (t < TH) { const u = seg(t, 2.4, TH); rIn *= 1 + Math.pow(1 - u, 2); }
+          if (t > 3.4) rIn *= 1 + 0.04 * Math.sin((TAU * (t - 3.4)) / 1.2);
+          const rt = seg(t, 6.6, 7.3);
+          rIn *= 1 + 2.6 * rt * rt;
+          rLines(f, ps.bx, ps.y, rIn, ink, inv ? 1.6 : 1);
+        }
+        if (t >= 7.0) halftone(eIO2(seg(t, 7.0, 8.2)));
+      }
+
+      /* ---------- baselines for the lockup (hidden states live in CSS) ---------- */
+      gsap.set("#lmark", { scale: 1.8, transformOrigin: "50% 50%" });
+      gsap.set("#lwm", { x: -50 });
+      gsap.set("#ltag", { y: 16 });
+      render(0);
+
+      /* ---------- timeline ---------- */
+      const tl = gsap.timeline({ paused: true });
+
+      // canvas, phone, caption and camera are all computed from timeline time
+      tl.to({ v: 0 }, { v: 1, duration: DUR, ease: "none", onUpdate: () => render(tl.time()) }, 0);
+
+      // lockup (starts after the lines and phone have cleared at 7.3 s)
+      tl.to("#lmark", { opacity: 1, scale: 1, duration: 0.5, ease: "power4.out" }, 7.35);
+      tl.to("#lwm", { clipPath: "inset(-12% -12% -12% -12%)", x: 0, duration: 0.6, ease: "power3.out" }, 7.55);
+      tl.to("#ltag", { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 8.0);
+
+      tl.set({}, {}, DUR);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

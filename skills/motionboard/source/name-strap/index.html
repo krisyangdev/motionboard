@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --coral: #ff6b4a;
+        --ink: #15161c;
+        --font-ui: "Inter", sans-serif;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: #0c0d11; }
+      #root {
+        position: relative; width: 1920px; height: 1080px; overflow: hidden;
+        background: #0c0d11; color: #fff; font-family: var(--font-ui);
+        -webkit-font-smoothing: antialiased; font-feature-settings: "ss01", "cv11";
+      }
+      .full { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+      svg { display: block; overflow: visible; }
+
+      /* ---------- footage plate: the founder photo ---------- */
+      #plateMove { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+      #plateFx { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+      #plateImg {
+        position: absolute; left: -40px; top: -22px; width: 2000px; height: 1125px;
+        display: block;
+      }
+      #vig {
+        pointer-events: none;
+        background: radial-gradient(ellipse 85% 85% at 50% 46%, rgba(0, 0, 0, 0) 58%, rgba(8, 8, 12, 0.42) 100%);
+      }
+      #gradL {
+        opacity: 0;
+        background: radial-gradient(ellipse 1300px 640px at 100px 1080px,
+          rgba(6, 8, 12, 0.9) 0%, rgba(6, 8, 12, 0.72) 40%, rgba(6, 8, 12, 0.34) 72%, rgba(6, 8, 12, 0) 100%);
+      }
+      #lockShade {
+        opacity: 0;
+        background: radial-gradient(ellipse 60% 55% at 50% 50%, rgba(8, 8, 12, 0.42) 0%, rgba(8, 8, 12, 0) 100%);
+      }
+
+      /* ---------- beat 1: name lower third ---------- */
+      #l3 { position: absolute; left: 150px; top: 756px; width: 900px; height: 128px; }
+      #bar {
+        position: absolute; left: 0; top: 0; width: 8px; height: 128px;
+        background: var(--coral); border-radius: 4px; opacity: 0;
+      }
+      #txt { position: absolute; left: 38px; top: 0; width: max-content; }
+      #nameMask {
+        height: 72px; line-height: 72px;
+        clip-path: inset(-20% 100% -30% 0%);
+      }
+      #nameIn {
+        display: inline-block; white-space: nowrap;
+        font-size: 76px; line-height: 72px; font-weight: 600; letter-spacing: -0.025em; color: #fff;
+        text-shadow: 0 3px 22px rgba(0, 0, 0, 0.45);
+      }
+      #rule { width: 100%; height: 2px; margin-top: 8px; background: rgba(255, 255, 255, 0.88); opacity: 0; }
+      #title {
+        margin-top: 8px; height: 38px; white-space: nowrap;
+        font-size: 38px; line-height: 38px; font-weight: 500; letter-spacing: -0.005em;
+        color: rgba(255, 255, 255, 0.82); text-shadow: 0 2px 16px rgba(0, 0, 0, 0.5);
+        opacity: 0;
+      }
+
+      /* ---------- beat 2: topic pill ---------- */
+      #pill {
+        position: absolute; right: 150px; top: 794px; height: 88px;
+        display: flex; align-items: center; gap: 18px; padding: 0 42px 0 34px;
+        background: #fff; border-radius: 44px;
+        box-shadow: 0 16px 44px rgba(0, 0, 0, 0.38);
+        opacity: 0;
+      }
+      #dot { width: 22px; height: 22px; border-radius: 50%; background: var(--coral); flex: none; }
+      #pillTx {
+        font-size: 36px; line-height: 44px; font-weight: 600; letter-spacing: -0.01em;
+        color: var(--ink); white-space: nowrap;
+      }
+
+      /* ---------- lockup ---------- */
+      #lockrow {
+        position: absolute; left: 0; top: 414px; width: 1920px; height: 140px;
+        display: flex; align-items: center; justify-content: center; gap: 34px;
+      }
+      #mk { width: 140px; height: 140px; flex: none; }
+      #mk svg { width: 140px; height: 140px; }
+      #mkbg, .tile { opacity: 0; }
+      #wm {
+        font-size: 140px; line-height: 1; font-weight: 700; letter-spacing: -0.045em; white-space: nowrap;
+        text-shadow: 0 6px 30px rgba(0, 0, 0, 0.45);
+        opacity: 0;
+      }
+      #tag {
+        position: absolute; left: 0; top: 590px; width: 1920px; text-align: center;
+        font-size: 44px; line-height: 1.3; font-weight: 500; letter-spacing: -0.01em; color: rgba(255, 255, 255, 0.92);
+        text-shadow: 0 4px 22px rgba(0, 0, 0, 0.5);
+        opacity: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="11" data-width="1920" data-height="1080">
+
+      <!-- footage plate -->
+      <div id="plate" class="clip full" data-start="0" data-duration="11" data-track-index="0" data-layout-ignore>
+        <div id="plateMove">
+          <div id="plateFx">
+            <img id="plateImg" src="assets/founder.jpg" alt="" />
+          </div>
+        </div>
+      </div>
+      <div id="vig" class="clip full" data-start="0" data-duration="11" data-track-index="1" data-layout-ignore></div>
+      <div id="gradL" class="clip full" data-start="0" data-duration="11" data-track-index="2" data-layout-ignore></div>
+      <div id="lockShade" class="clip full" data-start="0" data-duration="11" data-track-index="3" data-layout-ignore></div>
+
+      <!-- beat 1: name lower third -->
+      <div id="b1" class="clip full" data-start="0" data-duration="11" data-track-index="4" data-layout-allow-overlap>
+        <div id="l3">
+          <div id="bar"></div>
+          <div id="txt">
+            <div id="nameMask"><div id="nameIn">Maya Lindqvist</div></div>
+            <div id="rule"></div>
+            <div id="title">Founder &amp; CEO, Tessel</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- beat 2: topic pill -->
+      <div id="b2" class="clip full" data-start="0" data-duration="11" data-track-index="5" data-layout-allow-overlap>
+        <div id="pill">
+          <div id="dot"></div>
+          <div id="pillTx">Episode 1 &middot; Why we built Tessel</div>
+        </div>
+      </div>
+
+      <!-- lockup -->
+      <div id="lockc" class="clip full" data-start="0" data-duration="11" data-track-index="6" data-layout-allow-overlap>
+        <div id="lockrow">
+          <div id="mk">
+            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+              <rect id="mkbg" x="0" y="0" width="100" height="100" rx="28" fill="#ffffff" />
+              <rect id="t1" class="tile" x="20" y="20" width="27" height="27" rx="8" fill="#15161c" />
+              <rect id="t2" class="tile" x="53" y="20" width="27" height="27" rx="8" fill="#15161c" />
+              <rect id="t3" class="tile" x="20" y="53" width="27" height="27" rx="8" fill="#15161c" />
+              <rect id="t4" class="tile" x="53" y="53" width="27" height="27" rx="8" fill="#ff6b4a" />
+            </svg>
+          </div>
+          <div id="wm">Tessel</div>
+        </div>
+        <div id="tag">Design together, ship faster.</div>
+      </div>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+
+      /* ================= baselines (one set per element) ================= */
+      tl.set("#plateMove", { scale: 1, x: 0, y: 0, transformOrigin: "960px 540px" }, 0);
+      tl.set("#plateFx", { filter: "blur(0px) brightness(1)" }, 0);
+      tl.set("#bar", { scaleY: 0, transformOrigin: "50% 100%" }, 0);
+      tl.set("#nameIn", { x: -90 }, 0);
+      tl.set("#rule", { scaleX: 0, transformOrigin: "0% 50%" }, 0);
+      tl.set("#title", { y: 20 }, 0);
+      tl.set("#pill", { x: 820 }, 0);
+      tl.set("#mkbg", { scale: 0.7, transformOrigin: "50% 50%" }, 0);
+      ["#t1", "#t2", "#t3", "#t4"].forEach((id) => {
+        tl.set(id, { scale: 0.3, transformOrigin: "50% 50%" }, 0);
+      });
+      tl.set("#wm", { y: 36 }, 0);
+      tl.set("#tag", { y: 18 }, 0);
+
+      /* ================= footage plate: slow push-in with a slight drift ================= */
+      tl.to("#plateMove", { scale: 1.06, x: -26, y: -8, duration: 11, ease: "none" }, 0);
+
+      /* ================= beat 1: name lower third (0.5 - 4.65 s) ================= */
+      tl.to("#gradL", { opacity: 1, duration: 0.6, ease: "power2.out" }, 0.3);
+
+      // accent bar grows upward
+      tl.set("#bar", { opacity: 1 }, 0.5);
+      tl.to("#bar", { scaleY: 1, duration: 0.35, ease: "power3.out" }, 0.5);
+
+      // name reveals left to right behind a mask that slides with it
+      tl.to("#nameMask", { clipPath: "inset(-20% -5% -30% 0%)", duration: 0.7, ease: "power3.out" }, 0.65);
+      tl.to("#nameIn", { x: 0, duration: 0.7, ease: "power3.out" }, 0.65);
+
+      // rule draws under the name
+      tl.set("#rule", { opacity: 1 }, 0.95);
+      tl.to("#rule", { scaleX: 1, duration: 0.5, ease: "power3.inOut" }, 0.95);
+
+      // title slides up and fades in
+      tl.to("#title", { y: 0, opacity: 1, duration: 0.6, ease: "power3.out" }, 1.15);
+
+      // out: the reverse
+      tl.to("#title", { y: 12, opacity: 0, duration: 0.3, ease: "power2.in" }, 4.1);
+      tl.to("#rule", { scaleX: 0, duration: 0.4, ease: "power3.in" }, 4.15);
+      tl.to("#nameMask", { clipPath: "inset(-20% 100% -30% 0%)", duration: 0.5, ease: "power3.in" }, 4.15);
+      tl.to("#nameIn", { x: -90, duration: 0.5, ease: "power3.in" }, 4.15);
+      tl.to("#bar", { scaleY: 0, duration: 0.3, ease: "power3.in" }, 4.4);
+      tl.to("#gradL", { opacity: 0, duration: 0.5, ease: "power2.inOut" }, 4.3);
+
+      /* ================= beat 2: topic pill (4.75 - 7.25 s) ================= */
+      tl.to("#pill", { x: 0, opacity: 1, duration: 0.7, ease: "back.out(1.25)" }, 4.75);
+      tl.to("#pill", { x: 820, opacity: 0, duration: 0.45, ease: "power3.in" }, 6.85);
+
+      /* ================= plate dims and blurs, lockup settles ================= */
+      tl.to("#plateFx", { filter: "blur(14px) brightness(0.45)", duration: 1.2, ease: "power2.inOut" }, 7.0);
+      tl.to("#lockShade", { opacity: 1, duration: 1.0, ease: "power2.inOut" }, 7.3);
+
+      tl.to("#mkbg", { scale: 1, opacity: 1, duration: 0.6, ease: "expo.out" }, 7.55);
+      ["#t1", "#t2", "#t3", "#t4"].forEach((id, i) => {
+        tl.to(id, { scale: 1, opacity: 1, duration: 0.5, ease: "back.out(1.6)" }, 7.7 + i * 0.1);
+      });
+      tl.to("#wm", { y: 0, opacity: 1, duration: 0.7, ease: "expo.out" }, 7.8);
+      tl.to("#tag", { y: 0, opacity: 1, duration: 0.55, ease: "power3.out" }, 8.15);
+
+      tl.set({}, {}, 11);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

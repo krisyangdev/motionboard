@@ -16,7 +16,14 @@
     "cat": "C",
     "star": false,
     "video": "bounding-box",
-    "samples": [],
+    "samples": [
+      {
+        "t": "ElevenLabs Captions",
+        "id": "tEOMPQ5xFUs",
+        "at": "0:01–0:03",
+        "s": 1
+      }
+    ],
     "text": {
       "en": {
         "why": "The box works as a small layout engine: one width W goes in, and the line breaks, font size, box height, size label and cursor position all come out of it on the same frame, so the viewer reads a real design tool resizing a text layer. Each state is held for at least 1.2s: one line, two lines (Captions that / keep up), three lines (Captions / that keep / up), then two lines again at 1.45x the size. A word never jumps. When a break changes, every word eases to its new place over 0.4s and the box height follows the line count. The cursor tip stays on the handle it grabbed, the handle turns solid blue while it is held, and the W and H label counts down and up with the drag, so cause and effect sit in the same place on screen. The wrap rule is short enough to describe in one sentence: one line if it fits, two lines if both halves fit, otherwise fill each line greedily. The film uses one accent color, blue #2f6bff, on a light dotted canvas, so the outline and the handles are the only saturated marks. After the last drag the box fades, the title shrinks into the 44px tagline line and the Glyph mark and wordmark settle above it, so the same type carries the film from start to end.",
@@ -111,7 +118,7 @@
     }
   },
   "published": "2026-12-03",
-  "updated": "2026-12-03",
+  "updated": "2026-12-06",
   "en": {
     "keyword": "Selection Box Animation",
     "demand": {

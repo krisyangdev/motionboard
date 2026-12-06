@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --board: #f3f4f5;
+        --ink: #17171c;
+        --font-ui: "Inter", sans-serif;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--board); }
+      #root {
+        position: relative; width: 1920px; height: 1080px; overflow: hidden;
+        background: var(--board); color: var(--ink); font-family: var(--font-ui);
+        -webkit-font-smoothing: antialiased;
+      }
+      .full { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+      svg { display: block; overflow: visible; }
+
+      /* ---------- whiteboard surface ---------- */
+      #board {
+        background:
+          linear-gradient(112deg, rgba(255,255,255,0) 22%, rgba(255,255,255,0.7) 40%, rgba(255,255,255,0) 56%),
+          radial-gradient(ellipse 70% 60% at 30% 35%, rgba(222,226,231,0.55), rgba(222,226,231,0) 70%),
+          radial-gradient(ellipse 60% 50% at 78% 72%, rgba(214,219,225,0.45), rgba(214,219,225,0) 70%),
+          linear-gradient(180deg, #f6f7f8, #eff0f2);
+      }
+      #smudge { opacity: 0.55; }
+      #bgrain {
+        opacity: 0.07; mix-blend-mode: multiply; pointer-events: none;
+        background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='360' height='360'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' seed='11'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+      }
+
+      /* ---------- aluminium frame ---------- */
+      #frame {
+        pointer-events: none;
+        box-shadow:
+          inset 0 0 0 18px #c3c8ce,
+          inset 0 0 0 20px #8d939b,
+          inset 0 0 0 22px #e9ecef,
+          inset 0 0 30px 22px rgba(30,34,40,0.10);
+      }
+      #tray {
+        position: absolute; left: 0; top: 1046px; width: 1920px; height: 34px;
+        background: linear-gradient(180deg, #e4e7ea 0%, #c9ced4 40%, #9ba1a9 100%);
+        border-top: 2px solid #8d939b;
+        box-shadow: 0 -6px 14px rgba(30,34,40,0.12);
+      }
+      #vig {
+        pointer-events: none;
+        background: radial-gradient(ellipse 80% 80% at 50% 50%, rgba(0,0,0,0) 65%, rgba(40,44,50,0.10) 100%);
+      }
+
+      /* ---------- ink layers ---------- */
+      #diagwrap, #lockwrap { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+      #tag {
+        position: absolute; left: 0; top: 846px; width: 1920px; text-align: center;
+        font-size: 44px; line-height: 1.3; font-weight: 500; letter-spacing: -0.012em; color: #3a3f48;
+        white-space: pre;
+      }
+      #tag span { opacity: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="11" data-width="1920" data-height="1080">
+
+      <div id="board" class="clip full" data-start="0" data-duration="11" data-track-index="0" data-layout-ignore>
+        <div id="smudge" class="full">
+          <div style="position:absolute;left:260px;top:150px;width:520px;height:90px;border-radius:50%;background:radial-gradient(ellipse at center, rgba(120,128,140,0.10), rgba(120,128,140,0) 70%);transform:rotate(-8deg)"></div>
+          <div style="position:absolute;left:1180px;top:640px;width:560px;height:110px;border-radius:50%;background:radial-gradient(ellipse at center, rgba(120,128,140,0.09), rgba(120,128,140,0) 70%);transform:rotate(5deg)"></div>
+          <div style="position:absolute;left:700px;top:860px;width:480px;height:80px;border-radius:50%;background:radial-gradient(ellipse at center, rgba(120,128,140,0.08), rgba(120,128,140,0) 70%);transform:rotate(-3deg)"></div>
+        </div>
+        <div id="bgrain" class="full"></div>
+      </div>
+
+      <div id="diag" class="clip full" data-start="0" data-duration="11" data-track-index="1" data-layout-allow-overlap>
+        <div id="diagwrap">
+          <svg id="dsvg" class="full" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <filter id="rough" filterUnits="userSpaceOnUse" x="0" y="0" width="1920" height="1080">
+                <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="5" result="n" />
+                <feDisplacementMap in="SourceGraphic" in2="n" scale="3.2" xChannelSelector="R" yChannelSelector="G" />
+              </filter>
+            </defs>
+            <g id="inkD" filter="url(#rough)"></g>
+          </svg>
+        </div>
+      </div>
+
+      <div id="lock" class="clip full" data-start="0" data-duration="11" data-track-index="2" data-layout-allow-overlap>
+        <div id="lockwrap">
+          <svg id="lsvg" class="full" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg">
+            <g id="inkL" filter="url(#rough)"></g>
+          </svg>
+          <div id="tag"></div>
+        </div>
+      </div>
+
+      <div id="frame" class="clip full" data-start="0" data-duration="11" data-track-index="3" data-layout-ignore></div>
+      <div id="tray" class="clip" data-start="0" data-duration="11" data-track-index="4" data-layout-ignore></div>
+      <div id="vig" class="clip full" data-start="0" data-duration="11" data-track-index="5" data-layout-ignore></div>
+
+      <div id="penlayer" class="clip full" data-start="0" data-duration="11" data-track-index="6" data-layout-allow-overlap>
+        <svg id="psvg" class="full" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <filter id="pshadow" x="-20%" y="-30%" width="150%" height="180%">
+              <feDropShadow dx="9" dy="15" stdDeviation="6" flood-color="#1a1d22" flood-opacity="0.24" />
+            </filter>
+          </defs>
+          <g id="pen" transform="translate(2070 1010)" filter="url(#pshadow)">
+            <g transform="rotate(-34)">
+              <path id="penTip" d="M 0 0 L 32 -8.5 L 32 8.5 Z" fill="#17171c" stroke-linejoin="round" />
+              <rect x="30" y="-11" width="12" height="22" rx="2" fill="#c9ced4" />
+              <rect x="42" y="-15.5" width="164" height="31" rx="5" fill="#fbfbfc" stroke="#cdd1d7" stroke-width="1.5" />
+              <rect id="penBand" x="118" y="-15.5" width="52" height="31" fill="#17171c" />
+              <rect x="48" y="-11" width="152" height="3.5" rx="1.7" fill="#ffffff" opacity="0.9" />
+              <rect id="penCap" x="206" y="-17.5" width="56" height="35" rx="8" fill="#17171c" />
+              <rect x="216" y="-24" width="40" height="7" rx="3" fill="#c9ced4" />
+            </g>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <script>
+      const DUR = 11;
+      const SVGNS = "http://www.w3.org/2000/svg";
+      const INK = "#17171c", BLUE = "#1f5fe0", RED = "#e32b21";
+      const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+      const lerp = (a, b, u) => a + (b - a) * u;
+      const easeDraw = gsap.parseEase("power1.inOut");
+      const easeIn = gsap.parseEase("power2.in");
+      const easeOut = gsap.parseEase("power2.out");
+      const easeIO = gsap.parseEase("power2.inOut");
+
+      /* all path data is absolute M / L / C pairs, so it can be shifted and scaled by pair */
+      function tr(d, dx, dy, s) {
+        return d.replace(/(-?\d+(?:\.\d+)?)\s+(-?\d+(?:\.\d+)?)/g, (m, x, y) =>
+          (+(x * s + dx).toFixed(1)) + " " + (+(y * s + dy).toFixed(1)));
+      }
+
+      /* handwriting glyphs: local coords, baseline y = 0, left edge x = 0 */
+      const G = {
+        I: { w: 44, s: ["M 22 -100 C 24 -66 20 -30 22 0"] },
+        d: { w: 66, s: ["M 54 -52 C 30 -62 6 -46 6 -26 C 6 -6 32 4 56 -12 C 58 -50 56 -80 56 -106"] },
+        e: { w: 58, s: ["M 8 -28 C 28 -28 48 -32 46 -42 C 42 -62 6 -62 4 -30 C 2 -4 28 6 50 -10"] },
+        a: { w: 56, s: ["M 46 -50 C 24 -62 2 -48 2 -26 C 2 -4 28 4 48 -14 C 49 -30 49 -44 47 -54 C 48 -38 50 -16 54 0"] },
+        P: { w: 78, s: ["M 18 22 C 20 -20 16 -60 18 -98 C 58 -108 88 -84 70 -62 C 56 -48 36 -50 18 -52"] },
+        l: { w: 30, s: ["M 12 -106 C 8 -70 8 -30 14 -4 C 16 2 22 2 28 -6"] },
+        n: { w: 62, s: ["M 6 -54 C 8 -30 6 -14 6 0 C 6 -20 6 -34 6 -40 C 16 -58 52 -62 54 -38 C 55 -22 54 -10 58 0"] },
+        S: { w: 76, s: ["M 66 -90 C 48 -110 8 -102 10 -78 C 12 -56 58 -64 62 -36 C 66 -8 22 2 0 -20"] },
+        h: { w: 58, s: ["M 6 -106 C 4 -70 4 -30 8 0 C 6 -16 6 -26 6 -36 C 20 -60 52 -60 52 -34 C 52 -20 50 -10 56 0"] },
+        i: { w: 30, s: ["M 10 -54 C 10 -34 10 -16 14 0", "M 9 -82 L 12 -77"] },
+        p: { w: 66, s: ["M 8 -54 C 8 -20 8 10 10 44 C 10 10 10 -20 10 -46 C 36 -64 70 -54 68 -28 C 66 -6 32 0 11 -14"] },
+        F: { w: 72, s: ["M 14 0 C 16 -30 14 -60 16 -100 C 36 -106 62 -104 80 -100", "M 16 -58 C 32 -62 50 -60 64 -58"] },
+        r: { w: 50, s: ["M 8 0 C 6 -22 8 -40 8 -52 C 14 -58 34 -64 48 -52"] },
+        y: { w: 64, s: ["M 4 -56 C 10 -34 24 -16 40 -8", "M 58 -58 C 50 -30 34 10 14 40 C 10 46 4 44 2 38"] }
+      };
+      function word(keys, x0, base, s, gap) {
+        const out = [];
+        let x = x0;
+        keys.forEach((k) => {
+          G[k].s.forEach((d) => out.push({ d: tr(d, x, base, s), glyph: k }));
+          x += (G[k].w + gap) * s;
+        });
+        return out;
+      }
+
+      /* ---------- stroke lists: [d, width, colour, duration, gap before] ---------- */
+      const D = []; // diagram strokes
+      const L = []; // lockup strokes
+      function add(list, d, w, color, dur, gap) { list.push({ d, w, color, dur, gap }); }
+
+      // beat 1: lightbulb + "Idea"
+      add(D, "M 385 462 C 350 440 312 410 312 355 C 312 292 360 250 420 250 C 482 250 530 295 528 356 C 526 408 492 440 456 462", 8, INK, 0.5, 0);
+      add(D, "M 383 478 C 405 484 438 484 458 476 L 455 502 C 436 508 410 508 388 502 L 404 526 C 415 540 432 540 442 526 L 455 502", 8, INK, 0.16, 0.05);
+      add(D, "M 398 478 C 396 420 392 392 408 382 C 424 374 420 400 421 420 C 422 400 418 374 436 382 C 450 392 444 420 442 476", 8, INK, 0.12, 0.04);
+      add(D, "M 420 222 C 421 208 419 194 420 180", 8, INK, 0.07, 0.05);
+      add(D, "M 332 262 C 322 250 310 238 296 226", 8, INK, 0.07, 0.03);
+      add(D, "M 508 262 C 520 250 532 238 546 226", 8, INK, 0.07, 0.03);
+      const timing1 = [[0.08, 0.14], [0.18, 0.03], [0.13, 0.03], [0.13, 0.03]];
+      word(["I", "d", "e", "a"], 299, 770, 1, 6).forEach((st, i) => add(D, st.d, 8, INK, timing1[i][0], timing1[i][1]));
+
+      // beat 2: arrow, checklist, "Plan"
+      add(D, "M 636 420 C 676 404 720 410 772 404", 8, INK, 0.15, 0.22);
+      add(D, "M 742 372 C 758 386 770 396 778 404 C 768 416 756 428 744 440", 8, INK, 0.1, 0.03);
+      add(D, "M 840 238 C 900 232 1010 236 1084 232 C 1088 320 1086 440 1090 566 C 1020 572 900 568 834 572 C 836 480 832 340 840 238", 8, INK, 0.3, 0.12);
+      add(D, "M 920 236 C 918 206 1002 204 1000 234", 8, INK, 0.06, 0.03);
+      const row = "M 868 304 C 880 302 894 303 904 304 C 905 316 904 330 905 340 C 892 342 880 341 867 341 C 868 330 867 316 868 304 M 930 324 C 960 318 1000 328 1052 320";
+      add(D, row, 8, INK, 0.16, 0.04);
+      add(D, tr(row, 0, 90, 1), 8, INK, 0.16, 0.03);
+      add(D, tr(row, 0, 180, 1), 8, INK, 0.16, 0.03);
+      const tick = "M 872 322 L 884 338 C 894 320 906 306 920 292";
+      add(D, tick, 8, BLUE, 0.08, 0.08);
+      add(D, tr(tick, 0, 90, 1), 8, BLUE, 0.08, 0.03);
+      add(D, tr(tick, 0, 180, 1), 8, BLUE, 0.08, 0.03);
+      const timing2 = [[0.12, 0.15], [0.07, 0.03], [0.11, 0.03], [0.12, 0.03]];
+      word(["P", "l", "a", "n"], 838, 770, 1, 6).forEach((st, i) => add(D, st.d, 8, INK, timing2[i][0], timing2[i][1]));
+
+      // beat 3: arrow, rocket, "Ship", red circle
+      add(D, "M 1166 420 C 1206 404 1250 410 1302 404", 8, INK, 0.15, 0.22);
+      add(D, "M 1272 372 C 1288 386 1300 396 1308 404 C 1298 416 1286 428 1274 440", 8, INK, 0.1, 0.03);
+      add(D, "M 1500 198 C 1548 236 1572 330 1562 446 C 1540 452 1470 454 1438 446 C 1430 330 1452 236 1500 198", 8, INK, 0.32, 0.1);
+      add(D, "M 1500 300 C 1522 298 1534 314 1532 332 C 1530 352 1508 360 1492 352 C 1474 342 1472 316 1486 306 C 1490 303 1496 301 1500 300", 8, INK, 0.1, 0.04);
+      add(D, "M 1446 392 C 1418 410 1400 440 1396 484 C 1416 478 1432 472 1440 464", 8, INK, 0.08, 0.03);
+      add(D, "M 1554 392 C 1582 410 1600 440 1604 484 C 1584 478 1568 472 1560 464", 8, INK, 0.08, 0.03);
+      add(D, "M 1476 462 C 1478 494 1490 522 1500 550 C 1510 522 1522 494 1526 462", 8, INK, 0.08, 0.03);
+      const timing3 = [[0.12, 0.15], [0.12, 0.03], [0.05, 0.03], [0.02, 0.02], [0.12, 0.03]];
+      word(["S", "h", "i", "p"], 1376, 770, 1, 6).forEach((st, i) => add(D, st.d, 8, INK, timing3[i][0], timing3[i][1]));
+      add(D, "M 1376 330 C 1366 218 1446 150 1522 154 C 1620 160 1676 262 1666 380 C 1658 500 1600 590 1512 596 C 1424 602 1376 484 1376 330 C 1376 296 1384 262 1402 236", 8, RED, 0.35, 0.2);
+
+      // lockup: hand-drawn mark + "Ferry"
+      add(L, "M 692 572 C 732 570 764 604 762 644 C 760 684 726 712 690 712 C 652 712 622 680 622 642 C 622 604 652 574 692 572 C 704 572 716 575 724 580", 8, INK, 0.22, 0);
+      add(L, "M 690 594 C 689 614 691 636 690 652 L 738 650 C 722 628 706 610 690 594", 8, INK, 0.08, 0.03);
+      add(L, "M 654 664 L 744 662 C 736 684 700 690 676 684 C 666 680 658 672 654 664", 8, INK, 0.08, 0.03);
+      const timing4 = [[0.14, 0.12], [0.05, 0.02], [0.12, 0.03], [0.10, 0.03], [0.10, 0.03], [0.06, 0.03], [0.10, 0.02]];
+      word(["F", "e", "r", "r", "y"], 818, 720, 1.55, 4).forEach((st, i) => add(L, st.d, 11, INK, timing4[i][0], timing4[i][1]));
+
+      /* ---------- build the paths ---------- */
+      function build(list, groupId) {
+        const g = document.getElementById(groupId);
+        list.forEach((s) => {
+          const p = document.createElementNS(SVGNS, "path");
+          p.setAttribute("d", s.d);
+          p.setAttribute("fill", "none");
+          p.setAttribute("stroke", s.color);
+          p.setAttribute("stroke-width", s.w);
+          p.setAttribute("stroke-linecap", "round");
+          p.setAttribute("stroke-linejoin", "round");
+          p.setAttribute("pathLength", "1");
+          p.setAttribute("stroke-dasharray", "1 1");
+          p.setAttribute("stroke-dashoffset", "1");
+          p.style.opacity = "0";
+          g.appendChild(p);
+          s.el = p;
+          s.len = p.getTotalLength();
+          const a = p.getPointAtLength(0), b = p.getPointAtLength(s.len);
+          s.S = { x: a.x, y: a.y };
+          s.E = { x: b.x, y: b.y };
+        });
+      }
+      build(D, "inkD");
+      build(L, "inkL");
+
+      /* fit a stroke list into [start, end]: durations and gaps scale together */
+      function schedule(list, start, end) {
+        let sum = 0;
+        list.forEach((s, i) => { sum += s.dur + (i ? s.gap : 0); });
+        const K = (end - start) / sum;
+        let t = start;
+        list.forEach((s, i) => {
+          if (i) t += s.gap * K;
+          s.t0 = t;
+          s.t1 = t + s.dur * K;
+          t = s.t1;
+        });
+      }
+      schedule(D, 0.4, 6.3);
+      schedule(L, 6.95, 8.3);
+      const ALL = D.concat(L);
+
+      /* typed tagline */
+      const TAG = "Plans your team can follow.";
+      const TT0 = 8.22, TT1 = 8.68;
+      const tagEl = document.getElementById("tag");
+      const tagSpans = [];
+      for (const ch of TAG) {
+        const sp = document.createElement("span");
+        sp.textContent = ch;
+        tagEl.appendChild(sp);
+        tagSpans.push(sp);
+      }
+
+      /* ---------- marker pen ---------- */
+      const OFF = { x: 2070, y: 1010 };
+      const ENTER0 = 0.0;
+      const EXIT1 = 8.72;
+      const penEl = document.getElementById("pen");
+      const penTip = document.getElementById("penTip");
+      const penBand = document.getElementById("penBand");
+      const penCap = document.getElementById("penCap");
+      let penColor = "";
+
+      function penState(t) {
+        const n = ALL.length;
+        const f = ALL[0], l = ALL[n - 1];
+        if (t < f.t0) {
+          const u = clamp((t - ENTER0) / (f.t0 - ENTER0), 0, 1);
+          const e = easeOut(u);
+          return { x: lerp(OFF.x, f.S.x, e), y: lerp(OFF.y, f.S.y, e), lift: 36 * Math.sin(Math.PI * u), color: f.color };
+        }
+        if (t >= l.t1) {
+          const u = clamp((t - l.t1) / (EXIT1 - l.t1), 0, 1);
+          const e = easeIn(u);
+          return { x: lerp(l.E.x, OFF.x, e), y: lerp(l.E.y, OFF.y, e), lift: 24 * Math.min(1, u * 6), color: l.color };
+        }
+        for (let i = 0; i < n; i++) {
+          const s = ALL[i];
+          if (t >= s.t0 && t <= s.t1) {
+            const e = easeDraw(clamp((t - s.t0) / (s.t1 - s.t0), 0, 1));
+            const p = s.el.getPointAtLength(e * s.len);
+            return { x: p.x, y: p.y, lift: 0, color: s.color };
+          }
+          if (i + 1 < n && t > s.t1 && t < ALL[i + 1].t0) {
+            const nx = ALL[i + 1];
+            const u = (t - s.t1) / (nx.t0 - s.t1);
+            const e = easeIO(u);
+            const dist = Math.hypot(nx.S.x - s.E.x, nx.S.y - s.E.y);
+            const lmax = Math.min(70, 8 + dist * 0.1);
+            return { x: lerp(s.E.x, nx.S.x, e), y: lerp(s.E.y, nx.S.y, e), lift: lmax * Math.sin(Math.PI * u), color: u < 0.5 ? s.color : nx.color };
+          }
+        }
+        return { x: l.E.x, y: l.E.y, lift: 0, color: l.color };
+      }
+
+      /* ---------- render from timeline time ---------- */
+      function render(t) {
+        for (let i = 0; i < ALL.length; i++) {
+          const s = ALL[i];
+          const p = clamp((t - s.t0) / (s.t1 - s.t0), 0, 1);
+          s.el.setAttribute("stroke-dashoffset", (1 - easeDraw(p)).toFixed(4));
+          s.el.style.opacity = p > 0 ? "1" : "0";
+        }
+        for (let i = 0; i < tagSpans.length; i++) {
+          tagSpans[i].style.opacity = t >= TT0 + (i * (TT1 - TT0)) / tagSpans.length ? "1" : "0";
+        }
+        const ps = penState(t);
+        penEl.setAttribute("transform", "translate(" + ps.x.toFixed(2) + " " + (ps.y - ps.lift).toFixed(2) + ")");
+        if (ps.color !== penColor) {
+          penColor = ps.color;
+          penTip.setAttribute("fill", ps.color);
+          penBand.setAttribute("fill", ps.color);
+          penCap.setAttribute("fill", ps.color);
+        }
+      }
+
+      /* ---------- timeline ---------- */
+      const tl = gsap.timeline({ paused: true });
+      tl.set("#diagwrap", { scale: 1, y: 0, transformOrigin: "960px 462px" }, 0);
+
+      // diagram shrinks and moves up; the lockup draws below it
+      tl.to("#diagwrap", { scale: 0.6, y: -202, duration: 0.65, ease: "power3.inOut" }, 6.55);
+
+      // all ink, the pen and the typed tagline are functions of timeline time
+      tl.to({ v: 0 }, { v: 1, duration: DUR, ease: "none", onUpdate: () => render(tl.time()) }, 0);
+
+      render(0);
+      tl.set({}, {}, DUR);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

@@ -9,6 +9,7 @@ A title, Captions that keep up, sits in a blue selection box with eight handles 
 - Preview video: https://media.motionboard.app/bounding-box.mp4
 - Recipe page (preview film and original side by side): https://motionboard.app/recipes/selection-box-animation/
 - Film length: 11s, 1920x1080
+- Original reference: ElevenLabs Captions (YouTube, 0:01) https://www.youtube.com/watch?v=tEOMPQ5xFUs&t=1s
 
 ## How to use this recipe
 

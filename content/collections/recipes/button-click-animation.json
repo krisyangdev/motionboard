@@ -16,7 +16,14 @@
     "cat": "B",
     "star": false,
     "video": "publish-press",
-    "samples": [],
+    "samples": [
+      {
+        "t": "Framer",
+        "id": "G9O1Ex3EXno",
+        "at": "0:31–0:35",
+        "s": 31
+      }
+    ],
     "text": {
       "en": {
         "why": "A button press is a short chain of cause and effect, and the film makes each link visible in order: hover, press, ripple, wait, result. The cursor arrives on a curve (x eases out while y eases in and out) so it reads as a hand and stops on the button, and the button brightens a moment before the click, which tells the viewer the pointer is on target. The press is a 0.07s squash to 0.94 with a darker blue, followed by a springy release, and the ripples start on the same frame at the click point, so the press and the result are tied to one instant. Then the label changes in two states, a spinner and a check with the word Live, each readable for about 0.7–0.9s, so the viewer sees the click do something. The opening is three one-word beats, Design. Build. Launch., on a white frame at 240px, so the Publish button is the only large shape in the second half and every part of the frame is either a word or the button. The final verb is in the accent color and the button repeats it, which links the verbs to the action. There is one accent color, blue #3b5bff, and the film ends on a still lockup.",
@@ -111,7 +118,7 @@
     }
   },
   "published": "2026-12-03",
-  "updated": "2026-12-03",
+  "updated": "2026-12-06",
   "en": {
     "keyword": "Button Click Animation",
     "demand": {

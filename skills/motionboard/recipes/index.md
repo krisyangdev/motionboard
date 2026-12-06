@@ -1,6 +1,6 @@
 # Motionboard recipes
 
-100 recipes, grouped by where they sit in a launch film. Each line: English name, slug (the file is `./<slug>.md`), what the shot does, film length. Each recipe page on https://motionboard.app shows the preview film next to the original.
+110 recipes, grouped by where they sit in a launch film. Each line: English name, slug (the file is `./<slug>.md`), what the shot does, film length. Each recipe page on https://motionboard.app shows the preview film next to the original.
 
 ## Opening
 
@@ -23,6 +23,8 @@
 - **Signature Animation** `signature-animation`: A handwritten hello writes itself in white over a warm, softly blurred room, stroke by stroke, with a faint shadow under the pen line. A sans line fades up under it, the footage darkens, and the word moves up above the Wren lockup. (11s)
 - **Rotating Text Animation** `rotating-text-animation`: One sentence, One AI tool to, ends in a pill whose phrase rolls up and out with a short blur while the next one rolls in from below. The pill resizes to each phrase, the last roll lands on do it all, and the sentence moves up for the Quire lockup. (11s)
 - **Selection Box Animation** `selection-box-animation`: A title, Captions that keep up, sits in a blue selection box with eight handles on a dotted canvas. A cursor drags the right handle in and the text re-wraps to two lines and then three, then drags the corner out and the text returns to two lines at a larger size. The box fades, the type shrinks into a tagline and the Glyph lockup settles. (11s)
+- **Lower Third Animation** `lower-third-animation`: A founder talks to camera in a studio. A coral bar grows at the bottom left, the name Maya Lindqvist reveals from behind a mask and the title Founder & CEO, Tessel rises under it. The strap leaves, a white topic pill slides in at the bottom right, and the footage dims behind the Tessel lockup. (11s)
+- **VHS Effect** `vhs-effect`: A blue VCR screen with PLAY in the corner rolls into a phone showing a video diary app, with a large Rewind title beside it, all under tape noise and tracking bands. The display flips to REW, the picture rolls and the date stamp counts back to January 1, then the Rewind lockup settles and holds still. (10.5s)
 
 ## Product reveal
 
@@ -46,6 +48,9 @@
 - **Siri Animation** `siri-animation`: A dark device screen shows a dimmed calendar. A small glowing orb pulses as if listening, stretches into a wide capsule with a rotating rainbow edge, types Move my 3pm with Dana to tomorrow, and grows into an answer card reading Done. Moved to Thu 3:00 PM before the Iris lockup. (11s)
 - **Thermal Camera Effect** `thermal-camera-effect`: A phone seen from the back at a slight angle glows in false colour: a white-hot spot at the chip spreads through the cooling chamber while a large readout falls from about 46°C to about 40°C. The heat layer wipes away top to bottom, the plain phone slides right, the caption Cooler under load. appears, and the Ember lockup follows. (11s)
 - **Product Turntable** `product-turntable`: A flat black earbud case sits on a white background. Light comes up across it, it turns in space from front to side to back and to a three-quarter view, the lid opens to show two earbuds and a green status light, and the case slides left beside the Drift lockup. (10.8s)
+- **Ken Burns Effect** `ken-burns-effect`: A coastal village street at golden hour pushes in slowly toward the sea while a label names it Calla Steps. A lake with an alpine cabin pulls out and pans across the water, and a lantern market street pans upward. The last photo shrinks into the trip card of a phone beside the Wayfare lockup. (11s)
+- **Stop Motion Effect** `stop-motion-effect`: Five clay balls roll onto a paper backdrop, bump together and press into one coral clay speaker. The speaker hops twice and two sound arcs pop out, then the clay letters of Pebble drop in beside it and the tagline Sound you can hold. appears. (11s)
+- **Speed Lines Animation** `speed-lines-animation`: On white paper, black speed lines stream right to left while a red Dash phone streaks in from the right and stops in the centre. The phone pulls back and slams forward into a burst of radial focus lines, with two inverted frames and a shake at the hit. A 12 MIN! caption lands beside it, the lines retract, a halftone dot field fades in and the Dash lockup settles. (11s)
 
 ## Features
 
@@ -75,6 +80,7 @@
 - **Sound Wave Animation** `sound-wave-animation`: A round mic button is clicked and widens into a pill with a live waveform, a record dot and a timer, while a transcript appears word by word above it. The pill then collapses into a note card, three audio player cards stack in with a playhead sweeping the first, and the Echo lockup follows. (11s)
 - **Keystroke Visualizer** `keystroke-visualizer`: Keycap chips pop in at the bottom left as each shortcut runs. ⌘ K opens a command bar, two ↓ presses move the highlight down two rows, and ↵ runs Start Timer with a toast, then the Strata lockup. (11s)
 - **Dashboard Animation** `dashboard-animation`: Seven dashboard cards drift in a slow orbit around a Loading analytics… label, then fly one after another into a bento grid. Numbers count up, a line chart draws, bars grow and a donut sweeps, and the grid clears for the Plinth lockup. (11s)
+- **Whiteboard Animation** `whiteboard-animation`: A marker pen draws a lightbulb on a clean whiteboard and writes Idea under it, then an arrow, a checklist with blue ticks and Plan, then an arrow, a rocket and Ship with a red circle around it. The sketch shrinks to the top and the pen writes the Ferry mark, the wordmark and a typed tagline. (11s)
 
 ## Transitions
 
@@ -96,6 +102,8 @@
 - **Pixel Transition** `pixel-transition`: A white stats card sits on a dark screen with four counting numbers. Square blocks then flip from the top left to the bottom right, turning the dark scene into a saturated blue one with the headline See what to improve next, before the Pylon lockup. (11s)
 - **Split Text Effect** `split-text-effect`: A huge black word, IMAGINE, fills a white frame, then splits in the middle. A fanned stack of five image cards rises into the gap, the top card lifts away four times, and the stack bursts into a ten-card collage above and below the word. The halves close, the word becomes Imagine anything., and the Tint lockup follows. (11s)
 - **Photo Collage Animation** `photo-collage-animation`: Eleven tilted photo cards sit in a tight stack, turn slowly and shuffle. They then fly out to the edges of the frame, partly cropped, and the headline One prompt, a whole scene. settles in the empty centre before the Foley lockup. (11s)
+- **Datamosh Effect** `datamosh-effect`: A dark Spool editor with a sunset preview and a colourful timeline drops to coarse blocks while a large orange-pink orb sweeps in from the left. The editor's pixels melt and stream along the orb's path in coloured trails until a clean teal frame cuts in, the orb settles under the headline Make it move., and the Spool lockup follows. (11s)
+- **TV Static Effect** `tv-static-effect`: A grey, frozen video call plays on an old CRT in a dim living room. The channel changes to full-screen snow, the camera pushes into the screen until the case is gone, and the picture rolls once into a colourful Relay call before the lockup. (11s)
 
 ## Ending
 
@@ -116,3 +124,5 @@
 - **Coming Soon Animation** `coming-soon-animation`: On black with a faint dot grid, a monospace teaser types NEW KESTREL and COMING 2027, each letter flickering through random glyphs before it settles. After a pause the text glitches once, the Kestrel mark appears above it and the line kestrel.app/waitlist types underneath. (11s)
 - **Particle Logo Animation** `particle-logo-animation`: On black, a sphere of fine blue and violet particles swirls and tightens, then condenses and flows in spirals into a four-point star mark. The particles cross-fade into a crisp vector mark, which slides left as the name Halcyon and a tagline arrive. (11s)
 - **Button Click Animation** `button-click-animation`: Three words, Design. Build. Launch., cut in one after another on white. A large blue Publish button scales in, a cursor arrow glides to it, and the click squashes the button and sends ripples out. The label turns into a spinner, then a check with Live, and the film ends on the Plume lockup. (11s)
+- **Glitch Effect** `glitch-effect`: A dark Vanta threat monitor shows a green status dot, a live line chart and three stat tiles. The picture then breaks up in short bursts: horizontal slices slide sideways, rectangular blocks flash in cyan, magenta and white, and one frame drops to black. The panel falls apart into black, and the Vanta lockup glitches in and settles clean. (10s)
+- **Film Grain Effect** `film-grain-effect`: A desert highway at sunset with a vintage convertible, seen as old film with grain, weave, flicker, dust and a wandering scratch. The title MARLOW presents fades over the sky, a burn grows from the right edge and whites out the frame, and the Marlow lockup settles on a dark film leader. (11s)

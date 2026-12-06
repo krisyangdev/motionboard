@@ -16,7 +16,14 @@
     "cat": "E",
     "star": false,
     "video": "collage-disperse",
-    "samples": [],
+    "samples": [
+      {
+        "t": "ElevenLabs SFX v3",
+        "id": "O4662zuKj2A",
+        "at": "0:18–0:21",
+        "s": 18
+      }
+    ],
     "text": {
       "en": {
         "why": "A dispersal lets one film show many images and still end on one clear sentence: the cards are the evidence and the headline is the claim. The tight stack first reads as a pile of examples. The slow turn, the breathing and two shuffles keep it alive before anything moves outward, and a small squeeze to 0.94 just before the burst gives the dispersal a wind-up. Cards leave top card first in 0.04s steps, so the burst travels through the pile as a wave, and power3.out makes it fast at the start and soft on landing. Each card lands along the frame edge, partly cropped, so the set reads as a wall that continues past the frame while the centre band stays empty. The headline starts at 3.75s while the last cards are still landing, so the eye follows the clearing as it fills. The first two words are grey and the rest are ink, which puts the weight on the end of the sentence. A very slow linear drift keeps the edge cards alive during the 2.1s hold. The 11 scenes differ in colour and light (a warm hallway, a dark street, a green forest, a blue beach), so the edges read as varied. Cards and headline leave together before the lockup begins, so the logo never shares the frame with them. One accent colour, blue #3f5bff, appears only on the mark.",
@@ -111,7 +118,7 @@
     }
   },
   "published": "2026-12-03",
-  "updated": "2026-12-03",
+  "updated": "2026-12-06",
   "en": {
     "keyword": "Photo Collage Animation",
     "demand": {

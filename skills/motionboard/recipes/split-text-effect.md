@@ -9,6 +9,7 @@ A huge black word, IMAGINE, fills a white frame, then splits in the middle. A fa
 - Preview video: https://media.motionboard.app/split-word.mp4
 - Recipe page (preview film and original side by side): https://motionboard.app/recipes/split-text-effect/
 - Film length: 11s, 1920x1080
+- Original reference: ElevenLabs Huedini (YouTube, 0:02) https://www.youtube.com/watch?v=xEeTA9I8W4k&t=2s
 
 ## How to use this recipe
 

@@ -1,0 +1,183 @@
+{
+  "slug": "glitch-effect",
+  "category": [
+    "close"
+  ],
+  "media": {
+    "kind": "video",
+    "src": "https://media.motionboard.app/glitch-out.mp4",
+    "poster": "https://media.motionboard.app/glitch-out.jpg",
+    "width": 1920,
+    "height": 1080,
+    "duration": 10
+  },
+  "data": {
+    "n": 102,
+    "cat": "D",
+    "star": false,
+    "video": "glitch-out",
+    "samples": [],
+    "text": {
+      "en": {
+        "why": "The break-up is built from two things a viewer reads as damaged video: horizontal slices that jump sideways in hard steps, and rectangular blocks that show a copy of another region or a flat wrong colour. The panel is rendered into an offscreen canvas, then recomposed every frame from a seeded random generator keyed on the frame index, so the same frame always breaks the same way and every render matches. Slice and block layouts re-roll every 2–3 frames with no easing between them, which is how a digital fault looks. Intensity comes in four short bursts of 2–6 frames with clean frames between them, so the picture keeps recovering and the viewer reads each burst as a separate hit. Channel offset appears on only 3 frames, which keeps this film clearly apart from a smooth RGB split: slices and blocks carry the effect. Two short frame holds and one black frame add the stutter of a dropped signal. The panel then breaks apart completely and the screen goes black for about 0.4s. The lockup glitches in through the same slices and blocks at falling intensity, so the end of the effect is the arrival of the brand. The lockup lands clean at 6.83s and holds completely still to the end. There is one accent colour, green #2ee6a6; the cyan, magenta and white blocks appear only inside the glitch.",
+        "spec": [
+          [
+            "Timing",
+            "Film 10s. Panel fades and scales in 0–0.9s; line chart draws 0.5–2.8s; stat tiles fade in from 0.7s (0.12s stagger, 0.4s each); events count 2.38M→2.41M over 0.8–3.0s; burst 1 at 3.03–3.10s (2 frames); burst 2 at 3.13–3.33s (6 frames); frame hold 3.33–3.43s; burst 3 at 3.53–3.73s (6 frames); one black frame at 3.73s; burst 4 at 3.87–4.07s (6 frames); frame hold 4.07–4.13s; panel break-up 4.17–4.53s; black from 4.53s; lockup glitches in 4.9–6.83s; clean lockup holds 6.83–10s"
+          ],
+          [
+            "Easing",
+            "No easing between glitch frames: bands and blocks jump in hard steps and hold for 2–3 frames. Panel entrance and tile fades use power3.out; the chart line uses an ease-out of power 1.6; the status ring pulses on a 1.1s linear loop. During the lockup glitch the band shift falls as (1 − progress)^1.3 and the share of visible bands rises with a smoothstep over the first 62% of the glitch; the break-up shift grows as 40 + 300q + 2400q³ px, with q running 0→1"
+          ],
+          [
+            "Camera",
+            "Locked camera with no push or drift. The picture is composed on one 1920x1080 canvas; the panel sits centred at 1240x700px (x 340–1580, y 190–890)"
+          ],
+          [
+            "Subject",
+            "Vanta threat monitor card, 1240x700px with a 22px corner radius: a 48px crescent mark and Threat monitor at 44px, Last 60 min at 28px, a 32px green dot with All systems normal at 34px, a live line chart (4px line, area fill, glowing head dot) and three tiles with numbers at 56px and labels at 28px: 2.41M Events scanned, 0 Open threats, 99.99% Uptime. Glitch: 14–22 horizontal bands 8–90px tall over y 180–900, shifted sideways 30–220px in bursts; 6–12 macroblocks 40–160px wide and 40–130px tall, each a copy of another region or a flat <code>#00ffd0</code>, <code>#ff2bd6</code> or <code>#ffffff</code>; red and cyan channel copies 6–12px apart on 3 frames. Lockup: 168px crescent mark, Vanta at 150px weight 700, See every threat. at 48px"
+          ],
+          [
+            "Sync",
+            "Bands re-roll every 3 frames in bursts 2 and 4 and every 2 frames in bursts 1 and 3, while blocks re-roll every 2 frames, so the two layouts rarely change together. The three channel-offset frames (3.17s, 3.57s, 3.93s) fall in the middle of bursts 2, 3 and 4. The panel is readable between bursts, which makes each burst a separate hit. The black frame at 3.73s follows burst 3 directly. Three thin bars flash at 4.8s in the black, just before the lockup starts to arrive. The lockup settles at 6.83s and leaves 3.17s of stillness"
+          ],
+          [
+            "Style",
+            "Radial background <code>#0b0d12</code> to <code>#030305</code>, one accent green <code>#2ee6a6</code>, glitch colours <code>#00ffd0</code>, <code>#ff2bd6</code> and white used only inside the glitch; Inter in weights 400–700, tagline <code>#9aa1b2</code>; a static grain layer at 10% opacity; everything drawn on canvas with no CSS filters"
+          ]
+        ],
+        "prompt": "Build a 10-second, 1920x1080, 30 fps dark film called Glitch Out for a fictional product, Vanta (a security monitoring tool). Draw everything on one canvas, redrawn from one paused GSAP timeline in an onUpdate, so every frame is repeatable. Take frame = floor(t × 30) and use a seeded PRNG (mulberry32) keyed on the frame index for all randomness; never Math.random or the clock. Background: radial gradient from #0b0d12 in the centre to #030305 at the edges, Inter font, accent green #2ee6a6, plus a static grain layer at 10% opacity. Render the scene into an offscreen canvas first (the source), then compose each visible frame from it.\n\nScene A (0–3.0s): a centred dark card, 1240x700px, corner radius 22, at x 340–1580, y 190–890. Header: a crescent mark and Threat monitor at 44px, Last 60 min at 28px on the right. Status row: a 32px green dot with a pulsing ring and All systems normal at 34px. A live line chart that draws left to right over 0.5–2.8s with a 4px green line, a soft area fill and a glowing head dot. Three tiles with numbers at 56px and labels at 28px: 2.41M Events scanned (counting up from 2.38M), 0 Open threats, 99.99% Uptime. The card fades in and scales 0.965→1 over 0–0.9s with power3.out.\n\nGlitch composer: cut the source into 14–22 horizontal bands of 8–90px over y 180–900. On a glitch frame, shift a share of the bands sideways by 30–220px in hard steps with no easing. Then stamp 6–12 macroblocks 40–160px wide on top: half show a copy of another region of the source, the rest are flat #00ffd0, #ff2bd6 or #ffffff. Re-roll the band layout every 2–3 frames and the blocks every 2 frames. Channel offset (a red copy and a cyan copy 6–12px apart, added together on black) appears on exactly three frames: 95, 107 and 118. Slices and blocks carry the effect, so keep the channel offset to those frames.\n\nBurst schedule (frame numbers at 30 fps): 91–92 mild, 94–99, 106–111 and 116–121, each followed by clean frames. Repeat frame 99 for frames 100–102 and frame 121 for 122–123. Frame 112 is fully black. Panel break-up, frames 125–135: every band shifts further each frame (from about 40px to over 2,000px), bands drop out progressively, 12 blocks and then 6, and frame 135 shows only the background. Frames 136–146 stay black; at frame 144 draw three thin white and cyan bars 6–14px tall.\n\nLockup (frames 147–204, 4.9–6.83s): draw the lockup into the source as a 168px crescent mark with a small light inside the cut, Vanta at 150px weight 700 with −4.5px tracking, and See every threat. at 48px in #9aa1b2 below. Glitch it in with the same composer over bands on y 320–780 (8–60px tall): intensity = (1 − progress)^1.3, the share of visible bands rises from 10% to 100% over the first 62% of the glitch, block count = round(12 × intensity). From frame 205 draw the lockup plain and keep it completely still until 10s: no jitter, no grain change, nothing animating on it.",
+        "says": [
+          "The dashboard tears into sliding strips and coloured blocks, clears for a moment, then tears again",
+          "The screen breaks up, cuts to black, and the logo glitches in",
+          "Digital corruption that settles into a clean logo"
+        ],
+        "vs": [
+          [
+            "chromatic-aberration-text-effect",
+            "Chromatic Aberration Text stretches a few letters with a smooth RGB split and snaps them back; Glitch Effect cuts a whole interface into sliding bands and stamped blocks, and uses channel offset on only 3 frames."
+          ],
+          [
+            "pixel-transition",
+            "Pixel Transition flips an orderly grid of squares from one clean scene to the next; Glitch Effect corrupts one picture with random slices and blocks in short bursts, then breaks it down to black."
+          ]
+        ]
+      },
+      "zh": {
+        "why": "画面的崩坏由两样东西构成，观众一眼就读成视频损坏：横向的条带按硬步进左右跳动，矩形色块里是画面别处的拷贝或一块错误的纯色。面板先画进离屏画布，每一帧再按帧序号做种子的随机数重新拼合，所以同一帧每次崩得一样，每次渲染结果一致。条带和色块的布局每 2–3 帧重排一次，中间不做缓动，数字故障就是这个样子。强度分成四次 2–6 帧的短爆发，爆发之间是干净的画面，画面一直在恢复，观众把每次爆发读成独立的一击。通道错位只出现在 3 帧上，让这支片子和平滑的 RGB 分离保持明显的距离：效果由条带和色块承担。两次短暂的画面停住和一帧全黑，补上信号掉帧的卡顿感。随后面板彻底崩开，屏幕黑约 0.4s；字标用同样的条带和色块、强度逐步下降地闪入，效果的结束就是品牌的到来。字标 6.83s 干净落定，之后完全静止到片尾。全片只有一个强调色绿色 #2ee6a6；青、品红和白色的色块只出现在故障里。",
+        "spec": [
+          [
+            "时长",
+            "全片 10s。面板 0–0.9s 淡入并放大；折线图 0.5–2.8s 画出；统计卡 0.7s 起淡入（错开 0.12s，每张 0.4s）；事件数 0.8–3.0s 从 2.38M 滚到 2.41M；第 1 次爆发 3.03–3.10s（2 帧）；第 2 次 3.13–3.33s（6 帧）；画面停住 3.33–3.43s；第 3 次 3.53–3.73s（6 帧）；3.73s 一帧全黑；第 4 次 3.87–4.07s（6 帧）；画面停住 4.07–4.13s；面板崩开 4.17–4.53s；4.53s 起黑屏；字标 4.9–6.83s 以故障方式出现；干净的字标 6.83–10s 保持"
+          ],
+          [
+            "缓动",
+            "故障帧之间没有缓动：条带和色块按硬步进跳动，每个布局保持 2–3 帧。面板入场和统计卡淡入用 power3.out；折线用幂 1.6 的缓出；状态圆点的光圈以 1.1s 线性循环脉动。字标故障期间条带位移按 (1 − 进度)^1.3 下降，可见条带的比例在故障的前 62% 内按 smoothstep 上升；崩开阶段的位移按 40 + 300q + 2400q³ px 增长，q 从 0 走到 1"
+          ],
+          [
+            "镜头",
+            "机位锁定，没有推拉和漂移。画面合成在一块 1920x1080 画布上；面板居中，1240x700px（x 340–1580，y 190–890）"
+          ],
+          [
+            "主体",
+            "Vanta 威胁监控卡片，1240x700px，圆角 22px：48px 的新月标志和 44px 的 Threat monitor，右侧 28px 的 Last 60 min，32px 绿点配 34px 的 All systems normal，一条实时折线图（4px 线条、面积填充、发光的端点），三张统计卡，数字 56px、标签 28px：2.41M Events scanned、0 Open threats、99.99% Uptime。故障：y 180–900 范围内 14–22 条横向条带，高 8–90px，爆发时左右位移 30–220px；6–12 个宏块，宽 40–160px、高 40–130px，内容是画面别处的拷贝或纯色 <code>#00ffd0</code>、<code>#ff2bd6</code>、<code>#ffffff</code>；3 帧上叠相距 6–12px 的红色和青色通道拷贝。字标：168px 新月标志，Vanta 150px、字重 700，See every threat. 48px"
+          ],
+          [
+            "同步",
+            "条带在第 2、4 次爆发里每 3 帧重排，在第 1、3 次里每 2 帧重排，色块每 2 帧重排，两套布局很少同时变。三帧通道错位（3.17s、3.57s、3.93s）落在第 2、3、4 次爆发的中段。爆发之间面板读得清，所以每次爆发是独立的一击。3.73s 的全黑帧紧跟第 3 次爆发。4.8s 的黑屏里闪过三条细条，在字标出现之前给一个预告。字标 6.83s 落定，之后留下 3.17s 的静止"
+          ],
+          [
+            "风格",
+            "径向背景 <code>#0b0d12</code> 到 <code>#030305</code>，唯一强调色绿色 <code>#2ee6a6</code>，故障色 <code>#00ffd0</code>、<code>#ff2bd6</code> 和白色只用在故障里；字体 Inter，字重 400–700，标语 <code>#9aa1b2</code>；一层静态颗粒，不透明度 10%；全部画在画布上，不用 CSS 滤镜"
+          ]
+        ],
+        "prompt": "用「故障效果（Glitch Out）」做一支 10 秒、1920x1080、30fps 的深色产品片，虚构产品 Vanta（安全监控工具）。全部画在一块画布上，由一条暂停的 GSAP 时间线在 onUpdate 里重绘，每一帧都可重复。帧号 = floor(t × 30)，所有随机都用以帧序号为种子的 PRNG（mulberry32），不用 Math.random 和时钟。背景：中心 #0b0d12 到边缘 #030305 的径向渐变，字体 Inter，强调色绿色 #2ee6a6，再叠一层 10% 不透明度的静态颗粒。先把场景画进离屏画布（源图），再从它合成每一帧可见画面。\n\n场景 A（0–3.0s）：居中的深色卡片，1240x700px，圆角 22，位置 x 340–1580、y 190–890。顶部：新月标志加 44px 的 Threat monitor，右侧 28px 的 Last 60 min。状态行：32px 绿点带脉动光圈，加 34px 的 All systems normal。一条实时折线图，0.5–2.8s 从左向右画出，4px 绿线、柔和的面积填充和发光的端点。三张统计卡，数字 56px、标签 28px：2.41M Events scanned（从 2.38M 滚上来）、0 Open threats、99.99% Uptime。卡片 0–0.9s 用 power3.out 淡入并从 0.965 放大到 1。\n\n故障合成器：把源图在 y 180–900 范围切成 14–22 条高 8–90px 的横向条带。故障帧里让一部分条带按硬步进左右位移 30–220px，不做缓动。再在上面盖 6–12 个宽 40–160px 的宏块：一半是源图别处的拷贝，其余是纯色 #00ffd0、#ff2bd6 或 #ffffff。条带布局每 2–3 帧重排，色块每 2 帧重排。通道错位（红色拷贝和青色拷贝相距 6–12px，在黑底上相加）只出现在 95、107、118 这三帧；效果靠条带和色块承担，所以通道错位只留在这三帧。\n\n爆发时间表（30fps 的帧号）：91–92 轻微，94–99、106–111、116–121，每次之后是干净的帧。第 100–102 帧重复第 99 帧，第 122–123 帧重复第 121 帧。第 112 帧全黑。面板崩开，第 125–135 帧：每帧条带位移继续加大（从约 40px 到 2000px 以上），条带逐步消失，色块先 12 个后 6 个，第 135 帧只剩背景。第 136–146 帧保持黑屏；第 144 帧画三条 6–14px 高的白色和青色细条。\n\n字标（第 147–204 帧，4.9–6.83s）：把字标画进源图：168px 的新月标志（缺口里有一个小亮点）、150px 字重 700 字距 −4.5px 的 Vanta，下方 48px、#9aa1b2 的 See every threat.。用同一个合成器让它闪入，条带范围 y 320–780（高 8–60px）：强度 = (1 − 进度)^1.3，可见条带的比例在故障前 62% 内从 10% 升到 100%，色块数 = round(12 × 强度)。第 205 帧起直接画干净的字标，完全静止到 10s：没有抖动，颗粒不变，没有任何东西在动。\n\n其他要求：全片只有一块画布、一条时间线，所有可见文字至少 28px，字体 Inter 用 400、500、600、700 四个字重；面板里的字、字标和标语都画在画布上，不用 CSS 滤镜；时间线末尾用 tl.set({}, {}, 10) 收尾，并把时间线挂到 window.__timelines.main。第 112 帧整帧填纯黑（背景一起），第 135 到 146 帧只留背景的暗渐变。",
+        "says": [
+          "界面被撕成滑动的条带和彩色色块，清楚一下，又撕一次",
+          "屏幕崩坏、切黑，然后 Logo 闪着故障进来",
+          "数字损坏之后落成一个干净的 Logo"
+        ],
+        "vs": [
+          [
+            "chromatic-aberration-text-effect",
+            "色差文字效果只把几个字母做平滑的 RGB 拉伸再弹回；故障效果把整个界面切成滑动的条带和盖上去的色块，通道错位只用在 3 帧上。"
+          ],
+          [
+            "pixel-transition",
+            "像素转场让一格格方块按顺序把一个干净场景翻成另一个；故障效果用随机的条带和色块在短爆发里破坏同一幅画面，最后崩成黑屏。"
+          ]
+        ]
+      }
+    }
+  },
+  "published": "2026-12-06",
+  "updated": "2026-12-06",
+  "en": {
+    "keyword": "Glitch Effect",
+    "demand": {
+      "source": "dataforseo",
+      "note": "US monthly search volume 6600 for \"glitch effect\", 1000 for \"glitch logo\" and 720 for \"glitch animation\" (DataForSEO keyword overview)",
+      "checked": "2026-12-05"
+    },
+    "title": "Glitch Effect: Example and Code Recipe",
+    "description": "A security panel breaks into shifted slices and colour blocks in bursts, goes black, then the logo glitches in. Make it with Claude Code or Codex.",
+    "lede": "A dark Vanta threat monitor shows a green status dot, a live line chart and three stat tiles. The picture then breaks up in short bursts: horizontal slices slide sideways, rectangular blocks flash in cyan, magenta and white, and one frame drops to black. The panel falls apart into black, and the Vanta lockup glitches in and settles clean.",
+    "name": "Glitch Effect",
+    "ownName": "Glitch Out",
+    "body": [
+      {
+        "h2": "How to make a Glitch Effect with Claude Code or Codex",
+        "body": "Render the panel into an offscreen canvas, then compose every visible frame from it. On a glitch frame cut the source into 14–22 horizontal bands of 8–90px over y 180–900 and shift a share of them sideways by 30–220px in hard steps. Stamp 6–12 macroblocks 40–160px wide on top: half copy another region of the picture, the rest are flat #00ffd0, #ff2bd6 or #ffffff. Key a seeded PRNG on the frame index so every render matches, re-roll the bands every 2–3 frames and the blocks every 2 frames, and never ease between steps.\n\nSchedule the damage in bursts. The recipe uses four: frames 91–92, 94–99, 106–111 and 116–121, with clean frames between them, a 3-frame hold after the second and a 2-frame hold after the fourth, and one fully black frame at 3.73s. Put red and cyan channel copies 6–12px apart on exactly three frames (95, 107, 118) so the slices and blocks stay the effect. At 4.17s break the panel apart over 11 frames: the shift grows from about 40px to over 2,000px, bands drop out one by one and the last frame is black.\n\nPress the copy button to send this recipe to Claude Code or Codex, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the Vanta card, the chart and the composer. Draw the lockup into the same source canvas and glitch it in over 4.9–6.83s with intensity (1 − progress)^1.3: a 168px crescent mark, Vanta at 150px and a 48px tagline. From 6.83s draw it plain and keep it still to 10s. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
+      }
+    ],
+    "alt": "A dark security panel with a green status dot and line chart, torn into shifted horizontal slices and colour blocks.",
+    "faq": [
+      [
+        "What is a glitch effect in a product film?",
+        "A glitch effect makes the picture look like damaged digital video: strips of the frame slide sideways, blocks show the wrong content or a flat colour, and the image stutters. In a product film it shows a break and a rebuild, such as an old screen failing before the logo arrives clean."
+      ],
+      [
+        "How do you make a glitch effect look like broken video?",
+        "Cut the picture into 14–22 horizontal bands, shift a share of them by 30–220px in hard steps, and stamp 6–12 blocks that copy another region or fill with a flat colour. Re-roll the layout every 2–3 frames with no easing, fire the effect in bursts of 2–6 frames with clean frames between, and use channel offset on only a few frames."
+      ],
+      [
+        "Is it free to use?",
+        "Yes. Motionboard is free and MIT licensed, so you can use and modify the recipes and the films they produce in personal and commercial projects. The licence asks only that copies of the recipe files keep the copyright notice."
+      ]
+    ]
+  },
+  "zh": {
+    "keyword": "故障效果",
+    "demand": {
+      "source": "autocomplete",
+      "note": "Google autocomplete for \"故障效果\": 故障效果 ps; ae 故障效果; pr 故障效果; photoshop 故障效果",
+      "checked": "2026-12-06"
+    },
+    "title": "故障效果：示例与代码配方",
+    "description": "安全监控面板被切成错位的横条和色块，分几次爆发后黑屏，品牌字标再以故障方式落定。用 Claude Code 或 Codex 按免费配方做出来。",
+    "lede": "深色的 Vanta 威胁监控面板上有绿色状态点、实时折线图和三张统计卡。随后画面分几次短爆发崩坏：横向条带左右滑动，矩形色块闪出青、品红和白色，其中一帧掉成全黑。面板崩成黑屏，Vanta 字标以故障方式闪入并干净落定。",
+    "name": "故障效果",
+    "ownName": "故障崩解",
+    "body": [
+      {
+        "h2": "用 Claude Code 或 Codex 做故障效果",
+        "body": "把面板画进离屏画布，再从它合成每一帧可见画面。故障帧里把源图在 y 180–900 范围切成 14–22 条高 8–90px 的横向条带，让一部分条带按硬步进左右位移 30–220px。再盖上 6–12 个宽 40–160px 的宏块：一半拷贝画面别处，其余是纯色 #00ffd0、#ff2bd6 或 #ffffff。用以帧序号为种子的 PRNG，让每次渲染一致，条带每 2–3 帧重排，色块每 2 帧重排，步进之间不做缓动。\n\n把破坏安排成爆发。这个配方用四次：第 91–92、94–99、106–111、116–121 帧，爆发之间是干净的帧，第二次之后停住 3 帧，第四次之后停住 2 帧，3.73s 放一帧全黑。红色和青色的通道拷贝相距 6–12px，只放在三帧上（95、107、118），让条带和色块始终是效果的主角。4.17s 起用 11 帧把面板崩开：位移从约 40px 增长到 2000px 以上，条带逐条消失，最后一帧全黑。\n\n点击复制按钮，把配方发给 Claude Code 或 Codex，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会做出 Vanta 卡片、折线图和合成器。把字标画进同一块源画布，4.9–6.83s 按强度 (1 − 进度)^1.3 闪入：168px 的新月标志、150px 的 Vanta 和 48px 的标语。6.83s 起直接画干净的字标，保持静止到 10s。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
+      }
+    ],
+    "alt": "深色的安全监控面板，绿色状态点和折线图被撕成错位的横向条带和彩色色块。",
+    "faq": [
+      [
+        "产品片里的故障效果是什么？",
+        "故障效果让画面看起来像损坏的数字视频：画面的一条条横带左右滑动，色块里是错误的内容或一块纯色，图像还会卡顿。在产品片里，它用来表现崩坏再重建，比如旧界面失效，然后品牌字标干净地出现。"
+      ],
+      [
+        "怎样让故障效果看起来像坏掉的视频？",
+        "把画面切成 14–22 条横向条带，让一部分条带按硬步进位移 30–220px，再盖上 6–12 个拷贝别处或填纯色的色块。布局每 2–3 帧重排，不做缓动，效果按 2–6 帧的短爆发出现，爆发之间保留干净的帧，通道错位只用在少数几帧上。"
+      ],
+      [
+        "可以免费使用吗？",
+        "可以。Motionboard 免费，使用 MIT 许可证，你可以在个人和商业项目里使用、修改配方和它生成的视频。许可证只要求复制配方文件时保留版权声明。"
+      ]
+    ]
+  }
+}

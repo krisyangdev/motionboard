@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --cream: #f6e6c6;
+        --cream2: #c9a874;
+        --amber: #e9a24a;
+        --font-ui: "Inter", sans-serif;
+        --font-serif: "Playfair Display", Georgia, serif;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: #0e0905; }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #0e0905; font-family: var(--font-ui); color: var(--cream); -webkit-font-smoothing: antialiased; }
+      .full { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+
+      /* ---------- scene 1: the photo as film ---------- */
+      #sc1 { overflow: hidden; background: #140a06; }
+      #gate { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden; }
+      #pz { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+      #pz img { display: block; width: 1920px; height: 1080px; filter: sepia(0.3) saturate(0.84) contrast(0.92) brightness(1.02); }
+      #lift { background: #3b281a; mix-blend-mode: screen; opacity: 0.5; }
+      #warm { background: #ff9a40; mix-blend-mode: soft-light; opacity: 0.36; }
+      #topshade { background: linear-gradient(180deg, rgba(40, 8, 20, 0.34) 0%, rgba(40, 8, 20, 0) 46%); }
+
+      #ttl { position: absolute; left: 0; top: 214px; width: 1920px; text-align: center; }
+      #ttlin { opacity: 0; font-family: var(--font-serif); font-weight: 500; font-size: 110px; line-height: 1.05; letter-spacing: 0.3em; padding-left: 0.3em; color: var(--cream); text-shadow: 0 2px 26px rgba(70, 12, 24, 0.6), 0 0 3px rgba(60, 10, 18, 0.45); }
+      #pres { opacity: 0; margin-top: 26px; display: flex; align-items: center; justify-content: center; gap: 34px; font-family: var(--font-serif); font-style: italic; font-weight: 400; font-size: 36px; letter-spacing: 0.22em; color: var(--cream); text-shadow: 0 2px 20px rgba(70, 12, 24, 0.6); }
+      #pres i { display: block; width: 96px; height: 2px; background: var(--cream); opacity: 0.8; }
+
+      #chipw { position: absolute; left: 110px; top: 878px; height: 68px; }
+      #chip { opacity: 0; height: 68px; padding: 0 32px 0 24px; display: flex; align-items: center; gap: 16px; border-radius: 34px; background: rgba(22, 12, 7, 0.68); box-shadow: inset 0 0 0 1.5px rgba(246, 230, 198, 0.28); font-size: 30px; font-weight: 600; letter-spacing: -0.005em; color: var(--cream); white-space: nowrap; }
+      #chip i { display: block; width: 18px; height: 18px; border-radius: 9px; background: var(--amber); box-shadow: 0 0 14px rgba(233, 162, 74, 0.8); }
+      #chip span { font-weight: 400; color: var(--cream2); }
+
+      /* ---------- burn, whiteout ---------- */
+      #burn canvas { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; display: block; }
+      #wcream { background: #fff3d9; opacity: 0; }
+      #wamber { background: #ff8a2a; mix-blend-mode: screen; opacity: 0; }
+
+      /* ---------- scene 2: leader + lockup ---------- */
+      #sc2 { overflow: hidden; background: #0e0905; }
+      #lbg { background: radial-gradient(1000px 640px at 50% 50%, #2a190d 0%, rgba(42, 25, 13, 0) 72%), #0e0905; }
+      #lglow { background: radial-gradient(900px 600px at 50% 50%, rgba(255, 150, 60, 0.45) 0%, rgba(255, 110, 30, 0) 72%); opacity: 0; }
+      .sp { position: absolute; width: 40px; height: 28px; border-radius: 6px; background: rgba(255, 220, 170, 0.07); }
+      #lockrow { position: absolute; left: 0; top: 372px; width: 1920px; height: 190px; display: flex; align-items: center; justify-content: center; gap: 38px; }
+      #mk { width: 170px; height: 170px; opacity: 0; }
+      #wm { display: flex; font-family: var(--font-serif); font-weight: 500; font-size: 140px; line-height: 1; letter-spacing: 0.01em; color: var(--cream); padding-bottom: 10px; }
+      #wm .lt { display: block; opacity: 0; }
+      #tag { position: absolute; left: 0; top: 612px; width: 1920px; text-align: center; font-size: 44px; font-weight: 500; letter-spacing: 0.02em; color: var(--cream2); opacity: 0; }
+
+      /* ---------- finish layers ---------- */
+      #vig { background: radial-gradient(ellipse 78% 74% at 50% 50%, rgba(10, 4, 2, 0) 38%, rgba(10, 4, 2, 0.5) 74%, rgba(6, 2, 1, 0.92) 100%); pointer-events: none; }
+      #fxc, #gcv { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; display: block; pointer-events: none; }
+      #gcv { mix-blend-mode: overlay; opacity: 0.27; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="11" data-width="1920" data-height="1080">
+      <!-- scene 1: the photograph with an old-film finish -->
+      <div id="sc1" class="clip full" data-start="0" data-duration="6.3" data-track-index="0">
+        <div id="gate" data-layout-allow-overlap data-layout-ignore>
+          <div id="pz"><img src="assets/road.jpg" alt="" /></div>
+          <div id="lift" class="full"></div>
+          <div id="warm" class="full"></div>
+          <div id="topshade" class="full"></div>
+          <div id="ttl">
+            <div id="ttlin">MARLOW</div>
+            <div id="pres"><i></i>presents<i></i></div>
+          </div>
+          <div id="chipw"><div id="chip"><i></i>Marlow <span>&middot;</span> Roadside 200</div></div>
+        </div>
+      </div>
+
+      <!-- scene 2: dark film leader and lockup -->
+      <div id="sc2" class="clip full" data-start="6.3" data-duration="4.7" data-track-index="0">
+        <div id="lbg" class="full" data-layout-allow-overlap data-layout-ignore></div>
+        <div id="lglow" class="full" data-layout-allow-overlap data-layout-ignore></div>
+        <div id="spr" class="full" data-layout-allow-overlap data-layout-ignore></div>
+        <div id="lockrow" data-layout-allow-overlap>
+          <div id="mk"></div>
+          <div id="wm"></div>
+        </div>
+        <div id="tag" data-layout-allow-overlap>Every photo, a film still.</div>
+      </div>
+
+      <!-- overlays -->
+      <div id="burn" class="clip full" data-start="5.2" data-duration="1.1" data-track-index="2" data-layout-allow-overlap data-layout-ignore><canvas id="bcv" width="480" height="270"></canvas></div>
+      <div id="white" class="clip full" data-start="6.0" data-duration="1.4" data-track-index="3" data-layout-allow-overlap data-layout-ignore>
+        <div id="wcream" class="full"></div>
+        <div id="wamber" class="full"></div>
+      </div>
+      <div id="vig" class="clip full" data-start="0" data-duration="11" data-track-index="4" data-layout-allow-overlap data-layout-ignore></div>
+      <div id="fx" class="clip full" data-start="0" data-duration="11" data-track-index="5" data-layout-allow-overlap data-layout-ignore><canvas id="fxc" width="960" height="540"></canvas></div>
+      <div id="grain" class="clip full" data-start="0" data-duration="11" data-track-index="6" data-layout-allow-overlap data-layout-ignore><canvas id="gcv" width="384" height="216"></canvas></div>
+    </div>
+
+    <script>
+      const DUR = 11;
+      const CUT = 6.3;
+      const BURN0 = 5.2, BURN_LEN = 0.95;
+
+      /* ---------- seeded random ---------- */
+      const mb = (a) => () => { a |= 0; a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+      const hs = (i, seed) => { let h = Math.imul((i | 0) ^ Math.imul(seed | 0, 374761393), 668265263); h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
+      const vn = (x, seed) => { const i = Math.floor(x), fr = x - i, u = fr * fr * (3 - 2 * fr); return (hs(i, seed) * (1 - u) + hs(i + 1, seed) * u) * 2 - 1; };
+
+      /* ---------- lockup: mark, wordmark, leader sprockets ---------- */
+      document.getElementById("mk").innerHTML =
+        '<svg viewBox="0 0 100 100" width="170" height="170" xmlns="http://www.w3.org/2000/svg" style="display:block;overflow:visible"><defs>' +
+        '<linearGradient id="mkG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6cf8a"/><stop offset="1" stop-color="#d9772f"/></linearGradient>' +
+        '<linearGradient id="mkS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a2f3c"/><stop offset="1" stop-color="#e0702a"/></linearGradient>' +
+        '<clipPath id="mkC"><rect x="21" y="27" width="58" height="46" rx="4"/></clipPath></defs>' +
+        '<rect width="100" height="100" rx="22" fill="url(#mkG)"/>' +
+        '<rect x="21" y="27" width="58" height="46" rx="4" fill="#1a0e07"/>' +
+        '<g clip-path="url(#mkC)"><rect x="21" y="27" width="58" height="46" fill="url(#mkS)"/><circle cx="50" cy="60" r="12" fill="#ffd27a"/><rect x="21" y="60" width="58" height="13" fill="#1a0e07"/></g>' +
+        [0, 1, 2, 3, 4].map((i) => '<rect x="' + (22 + i * 11.5) + '" y="12" width="7" height="8" rx="2" fill="#1a0e07"/><rect x="' + (22 + i * 11.5) + '" y="80" width="7" height="8" rx="2" fill="#1a0e07"/>').join("") +
+        "</svg>";
+      document.getElementById("wm").innerHTML = "Marlow".split("").map((c) => '<span class="lt">' + c + "</span>").join("");
+      (() => {
+        let h = "";
+        for (let i = 0; i < 28; i++) h += '<div class="sp" style="left:' + (28 + i * 70) + 'px;top:26px"></div><div class="sp" style="left:' + (28 + i * 70) + 'px;top:1026px"></div>';
+        document.getElementById("spr").innerHTML = h;
+      })();
+
+      /* ---------- canvases ---------- */
+      const gate = document.getElementById("gate");
+      const lbg = document.getElementById("lbg");
+      const gcv = document.getElementById("gcv"), gx = gcv.getContext("2d"), gim = gx.createImageData(384, 216);
+      const fxc = document.getElementById("fxc"), fx = fxc.getContext("2d");
+      const bcv = document.getElementById("bcv"), bx = bcv.getContext("2d");
+
+      /* grain: 384x216, new seeded pattern every frame, scaled 5x with CSS */
+      function drawGrain(f) {
+        const r = mb(f * 7919 + 13), d = gim.data;
+        for (let i = 0, j = 0; i < 384 * 216; i++, j += 4) {
+          const v = 128 + Math.round((r() + r() - 1) * 96);
+          d[j] = Math.min(255, v + 5); d[j + 1] = v; d[j + 2] = Math.max(0, v - 7); d[j + 3] = 255;
+        }
+        gx.putImageData(gim, 0, 0);
+      }
+
+      /* dust, hair and the wandering scratch (960x540 canvas, scaled 2x) */
+      const SCR = [{ a: 1.7, b: 2.9, base: 300, seed: 3 }, { a: 4.1, b: 5.15, base: 668, seed: 8 }];
+      function drawFx(f, t) {
+        fx.clearRect(0, 0, 960, 540);
+        if (t > 8.3) return;
+        const leader = t >= CUT;
+        const r = mb(f * 104729 + 5);
+        const n = leader ? 1 + Math.floor(r() * 2) : 2 + Math.floor(r() * 5);
+        for (let i = 0; i < n; i++) {
+          const x = r() * 960, y = r() * 540, rr = 1.3 + r() * r() * 4.6;
+          fx.fillStyle = leader ? "rgba(255,236,200,0.5)" : r() < 0.8 ? "rgba(14,8,4,0.78)" : "rgba(255,240,208,0.62)";
+          fx.beginPath();
+          for (let k = 0; k < 7; k++) {
+            const ang = (k / 7) * 6.2832 + r() * 0.7, rad = rr * (0.55 + r() * 0.75);
+            const px = x + Math.cos(ang) * rad, py = y + Math.sin(ang) * rad * 0.8;
+            if (k === 0) fx.moveTo(px, py); else fx.lineTo(px, py);
+          }
+          fx.closePath(); fx.fill();
+        }
+        if (leader) return;
+        /* hair: one fibre holds for 6 frames, shows about 40% of the time */
+        const hid = Math.floor(f / 6), hr = mb(hid * 131 + 7);
+        if (hr() < 0.42) {
+          const x = 60 + hr() * 840, y = 40 + hr() * 460, L = 70 + hr() * 130, a = hr() * 6.28;
+          const x2 = x + Math.cos(a) * L, y2 = y + Math.sin(a) * L;
+          const c1x = x + Math.cos(a + 0.9) * L * 0.55 + (hr() - 0.5) * 40, c1y = y + Math.sin(a + 0.9) * L * 0.55 + (hr() - 0.5) * 40;
+          const c2x = x2 + Math.cos(a - 1.3) * L * 0.4, c2y = y2 + Math.sin(a - 1.3) * L * 0.4;
+          fx.strokeStyle = "rgba(14,8,4,0.7)"; fx.lineWidth = 1; fx.lineCap = "round";
+          fx.beginPath(); fx.moveTo(x, y); fx.bezierCurveTo(c1x, c1y, c2x, c2y, x2, y2); fx.stroke();
+          fx.fillStyle = "rgba(14,8,4,0.7)"; fx.beginPath(); fx.arc(x, y, 1.6, 0, 6.2832); fx.fill();
+        }
+        /* vertical scratch wandering for about a second */
+        SCR.forEach((s) => {
+          if (t < s.a || t > s.b) return;
+          const al = 0.34 * Math.min(1, (t - s.a) / 0.15, (s.b - t) / 0.15);
+          const x = s.base + 26 * Math.sin(t * 3.1 + s.seed) + 12 * vn(f / 3, s.seed);
+          const sr = mb(s.seed * 977 + Math.floor(f / 5));
+          fx.strokeStyle = "rgba(255,240,210," + al.toFixed(3) + ")"; fx.lineWidth = 1.1; fx.setLineDash([60 + sr() * 260, 6 + sr() * 30, 30 + sr() * 120, 10 + sr() * 40]);
+          fx.beginPath(); fx.moveTo(x, 0); fx.lineTo(x + 3 * vn(f / 2, s.seed + 4), 540); fx.stroke();
+          fx.setLineDash([]);
+        });
+      }
+
+      /* film burn: lumpy union of growing circles, drawn in colour layers from the rim inward */
+      const BO = { x: 496, y: 104 };
+      const BLOBS = (() => {
+        const r = mb(77), a = [];
+        for (let i = 0; i < 30; i++) a.push({ ang: r() * 6.2832, rho: 0.2 + r() * 0.3, ext: 0.88 + r() * 0.18, ph: r() * 6.28, sp: 6 + r() * 5 });
+        for (let i = 0; i < 44; i++) a.push({ ang: r() * 6.2832, rho: 0.025 + r() * 0.05, ext: 0.92 + r() * 0.12, ph: r() * 6.28, sp: 9 + r() * 8 });
+        return a;
+      })();
+      const BL = [{ o: 12, c: "#2b1307" }, { o: 8, c: "#9e2a08" }, { o: 5, c: "#ff6a12" }, { o: 2.5, c: "#ffb52e" }, { o: -3, c: "#fff2c6" }];
+      function drawBurn(t, f) {
+        bx.clearRect(0, 0, 480, 270);
+        if (t < BURN0 || t >= CUT) return;
+        const s = Math.min(1, (t - BURN0) / BURN_LEN);
+        const R = 12 + 740 * Math.pow(s, 1.55);
+        const ok = Math.min(1, R / 40);
+        BL.forEach((L, li) => {
+          bx.fillStyle = L.c;
+          if (li === 0) { bx.shadowColor = "rgba(255,120,30,0.85)"; bx.shadowBlur = 16; } else { bx.shadowBlur = 0; }
+          bx.beginPath();
+          BLOBS.forEach((b, i) => {
+            const ext = b.ext * (1 + 0.05 * Math.sin(t * b.sp + b.ph) + (hs(f * 64 + i, 91) - 0.5) * 0.05);
+            const rho = Math.max(0.5, R * b.rho + L.o * ok);
+            const d = Math.max(0, R * ext - R * b.rho);
+            const cx = BO.x + Math.cos(b.ang) * d, cy = BO.y + Math.sin(b.ang) * d;
+            bx.moveTo(cx + rho, cy); bx.arc(cx, cy, rho, 0, 6.2832);
+          });
+          const c0 = Math.max(0.5, R * 0.8 + L.o * ok);
+          bx.moveTo(BO.x + c0, BO.y); bx.arc(BO.x, BO.y, c0, 0, 6.2832);
+          bx.fill();
+        });
+        bx.shadowBlur = 0;
+        /* hot bubbles inside the white core */
+        const rr = mb(f * 3571 + 19), fade = 1 - s;
+        for (let i = 0; i < 9; i++) {
+          const a = rr() * 6.28, d = rr() * R * 0.6, rad = R * (0.04 + rr() * 0.08);
+          bx.fillStyle = "rgba(255,185,70," + (0.32 * fade).toFixed(3) + ")";
+          bx.beginPath(); bx.arc(BO.x + Math.cos(a) * d, BO.y + Math.sin(a) * d, rad, 0, 6.2832); bx.fill();
+        }
+      }
+
+      /* ---------- the one render function, driven by timeline time ---------- */
+      function render(t) {
+        const f = Math.floor(t * 30 + 1e-4);
+        const fl = 0.985 + 0.055 * (0.5 * vn(f / 2, 31) + 0.5 * (hs(f, 32) * 2 - 1));
+        if (t < CUT) {
+          const wx = 2 * (0.6 * vn(f / 4, 11) + 0.4 * (hs(f, 12) * 2 - 1));
+          const wy = 1.5 * (0.6 * vn(f / 4, 21) + 0.4 * (hs(f, 22) * 2 - 1));
+          const burn = Math.min(1, Math.max(0, (t - BURN0) / 0.9));
+          gate.style.transform = "translate(" + wx.toFixed(2) + "px," + wy.toFixed(2) + "px)";
+          gate.style.filter = "brightness(" + (fl * (1 + 0.22 * burn)).toFixed(3) + ")";
+        } else {
+          lbg.style.filter = "brightness(" + (1 + (fl - 0.985) * 1.6).toFixed(3) + ")";
+        }
+        drawBurn(t, f);
+        drawFx(f, t);
+        drawGrain(f);
+        if (t < CUT) { gcv.style.mixBlendMode = "overlay"; gcv.style.opacity = 0.27; }
+        else { gcv.style.mixBlendMode = "screen"; gcv.style.opacity = 0.09; }
+      }
+
+      /* ---------- timeline ---------- */
+      const tl = gsap.timeline({ paused: true });
+      render(0);
+
+      /* beat 1: slow push-in, title over the sky, preset chip */
+      tl.set("#pz", { scale: 1.04, x: 0, y: 0, transformOrigin: "29% 63%" }, 0);
+      tl.to("#pz", { scale: 1.17, x: -30, y: -14, duration: CUT, ease: "none" }, 0);
+
+      tl.set("#ttlin", { opacity: 0, scale: 0.96, y: 10 }, 0);
+      tl.set("#pres", { opacity: 0, y: 10 }, 0);
+      tl.to("#ttlin", { opacity: 1, scale: 1, y: 0, duration: 0.9, ease: "power2.out" }, 0.5);
+      tl.to("#ttlin", { scale: 1.03, duration: 2.8, ease: "none" }, 1.4);
+      tl.to("#pres", { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 1.0);
+      tl.to(["#ttlin", "#pres"], { opacity: 0, duration: 0.6, ease: "power2.in" }, 3.3);
+
+      tl.set("#chip", { opacity: 0, x: -30 }, 0);
+      tl.set(["#wcream", "#wamber", "#lglow"], { opacity: 0 }, 0);
+      tl.to("#chip", { opacity: 1, x: 0, duration: 0.6, ease: "power3.out" }, 3.6);
+
+      /* beat 2: burn is drawn on the canvas; the whiteout covers the cut, then fades onto the leader */
+      tl.to("#wcream", { opacity: 1, duration: 0.14, ease: "power2.in" }, 6.08);
+      tl.to("#wamber", { opacity: 0.8, duration: 0.1, ease: "none" }, 6.2);
+      tl.to("#wcream", { opacity: 0, duration: 0.6, ease: "power2.out" }, 6.3);
+      tl.to("#wamber", { opacity: 0, duration: 1.0, ease: "power2.out" }, 6.3);
+      tl.to("#lglow", { opacity: 1, duration: 0.01, ease: "none" }, 6.3);
+      tl.to("#lglow", { opacity: 0.3, duration: 1.4, ease: "power2.out" }, 6.31);
+
+      /* lockup on the leader: settled by 8.35, then still */
+      tl.set("#mk", { opacity: 0, scale: 0.92 }, 0);
+      tl.set("#wm .lt", { opacity: 0, y: 14 }, 0);
+      tl.set("#tag", { opacity: 0, y: 12 }, 0);
+      tl.to("#mk", { opacity: 1, scale: 1, duration: 0.8, ease: "power3.out" }, 6.95);
+      tl.to("#wm .lt", { opacity: 1, y: 0, duration: 0.7, ease: "power2.out", stagger: 0.07 }, 7.2);
+      tl.to("#tag", { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 7.75);
+
+      /* canvas and film-damage driver, last in the timeline; an error in a draw call is logged and cannot stop the tweens above */
+      tl.to({ v: 0 }, { v: 1, duration: DUR, ease: "none", onUpdate: () => { try { render(tl.time()); } catch (e) { console.error("render", e); } } }, 0);
+
+      tl.set({}, {}, DUR);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

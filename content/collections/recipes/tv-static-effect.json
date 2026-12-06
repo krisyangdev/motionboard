@@ -1,0 +1,183 @@
+{
+  "slug": "tv-static-effect",
+  "category": [
+    "bridge"
+  ],
+  "media": {
+    "kind": "video",
+    "src": "https://media.motionboard.app/static-cut.mp4",
+    "poster": "https://media.motionboard.app/static-cut.jpg",
+    "width": 1920,
+    "height": 1080,
+    "duration": 11
+  },
+  "data": {
+    "n": 105,
+    "cat": "E",
+    "star": false,
+    "video": "static-cut",
+    "samples": [],
+    "text": {
+      "en": {
+        "why": "Three things change on the same frame at 3.0s: the old picture is replaced by snow, the OSD flips from CH 03 to CH 04 and the wall lights up cold white, as it does when a real set tunes to an empty channel. The snow is the cut. The camera then pushes from 1.06x to 2.9x while the snow keeps changing, so the viewer moves into the screen until the case is gone and only snow is left for about 0.75s. The snow is a small 260x208 canvas scaled 3x with hard pixels and a new seeded pattern every frame, with a slow dark roll bar and a row hum, so it reads as a live signal and the film renders the same every time. The picture then locks in with a short flash and a single vertical roll with a black sync bar, which is how a CRT recovers its picture. The old world is grey and frozen, moving only in stepped jumps; the new one is colourful and smooth, so the change reads as a before and an after. The Relay lockup appears after the call screen has faded out and holds still for 2.35s. There is one accent, a blue-violet gradient from #5b7cff to #7a4dff.",
+        "spec": [
+          [
+            "Timing",
+            "Film 11s. Fade in from black 0–0.6s; old picture 0–3.0s; the old picture flares 2.88–3.0s; channel change and snow at 3.0s (snow opacity 0→1 in 0.05s); OSD CH 03 off at 3.0s, CH 04 on at 3.04s, OSD fades 3.7–3.9s; push into the screen 3.0–3.9s (0.9s); full-frame snow about 3.75–4.5s (0.75s); flash 4.45–4.85s; vertical roll 4.5–5.1s (0.6s); control bar rises at 5.0s (0.55s); You're live pill at 5.1s (0.5s); speaker rings 5.15–6.95s; call screen fades out 7.0–7.45s (0.45s); lockup 7.55–8.65s; the lockup holds still from 8.65s to the end (2.35s)"
+          ],
+          [
+            "Easing",
+            "Slow drift linear; push into the screen power2.inOut; vertical roll power4.out; flash fade power2.out; pill <code>back.out(1.8)</code>; control bar and lockup expo.out (<code>cubic-bezier(0.16,1,0.3,1)</code>); call screen fade power2.in; spinner <code>steps(36)</code>; the snow is redrawn every frame with no easing"
+          ],
+          [
+            "Camera",
+            "The frame centre stays on the screen centre (960, 540). Slow push 1.00→1.06x, linear, over 0–3.0s; push 1.06→2.9x over 3.0–3.9s so the 780x624px screen grows past the frame and the case leaves it (the screen covers the frame from about 3.75s); the call screen drifts 1.00→1.03x over 4.5–7.45s; the lockup holds still"
+          ],
+          [
+            "Subject",
+            "Wood-grain CRT case 1100x800px, radius 56px, in a dim living room (wall <code>#0c0a09</code>, a lit floor lamp, a framed picture, a wood cabinet), with a black bezel 824x668px, a screen 780x624px with a bulged outline (border-radius 110px / 90px), a control plate with 8 speaker slots, two knobs and a red LED, and a rabbit-ear antenna. Over the glass: 2px scanlines every 4px (faded to 30% during the push), a radial vignette and a curved highlight. Old picture: a grey video call, Relay header 30px, 2x2 grid of 350x244px tiles; two tiles hold a frozen silhouette that jumps at 0.5, 1.3, 1.45, 2.4 and 2.75s (tile 1) and 0.9, 1.0, 1.9 and 2.6s (tile 3), two tiles hold a spinner turning 1080° in 36 steps with Connecting… at 36px; OSD CH 03 in 56px bold monospace. Snow: 260x208px canvas shown at 780x624px with image-rendering: pixelated; per pixel a smoothstep of a seeded random value, brightness (24 + 236 × v) × a frame gain of 0.9–1.02, 20% of pixels repeat their left neighbour, 5% of rows 1.35x brighter, a ±7% row hum with every 17th row 14% darker, and a roll bar 17% of the height each side (dimming to 0.38) rising at 0.42 screen heights per second. Call screen: top bar with the mark and Relay (38px), a 600x90px pill reading You're live (44px) with a pulsing white dot, a timer counting from 00:41, four 700x350px tiles (radius 30px, gradient avatars, 30px name chips) at (250,146), (970,146), (250,516) and (970,516), and an 880x100px control bar at y 900 with a red Leave button (28px). The roll uses two stacked copies of the call screen with a 70px black bar between them. Lockup: 150px mark, Relay 140px, tagline 44px"
+          ],
+          [
+            "Sync",
+            "The snow appears, CH 03 goes off and the wall glow rises (0.18→0.95) within the first 0.08s after 3.0s; the push starts on the same frame; the flash peaks at 4.5s and the roll starts on that frame, so the cut from snow to the call screen is hidden by the flash; the pill pops at 5.1s while the control bar is already rising; each speaker ring starts at 5.15, 5.75 and 6.35s on a different tile; the lockup starts 0.1s after the call screen is fully gone"
+          ],
+          [
+            "Style",
+            "Dark living room (wall <code>#0c0a09</code>), grey old picture (<code>#6d746f</code> to <code>#4a504c</code>), OSD green <code>#62ff82</code>; call screen <code>#0a0b10</code> with one accent gradient <code>#5b7cff</code> to <code>#7a4dff</code>; lockup on <code>#09090b</code>; UI and wordmark in Inter (wordmark 700); OSD and timer in a monospace stack; a static vignette over the whole film"
+          ]
+        ],
+        "prompt": "Build an 11-second, 1920x1080, 30 fps product film called Channel Change for a fictional product, Relay, a team video calls app. Scene A is an old CRT television in a dim living room. Scene B is the clean Relay call screen that a channel change lands on. Use dark #0a0b10 for scene B and one accent gradient, #5b7cff to #7a4dff.\n\nBuild the TV in HTML and CSS: a 1100x800 px wood-grain case (radius 56 px) placed so the screen centre sits at the frame centre, a 780x624 px screen with a bulged outline (border-radius 110px / 90px) in a black bezel, a control plate with two knobs, and a rabbit-ear antenna. Over the glass add 2 px scanlines every 4 px, a radial vignette and a curved highlight.\n\nThe old picture is a dull grey video call: a Relay header (30 px) and a 2x2 grid of 350x244 px tiles. Two tiles hold a frozen silhouette that jumps in stepped moves (at 0.5, 1.3, 1.45, 2.4 and 2.75 s). Two tiles hold a spinner turning 1080° in 36 steps over 3.0 s and Connecting… at 36 px. A green monospace OSD reading CH 03 (56 px bold, #62ff82, with a glow) sits at the top right of the screen.\n\nFade in from black over 0.6 s and push the camera linearly from 1.00 to 1.06 over 0–3.0 s. At 3.0 s change channel: a 260x208 px canvas scaled 3x with image-rendering: pixelated covers the screen (opacity 1 in 0.05 s), the OSD flips to CH 04 (CH 03 off at 3.0 s, CH 04 on at 3.04 s, fading out 3.7–3.9 s) and a cold white wall glow rises from 0.18 to 0.95 opacity. From 3.0 to 3.9 s push the camera to 2.9x (power2.inOut) so the screen fills the frame and the case leaves it.\n\nDraw the static from timeline time, in a function called from an onUpdate on the paused GSAP timeline: frame = floor(t × 30) seeds a mulberry32 generator (frame × 7717 + 101), never Math.random. Each pixel is a smoothstep of a random value with brightness (24 + 236 × v) × a frame gain of 0.9–1.02; 20% of pixels repeat their left neighbour, 5% of rows are 1.35x brighter, and a dark roll bar (down to 0.38) moves up at 0.42 screen heights per second. Full-frame snow lasts from about 3.75 to 4.5 s.\n\nAt 4.45 s a near-white flash reaches 0.9 opacity in 0.05 s, then fades over 0.35 s from 4.5 s. Under it scene B rolls in vertically: stack two copies of scene B with a 70 px black bar between them and move the column 1150 px down over 0.6 s (power4.out) from 4.5 s, easing brightness 1.8 and saturation 0.3 back to 1.\n\nScene B shows a top bar with the Relay mark and name, a 600x90 px accent pill reading You're live (44 px), four 700x350 px tiles with radius 30 px (gradient avatars, 30 px name chips) and an 880x100 px control bar with a red Leave button. The pill pops in at 5.1 s (scale 0.7 to 1, 0.5 s, back.out(1.8)), the bar rises at 5.0 s (expo.out), an accent ring moves between speakers at 5.15, 5.75 and 6.35 s, and the scene drifts from 1.00 to 1.03 and fades out over 7.0–7.45 s.\n\nLockup on #09090b: the 150 px Relay mark (accent rounded square, white dot, three arcs) scales from 0.5 to 1 at 7.55 s (0.8 s, expo.out), Relay (Inter 700, 140 px) slides in letter by letter from 7.75 s (0.7 s, expo.out, 0.05 s apart) and the tagline Every call, crystal clear. (44 px) rises at 8.15 s. Everything is settled at 8.65 s and holds still to 11 s.",
+        "says": [
+          "The TV changes channel to snow, the camera pushes into the screen and a clean picture rolls in",
+          "A grey, frozen old picture cuts to static and lands on a colourful new one",
+          "Static fills the whole screen for a moment, then the picture locks in with a flash and a roll"
+        ],
+        "vs": [
+          [
+            "smash-cut",
+            "Smash Cut hard-cuts in one frame from a loud crowd scene to a black frame; TV Static Effect changes channel through snow that fills the screen while the camera pushes into it, then a flash and a vertical roll land the next picture."
+          ],
+          [
+            "wipe-flash-transition",
+            "Wipe and Flash Transition covers the frame with a foreground object or a blow-out to white; here the cover is full-screen snow that starts inside a television, and the flash only marks the moment the picture locks in."
+          ]
+        ]
+      },
+      "zh": {
+        "why": "3.0s 这一帧同时发生三件事：旧画面被雪花替换，屏显从 CH 03 翻到 CH 04，墙面亮起一层冷白光，和真实电视调到空频道时一样。雪花就是转场的那一刀。随后镜头从 1.06 倍推到 2.9 倍，雪花一直在变，观众被带进屏幕，直到机壳离开画面，只剩约 0.75s 的整屏雪花。雪花是一块 260x208 的小画布放大 3 倍，保持硬像素，每帧用固定种子生成新图案，再加一条缓慢上移的暗色滚动条和行间嗡鸣，看起来像真实信号，而且每次渲染结果一致。画面随后用一次短闪光和一次带黑色同步条的垂直翻滚锁定，这正是显像管电视找回画面的样子。旧世界是灰的，只在阶梯式的时间点上跳一下；新世界色彩丰富、运动平滑，前后对比一目了然。Relay 标志在通话界面完全淡出后才出现，并静止 2.35s。全片只有一个强调色，从 #5b7cff 到 #7a4dff 的蓝紫渐变。",
+        "spec": [
+          [
+            "时长",
+            "全片 11s。0–0.6s 从黑场淡入；旧画面 0–3.0s；2.88–3.0s 旧画面闪亮；3.0s 换台、雪花出现（雪花不透明度 0.05s 内 0→1）；屏显 CH 03 在 3.0s 关，CH 04 在 3.04s 开，3.7–3.9s 屏显淡出；3.0–3.9s 推进屏幕（0.9s）；整屏雪花约 3.75–4.5s（0.75s）；闪光 4.45–4.85s；垂直翻滚 4.5–5.1s（0.6s）；控制栏 5.0s 升起（0.55s）；You're live 胶囊 5.1s（0.5s）；发言高亮环 5.15–6.95s；通话界面 7.0–7.45s 淡出（0.45s）；字标 7.55–8.65s；8.65s 起静止到片尾（2.35s）"
+          ],
+          [
+            "缓动",
+            "慢漂线性；推进屏幕 power2.inOut；垂直翻滚 power4.out；闪光淡出 power2.out；胶囊 <code>back.out(1.8)</code>；控制栏和字标 expo.out（<code>cubic-bezier(0.16,1,0.3,1)</code>）；通话界面淡出 power2.in；旋转圈 <code>steps(36)</code>；雪花每帧重画，没有缓动"
+          ],
+          [
+            "镜头",
+            "画面中心始终对着屏幕中心 (960, 540)。0–3.0s 线性慢推 1.00→1.06 倍；3.0–3.9s 推到 2.9 倍，780x624px 的屏幕长出画面，机壳离开画面（约 3.75s 起屏幕铺满画面）；通话界面在 4.5–7.45s 从 1.00 倍漂到 1.03 倍；字标静止"
+          ],
+          [
+            "主体",
+            "木纹显像管电视机壳 1100x800px，圆角 56px，放在昏暗客厅里（墙面 <code>#0c0a09</code>、一盏亮着的落地灯、一幅相框、一个木柜），黑色边框 824x668px，屏幕 780x624px 带鼓出的轮廓（border-radius 110px / 90px），右侧控制板有 8 条扬声器缝、两个旋钮和一个红色指示灯，顶上有一对兔耳天线。玻璃上叠加：每 4px 一条的 2px 扫描线（推进时淡到 30%）、径向暗角和一块弧形高光。旧画面：灰色视频通话，Relay 页眉 30px，2x2 格、每格 350x244px；两格是冻结的人影，分别在 0.5、1.3、1.45、2.4、2.75s（格 1）和 0.9、1.0、1.9、2.6s（格 3）跳动，另两格是旋转圈（36 步转 1080°）加 Connecting…（36px）；屏显 CH 03 为 56px 粗等宽字。雪花：260x208px 画布显示成 780x624px，image-rendering: pixelated；每个像素是固定种子随机数的 smoothstep，亮度 (24 + 236 × v) × 每帧增益 0.9–1.02，20% 的像素重复左邻像素，5% 的行亮 1.35 倍，行间嗡鸣 ±7%，每 17 行有一行暗 14%，滚动暗条每侧占高度 17%（最暗 0.38），以每秒 0.42 个屏高上移。通话界面：顶栏有标志和 Relay（38px），600x90px 的 You're live 胶囊（44px，白点脉动），从 00:41 开始走的计时，四块 700x350px 的画面（圆角 30px，渐变头像，30px 名字条），位置 (250,146)、(970,146)、(250,516)、(970,516)，y 900 处 880x100px 的控制栏和红色 Leave 按钮（28px）。翻滚用两份叠起来的通话界面，中间隔一条 70px 的黑色同步条。字标：标志 150px，Relay 140px，标语 44px"
+          ],
+          [
+            "同步",
+            "3.0s 后 0.08s 内，雪花出现、CH 03 关闭、墙面光晕升起（0.18→0.95）；推镜同一帧开始；闪光在 4.5s 达到峰值，翻滚在同一帧开始，雪花到通话界面的切换被闪光盖住；控制栏已经在升起时，胶囊在 5.1s 弹出；三个发言高亮环分别在 5.15、5.75、6.35s 落在不同的格子上；字标在通话界面完全消失 0.1s 后开始"
+          ],
+          [
+            "风格",
+            "昏暗客厅（墙面 <code>#0c0a09</code>），灰色旧画面（<code>#6d746f</code> 到 <code>#4a504c</code>），屏显绿 <code>#62ff82</code>；通话界面 <code>#0a0b10</code>，唯一强调色是 <code>#5b7cff</code> 到 <code>#7a4dff</code> 的渐变；字标背景 <code>#09090b</code>；界面和字标用 Inter（字标 700），屏显和计时用等宽字体；全片叠一层静止的暗角"
+          ]
+        ],
+        "prompt": "做一支 11 秒、1920x1080、30fps 的产品片，名为「换台」，虚构产品 Relay（团队视频通话 App）。场景 A 是昏暗客厅里的一台老式显像管电视，场景 B 是换台后落到的干净 Relay 通话界面。场景 B 用深色 #0a0b10，只用一个强调色渐变，#5b7cff 到 #7a4dff。\n\n用 HTML 和 CSS 搭电视：1100x800px 的木纹机壳（圆角 56px），摆放位置让屏幕中心正好在画面中心；780x624px 的屏幕带鼓出的轮廓（border-radius 110px / 90px），外面是黑色边框；一块带两个旋钮的控制板，顶上一对兔耳天线。玻璃上叠加每 4px 一条的 2px 扫描线、径向暗角和一块弧形高光。\n\n旧画面是灰扑扑的视频通话：Relay 页眉（30px）和 2x2 格、每格 350x244px 的画面。两格是冻结的人影，只在阶梯式的时间点上跳动（0.5、1.3、1.45、2.4、2.75s）；另两格是旋转圈（3.0s 内分 36 步转 1080°）和 36px 的 Connecting…。屏幕右上角是绿色等宽字屏显 CH 03（56px 粗体，#62ff82，带发光）。\n\n0.6s 内从黑场淡入，镜头 0–3.0s 线性从 1.00 慢推到 1.06。3.0s 换台：一块 260x208px 的画布放大 3 倍，设置 image-rendering: pixelated，盖住屏幕（0.05s 内不透明度到 1）；屏显翻成 CH 04（CH 03 在 3.0s 关，CH 04 在 3.04s 开，3.7–3.9s 淡出）；墙面的冷白光晕不透明度从 0.18 升到 0.95。3.0 到 3.9s 镜头推到 2.9 倍（power2.inOut），屏幕铺满画面，机壳离开画面。\n\n雪花必须由时间线时间算出，在暂停的 GSAP 时间线的 onUpdate 里调用函数绘制：用 floor(t × 30) 得到帧号，作为 mulberry32 的种子（帧号 × 7717 + 101），不能用 Math.random。每个像素是随机数的 smoothstep，亮度 (24 + 236 × v) × 每帧增益 0.9–1.02；20% 的像素重复左邻像素，5% 的行亮 1.35 倍，一条暗色滚动条（最暗 0.38）以每秒 0.42 个屏高上移。整屏雪花从约 3.75s 持续到 4.5s。\n\n4.45s 一次近白闪光在 0.05s 内到 0.9 不透明度，从 4.5s 起用 0.35s 淡出。闪光下面，场景 B 垂直翻入：叠两份场景 B，中间隔一条 70px 的黑条，从 4.5s 起整列向下移 1150px，用 0.6s（power4.out），同时亮度 1.8、饱和度 0.3 回到 1。\n\n场景 B：顶栏有 Relay 标志和名字，600x90px 的强调色胶囊写 You're live（44px），四块 700x350px、圆角 30px 的画面（渐变头像、30px 名字条），以及 880x100px 的控制栏和红色 Leave 按钮。胶囊 5.1s 弹出（缩放 0.7 到 1，0.5s，back.out(1.8)），控制栏 5.0s 升起（expo.out），强调色高亮环在 5.15、5.75、6.35s 依次落在发言的画面上，整个场景从 1.00 漂到 1.03，7.0–7.45s 淡出。\n\n字标场景背景 #09090b：150px 的 Relay 标志（强调色圆角方块、白点、三道弧线）7.55s 从 0.5 缩放到 1（0.8s，expo.out），Relay（Inter 700，140px）从 7.75s 起逐字滑入（0.7s，expo.out，每字相隔 0.05s），标语 Every call, crystal clear.（44px）8.15s 升起。8.65s 全部到位，静止到 11s。",
+        "says": [
+          "电视换台变成雪花，镜头推进屏幕，一个干净的画面翻进来",
+          "灰色、冻结的旧画面切到雪花，再落到一个色彩丰富的新画面",
+          "雪花铺满整个屏幕一会儿，然后画面一闪、翻滚一下锁定"
+        ],
+        "vs": [
+          [
+            "smash-cut",
+            "硬切一帧从嘈杂的人群切到黑场；电视雪花屏效果是换台时雪花铺满屏幕、镜头推进屏幕，再用闪光和垂直翻滚落到下一个画面。"
+          ],
+          [
+            "wipe-flash-transition",
+            "擦除与闪白用前景物体盖住画面或者爆白切场；这里盖住画面的是从电视里出现的整屏雪花，闪光只标记画面锁定的那一刻。"
+          ]
+        ]
+      }
+    }
+  },
+  "published": "2026-12-06",
+  "updated": "2026-12-06",
+  "en": {
+    "keyword": "TV Static Effect",
+    "demand": {
+      "source": "dataforseo",
+      "note": "US monthly search volume 18100 for \"tv static\", 1900 for \"tv glitch\" and 260 for \"tv static effect\" (DataForSEO keyword overview)",
+      "checked": "2026-12-05"
+    },
+    "title": "TV Static Effect: Example and Code Recipe",
+    "description": "A CRT changes channel to full-screen snow, the camera pushes into the screen and the picture rolls into a clean app. Make it with Claude Code or Codex.",
+    "lede": "A grey, frozen video call plays on an old CRT in a dim living room. The channel changes to full-screen snow, the camera pushes into the screen until the case is gone, and the picture rolls once into a colourful Relay call before the lockup.",
+    "name": "TV Static Effect",
+    "ownName": "Channel Change",
+    "body": [
+      {
+        "h2": "How to make a TV Static Effect with Claude Code or Codex",
+        "body": "Build the old picture as a dull grey video call on a CRT made in HTML and CSS: a 1100x800px wood-grain case with a 780x624px bulged screen at the frame centre, 2px scanlines and a CH 03 OSD in green #62ff82. At 3.0s change the channel. Draw the snow on a 260x208px canvas scaled 3x with image-rendering: pixelated, from a function of timeline time called in an onUpdate on the paused GSAP timeline. Seed a mulberry32 generator with the frame index (frame × 7717 + 101) so every frame has its own pattern and the film renders the same every time. Add a dark roll bar that rises at 0.42 screen heights per second and a row hum.\n\nHide the cut inside the snow. Flip the OSD to CH 04 at 3.04s, light the wall, and push the camera from 1.06x to 2.9x over 3.0–3.9s with power2.inOut until the case has left the frame. Hold full-frame snow for about 0.75s, flash at 4.45s and roll the call screen in vertically over 0.6s with power4.out, using two stacked copies of the screen with a 70px black bar between them.\n\nPress the copy button to send this recipe to Claude Code or Codex, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the call screen (four tiles, a You're live pill and a control bar) and the lockup. Fade the call screen out at 7.0s, then bring in the Relay mark, the wordmark and the tagline Every call, crystal clear. between 7.55s and 8.65s. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
+      }
+    ],
+    "alt": "A CRT television filled with grey-and-white snow in a dim living room, with a green CH 04 label at the top right.",
+    "faq": [
+      [
+        "What is a TV static effect in a product film?",
+        "A TV static effect fills the screen with random black and white snow, as a television does without a signal or between channels. In a product film it works as a cut: the old picture goes to snow, the camera pushes into the screen, and the next picture locks in."
+      ],
+      [
+        "How do you make TV static that renders the same every time?",
+        "Draw the snow on a small canvas, 260x208px here, from a function of timeline time. Seed a pseudo-random generator with the frame index so each frame has its own pattern and a re-render gives identical pixels. Scale the canvas up 3x with nearest-neighbour scaling so the grain has hard edges and the film stays light to encode."
+      ],
+      [
+        "Is it free to use?",
+        "Yes. Motionboard is free and MIT licensed, so you can use and modify the recipes and the films they produce in personal and commercial projects. The licence asks only that copies of the recipe files keep the copyright notice."
+      ]
+    ]
+  },
+  "zh": {
+    "keyword": "电视雪花屏效果",
+    "demand": {
+      "source": "autocomplete",
+      "note": "Google autocomplete for \"电视雪花\": 电视雪花屏; 电视 雪花 画面; 电视雪花点",
+      "checked": "2026-12-06"
+    },
+    "title": "电视雪花屏效果：示例与代码配方",
+    "description": "老式电视换台后整屏变成雪花，镜头推进屏幕，画面翻滚一次落到清爽的通话界面。用 Claude Code 或 Codex 按免费配方做出这个电视雪花屏效果。",
+    "lede": "昏暗客厅里的老电视播着灰色、冻结的视频通话。换台后整屏变成雪花，镜头推进屏幕直到机壳消失，画面翻滚一次，落到色彩丰富的 Relay 通话界面，最后是字标。",
+    "name": "电视雪花屏效果",
+    "ownName": "换台",
+    "body": [
+      {
+        "h2": "用 Claude Code 或 Codex 做电视雪花屏效果",
+        "body": "先用 HTML 和 CSS 搭一台显像管电视，旧画面是灰色的视频通话：1100x800px 的木纹机壳，画面中心是 780x624px 带鼓出轮廓的屏幕，叠 2px 扫描线，右上角是绿色 #62ff82 的屏显 CH 03。3.0s 换台。雪花画在一块 260x208px 的画布上，放大 3 倍并设置 image-rendering: pixelated，由时间线时间算出，在暂停的 GSAP 时间线的 onUpdate 里调用绘制函数。用帧号（帧号 × 7717 + 101）给 mulberry32 当种子，每帧有自己的图案，每次渲染结果一致。再加一条每秒上移 0.42 个屏高的暗色滚动条和行间嗡鸣。\n\n把切换藏在雪花里。3.04s 屏显翻到 CH 04，墙面亮起，3.0–3.9s 用 power2.inOut 把镜头从 1.06 倍推到 2.9 倍，直到机壳离开画面。整屏雪花保持约 0.75s，4.45s 闪光，随后用 0.6s 的 power4.out 把通话界面垂直翻进来，做法是叠两份界面，中间隔一条 70px 的黑条。\n\n点击复制按钮，把配方发给 Claude Code 或 Codex，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会做出通话界面（四块画面、You're live 胶囊和控制栏）和字标。7.0s 通话界面淡出，7.55s 到 8.65s 依次出现 Relay 标志、字标和标语 Every call, crystal clear.。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
+      }
+    ],
+    "alt": "昏暗客厅里的一台老式电视，屏幕铺满灰白雪花，右上角有绿色的 CH 04 字样。",
+    "faq": [
+      [
+        "产品片里的电视雪花屏效果是什么？",
+        "电视雪花屏效果让屏幕布满随机的黑白噪点，就像电视没有信号或者换台时那样。在产品片里它起转场的作用：旧画面变成雪花，镜头推进屏幕，下一个画面随后锁定。"
+      ],
+      [
+        "怎么做出每次渲染都一样的雪花？",
+        "把雪花画在一块小画布上（这里是 260x208px），由时间线时间算出每一帧。用帧号给伪随机数生成器当种子，每帧有自己的图案，重新渲染得到完全相同的像素。再用最近邻放大 3 倍，颗粒边缘保持清晰，成片的编码体积也小。"
+      ],
+      [
+        "可以免费使用吗？",
+        "可以。Motionboard 免费，使用 MIT 许可证，你可以在个人和商业项目里使用、修改配方和它生成的视频。许可证只要求复制配方文件时保留版权声明。"
+      ]
+    ]
+  }
+}

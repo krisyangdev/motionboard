@@ -9,6 +9,7 @@ Three words, Design. Build. Launch., cut in one after another on white. A large 
 - Preview video: https://media.motionboard.app/publish-press.mp4
 - Recipe page (preview film and original side by side): https://motionboard.app/recipes/button-click-animation/
 - Film length: 11s, 1920x1080
+- Original reference: Framer (YouTube, 0:31) https://www.youtube.com/watch?v=G9O1Ex3EXno&t=31s
 
 ## How to use this recipe
 

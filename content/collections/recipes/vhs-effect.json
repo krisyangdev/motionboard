@@ -1,0 +1,183 @@
+{
+  "slug": "vhs-effect",
+  "category": [
+    "open"
+  ],
+  "media": {
+    "kind": "video",
+    "src": "https://media.motionboard.app/vhs-tape.mp4",
+    "poster": "https://media.motionboard.app/vhs-tape.jpg",
+    "width": 1920,
+    "height": 1080,
+    "duration": 10.5
+  },
+  "data": {
+    "n": 104,
+    "cat": "D",
+    "star": false,
+    "video": "vhs-tape",
+    "samples": [],
+    "text": {
+      "en": {
+        "why": "A VHS look is a clean picture with several separate tape artefacts layered on it, and viewers name each one: the blue PLAY screen says tape before anything else appears, chroma bleed softens the colour edges, a tracking band rolls up the frame, lines wobble sideways and the bottom rows tear. The picture is drawn once as a clean frame and then pushed through one per-row pass, so every artefact shares the same frame and the same noise. The on-screen display (PLAY, SP, the date stamp) stays crisp on top because a real VCR draws it after the picture, and that crispness makes the picture underneath read as degraded. The rewind at 5.8s gives the film a story: the display flips to REW, the picture rolls vertically and the scene plays backwards while the stamp counts back from December 6 to January 1. The lockup then lands and the tape artefacts decay to zero, so the final hold is a still frame with a light chroma bleed and static scanlines. The warm browns, cream text and the coral #ff4d2e stripes keep it a product film.",
+        "spec": [
+          [
+            "Timing",
+            "Film 10.5s. Blue PLAY screen 0–0.7s; cut to the picture with a vertical roll 0.7–1.25s; phone rises 0.75–1.55s; tiles start at 1.0s (0.09s apart, 0.5s each); title 1.3–2.0s, tagline 1.75–2.35s, stripes 2.1–2.7s; PLAY fades 2.0–2.3s; tracking bands 0–1.2s, 1.9–3.4s and 4.0–5.5s; rewind 5.8–6.4s; lockup mark 6.5s, wordmark 6.65s (0.6s), tagline 6.95s (0.5s), stripes 7.2s (0.45s); tape artefacts decay 6.4–7.8s; still hold from 7.8s to the end (2.7s)"
+          ],
+          [
+            "Easing",
+            "Entrances and the roll settle power3.out (0.5–0.8s); tile and mark pops back.out (overshoot 1.7); rewind scene time and date count power3.inOut; tracking bands rise at constant speed; line wobble sine"
+          ],
+          [
+            "Camera",
+            "Locked frame with a slow push-in from 1.00x to 1.03x over 0.7–5.8s and a 5px sine float on the phone; the vertical roll is the camera move: 0.9 frame heights settling to 0 over 0.7–1.25s, 3.3 frame heights of roll over 5.8–6.4s, a 0.35-frame settle over 6.4–6.9s"
+          ],
+          [
+            "Subject",
+            "Phone 500x1020px at x 290, y 28, corner radius 66px, screen 472x992px; Today header 56px; six clip tiles 201x188px with a 14px gap and 28px duration labels; record button 416x76px. Title Rewind 130px weight 800 sheared -0.2 with a #ff4d2e offset shadow of 6.5px, tagline 48px #ffb88a, three 520x16px stripes #ff4d2e, #ff9a2e and #ffd23f. Lockup: mark 240px with a 63px corner radius and two cream left-pointing triangles, wordmark 190px, tagline 56px at 90% white, stripes 480x14px, the group centred vertically on the frame"
+          ],
+          [
+            "Sync",
+            "The REW display, the roll and the backwards scene start on the same frame at 5.8s; the stamp reaches JAN 01 1998 12:00:00 AM as the roll ends at 6.4s; the lockup mark appears 0.1s after the lockup scene starts; tape artefacts reach zero at 7.8s, before PLAY finishes fading at 7.9s, so the hold is fully still"
+          ],
+          [
+            "Style",
+            "VCR screen <code>#1f3fbf</code>, warm brown room <code>#2a1914</code> to <code>#1a0f0c</code> with amber bokeh, cream text <code>#fff1de</code>, coral accent <code>#ff4d2e</code>. Title in Inter 800; display in a 5x7 bitmap font (PLAY 63px tall, SP 56px, date stamp 42px, white with a 70% black shadow). Tape pass at 1280x720 scaled up: red and blue channels offset 3px and 2px and blurred 4px, noise of about ±12 levels from a 480x270 seeded array, 1–3 white dropout streaks on 55% of frames, scanlines 1px every 3px at 13% black, vignette 42% at the edge"
+          ]
+        ],
+        "prompt": "Build a 10.5-second, 1920x1080, 30 fps product film called Tape Playback for a fictional product, Rewind (a video diary app). Draw the picture on a 1280x720 canvas, run it through a per-row VHS pass every frame, scale the result to 1920x1080 with CSS and put a crisp on-screen display (OSD) canvas on top. Everything is a pure function of timeline time: one paused GSAP timeline with a dummy tween whose onUpdate calls draw(tl.time()), and a seeded PRNG keyed on Math.floor(t*30) for all noise. No Math.random and no Date. Scene 0 (0–0.7s): flat blue #1f3fbf. Scene 1 (0.7–5.8s): a warm room (gradient #2a1914 to #1a0f0c with soft amber bokeh) and a phone 500x1020px at x 290, y 28 (corner radius 66px, dark screen 472x992px) showing the app: status row, a Today header at 56px, 6 clips · Dec 6, six warm gradient clip tiles 201x188px in two columns with 14px gaps and duration labels at 28px (0:28, 0:19, 0:31, 0:12, 0:44, 0:23) and a coral Record today's second button. On the right: a Video diary chip, the title Rewind at 130px weight 800 sheared -0.2 with a #ff4d2e offset shadow, the tagline Your year, on tape. at 48px in #ffb88a and three 16px stripes (#ff4d2e, #ff9a2e, #ffd23f). The phone rises 0.75–1.55s, tiles stagger from 1.0s every 0.09s, the title enters 1.3–2.0s, all power3.out; a slow push-in from 1.00 to 1.03. Scene 2 (from 6.4s): a 240px coral mark with two cream left-pointing triangles, the wordmark Rewind at 190px, the tagline at 56px in 90% white and three stripes, centred as a group, settled by 7.7s. VHS pass per row: (1) chroma bleed: offset red 3px and blue 2px in opposite directions and box-blur red and blue 4px, green 1px; (2) four Gaussian bands of horizontal wobble (1.6–2.6px, sine in time and y); (3) tracking bands 54px tall that mix 55% toward a noisy bright value with sideways shifts up to 9px, rising at constant speed during 0–1.2s, 1.9–3.4s and 4.0–5.5s; (4) head-switching tear on the last 16 rows, shifted up to 34px; (5) noise of about ±12 levels from a 480x270 seeded array sampled up to 1280x720; (6) 1–3 white dropout streaks 40–260px long on about half the frames; (7) grade: saturation 0.88, contrast 0.94, warm lift. Over it add static scanlines (1px of 13% black every 3px) and a vignette. OSD in a 5x7 bitmap font with a 70% black shadow: PLAY ▶ top left (63px tall, 0–2.0s, gone by 2.3s), SP top right (56px), and a bottom-left stamp (42px) DEC 06 1998  12:04:31 AM counting seconds from 0.7s. At 0.7s the picture arrives with a vertical roll (offset of 0.9 frame heights easing to 0 in 0.55s, a dark sync bar at the wrap). Rewind 5.8–6.4s: the OSD reads ◀◀ REW, the picture rolls 3.3 frame heights, 9 random noise bars (6–76px tall, shifted 25–80px) are redrawn each frame, scene time runs backwards from 5.8s to 0.8s with power3.inOut and the stamp counts back to JAN 01 1998 12:00:00 AM. From 6.4s the lockup scene shows with a small roll settle; PLAY ▶ returns until 7.5s and fades by 7.9s. Decay all tape intensity to zero from 6.4s to 7.8s (power3.out, chroma bleed down to 2px) so that from 7.8s to the end every frame is identical: gentle chroma bleed, static scanlines, vignette, SP and the stamp. Replace the Rewind screens, copy and colours with the user's own product.",
+        "says": [
+          "The blue PLAY screen rolls into the picture with tracking bands crossing it",
+          "The display flips to REW, the picture rolls and the date stamp counts back",
+          "After the rewind the tape noise fades and the logo holds still"
+        ],
+        "vs": [
+          [
+            "thermal-camera-effect",
+            "Thermal Camera Effect recolours a device in false colour with a heat layer that wipes away; VHS Effect keeps the warm picture colours and degrades it with tape artefacts, then rewinds to a clean lockup."
+          ],
+          [
+            "dither-effect",
+            "Dither Effect turns images into coarse dots in four colours as a deliberate style change; VHS Effect keeps the image colours and softens them with chroma bleed, wobbling lines and rolling tracking bands."
+          ]
+        ]
+      },
+      "zh": {
+        "why": "VHS 效果是在一张干净的画面上叠几种彼此独立的录像带瑕疵，观众认得每一种：蓝色 PLAY 屏一出现就说明这是录像带，色彩渗出让边缘发软，跟踪条从下往上滚过画面，行与行左右抖动，底部几行被撕开。画面先画成干净的一帧，再整体走一遍逐行处理，所有瑕疵共用同一帧和同一份噪点。屏显（PLAY、SP、日期戳）保持清晰地叠在最上面，因为真实录像机是在画面之后才画屏显的，屏显越清楚，下面的画面越像被磨损过。5.8s 的倒带给全片一个情节：屏显变成 REW，画面垂直翻滚，场景倒着播放，日期戳从 12 月 6 日倒数回 1 月 1 日。然后字标落定，录像带瑕疵衰减到零，最后的停留是一帧静止画面，只剩很轻的色彩渗出和固定的扫描线。暖棕色、奶油白文字和珊瑚红 #ff4d2e 色条让它仍然是一支产品片。",
+        "spec": [
+          [
+            "时长",
+            "全片 10.5s。蓝色 PLAY 屏 0–0.7s；0.7–1.25s 垂直翻滚切入画面；手机 0.75–1.55s 升起；卡片 1.0s 起依次出现（间隔 0.09s，每张 0.5s）；标题 1.3–2.0s，标语 1.75–2.35s，色条 2.1–2.7s；PLAY 2.0–2.3s 淡出；跟踪条 0–1.2s、1.9–3.4s、4.0–5.5s；倒带 5.8–6.4s；字标方块 6.5s，字标文字 6.65s（0.6s），标语 6.95s（0.5s），色条 7.2s（0.45s）；瑕疵 6.4–7.8s 衰减；7.8s 起完全静止，保持到片尾（2.7s）"
+          ],
+          [
+            "缓动",
+            "入场和翻滚回稳 power3.out（0.5–0.8s）；卡片和方块弹出 back.out（过冲 1.7）；倒带的场景时间和日期倒数 power3.inOut；跟踪条匀速上升；行抖动 sine"
+          ],
+          [
+            "镜头",
+            "固定机位，0.7–5.8s 从 1.00 倍慢推到 1.03 倍，手机有 5px 的 sine 浮动；垂直翻滚就是镜头运动：0.7–1.25s 从 0.9 个画面高度回到 0，5.8–6.4s 翻滚 3.3 个画面高度，6.4–6.9s 回稳 0.35 个画面高度"
+          ],
+          [
+            "主体",
+            "手机 500x1020px，位置 x 290、y 28，圆角 66px，屏幕 472x992px；Today 标题 56px；六张素材卡 201x188px，间距 14px，时长标签 28px；录制按钮 416x76px。标题 Rewind 130px、字重 800、倾斜 −0.2，带 6.5px 的 #ff4d2e 偏移阴影；标语 48px #ffb88a；三条 520x16px 色条 #ff4d2e、#ff9a2e、#ffd23f。字标：方块 240px，圆角 63px，里面是两个奶油白的向左三角；文字 190px；标语 56px，90% 白；色条 480x14px；整组在画面里垂直居中"
+          ],
+          [
+            "同步",
+            "5.8s 同一帧：REW 屏显出现、翻滚开始、场景开始倒放；翻滚在 6.4s 结束时日期戳到 JAN 01 1998 12:00:00 AM；字标场景开始后 0.1s 方块出现；录像带瑕疵 7.8s 归零，早于 PLAY 7.9s 淡完，所以停留段完全静止"
+          ],
+          [
+            "风格",
+            "录像机屏幕 <code>#1f3fbf</code>，暖棕色房间 <code>#2a1914</code> 到 <code>#1a0f0c</code> 加琥珀色散景，奶油白文字 <code>#fff1de</code>，珊瑚强调色 <code>#ff4d2e</code>。标题 Inter 800；屏显用 5x7 点阵字体（PLAY 高 63px，SP 56px，日期戳 42px，白字加 70% 黑阴影）。录像带处理在 1280x720 上做再放大：红、蓝通道分别偏移 3px 和 2px 并虚化 4px，噪点约 ±12 级，来自 480x270 的种子数组，55% 的帧上有 1–3 条白色掉线，扫描线每 3px 一条 1px 的 13% 黑，暗角边缘 42%"
+          ]
+        ],
+        "prompt": "用「录像带回放（Tape Playback）」做一支 10.5 秒、1920x1080、30fps 的产品片，虚构产品 Rewind（视频日记 App）。画面画在 1280x720 的画布上，每帧都走一遍逐行 VHS 处理，再用 CSS 放大到 1920x1080，最上面叠一层清晰的屏显（OSD）画布。一切都是时间线时间的纯函数：一条暂停的 GSAP 时间线，里面放一个空补间，onUpdate 里调用 draw(tl.time())，所有噪点用以 Math.floor(t*30) 为键的种子随机数，不用 Math.random 和 Date。场景 0（0–0.7s）：纯蓝 #1f3fbf。场景 1（0.7–5.8s）：暖色房间（#2a1914 到 #1a0f0c 的渐变加柔和琥珀色散景），一部 500x1020px 的手机，位置 x 290、y 28（圆角 66px，深色屏幕 472x992px），屏幕里是 App：状态栏、56px 的 Today 标题、6 clips · Dec 6、六张暖色渐变素材卡 201x188px（两列，间距 14px，时长标签 28px：0:28、0:19、0:31、0:12、0:44、0:23），以及一个珊瑚色的 Record today's second 按钮。右侧：Video diary 标签、130px 字重 800 倾斜 −0.2 的标题 Rewind（带 #ff4d2e 偏移阴影）、48px #ffb88a 的标语 Your year, on tape.、三条 16px 色条（#ff4d2e、#ff9a2e、#ffd23f）。手机 0.75–1.55s 升起，卡片从 1.0s 起每隔 0.09s 出现，标题 1.3–2.0s 进入，缓动都用 power3.out；整体从 1.00 倍慢推到 1.03 倍。场景 2（6.4s 起）：240px 的珊瑚色方块加两个奶油白向左三角，字标文字 Rewind 190px，标语 56px、90% 白，再加三条色条，整组居中，7.7s 前落定。逐行 VHS 处理：（1）色彩渗出：红通道和蓝通道分别向相反方向偏移 3px 和 2px，红蓝通道横向模糊 4px，绿通道 1px；（2）四条高斯横向抖动带（1.6–2.6px，随时间和 y 做 sine）；（3）54px 高的跟踪条，向带噪点的亮值混合 55%，并有最多 9px 的横向错位，在 0–1.2s、1.9–3.4s、4.0–5.5s 匀速上升；（4）最后 16 行做磁头切换撕裂，最大错位 34px；（5）来自 480x270 种子数组的噪点，约 ±12 级，采样放大到 1280x720；（6）约一半的帧上有 1–3 条 40–260px 长的白色掉线；（7）调色：饱和度 0.88，对比度 0.94，整体偏暖抬黑。再叠固定扫描线（每 3px 一条 1px 的 13% 黑）和暗角。屏显用 5x7 点阵字体加 70% 黑阴影：左上 PLAY ▶（高 63px，0–2.0s，2.3s 前消失），右上 SP（56px），左下 42px 的日期戳 DEC 06 1998  12:04:31 AM，从 0.7s 起逐秒计数。0.7s 画面以垂直翻滚进入（偏移 0.9 个画面高度，0.55s 内回到 0，接缝处有一条暗色同步条）。5.8–6.4s 倒带：屏显变成 ◀◀ REW，画面翻滚 3.3 个画面高度，每帧重画 9 条随机噪点条（高 6–76px，错位 25–80px），场景时间用 power3.inOut 从 5.8s 倒放到 0.8s，日期戳倒数到 JAN 01 1998 12:00:00 AM。6.4s 起显示字标场景并有一次小的翻滚回稳；PLAY ▶ 回到画面直到 7.5s，7.9s 前淡完。6.4–7.8s 把所有录像带强度衰减到零（power3.out，色彩渗出降到 2px），7.8s 到片尾每一帧完全相同：轻微色彩渗出、固定扫描线、暗角、SP 和日期戳。把 Rewind 的界面、文案和颜色换成用户自己的产品。",
+        "says": [
+          "蓝色 PLAY 屏滚进画面，跟踪条一条条扫过",
+          "屏显变成 REW，画面翻滚，日期戳倒着数回去",
+          "倒带结束后录像带噪点消失，标志静止停住"
+        ],
+        "vs": [
+          [
+            "thermal-camera-effect",
+            "热成像效果把设备染成伪彩色，再用热量层擦掉；VHS 效果保留暖色画面，用录像带瑕疵磨损它，最后倒带到干净的字标。"
+          ],
+          [
+            "dither-effect",
+            "抖动效果把图片变成四色粗点，是一次有意的风格切换；VHS 效果保留图片原本的颜色，用色彩渗出、抖动的行和滚动的跟踪条让它变软。"
+          ]
+        ]
+      }
+    }
+  },
+  "published": "2026-12-06",
+  "updated": "2026-12-06",
+  "en": {
+    "keyword": "VHS Effect",
+    "demand": {
+      "source": "dataforseo",
+      "note": "US monthly search volume 2900 for \"vhs filter\", 2400 for \"vhs effect\" and 2400 for \"vhs overlay\" (DataForSEO keyword overview)",
+      "checked": "2026-12-05"
+    },
+    "title": "VHS Effect: Example and Code Recipe",
+    "description": "A VHS tape look over a video diary app: chroma bleed, tracking bands, a REW roll and a date stamp. Make it with Claude Code or Codex.",
+    "lede": "A blue VCR screen with PLAY in the corner rolls into a phone showing a video diary app, with a large Rewind title beside it, all under tape noise and tracking bands. The display flips to REW, the picture rolls and the date stamp counts back to January 1, then the Rewind lockup settles and holds still.",
+    "name": "VHS Effect",
+    "ownName": "Tape Playback",
+    "body": [
+      {
+        "h2": "How to make a VHS Effect with Claude Code or Codex",
+        "body": "Draw the clean picture on a 1280x720 canvas and run one per-row pass over it every frame, then scale it up to 1920x1080 with CSS. The pass offsets the red channel 3px and the blue channel 2px and blurs both 4px for chroma bleed, wobbles rows sideways in four Gaussian bands of 1.6–2.6px, and mixes a 54px tracking band 55% toward a noisy bright value as it rises at constant speed during 0–1.2s, 1.9–3.4s and 4.0–5.5s. Tear the last 16 rows by up to 34px, add about ±12 levels of noise from a 480x270 seeded array and 1–3 white dropout streaks on half the frames. Overlay scanlines of 1px every 3px at 13% black and a vignette.\n\nKeep the on-screen display crisp on top in a 5x7 bitmap font: PLAY ▶ at 63px tall until 2.0s, SP at the top right and a bottom-left date stamp at 42px, DEC 06 1998  12:04:31 AM, counting seconds. At 0.7s the picture arrives with a vertical roll that settles in 0.55s. At 5.8s the display changes to ◀◀ REW, the picture rolls 3.3 frame heights for 0.6s with nine noise bars per frame, the scene plays backwards from 5.8s to 0.8s with power3.inOut and the stamp counts back to JAN 01 1998 12:00:00 AM.\n\nPress the copy button to send this recipe to Claude Code or Codex, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the phone, the six clip tiles and the tape pass. Decay every artefact to zero between 6.4s and 7.8s while the Rewind lockup lands (mark 240px, wordmark 190px, tagline 56px), so the last 2.7s is one identical frame. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
+      }
+    ],
+    "alt": "A phone showing a Rewind video diary beside the title Rewind, under VHS tape noise, with PLAY and a date stamp.",
+    "faq": [
+      [
+        "What is a VHS effect in a product film?",
+        "A VHS effect makes clean footage look like a tape playing back: soft colour edges, wobbling lines, rolling tracking bands and noise, usually with an on-screen display such as PLAY and a date stamp. In this film the tape look runs until the rewind and then the product lockup lands with the artefacts gone."
+      ],
+      [
+        "How do you build the VHS look so it renders the same every time?",
+        "Draw the clean picture on a canvas, run one per-row pass over it each frame and take every random value from a generator seeded by the frame index. Generate the noise on a 480x270 array and sample it up to 1280x720 so the video file stays small, and set the intensity to zero at the lockup so the final hold is identical from frame to frame."
+      ],
+      [
+        "Is it free to use?",
+        "Yes. Motionboard is free and MIT licensed, so you can use and modify the recipes and the films they produce in personal and commercial projects. The licence asks only that copies of the recipe files keep the copyright notice."
+      ]
+    ]
+  },
+  "zh": {
+    "keyword": "VHS 效果",
+    "demand": {
+      "source": "autocomplete",
+      "note": "Google autocomplete for \"VHS效果\": vhs效果",
+      "checked": "2026-12-06"
+    },
+    "title": "VHS 效果：示例与代码配方",
+    "description": "VHS 录像带画质叠在视频日记 App 上：色彩渗出、跟踪条、倒带翻滚和日期戳。用 Claude Code 或 Codex 按免费配方做出这个 VHS 效果。",
+    "lede": "蓝色的录像机屏幕左上角写着 PLAY，随后滚进一部显示视频日记 App 的手机，旁边是大标题 Rewind，整个画面带着录像带噪点和跟踪条。屏显变成 REW，画面翻滚，日期戳倒数回 1 月 1 日，随后 Rewind 字标落定并静止停住。",
+    "name": "VHS 效果",
+    "ownName": "录像带回放",
+    "body": [
+      {
+        "h2": "用 Claude Code 或 Codex 做 VHS 效果",
+        "body": "把干净的画面画在 1280x720 的画布上，每帧对它做一遍逐行处理，再用 CSS 放大到 1920x1080。处理包括：红通道偏移 3px、蓝通道偏移 2px，两者虚化 4px，做出色彩渗出；用四条 1.6–2.6px 的高斯带让行左右抖动；54px 高的跟踪条向带噪点的亮值混合 55%，在 0–1.2s、1.9–3.4s、4.0–5.5s 匀速上升。最后 16 行最多撕开 34px，叠上来自 480x270 种子数组的约 ±12 级噪点，一半的帧上加 1–3 条白色掉线。再盖一层每 3px 一条 1px、13% 黑的扫描线和暗角。\n\n屏显用 5x7 点阵字体清晰地叠在最上面：PLAY ▶ 高 63px，保持到 2.0s，右上 SP，左下 42px 的日期戳 DEC 06 1998  12:04:31 AM 逐秒计数。0.7s 画面以垂直翻滚进入，0.55s 回稳。5.8s 屏显变成 ◀◀ REW，画面在 0.6s 内翻滚 3.3 个画面高度，每帧有九条噪点条，场景用 power3.inOut 从 5.8s 倒放到 0.8s，日期戳倒数到 JAN 01 1998 12:00:00 AM。\n\n点击复制按钮，把配方发给 Claude Code 或 Codex，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会做出手机、六张素材卡和录像带处理。6.4s 到 7.8s 把所有瑕疵衰减到零，同时 Rewind 字标落定（方块 240px、文字 190px、标语 56px），最后 2.7s 每一帧都相同。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
+      }
+    ],
+    "alt": "一部显示 Rewind 视频日记的手机，旁边是标题 Rewind，画面带 VHS 录像带噪点，左上角有 PLAY 和日期戳。",
+    "faq": [
+      [
+        "产品片里的 VHS 效果是什么？",
+        "VHS 效果让干净的画面像录像带在播放：色彩边缘发软、行抖动、跟踪条滚动、带噪点，通常还配 PLAY 和日期戳这样的屏显。这支片子里录像带画质一直持续到倒带，之后产品字标落定，瑕疵全部消失。"
+      ],
+      [
+        "怎样让 VHS 效果每次渲染都一样？",
+        "把干净的画面画在画布上，每帧对它做一遍逐行处理，所有随机值都来自以帧序号为种子的随机数。噪点在 480x270 的数组里生成，再采样放大到 1280x720，视频文件才不会太大；字标出现时把强度归零，最后的停留段才会每帧完全一致。"
+      ],
+      [
+        "可以免费使用吗？",
+        "可以。Motionboard 免费，使用 MIT 许可证，你可以在个人和商业项目里使用、修改配方和它生成的视频。许可证只要求复制配方文件时保留版权声明。"
+      ]
+    ]
+  }
+}

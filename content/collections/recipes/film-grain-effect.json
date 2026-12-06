@@ -1,0 +1,183 @@
+{
+  "slug": "film-grain-effect",
+  "category": [
+    "close"
+  ],
+  "media": {
+    "kind": "video",
+    "src": "https://media.motionboard.app/old-film.mp4",
+    "poster": "https://media.motionboard.app/old-film.jpg",
+    "width": 1920,
+    "height": 1080,
+    "duration": 11
+  },
+  "data": {
+    "n": 108,
+    "cat": "D",
+    "star": false,
+    "video": "old-film",
+    "samples": [],
+    "text": {
+      "en": {
+        "why": "Film looks old because no two frames match. Here every frame gets a new seeded grain pattern, a new weave offset of up to 2px, a new brightness between 0.93 and 1.04 and new dust, so a still photo behaves like film running through a projector gate. Each effect stays small and the picture stays readable: the title sits over the sky for 1.6s and the weave carries it with the picture. A faded warm grade, lifted blacks and a strong vignette take the clean digital look out of the photo before any damage is added. The ending is how real film ends. A burn spot appears at the right edge, grows with a layered rim of brown, red, orange and amber around a cream-white core, bubbles along its edge and whites out the frame. The cut to the next scene happens on the white frame, so no hard cut shows. After the white the film is a warm black leader with sprocket holes and grain. Weave, dust and scratches are gone, so the Marlow mark, name and tagline hold completely still while the grain keeps running. The accent is one warm amber, #e9a24a, with cream type, and the product appears in the shot as a small preset chip, Marlow · Roadside 200.",
+        "spec": [
+          [
+            "Timing",
+            "Film 11s at 30fps. Push-in runs through the photo scene 0–6.3s; MARLOW fades in 0.5–1.4s, presents 1.0–1.6s, both fade out 3.3–3.9s; preset chip slides in 3.6–4.2s; scratches wander 1.7–2.9s and 4.1–5.15s; burn grows 5.2–6.15s; whiteout fades in 6.08–6.22s, the cut lands on white at 6.3s and the white fades 6.3–6.9s; mark 6.95–7.75s, wordmark letters from 7.2s (0.07s apart), tagline 7.75–8.35s; lockup holds still 8.35–11.0s"
+          ],
+          [
+            "Easing",
+            "Push-in is linear (none); title, wordmark letters and tagline use power2.out; chip and mark use power3.out; title fade-out and whiteout fade-in use power2.in; white fade-out uses power2.out. Grain, weave, flicker, dust and scratches have no easing: each is recomputed every frame from a seeded PRNG keyed on Math.floor(t × 30), and the weave smooths between random points with a smoothstep every 4 frames"
+          ],
+          [
+            "Camera",
+            "Locked frame with a slow push-in from 1.04 to 1.17 over 6.3s with a drift of −30px in x and −14px in y, transform origin at 29% 63% (toward the sun). Gate weave moves the whole picture up to ±2px in x and ±1.5px in y on every frame: 60% smoothed noise and 40% per-frame random. Weave stops at the cut; the leader and lockup are locked"
+          ],
+          [
+            "Subject",
+            "Photo 1920x1080, a desert highway at sunset with a vintage convertible; MARLOW 110px serif (Playfair Display, Georgia fallback), weight 500, tracking 0.3em, cream <code>#f6e6c6</code>, top at y 214px; presents 36px italic, tracking 0.22em, between two 96px rules; preset chip 68px tall with 30px text at (110, 878); burn on a 480x270 canvas, origin (496, 104), radius 12 + 740 × s^1.55 canvas px for s from 0 to 1, built from 30 body circles and 44 small rim circles; leader <code>#0e0905</code> with 40x28px sprocket holes every 70px at y 26 and y 1026; mark 170px, Marlow 140px, tagline 44px Inter 500"
+          ],
+          [
+            "Sync",
+            "Dust and scratches live in the photo scene and stop at the cut, so the leader has only grain and a faint flicker. The title fades out 3.3–3.9s while the chip slides in from 3.6s; the burn reaches the chip at about 5.9s. Whiteout is full at 6.22s, so the cut at 6.3s is hidden, and the mark starts 0.65s after the cut, when the white is nearly gone. The tagline lands at 8.35s, 2.65s before the end"
+          ],
+          [
+            "Style",
+            "Warm faded grade: photo filter <code>sepia(0.3) saturate(0.84) contrast(0.92) brightness(1.02)</code>, lifted blacks <code>#3b281a</code> in screen at 50%, warm <code>#ff9a40</code> soft-light at 36%, vignette reaching 92% black at the corners. Grain on a 384x216 canvas scaled 5x with CSS: overlay at 0.27 on the photo, screen at 0.09 on the leader. One accent amber <code>#e9a24a</code>, cream <code>#f6e6c6</code> type, tagline <code>#c9a874</code>"
+          ]
+        ],
+        "prompt": "Build an 11-second, 1920x1080, 30 fps film called Film Grain Effect for a fictional photo app, Marlow, that applies film presets. Use the user's own photo or footage as the full-frame plate (a landscape with a warm sky works best); do not generate one. Cream #f6e6c6 type, warm amber #e9a24a accent, leader colour #0e0905, Playfair Display or Georgia for the serif, Inter for UI. Put all state in one render(t) function called from the onUpdate of one linear proxy tween on a paused GSAP timeline, and key every random value on f = Math.floor(t × 30) with a seeded PRNG, never Math.random. Photo scene 0–6.3s: push the photo from scale 1.04 to 1.17 (linear) with a drift of −30px x and −14px y from transform origin 29% 63%. Wrap the photo, the grade layers and the text in one gate element and move it each frame by up to ±2px in x and ±1.5px in y (60% smoothed value noise with a smoothstep every 4 frames, 40% per-frame random). Set the gate's filter to brightness between 0.93 and 1.04 per frame for flicker. Grade the photo with sepia(0.3) saturate(0.84) contrast(0.92) brightness(1.02), a #3b281a layer in screen blend at 50% for lifted blacks, a #ff9a40 layer in soft-light at 36%, and a radial vignette reaching 92% dark at the corners. Draw grain on a 384x216 canvas (new pattern every frame, triangular noise of ±96 around 128) scaled 5x with CSS, blend overlay at opacity 0.27. Draw dust and hair on a 960x540 canvas scaled 2x: 2 to 6 specks per frame (80% dark, 20% cream, radius 1.3–6px), a hair curve that holds for 6 frames and appears about 42% of the time, and a faint cream vertical scratch (alpha 0.34, 1px, wandering 26px) during 1.7–2.9s and 4.1–5.15s. Text: MARLOW at 110px, tracking 0.3em, at y 214px, fades in 0.5–1.4s (power2.out, scale 0.96→1); presents at 36px italic between two 96px rules fades in 1.0–1.6s; both fade out 3.3–3.9s. A preset chip (68px tall, 30px text Marlow · Roadside 200, amber dot, dark translucent pill) slides in from the left 3.6–4.2s at (110, 878). Film burn 5.2–6.15s on a 480x270 canvas scaled 4x: with s = (t − 5.2) / 0.95 the radius is 12 + 740 × s^1.55, origin (496, 104) at the right edge. Draw the union of 30 body circles (radius 0.2–0.5 of R, extent 0.88–1.06 of R) and 44 small rim circles (radius 0.025–0.075 of R), with a wobble of 5% per frame, once per colour layer from the outside in: #2b1307 (+12px radius), #9e2a08 (+8), #ff6a12 (+5), #ffb52e (+2.5), core #fff2c6 (−3), with a 16px orange shadow glow on the first layer, plus 9 translucent amber bubbles inside the core. Brighten the photo by up to 22% as it grows. Fade a #fff3d9 whiteout in 6.08–6.22s, with a screen #ff8a2a layer to 0.8 by 6.3s; cut to the leader at 6.3s. Leader 6.3–11s: warm black with a faint radial glow, 40x28px sprocket holes every 70px at y 26 and y 1026, white fading out 6.3–6.9s (amber 6.3–7.3s). Stop weave, dust and scratches at the cut; keep grain in screen blend at 0.09 and a mild flicker on the background only. Lockup: a 170px film-frame mark (amber gradient rounded square, dark frame with a sunset, sprocket holes) scales 0.92→1 over 6.95–7.75s, the letters of Marlow (140px serif) rise 14px and fade in from 7.2s with a 0.07s stagger, the tagline Every photo, a film still. (44px, #c9a874) fades in 7.75–8.35s, and the lockup holds completely still to 11.0s.",
+        "says": [
+          "The photo shakes, flickers and crawls with grain like an old projector print",
+          "A burn spot grows from the right edge until the whole frame goes white",
+          "The name appears on a dark film leader and then everything stops moving"
+        ],
+        "vs": [
+          [
+            "light-leak-transition",
+            "Light Leak Transition washes a coloured glow across the cut between app screens; Film Grain Effect puts a full film texture (grain, weave, flicker, dust, scratch) over one photo and ends with a burn-out into a dark leader."
+          ],
+          [
+            "wipe-flash-transition",
+            "Foreground Wipe & Flash blows out to white with a clean glow or a passing object; here the white comes from a bubbling, layered burn that grows from the edge like film melting in a projector."
+          ]
+        ]
+      },
+      "zh": {
+        "why": "老胶片看起来旧，是因为没有两帧是一样的。这里每一帧都有新的种子颗粒图案、最多 2px 的新抖动位置、0.93 到 1.04 之间的新亮度和新的灰尘，所以一张静止照片像胶片走过放映机片门。每种效果都很小，画面始终读得清：标题压在天空上保持 1.6s，抖动让它跟着画面一起动。褪色的暖调、抬高的黑位和很重的暗角，在加任何损伤之前就把照片的干净数码感去掉。结尾是真实胶片的结尾：烧灼点从右边缘出现，带着由棕、红、橙、琥珀组成的分层边缘围住奶白色的核心，边缘冒泡，一路烧到整个画面变白。切到下一场景发生在全白的那一帧，所以看不到硬切。白场之后是带齿孔和颗粒的暖黑片头，抖动、灰尘和划痕都停了，Marlow 的标志、名字和标语完全静止，颗粒继续跑。强调色只有一个暖琥珀 #e9a24a，字用奶油色，产品以画面里一个小的预设标签 Marlow · Roadside 200 出现。",
+        "spec": [
+          [
+            "时长",
+            "全片 11s、30fps。推近贯穿照片场景 0–6.3s；MARLOW 0.5–1.4s 淡入，presents 1.0–1.6s 淡入，两者 3.3–3.9s 淡出；预设标签 3.6–4.2s 滑入；划痕在 1.7–2.9s 和 4.1–5.15s 游走；烧灼 5.2–6.15s 扩大；白场 6.08–6.22s 淡入，6.3s 在白场上切换，白色 6.3–6.9s 淡出；标志 6.95–7.75s，字标字母从 7.2s 起（间隔 0.07s），标语 7.75–8.35s；字标 8.35–11.0s 完全静止"
+          ],
+          [
+            "缓动",
+            "推近线性（none）；标题、字标字母和标语用 power2.out；标签和标志用 power3.out；标题淡出和白场淡入用 power2.in；白色淡出用 power2.out。颗粒、抖动、闪烁、灰尘和划痕没有缓动：每一帧都由以 Math.floor(t × 30) 为键的种子随机数重新算出，片门抖动每 4 帧用 smoothstep 在随机点之间平滑"
+          ],
+          [
+            "镜头",
+            "机位锁定，照片 6.3s 内从 1.04 缓慢推近到 1.17，同时 x 漂移 −30px、y 漂移 −14px，变换原点在 29% 63%（朝向太阳）。片门抖动让整张照片每帧在 x 方向最多 ±2px、y 方向最多 ±1.5px 移动：60% 是平滑噪声，40% 是逐帧随机。抖动在切换处停止，片头和字标锁定"
+          ],
+          [
+            "主体",
+            "照片 1920x1080，沙漠公路日落和一辆老式敞篷车；MARLOW 110px 衬线体（Playfair Display，备用 Georgia），字重 500，字距 0.3em，奶油色 <code>#f6e6c6</code>，顶部 y 214px；presents 36px 斜体，字距 0.22em，两侧各一条 96px 细线；预设标签高 68px，文字 30px，位置 (110, 878)；烧灼画在 480x270 画布上，原点 (496, 104)，半径 12 + 740 × s^1.55 画布像素（s 从 0 到 1），由 30 个主体圆和 44 个边缘小圆组成；片头 <code>#0e0905</code>，每隔 70px 在 y 26 和 y 1026 各一排 40x28px 齿孔；标志 170px，Marlow 140px，标语 44px Inter 500"
+          ],
+          [
+            "同步",
+            "灰尘和划痕只在照片场景里，切换处停止，所以片头只有颗粒和很轻的闪烁。标题 3.3–3.9s 淡出，标签 3.6s 起滑入；烧灼约 5.9s 到达标签。白场 6.22s 全白，所以 6.3s 的切换被遮住，标志在切换后 0.65s 开始，此时白色已基本褪去。标语 8.35s 落定，距片尾 2.65s"
+          ],
+          [
+            "风格",
+            "暖色褪色调：照片滤镜 <code>sepia(0.3) saturate(0.84) contrast(0.92) brightness(1.02)</code>，抬黑层 <code>#3b281a</code> 滤色 50%，暖色 <code>#ff9a40</code> 柔光 36%，暗角四角压到 92% 黑。颗粒画在 384x216 画布上，用 CSS 放大 5 倍：照片上叠加 0.27，片头上滤色 0.09。唯一强调色琥珀 <code>#e9a24a</code>，奶油色文字，标语 <code>#c9a874</code>"
+          ]
+        ],
+        "prompt": "做一支 11 秒、1920x1080、30fps 的片子「胶片颗粒效果」，虚构产品 Marlow（带胶片预设的照片 App）。整个画面用用户自己的照片或素材做底（有暖色天空的风景最合适），不要生成。奶油色 #f6e6c6 文字，暖琥珀 #e9a24a 强调色，片头底色 #0e0905，衬线体用 Playfair Display 或 Georgia，界面用 Inter。所有状态放进一个 render(t) 函数，由暂停的 GSAP 时间线上一个线性代理 tween 的 onUpdate 调用，所有随机值都用 f = Math.floor(t × 30) 做键的种子随机数，不用 Math.random。照片场景 0–6.3s：照片从缩放 1.04 线性推到 1.17，同时从变换原点 29% 63% 漂移 −30px x、−14px y。把照片、调色层和文字放进同一个片门元素，每帧让它在 x 最多 ±2px、y 最多 ±1.5px 移动（60% 是每 4 帧用 smoothstep 平滑的值噪声，40% 是逐帧随机）。每帧把片门的 filter 设成 0.93 到 1.04 的 brightness 做闪烁。照片调色：sepia(0.3) saturate(0.84) contrast(0.92) brightness(1.02)，一层 #3b281a 滤色 50% 抬黑，一层 #ff9a40 柔光 36%，再加四角压到 92% 暗的径向暗角。颗粒画在 384x216 画布上（每帧新图案，以 128 为中心、±96 的三角分布噪声），用 CSS 放大 5 倍，叠加混合，不透明度 0.27。灰尘和毛发画在 960x540 画布上，放大 2 倍：每帧 2 到 6 个斑点（80% 暗色、20% 奶油色，半径 1.3–6px），一根毛发每次保持 6 帧、约 42% 的时间出现，在 1.7–2.9s 和 4.1–5.15s 出现一条淡奶油色竖直划痕（透明度 0.34，1px，左右游走 26px）。文字：MARLOW 110px，字距 0.3em，位置 y 214px，0.5–1.4s 淡入（power2.out，缩放 0.96→1）；presents 36px 斜体，两侧各一条 96px 细线，1.0–1.6s 淡入；两者 3.3–3.9s 淡出。预设标签（高 68px，文字 30px「Marlow · Roadside 200」，琥珀小圆点，深色半透明胶囊）3.6–4.2s 从左侧滑入，位置 (110, 878)。胶片烧灼 5.2–6.15s，画在 480x270 画布上并放大 4 倍：s = (t − 5.2) / 0.95，半径 12 + 740 × s^1.55，原点 (496, 104) 在右边缘。画 30 个主体圆（半径 0.2–0.5 倍 R，外延 0.88–1.06 倍 R）加 44 个边缘小圆（半径 0.025–0.075 倍 R）的并集，每帧有 5% 的抖动，按颜色分层从外向内各画一遍：#2b1307（半径 +12px）、#9e2a08（+8）、#ff6a12（+5）、#ffb52e（+2.5）、核心 #fff2c6（−3），第一层加 16px 的橙色阴影光晕，核心里再加 9 个半透明琥珀气泡。烧灼扩大时照片亮度最多提高 22%。6.08–6.22s 淡入 #fff3d9 白场，同时一层滤色 #ff8a2a 在 6.3s 前升到 0.8；6.3s 切到片头。片头 6.3–11s：暖黑底加淡淡的径向光晕，每隔 70px 在 y 26 和 y 1026 各一排 40x28px 齿孔，白色 6.3–6.9s 淡出（琥珀 6.3–7.3s）。切换处停掉抖动、灰尘和划痕，只留滤色 0.09 的颗粒和只作用于背景的轻微闪烁。字标：170px 的胶片画框标志（琥珀渐变圆角方块，深色画框里是日落，带齿孔）6.95–7.75s 从 0.92 放大到 1，Marlow 的字母（140px 衬线体）从 7.2s 起每隔 0.07s 上升 14px 并淡入，标语 Every photo, a film still.（44px，#c9a874）7.75–8.35s 淡入，字标完全静止到 11.0s。",
+        "says": [
+          "照片像老放映机的拷贝一样抖动、闪烁、爬满颗粒",
+          "一块烧灼点从右边缘扩大，直到整个画面变白",
+          "名字出现在暗色胶片片头上，然后一切都静止了"
+        ],
+        "vs": [
+          [
+            "light-leak-transition",
+            "漏光转场是一团彩色光晕扫过两个界面之间的切换；胶片颗粒效果把颗粒、抖动、闪烁、灰尘和划痕这整套胶片质感盖在一张照片上，最后烧灼到暗色片头。"
+          ],
+          [
+            "wipe-flash-transition",
+            "前景扫过与闪白用干净的光晕或经过的物体把画面冲白；这里的白来自从边缘扩大、带分层边缘并冒泡的烧灼，像胶片在放映机里熔化。"
+          ]
+        ]
+      }
+    }
+  },
+  "published": "2026-12-06",
+  "updated": "2026-12-06",
+  "en": {
+    "keyword": "Film Grain Effect",
+    "demand": {
+      "source": "dataforseo",
+      "note": "US monthly search volume 4400 for \"film grain\", 1900 for \"film grain overlay\" and 320 for \"film grain effect\" (DataForSEO keyword overview)",
+      "checked": "2026-12-05"
+    },
+    "title": "Film Grain Effect: Example and Code Recipe",
+    "description": "A photo gets an old-film finish: live grain, gate weave, flicker, dust and a scratch, then a burn into a lockup. Make it with Claude Code or Codex.",
+    "lede": "A desert highway at sunset with a vintage convertible, seen as old film with grain, weave, flicker, dust and a wandering scratch. The title MARLOW presents fades over the sky, a burn grows from the right edge and whites out the frame, and the Marlow lockup settles on a dark film leader.",
+    "name": "Film Grain Effect",
+    "ownName": "Old Film Burn",
+    "body": [
+      {
+        "h2": "How to make a Film Grain Effect with Claude Code or Codex",
+        "body": "Build the look from five layers that all change on every frame. Draw grain on a 384x216 canvas with a new seeded pattern each frame, scale it 5x with CSS and blend it with overlay at 0.27 opacity. Move the whole photo by up to ±2px in x and ±1.5px in y for gate weave, vary brightness between 0.93 and 1.04 for flicker, and draw 2 to 6 dust specks, an occasional hair and a faint wandering scratch on a second small canvas. Under them put the grade: sepia(0.3) saturate(0.84) contrast(0.92), a lifted-black layer #3b281a in screen at 50%, a warm #ff9a40 soft-light layer at 36% and a vignette that reaches 92% dark at the corners. Push the photo in from 1.04 to 1.17 over 6.3s, linear.\n\nPut a title over the sky and keep it readable: MARLOW at 110px with 0.3em tracking fades in 0.5–1.4s, presents follows at 1.0s, and both leave at 3.3–3.9s. A small preset chip at the bottom left, Marlow · Roadside 200, shows the product at 3.6s. The burn runs 5.2–6.15s from the right edge: the radius is 12 + 740 × s^1.55 on a 480x270 canvas, drawn as a union of 74 circles in five colour layers from dark brown #2b1307 to a cream-white core. Fade a #fff3d9 whiteout in 6.08–6.22s and cut to the leader at 6.3s, while the screen is white.\n\nPress the copy button to send this recipe to Claude Code or Codex, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the canvases, the burn and the lockup. On the leader stop the weave, dust and scratches, keep only grain at 0.09 in screen blend, and settle the mark, the word Marlow at 140px and the tagline by 8.35s so they hold still for 2.65s. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
+      }
+    ],
+    "alt": "A desert highway at sunset with a vintage convertible, with film grain, a dark vignette and the title MARLOW.",
+    "faq": [
+      [
+        "What is a film grain effect in a product film?",
+        "A film grain effect puts moving noise and small film flaws over a picture so it looks shot and projected on film. In this film it is grain, gate weave, flicker, dust, a scratch, a faded warm grade and a vignette, and it ends with a burn into the product lockup."
+      ],
+      [
+        "How do you animate film grain without making the video huge?",
+        "Draw the grain on a small canvas, here 384x216, redraw it with a new seeded pattern every frame and scale it up 5x with CSS, blended with overlay at 0.27 opacity. A small, soft canvas compresses far better than full-resolution noise. Key every random value on the frame index so each render repeats exactly."
+      ],
+      [
+        "Is it free to use?",
+        "Yes. Motionboard is free and MIT licensed, so you can use and modify the recipes and the films they produce in personal and commercial projects. The licence asks only that copies of the recipe files keep the copyright notice."
+      ]
+    ]
+  },
+  "zh": {
+    "keyword": "胶片颗粒效果",
+    "demand": {
+      "source": "autocomplete",
+      "note": "Google autocomplete for \"胶片颗粒\": 胶片颗粒感; 胶片颗粒 英文; nikon 胶片颗粒",
+      "checked": "2026-12-06"
+    },
+    "title": "胶片颗粒效果：示例与代码配方",
+    "description": "给一张照片加老胶片质感：实时颗粒、片门抖动、闪烁、灰尘和划痕，最后烧灼成字标。用 Claude Code 或 Codex 按免费配方做出来。",
+    "lede": "沙漠公路日落和一辆老式敞篷车，被做成老胶片的样子：颗粒、抖动、闪烁、灰尘和一条游走的划痕。标题 MARLOW presents 在天空上淡入淡出，一块烧灼从右边缘扩大并把画面烧成全白，Marlow 字标在暗色胶片片头上落定。",
+    "name": "胶片颗粒效果",
+    "ownName": "老胶片烧灼",
+    "body": [
+      {
+        "h2": "用 Claude Code 或 Codex 做胶片颗粒效果",
+        "body": "用五层每帧都在变的东西搭出这个质感。颗粒画在 384x216 画布上，每帧用新的种子图案，用 CSS 放大 5 倍，叠加混合，不透明度 0.27。整张照片每帧在 x 最多 ±2px、y 最多 ±1.5px 移动做片门抖动，亮度在 0.93 到 1.04 之间变化做闪烁，再在第二块小画布上画 2 到 6 个灰尘斑点、偶尔一根毛发和一条淡淡游走的划痕。下面垫调色：sepia(0.3) saturate(0.84) contrast(0.92)，一层 #3b281a 滤色 50% 的抬黑层，一层 36% 的暖色 #ff9a40 柔光层，以及四角压到 92% 暗的暗角。照片 6.3s 内从 1.04 线性推到 1.17。\n\n标题压在天空上并保持可读：MARLOW 110px、字距 0.3em，0.5–1.4s 淡入，presents 1.0s 跟上，两者 3.3–3.9s 离开。左下角一个小的预设标签 Marlow · Roadside 200 在 3.6s 把产品带进画面。烧灼 5.2–6.15s 从右边缘开始：在 480x270 画布上半径是 12 + 740 × s^1.55，由 74 个圆的并集按五层颜色画出，从深棕 #2b1307 到奶白色核心。6.08–6.22s 淡入 #fff3d9 白场，6.3s 画面全白时切到片头。\n\n点击复制按钮，把配方发给 Claude Code 或 Codex，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会做出画布、烧灼和字标。片头里停掉抖动、灰尘和划痕，只留滤色 0.09 的颗粒，并在 8.35s 前让标志、140px 的 Marlow 和标语落定，静止 2.65s。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
+      }
+    ],
+    "alt": "沙漠公路日落和一辆老式敞篷车，带胶片颗粒、深色暗角和标题 MARLOW。",
+    "faq": [
+      [
+        "产品片里的胶片颗粒效果是什么？",
+        "胶片颗粒效果在画面上叠加会动的噪点和细小的胶片瑕疵，让画面像是用胶片拍摄并放映出来的。这支片子里包括颗粒、片门抖动、闪烁、灰尘、划痕、褪色的暖调和暗角，最后用一块烧灼切到产品字标。"
+      ],
+      [
+        "怎样做动态颗粒又不让视频变得很大？",
+        "把颗粒画在一块小画布上，这里是 384x216，每帧用新的种子图案重画，再用 CSS 放大 5 倍，以 0.27 的不透明度叠加混合。又小又软的画布比全分辨率噪点好压缩得多。所有随机值都用帧序号做键，每次渲染结果完全一致。"
+      ],
+      [
+        "可以免费使用吗？",
+        "可以。Motionboard 免费，使用 MIT 许可证，你可以在个人和商业项目里使用、修改配方和它生成的视频。许可证只要求复制配方文件时保留版权声明。"
+      ]
+    ]
+  }
+}

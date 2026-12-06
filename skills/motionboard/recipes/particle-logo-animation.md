@@ -9,6 +9,7 @@ On black, a sphere of fine blue and violet particles swirls and tightens, then c
 - Preview video: https://media.motionboard.app/particle-sphere.mp4
 - Recipe page (preview film and original side by side): https://motionboard.app/recipes/particle-logo-animation/
 - Film length: 11s, 1920x1080
+- Original reference: Gemini 3 (YouTube, 0:54) https://www.youtube.com/watch?v=98DcoXwGX6I&t=54s
 
 ## How to use this recipe
 

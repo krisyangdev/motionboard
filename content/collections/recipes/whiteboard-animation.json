@@ -1,0 +1,190 @@
+{
+  "slug": "whiteboard-animation",
+  "category": [
+    "feature"
+  ],
+  "media": {
+    "kind": "video",
+    "src": "https://media.motionboard.app/whiteboard-sketch.mp4",
+    "poster": "https://media.motionboard.app/whiteboard-sketch.jpg",
+    "width": 1920,
+    "height": 1080,
+    "duration": 11
+  },
+  "data": {
+    "n": 110,
+    "cat": "C",
+    "star": false,
+    "video": "whiteboard-sketch",
+    "samples": [
+      {
+        "t": "Claude Fable 5.1",
+        "id": "ROF2Nv_KjOM",
+        "at": "0:14–0:19",
+        "s": 14
+      }
+    ],
+    "text": {
+      "en": {
+        "why": "Every line is a marker stroke that draws itself along its own path, with the pen tip riding the end of the line, so the viewer sees a person explaining an idea as the diagram grows. The words Idea, Plan and Ship are stroke paths too, written letter by letter, which is what makes the board read as handwriting. The three doodles are laid out left to right in the order of the story: a lightbulb, a checklist and a rocket, joined by two arrows, and each one finishes before the next starts, so there is always exactly one thing being drawn. The ink is black, with blue ticks on the checklist and a single red circle around the rocket, so colour only appears where something is checked or emphasised. The pen lifts between strokes, travels in a short arc and sets down again, which keeps the drawing believable. At the end the finished diagram shrinks to 0.6 and moves up, and the same pen writes the mark and the wordmark Ferry below it, so the lockup is made in the same hand as the explanation. The wordmark and the typed tagline settle by 8.7s and hold still.",
+        "spec": [
+          [
+            "Timing",
+            "Film 11s. Pen enters 0–0.4s; lightbulb 0.4–1.5s, Idea 1.5–2.0s; arrow 2.2–2.4s; checklist 2.5–3.6s with blue ticks 3.35–3.6s; Plan 3.7–4.15s; arrow 4.3–4.55s; rocket 4.6–5.3s; Ship 5.4–5.85s; red circle 6.0–6.3s; diagram shrinks 6.55–7.2s; mark 6.95–7.4s; Ferry 7.5–8.3s; tagline types 8.22–8.68s; pen leaves 8.3–8.72s; lockup holds still from 8.75s to the end"
+          ],
+          [
+            "Easing",
+            "Strokes draw with power1.inOut on a stroke-dashoffset from 1 to 0; pen entry power2.out, pen travel between strokes power2.inOut with a lift of up to 70px, pen exit power2.in; the diagram shrink uses power3.inOut over 0.65s"
+          ],
+          [
+            "Camera",
+            "Locked camera on a static whiteboard. The only camera-like move is the finished diagram scaling to 0.6 and moving up 202px around (960, 462) at 6.55–7.2s"
+          ],
+          [
+            "Subject",
+            "Three doodles at x = 420, 960 and 1500: a lightbulb (glass, threaded base, filament, 3 rays), a checklist (clip, 3 box-and-line rows, 3 blue ticks) and a rocket (body, window, 2 fins, flame), joined by two arrows at y ≈ 410; Idea, Plan and Ship are written as stroke paths with a 104px ascender and a 56px x-height on a baseline at y = 770; a red circle surrounds the rocket; marker pen 262px long tilted −34°, with a black tip, white barrel and cap in the current ink colour; lockup: a circle mark of radius 70 with a sail and hull, Ferry at 155px cap height (baseline y = 720, 11px strokes) and the tagline Plans your team can follow. at 44px"
+          ],
+          [
+            "Sync",
+            "The pen tip is placed on the end of the line being drawn on every frame, so the stroke and the pen move together; the pen's colour changes to blue for the ticks and red for the circle; the diagram has finished drawing at 6.3s and starts to shrink 0.25s later; the mark starts after the diagram has moved up, and the tagline starts typing 0.08s before the last stroke of Ferry finishes drawing"
+          ],
+          [
+            "Style",
+            "Whiteboard <code>#f3f4f5</code> with a soft diagonal sheen, faint smudges, light grain and a vignette; 18px aluminium frame and a 34px marker tray at the bottom; ink <code>#17171c</code>, blue <code>#1f5fe0</code>, red <code>#e32b21</code>; marker strokes 8px (11px for Ferry) with round caps and joins; rough edges from an SVG turbulence filter (baseFrequency 0.035, 2 octaves) with a 3.2px displacement; Inter 500 for the tagline"
+          ]
+        ],
+        "prompt": "Build an 11-second, 1920x1080, 30 fps whiteboard animation called Whiteboard Sketch for a fictional product, Ferry (a team planning tool). Use one HTML file with a single paused GSAP 3 timeline, an SVG for the ink and no CSS animations. The background is a clean whiteboard #f3f4f5 with a soft diagonal sheen, faint smudges, light grain, an 18px aluminium frame at the edges and a 34px marker tray along the bottom. Draw every line as an SVG path with pathLength=1, stroke-dasharray 1 1 and a stroke-dashoffset that runs from 1 to 0, with round caps and joins, 8px wide, ink #17171c. Keep each path at opacity 0 until its start time, because a round cap leaves a dot at full offset. Apply an SVG filter (feTurbulence baseFrequency 0.035, 2 octaves, then feDisplacementMap scale 3.2) to the ink group so the edges look rough. Make the paths slightly wobbly and hand drawn. Write all state in one render(t) function called from the onUpdate of a linear proxy tween over 0–11s, and compute everything from the timeline time with no Math.random, Date or requestAnimationFrame. Store the strokes as a list of [path, width, colour, duration, gap before] and fit the list to a time window by scaling durations and gaps together. Diagram strokes run 0.4–6.3s with power1.inOut, in three beats: a lightbulb at x = 420 (glass, threaded base, filament, 3 rays) with the word Idea; an arrow, then a checklist at x = 960 (clip, three box-and-line rows, three ticks in blue #1f5fe0) with the word Plan; an arrow, then a rocket at x = 1500 (body, window, two fins, flame) with the word Ship, and last a red #e32b21 marker circle around the rocket. Write the words as handwriting built from stroke paths, letter by letter, never a font: ascender 104px, x-height 56px, baseline y = 770, centred under each doodle. Add a marker pen: an SVG about 262px long, tilted −34°, black tip, white barrel and a cap whose colour follows the current ink, with a soft drop shadow. On every frame put its tip on the end of the stroke being drawn with getPointAtLength; between strokes lift it up to 70px and move it in a short arc with power2.inOut; bring it in from the bottom right over 0–0.4s with power2.out. At 6.55–7.2s scale the finished diagram to 0.6 and move it up 202px around (960, 462) with power3.inOut, on a wrapper div. Then the same pen draws a hand-drawn mark (a circle of radius 70 with a sail and a hull) and the wordmark Ferry at 155px cap height in 11px strokes, baseline y = 720, between 6.95 and 8.3s. Type the tagline Plans your team can follow. in Inter 500 at 44px, #3a3f48, one character at a time over 8.22–8.68s, and take the pen out to the bottom right over 8.3–8.72s with power2.in. Everything stops at 8.75s and holds still to the end. Replace Ferry, the three doodles, the three words and the tagline with your own product's story.",
+        "says": [
+          "A marker draws a lightbulb, a checklist and a rocket, and writes the words under them by hand",
+          "The pen follows each line as it draws, lifts between strokes, and a red circle goes around the rocket",
+          "The finished sketch shrinks to the top and the same pen writes the product name"
+        ],
+        "vs": [
+          [
+            "signature-animation",
+            "Signature Animation writes one handwritten word over footage; Whiteboard Animation draws a whole diagram of doodles, arrows and words on a board with a visible pen."
+          ],
+          [
+            "line-drawing-logo-animation",
+            "Line Drawing Logo follows a plotter pen across paper to build one logo; here a marker explains an idea in three drawings, then writes the product name."
+          ]
+        ]
+      },
+      "zh": {
+        "why": "每一条线都是一笔马克笔笔画，沿着自己的路径画出来，笔尖始终在线条的末端，观众看到一个人边讲解边画，图是一笔一笔长出来的。Idea、Plan、Ship 三个词同样是笔画路径，一个字母一个字母写出来，白板因此读起来像手写。三个涂鸦按故事顺序从左到右排开：灯泡、清单、火箭，用两个箭头连起来，每一个画完才画下一个，画面里同一时刻只有一件事在被画。墨色是黑色，清单上的勾是蓝色，火箭外面只有一个红色圆圈，颜色只出现在被勾选或被强调的地方。笔在两笔之间抬起，沿一小段弧线移动再落下，让绘制过程可信。最后画好的图缩小到 0.6 并移到上方，还是同一支笔在下面写出标志和字标 Ferry，所以最后的落版和前面的讲解出自同一只手。字标和打字出来的标语在 8.7s 前完成并保持静止。",
+        "spec": [
+          [
+            "时长",
+            "全片 11s。笔 0–0.4s 入画；灯泡 0.4–1.5s，Idea 1.5–2.0s；箭头 2.2–2.4s；清单 2.5–3.6s，其中蓝色勾 3.35–3.6s；Plan 3.7–4.15s；箭头 4.3–4.55s；火箭 4.6–5.3s；Ship 5.4–5.85s；红圈 6.0–6.3s；整幅图 6.55–7.2s 缩小；标志 6.95–7.4s；Ferry 7.5–8.3s；标语 8.22–8.68s 打出；笔 8.3–8.72s 离开；落版从 8.75s 起保持静止到片尾"
+          ],
+          [
+            "缓动",
+            "笔画用 power1.inOut，stroke-dashoffset 从 1 到 0；笔入画用 power2.out，笔画之间的移动用 power2.inOut 并抬起最多 70px，笔离开用 power2.in；整幅图缩小用 power3.inOut，0.65s"
+          ],
+          [
+            "镜头",
+            "机位不动，拍一块静止的白板。唯一类似镜头的运动是画好的图 6.55–7.2s 围绕 (960, 462) 缩小到 0.6 并上移 202px"
+          ],
+          [
+            "主体",
+            "三个涂鸦分别在 x = 420、960、1500：灯泡（玻璃、螺纹底座、灯丝、3 条光线）、清单（夹子、3 行方框加横线、3 个蓝色勾）、火箭（箭身、舷窗、2 个尾翼、火焰），中间用两个箭头连接，箭头高度约 y = 410；Idea、Plan、Ship 用笔画路径写成，上伸部分 104px，x 高度 56px，基线 y = 770；火箭外有一个红色圆圈；马克笔长 262px，倾斜 −34°，黑色笔尖、白色笔身，笔帽颜色跟随当前墨色；落版：半径 70 的圆形标志，里面一张帆和船身，Ferry 大写高度 155px（基线 y = 720，笔画 11px），标语 Plans your team can follow. 44px"
+          ],
+          [
+            "同步",
+            "每一帧笔尖都放在正在画的线的末端，所以笔画和笔一起移动；笔的颜色在画勾时变蓝、画圆圈时变红；整幅图 6.3s 画完，0.25s 后开始缩小；标志在图移到上方之后才开始画；标语在 Ferry 最后一笔画完前 0.08s 开始打字"
+          ],
+          [
+            "风格",
+            "白板 <code>#f3f4f5</code>，带柔和斜向反光、淡淡的擦痕、轻微颗粒和暗角；边缘 18px 铝框，底部 34px 笔槽；墨色 <code>#17171c</code>，蓝色 <code>#1f5fe0</code>，红色 <code>#e32b21</code>；马克笔线宽 8px（Ferry 为 11px），圆头圆角；用 SVG 湍流滤镜（baseFrequency 0.035，2 个倍频）做出粗糙边缘，位移 3.2px；标语用 Inter 500"
+          ]
+        ],
+        "prompt": "用「白板动画（Whiteboard Sketch）」做一支 11 秒、1920x1080、30fps 的白板动画，虚构产品 Ferry（团队规划工具）。用一个 HTML 文件，一条暂停的 GSAP 3 时间线，墨迹用 SVG 画，不用 CSS 动画。背景是干净的白板 #f3f4f5，带柔和斜向反光、淡淡的擦痕、轻微颗粒，边缘 18px 铝框，底部 34px 笔槽。每一条线都是一个 SVG path，设 pathLength=1、stroke-dasharray 为 1 1，stroke-dashoffset 从 1 走到 0，圆头圆角，宽 8px，墨色 #17171c。每个 path 到开始时间之前都保持 opacity 0，因为圆头在偏移为满值时会留下一个点。给墨迹组加一个 SVG 滤镜（feTurbulence baseFrequency 0.035，2 个倍频，再接 feDisplacementMap，scale 3.2），让边缘显得粗糙，路径本身也要略带抖动，像手画的。所有状态写进一个 render(t) 函数，由 0–11s 线性代理 tween 的 onUpdate 调用，全部由时间线时间算出，不用 Math.random、Date 和 requestAnimationFrame。把笔画存成 [路径、线宽、颜色、时长、前面的间隔] 的列表，用同一个系数同时缩放时长和间隔，把列表放进一个时间窗口。图的笔画在 0.4–6.3s，缓动 power1.inOut，分三段：x = 420 的灯泡（玻璃、螺纹底座、灯丝、3 条光线）加单词 Idea；一个箭头，再画 x = 960 的清单（夹子、三行方框加横线、三个蓝色 #1f5fe0 的勾）加 Plan；一个箭头，再画 x = 1500 的火箭（箭身、舷窗、两个尾翼、火焰）加 Ship，最后在火箭外画一个红色 #e32b21 的圆圈。单词必须是手写的笔画，一个字母一个字母地画，不能用字体：上伸部分 104px，x 高度 56px，基线 y = 770，在各自涂鸦下居中。再做一支马克笔：SVG，长约 262px，倾斜 −34°，黑色笔尖、白色笔身、颜色跟随当前墨色的笔帽，带柔和投影。每一帧用 getPointAtLength 把笔尖放在正在画的线的末端；两笔之间把笔抬起最多 70px，用 power2.inOut 沿一小段弧线移动；0–0.4s 用 power2.out 从右下角入画。6.55–7.2s 把画好的图缩小到 0.6，围绕 (960, 462) 上移 202px，缓动 power3.inOut，作用在一个外层容器上。随后还是这支笔，在 6.95–8.3s 画出手绘标志（半径 70 的圆，里面一张帆和船身）和字标 Ferry，大写高度 155px，笔画 11px，基线 y = 720。标语 Plans your team can follow. 用 Inter 500、44px、#3a3f48，在 8.22–8.68s 逐字打出；8.3–8.72s 笔用 power2.in 向右下离开。8.75s 起一切停止，保持静止到片尾。笔画的字母形状用一张小的字形表存放（每个字母是一到两条从基线算起的路径，按比例缩放后平移到位置上），字形之间留 6 个单位的间距，Ferry 的字形放大 1.55 倍。画面里所有数字都从时间线时间算出，因此用同一个时间可以反复渲染出同一帧。把 Ferry、三个涂鸦、三个单词和标语换成你自己产品的故事。",
+        "says": [
+          "马克笔画出灯泡、清单和火箭，再在下面手写出单词",
+          "笔跟着线一路画，两笔之间抬起，最后在火箭外圈一个红圈",
+          "画好的草图缩到上方，同一支笔再写出产品名"
+        ],
+        "vs": [
+          [
+            "signature-animation",
+            "签名动画是在实拍上写一个手写词；白板动画是在白板上画一整幅涂鸦、箭头和文字的图，笔一直在画面里。"
+          ],
+          [
+            "line-drawing-logo-animation",
+            "线条绘制标志是绘图笔扫过纸面画出一个标志；这里是马克笔用三幅画讲一个想法，最后写出产品名。"
+          ]
+        ]
+      }
+    }
+  },
+  "published": "2026-12-06",
+  "updated": "2026-12-06",
+  "en": {
+    "keyword": "Whiteboard Animation",
+    "demand": {
+      "source": "dataforseo",
+      "note": "US monthly search volume 720 for \"whiteboard animation\" and 1000 for \"sketch video\" (DataForSEO keyword overview)",
+      "checked": "2026-12-05"
+    },
+    "title": "Whiteboard Animation: Example and Code Recipe",
+    "description": "A marker draws a lightbulb, a checklist and a rocket on a whiteboard, stroke by stroke, then writes a wordmark. Make it with Claude Code or Codex.",
+    "lede": "A marker pen draws a lightbulb on a clean whiteboard and writes Idea under it, then an arrow, a checklist with blue ticks and Plan, then an arrow, a rocket and Ship with a red circle around it. The sketch shrinks to the top and the pen writes the Ferry mark, the wordmark and a typed tagline.",
+    "name": "Whiteboard Animation",
+    "ownName": "Whiteboard Sketch",
+    "body": [
+      {
+        "h2": "How to make a Whiteboard Animation with Claude Code or Codex",
+        "body": "Draw every line as an SVG path with pathLength 1 and a stroke-dashoffset that runs from 1 to 0, with round caps, 8px wide and ink #17171c. Hide each path with opacity 0 until its start time and give the ink group a turbulence filter (baseFrequency 0.035, displacement 3.2px) so the edges look rough. Write Idea, Plan and Ship as stroke paths, letter by letter, with a 104px ascender on a baseline at y = 770, so the words read as handwriting. Never fade in a font.\n\nPlan the drawing as three beats: a lightbulb with Idea (0.4–2.0s), an arrow, a checklist with three blue ticks and Plan (2.2–4.15s), then an arrow, a rocket and Ship (4.3–5.85s), and finally a red circle around the rocket at 6.0–6.3s. Each doodle finishes before the next starts. Add a 262px marker pen tilted −34° and place its tip on the end of the current stroke with getPointAtLength on every frame. Between strokes lift it up to 70px and move it in a short arc with power2.inOut, and switch its cap colour to blue or red for those strokes.\n\nAt 6.55–7.2s scale the finished diagram to 0.6 and move it up 202px with power3.inOut. Then let the same pen draw a 140px circle mark, the wordmark Ferry at 155px cap height in 11px strokes (6.95–8.3s) and type the tagline at 44px over 8.22–8.68s. Take the pen out at 8.3–8.72s and hold everything still from 8.75s.\n\nPress the copy button to send this recipe to Claude Code or Codex, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the stroke list, the glyph paths and the pen. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
+      }
+    ],
+    "alt": "A whiteboard sketch of a lightbulb, a checklist and a rocket, with Idea, Plan and Ship written under them.",
+    "faq": [
+      [
+        "What is a whiteboard animation in a product film?",
+        "A whiteboard animation shows an idea being drawn by hand on a white surface, one stroke at a time, usually with a pen that follows the line. In a product film it explains a short story, for example idea, plan, ship, in a few simple drawings before the product appears."
+      ],
+      [
+        "How do you make handwriting draw itself in code?",
+        "Build each letter as an SVG path with pathLength set to 1 and animate stroke-dashoffset from 1 to 0 with round caps. Hide the path until it starts, because a round cap leaves a dot at full offset. For a pen that follows the line, read the tip position with getPointAtLength on every frame and keep the timeline paused and deterministic."
+      ],
+      [
+        "Is it free to use?",
+        "Yes. Motionboard is free and MIT licensed, so you can use and modify the recipes and the films they produce in personal and commercial projects. The licence asks only that copies of the recipe files keep the copyright notice."
+      ]
+    ]
+  },
+  "zh": {
+    "keyword": "白板动画",
+    "demand": {
+      "source": "autocomplete",
+      "note": "Google autocomplete for \"白板动画\": 白板动画 skill; 白板动画 ai; canva 白板动画",
+      "checked": "2026-12-06"
+    },
+    "title": "白板动画：示例与代码配方",
+    "description": "马克笔在白板上一笔一笔画出灯泡、清单和火箭，再写出字标。用 Claude Code 或 Codex 按免费配方做出这个白板动画。",
+    "lede": "一支马克笔在干净的白板上画出灯泡并在下面写 Idea，接着画箭头、带蓝色勾的清单和 Plan，再画箭头、火箭和 Ship，并在火箭外圈出红圈。画好的草图缩到上方，笔再写出 Ferry 的标志、字标和打字出来的标语。",
+    "name": "白板动画",
+    "ownName": "白板手绘动画",
+    "body": [
+      {
+        "h2": "用 Claude Code 或 Codex 做白板动画",
+        "body": "每一条线都画成 SVG path，pathLength 设为 1，stroke-dashoffset 从 1 走到 0，圆头，宽 8px，墨色 #17171c。每个 path 到开始时间前保持 opacity 0，并给墨迹组加湍流滤镜（baseFrequency 0.035，位移 3.2px）让边缘粗糙。Idea、Plan、Ship 要写成笔画路径，一个字母一个字母地画，上伸部分 104px，基线 y = 770，这样文字读起来才是手写，不要用字体淡入。\n\n把绘制分成三段：灯泡加 Idea（0.4–2.0s），箭头、带三个蓝色勾的清单加 Plan（2.2–4.15s），再画箭头、火箭和 Ship（4.3–5.85s），最后 6.0–6.3s 在火箭外画一个红圈。每个涂鸦画完才画下一个。加一支 262px 长、倾斜 −34° 的马克笔，每一帧用 getPointAtLength 把笔尖放在当前笔画的末端。两笔之间把笔抬起最多 70px，用 power2.inOut 沿一小段弧线移动，画勾和红圈时把笔帽换成蓝色或红色。\n\n6.55–7.2s 用 power3.inOut 把画好的图缩小到 0.6 并上移 202px。随后还是这支笔，画出 140px 的圆形标志和大写高度 155px、笔画 11px 的字标 Ferry（6.95–8.3s），并在 8.22–8.68s 用 44px 逐字打出标语。笔在 8.3–8.72s 离开，8.75s 起全部静止。\n\n点击复制按钮，把配方发给 Claude Code 或 Codex，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会做出笔画列表、字形路径和马克笔。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
+      }
+    ],
+    "alt": "白板上手绘的灯泡、清单和火箭，下面写着 Idea、Plan 和 Ship。",
+    "faq": [
+      [
+        "产品片里的白板动画是什么？",
+        "白板动画是在白色表面上一笔一笔手绘出一个想法，通常有一支笔跟着线条走。在产品片里，它用几幅简单的画把一个短故事讲清楚，比如想法、计划、交付，然后产品再出现。"
+      ],
+      [
+        "怎样用代码让手写字自己写出来？",
+        "把每个字母做成 SVG path，pathLength 设为 1，用圆头，让 stroke-dashoffset 从 1 动画到 0。路径到开始时间前要隐藏，因为圆头在偏移为满值时会留下一个点。要做跟着线条走的笔，就在每一帧用 getPointAtLength 读出笔尖位置，并保持时间线暂停、可重复。"
+      ],
+      [
+        "可以免费使用吗？",
+        "可以。Motionboard 免费，使用 MIT 许可证，你可以在个人和商业项目里使用、修改配方和它生成的视频。许可证只要求复制配方文件时保留版权声明。"
+      ]
+    ]
+  }
+}

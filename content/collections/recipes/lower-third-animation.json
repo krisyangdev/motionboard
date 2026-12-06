@@ -1,0 +1,196 @@
+{
+  "slug": "lower-third-animation",
+  "category": [
+    "open"
+  ],
+  "media": {
+    "kind": "video",
+    "src": "https://media.motionboard.app/name-strap.mp4",
+    "poster": "https://media.motionboard.app/name-strap.jpg",
+    "width": 1920,
+    "height": 1080,
+    "duration": 11
+  },
+  "data": {
+    "n": 101,
+    "cat": "C",
+    "star": false,
+    "video": "name-strap",
+    "samples": [
+      {
+        "t": "Claude Fable 5.1",
+        "id": "ROF2Nv_KjOM",
+        "at": "0:01–0:05",
+        "s": 1
+      },
+      {
+        "t": "Cursor 3",
+        "id": "UxbULt_hCdA",
+        "at": "0:02–0:06",
+        "s": 2
+      }
+    ],
+    "text": {
+      "en": {
+        "why": "The strap sits in the bottom-left corner, clear of the speaker's face and hands, and a dark gradient behind it gives white text enough contrast on a bright wall. The order of the build tells the eye what to read: the coral bar grows first as a marker, the name reveals from behind a mask that slides with it, a rule draws under the name and the title slides up last, each 0.15–0.5s after the one before. The strap holds about 2.35s fully readable, long enough to read a name and a title and still watch the speaker, then leaves by the same route in reverse so the footage is clean again before the next element. The second strap is a different form: a white pill at the bottom right with a coral dot, carrying a topic where the first carried a person, so the shot shows two styles of lower third. The slight overshoot on the pill gives it weight against the quiet footage. A slow push-in from 1.00 to 1.06 keeps the photo alive under the text. The only accent colour is coral #ff6b4a, and the shot ends with the plate dimmed and blurred behind the Tessel lockup.",
+        "spec": [
+          [
+            "Timing",
+            "Film 11s. Gradient fades in 0.3–0.9s; bar grows 0.5–0.85s; name reveals 0.65–1.35s; rule draws 0.95–1.45s; title rises 1.15–1.75s; strap holds readable 1.75–4.1s (2.35s); exit 4.1–4.7s (title 4.1–4.4s, rule 4.15–4.55s, name 4.15–4.65s, bar 4.4–4.7s, gradient 4.3–4.8s); pill slides in 4.75–5.45s, holds to 6.85s (1.4s settled) and slides out 6.85–7.3s; plate dims and blurs 7.0–8.2s; mark 7.55–8.15s, tiles 7.7–8.5s, wordmark 7.8–8.5s, tagline 8.15–8.7s; lockup holds still from 8.7s to the end (2.3s)"
+          ],
+          [
+            "Easing",
+            "Bar, name, title and tagline use power3.out; the rule uses power3.inOut; strap exits use power2.in (title) and power3.in (rule, name, bar); the pill enters with back.out(1.25) and leaves with power3.in; plate dim and blur use power2.inOut; the mark and wordmark use expo.out; the logo tiles use back.out(1.6); the plate push-in and drift are linear (none)"
+          ],
+          [
+            "Camera",
+            "Locked frame over a still photo drawn 2000x1125px at (−40, −22) so drift and blur never show an edge. Linear push-in from scale 1.00 to 1.06 with a drift of x −26px and y −8px over the full 11s, origin (960, 540). Plate filter goes from blur 0 and brightness 1 to blur 14px and brightness 0.45 over 7.0–8.2s"
+          ],
+          [
+            "Subject",
+            "Name strap block at left 150px, top 756px, 128px tall: coral bar 8x128px with 4px corners, text column at x 188px; name Maya Lindqvist at 76px weight 600 with −0.025em tracking on a 72px line, 2px white rule at 88% opacity as wide as the name, title Founder & CEO, Tessel at 38px weight 500 in white at 82%. Topic pill 88px tall with 44px corners, right edge at x 1770px and top at 794px, 22px coral dot and Episode 1 · Why we built Tessel at 36px weight 600 in #15161c. Lockup centred: 140px white mark with a 2x2 grid of 27px tiles (three dark, one coral), wordmark Tessel at 140px weight 700, tagline Design together, ship faster. at 44px"
+          ],
+          [
+            "Sync",
+            "The name starts 0.15s after the bar starts, the rule starts while the name is still revealing (0.95s), and the title starts 0.5s after the name; the pill enters 0.05s after the name strap has fully left; the plate begins to dim at 7.0s while the pill is still leaving and the mark enters 0.55s after the dim begins, so no caption overlaps the lockup"
+          ],
+          [
+            "Style",
+            "Photo plate with a vignette (clear to 58%, 42% black at the edges) and a radial gradient 1300x640px centred at (100, 1080) running from 90% to 0% of <code>#06080c</code>; one accent coral <code>#ff6b4a</code>; white text on the plate, <code>#15161c</code> text on the white pill; Inter throughout; the pill carries a soft shadow of 16px offset and 44px blur at 38% black"
+          ]
+        ],
+        "prompt": "Build an 11-second, 1920x1080, 30 fps film called Lower Third Animation for a fictional product, Tessel (a collaborative design tool). The plate is a photo of a founder talking in a studio; use your own interview footage or photo in its place. Draw it 2000x1125px at left -40px and top -22px inside the 1920x1080 frame so drift and blur never show an edge, with a linear push-in from scale 1.00 to 1.06 and a drift of x -26px, y -8px over all 11s (origin 960px 540px). Add a light vignette (clear to 58%, 42% black at the edges) and a bottom-left radial gradient 1300x640px centred at (100px, 1080px), 90% to 0% of #06080c, fading in 0.3-0.9s. Accent coral #ff6b4a, white text, font Inter. Beat 1 is a name strap, left edge x=150px, block 128px tall at top 756px. A coral bar 8x128px with 4px corners grows upward from its bottom, scaleY 0 to 1 over 0.5-0.85s (power3.out). The name Maya Lindqvist (76px, weight 600, letter-spacing -0.025em, 72px line) starts at x=188px and reveals left to right behind a clip-path mask, inset(-20% 100% -30% 0%) to inset(-20% -5% -30% 0%), while its text slides from x -90px to 0, both over 0.65-1.35s (power3.out). A 2px white rule at 88% opacity, as wide as the name, draws left to right under it over 0.95-1.45s (scaleX 0 to 1, power3.inOut). The title Founder & CEO, Tessel (38px, weight 500, white 82%) rises from 20px and fades in over 1.15-1.75s (power3.out). Hold to 4.1s, then reverse: title down 12px and fading 4.1-4.4s (power2.in), rule scaleX to 0 over 4.15-4.55s, name mask closing with the text sliding back over 4.15-4.65s, bar scaleY to 0 over 4.4-4.7s (power3.in), gradient out 4.3-4.8s. Beat 2 is a topic pill at the bottom right: white, 88px tall, 44px corners, padding 0 42px 0 34px, right edge x=1770px, top 794px, soft shadow, a 22px coral dot and Episode 1 · Why we built Tessel (36px, weight 600, #15161c). It slides in from 820px to the right over 4.75-5.45s (back.out(1.25), slight overshoot), holds to 6.85s, slides out over 6.85-7.3s (power3.in). Then the plate goes dark and soft: CSS filter blur 0 to 14px and brightness 1 to 0.45 over 7.0-8.2s (power2.inOut), plus a centred radial shade at 42% black fading in 7.3-8.3s. Lockup centred: a 140px white rounded mark with a 2x2 grid of 27px tiles (three #15161c, one coral) pops in at 7.55s (scale 0.7 to 1, expo.out, 0.6s) and the tiles scale 0.3 to 1 from 7.7s, 0.1s apart (back.out(1.6), 0.5s); the wordmark Tessel (140px, weight 700, letter-spacing -0.045em) rises 36px over 7.8-8.5s (expo.out); the tagline Design together, ship faster. (44px, weight 500) rises 18px over 8.15-8.7s (power3.out). Nothing moves on the lockup after 8.7s. Hide every element in CSS (opacity 0, clip-path for the name), set each baseline once with tl.set, and drive everything from one paused GSAP 3.14.2 timeline.",
+        "says": [
+          "The name slides out of a mask next to a coral bar, then the job title rises under it",
+          "A caption strap in the bottom corner of an interview, then a second strap for the episode topic",
+          "The name tag leaves the way it came and the footage dims behind the logo"
+        ],
+        "vs": [
+          [
+            "typing-animation",
+            "Typing Animation writes monospace text one character at a time with a cursor; Lower Third Animation reveals a name with a sliding mask over live footage and adds a bar, a rule and a title line."
+          ],
+          [
+            "title-sequence",
+            "Title Sequence carries names on full-frame colour cards; Lower Third Animation keeps the footage on screen and puts the name and the topic in the bottom corners."
+          ]
+        ]
+      },
+      "zh": {
+        "why": "人名条放在左下角，避开讲话者的脸和手，后面的深色渐变让白字在亮墙上也够清楚。出现的顺序告诉眼睛先读什么：珊瑚色竖条先长出来当标记，姓名从随它一起滑动的遮罩后面展开，姓名下面画出一条细线，职位最后上滑出现，每一步比上一步晚 0.15–0.5s。人名条完整可读约 2.35s，够读完姓名和职位，还能继续看讲话者，然后沿原路倒着离开，画面在下一个元素出现前先恢复干净。第二条是另一种形式：右下角带珊瑚色圆点的白色药丸，第一条写人，这一条写话题，所以这个镜头展示了两种人名条样式。药丸轻微的过冲让它在安静的画面上有分量。画面从 1.00 缓慢推到 1.06，让照片在文字下面保持生动。强调色只有珊瑚色 #ff6b4a，结尾时底图变暗变虚，Tessel 字标落在上面。",
+        "spec": [
+          [
+            "时长",
+            "全片 11s。渐变 0.3–0.9s 淡入；竖条 0.5–0.85s 长出；姓名 0.65–1.35s 展开；细线 0.95–1.45s 画出；职位 1.15–1.75s 升起；人名条完整可读 1.75–4.1s（2.35s）；退出 4.1–4.7s（职位 4.1–4.4s，细线 4.15–4.55s，姓名 4.15–4.65s，竖条 4.4–4.7s，渐变 4.3–4.8s）；药丸 4.75–5.45s 滑入，保持到 6.85s（稳定后 1.4s），6.85–7.3s 滑出；底图 7.0–8.2s 变暗变虚；图标 7.55–8.15s，色块 7.7–8.5s，字标 7.8–8.5s，标语 8.15–8.7s；字标组 8.7s 起完全静止到片尾（2.3s）"
+          ],
+          [
+            "缓动",
+            "竖条、姓名、职位、标语用 power3.out；细线用 power3.inOut；人名条退出用 power2.in（职位）和 power3.in（细线、姓名、竖条）；药丸进入用 back.out(1.25)，离开用 power3.in；底图变暗变虚用 power2.inOut；图标和字标用 expo.out；Logo 色块用 back.out(1.6)；底图的推进和漂移是线性（none）"
+          ],
+          [
+            "镜头",
+            "机位不动，拍的是一张静态照片，以 2000x1125px 画在 (−40, −22)，漂移和虚化都不会露出边。全片 11s 线性从 1.00 倍推到 1.06 倍，同时漂移 x −26px、y −8px，原点 (960, 540)。底图滤镜 7.0–8.2s 从虚化 0、亮度 1 变到虚化 14px、亮度 0.45"
+          ],
+          [
+            "主体",
+            "人名条整体在左 150px、上 756px，高 128px：珊瑚色竖条 8x128px，圆角 4px，文字列从 x 188px 开始；姓名 Maya Lindqvist 76px、字重 600、字距 −0.025em、行高 72px；2px 白色细线，不透明度 88%，宽度和姓名一样；职位 Founder & CEO, Tessel 38px、字重 500、白色 82%。话题药丸高 88px，圆角 44px，右边缘 x 1770px，上 794px，22px 珊瑚色圆点加 Episode 1 · Why we built Tessel，36px、字重 600、#15161c。字标组居中：140px 白色图标，内有 2x2 共 4 个 27px 色块（三个深色、一个珊瑚色），字标 Tessel 140px、字重 700，标语 Design together, ship faster. 44px"
+          ],
+          [
+            "同步",
+            "姓名比竖条晚 0.15s 开始，细线在姓名还在展开时（0.95s）就开始画，职位比姓名晚 0.5s；人名条完全离开 0.05s 后药丸才进入；底图 7.0s 开始变暗时药丸还在离开，图标在变暗开始 0.55s 后进入，字幕和字标组没有重叠"
+          ],
+          [
+            "风格",
+            "照片底图加暗角（58% 以内透明，边缘 42% 黑）和一个 1300x640px 的径向渐变，中心 (100, 1080)，<code>#06080c</code> 从 90% 到 0%；唯一强调色珊瑚色 <code>#ff6b4a</code>；底图上用白字，白色药丸里用 <code>#15161c</code> 字；全片 Inter；药丸带柔和阴影，偏移 16px、模糊 44px、38% 黑"
+          ]
+        ],
+        "prompt": "用「人名条动画（Lower Third Animation）」做一支 11 秒、1920x1080、30fps 的片子，虚构产品 Tessel（团队协作设计工具）。底图是一张创始人在摄影棚里讲话的照片，请换成你自己的访谈视频或照片。在 1920x1080 的画面里把它画成 2000x1125px，left -40px、top -22px，这样漂移和虚化不会露出边；全片 11s 线性从 1.00 倍推到 1.06 倍，同时漂移 x -26px、y -8px（原点 960px 540px）。加轻微暗角（58% 以内透明，边缘 42% 黑）和一个左下角径向渐变，1300x640px，中心 (100px, 1080px)，#06080c 从 90% 到 0%，0.3–0.9s 淡入。强调色珊瑚色 #ff6b4a，文字白色，字体 Inter。第一段是人名条，左边缘 x=150px，整体高 128px，上 756px。珊瑚色竖条 8x128px、圆角 4px，从底边向上长出，0.5–0.85s scaleY 0 到 1（power3.out）。姓名 Maya Lindqvist（76px、字重 600、字距 -0.025em、行高 72px）从 x=188px 开始，躲在 clip-path 遮罩后面从左向右展开，inset(-20% 100% -30% 0%) 到 inset(-20% -5% -30% 0%)，文字同时从 x -90px 滑到 0，都在 0.65–1.35s（power3.out）。2px 白色细线、不透明度 88%、宽度和姓名一样，0.95–1.45s 从左向右画出（scaleX 0 到 1，power3.inOut）。职位 Founder & CEO, Tessel（38px、字重 500、白色 82%）1.15–1.75s 从下方 20px 上滑并淡入（power3.out）。保持到 4.1s，然后倒着退出：职位 4.1–4.4s 下移 12px 淡出（power2.in），细线 4.15–4.55s scaleX 回到 0，姓名遮罩闭合、文字滑回，4.15–4.65s，竖条 4.4–4.7s scaleY 回到 0（均为 power3.in），渐变 4.3–4.8s 淡出。第二段是右下角的话题药丸：白色，高 88px，圆角 44px，内边距 0 42px 0 34px，右边缘 x=1770px，上 794px，带柔和阴影，22px 珊瑚色圆点加 Episode 1 · Why we built Tessel（36px、字重 600、#15161c）。4.75–5.45s 从右侧 820px 外滑入（back.out(1.25)，轻微过冲），保持到 6.85s，6.85–7.3s 滑出（power3.in）。然后底图变暗变虚：CSS filter 虚化 0 到 14px、亮度 1 到 0.45，7.0–8.2s（power2.inOut），再加一层居中的径向暗影，42% 黑，7.3–8.3s 淡入。字标组居中：140px 白色圆角图标，内有 2x2 共 4 个 27px 色块（三个 #15161c、一个珊瑚色），7.55s 弹出（缩放 0.7 到 1，expo.out，0.6s），色块从 7.7s 起每个相隔 0.1s 从 0.3 缩放到 1（back.out(1.6)，0.5s）；字标 Tessel（140px、字重 700、字距 -0.045em）7.8–8.5s 上升 36px（expo.out）；标语 Design together, ship faster.（44px、字重 500）8.15–8.7s 上升 18px（power3.out）。8.7s 之后字标组完全不动。所有元素在 CSS 里先隐藏（opacity 0，姓名用 clip-path），每个元素用 tl.set 设一次基准值，全部由一条暂停的 GSAP 3.14.2 时间线驱动。",
+        "says": [
+          "姓名从遮罩里滑出来，旁边一根珊瑚色竖条，职位再从下面升起",
+          "访谈画面角落的字幕条，后面再来一条写本期话题的字幕条",
+          "人名条按进来的路线退出，画面变暗后落下 Logo"
+        ],
+        "vs": [
+          [
+            "typing-animation",
+            "打字动画是等宽文字配光标一个字一个字敲出来；人名条动画是在真实画面上用滑动的遮罩展开姓名，再加竖条、细线和职位行。"
+          ],
+          [
+            "title-sequence",
+            "片头序列把名字放在整屏的色块卡片上；人名条动画让画面一直在，只把姓名和话题放在底部两个角落。"
+          ]
+        ]
+      }
+    }
+  },
+  "published": "2026-12-06",
+  "updated": "2026-12-06",
+  "en": {
+    "keyword": "Lower Third Animation",
+    "demand": {
+      "source": "dataforseo",
+      "note": "US monthly search volume 4400 for \"lower third\", 4400 for \"lower thirds\" and 320 for \"lower third animation\" (DataForSEO keyword overview)",
+      "checked": "2026-12-05"
+    },
+    "title": "Lower Third Animation: Example and Code Recipe",
+    "description": "A name strap and a topic pill animate over founder footage: a bar grows, the name masks in, the title rises. Make it with Claude Code or Codex.",
+    "lede": "A founder talks to camera in a studio. A coral bar grows at the bottom left, the name Maya Lindqvist reveals from behind a mask and the title Founder & CEO, Tessel rises under it. The strap leaves, a white topic pill slides in at the bottom right, and the footage dims behind the Tessel lockup.",
+    "name": "Lower Third Animation",
+    "ownName": "Name Strap",
+    "body": [
+      {
+        "h2": "How to make a Lower Third Animation with Claude Code or Codex",
+        "body": "Place the strap in the bottom-left corner at x 150px, 128px tall, over footage with a dark radial gradient behind it (1300x640px, 90% to 0% black, fading in 0.3–0.9s) so white text reads on a bright wall. Build it in order: a coral bar 8x128px grows upward (0.5–0.85s), the name at 76px reveals left to right behind a clip-path mask while its text slides in 90px (0.65–1.35s), a 2px white rule draws under it (0.95–1.45s) and the title at 38px rises 20px (1.15–1.75s). Use power3.out for the build and power3.in for the exit, which runs the same steps backwards over 4.1–4.7s.\n\nKeep the strap fully readable for about 2.35s (1.75–4.1s). A name and a title need that long, and the viewer still has time to watch the speaker. The second strap is a different shape for a topic: a white pill 88px tall at the bottom right with a 22px coral dot and 36px text, sliding in from the right over 4.75–5.45s with a back.out(1.25) overshoot, holding about 1.4s and sliding out by 7.3s. Add a slow push-in from 1.00 to 1.06 under both straps so the photo is not frozen.\n\nPress the copy button to send this recipe to Claude Code or Codex, or install the skill once with npx skills add krisyangdev/motionboard. Tell the agent to use your own interview footage or a photo in place of the studio plate, and your own names and product. Dim and blur the plate (blur 14px, brightness 0.45 over 7.0–8.2s) and settle the lockup by 8.7s so it holds still for the last 2.3s. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
+      }
+    ],
+    "alt": "A founder in a green sweater talks in a studio; a coral bar, the name Maya Lindqvist and a title sit at the bottom left.",
+    "faq": [
+      [
+        "What is a lower third?",
+        "A lower third is a graphic placed in the lower part of the frame over footage, usually carrying a person's name and role or a topic. It sits in the bottom third of the screen so the speaker's face stays clear."
+      ],
+      [
+        "How long should a lower third stay on screen?",
+        "Long enough to read the name and title with time to spare: this film holds the strap fully visible for about 2.35s after a build of roughly 1.2s, then runs the build in reverse over 0.6s. Keep the text at 38px or larger at 1920x1080, and put a dark gradient behind it when the footage is bright."
+      ],
+      [
+        "Is it free to use?",
+        "Yes. Motionboard is free and MIT licensed, so you can use and modify the recipes and the films they produce in personal and commercial projects. The licence asks only that copies of the recipe files keep the copyright notice."
+      ]
+    ]
+  },
+  "zh": {
+    "keyword": "人名条动画",
+    "demand": {
+      "source": "autocomplete",
+      "note": "Google autocomplete for \"人名条\": 人名条; 人名条设计; 人名条模板",
+      "checked": "2026-12-06"
+    },
+    "title": "人名条动画：示例与代码配方",
+    "description": "访谈画面左下角，色条升起、姓名从遮罩里展开、职位上滑，接着右下角滑入话题条。用 Claude Code 或 Codex 按免费配方做出这个人名条动画。",
+    "lede": "创始人在摄影棚里对着镜头讲话。左下角一根珊瑚色竖条长出，姓名 Maya Lindqvist 从遮罩后面展开，职位 Founder & CEO, Tessel 从下面升起。人名条退出后，右下角滑入一条白色话题药丸，画面变暗，落下 Tessel 字标。",
+    "name": "人名条动画",
+    "ownName": "人名条",
+    "body": [
+      {
+        "h2": "用 Claude Code 或 Codex 做人名条动画",
+        "body": "把人名条放在左下角，x 150px，高 128px，后面垫一个深色径向渐变（1300x640px，黑色 90% 到 0%，0.3–0.9s 淡入），让白字在亮墙上也能读。按顺序做：珊瑚色竖条 8x128px 向上长出（0.5–0.85s），76px 的姓名躲在 clip-path 遮罩后面从左向右展开，同时文字滑入 90px（0.65–1.35s），下面画出一条 2px 白色细线（0.95–1.45s），38px 的职位上滑 20px（1.15–1.75s）。出现用 power3.out，退出用 power3.in，退出是同样的步骤在 4.1–4.7s 倒着走一遍。\n\n人名条完整可读保持约 2.35s（1.75–4.1s）。读完姓名和职位需要这么久，观众还有时间看讲话者。第二条是写话题的另一种形状：右下角高 88px 的白色药丸，带 22px 珊瑚色圆点和 36px 文字，4.75–5.45s 从右侧滑入，带 back.out(1.25) 的过冲，保持约 1.4s，7.3s 前滑出。两条下面都加一个从 1.00 到 1.06 的缓慢推进，让照片不是静止的。\n\n点击复制按钮，把配方发给 Claude Code 或 Codex，也可以用 npx skills add krisyangdev/motionboard 安装 skill。告诉 agent 用你自己的访谈视频或照片替换摄影棚底图，并换成你自己的姓名和产品。底图在 7.0–8.2s 变暗变虚（虚化 14px，亮度 0.45），字标组 8.7s 前落定，在最后 2.3s 里保持不动。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
+      }
+    ],
+    "alt": "穿绿色毛衣的创始人在摄影棚讲话，左下角有珊瑚色竖条、姓名 Maya Lindqvist 和职位。",
+    "faq": [
+      [
+        "什么是人名条（lower third）？",
+        "人名条是放在画面下方、叠在视频上的图形，通常写人物的姓名和职务，或者一个话题。它位于屏幕的下三分之一，讲话者的脸不会被挡住。"
+      ],
+      [
+        "人名条应该在屏幕上停留多久？",
+        "要让观众有余裕读完姓名和职位：这支片子用约 1.2s 出现，完整可见约 2.35s，再用 0.6s 倒着退出。1920x1080 下文字至少 38px，画面偏亮时在后面垫一层深色渐变。"
+      ],
+      [
+        "可以免费使用吗？",
+        "可以。Motionboard 免费，使用 MIT 许可证，你可以在个人和商业项目里使用、修改配方和它生成的视频。许可证只要求复制配方文件时保留版权声明。"
+      ]
+    ]
+  }
+}

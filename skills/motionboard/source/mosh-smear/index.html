@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      :root { --font-ui: "Inter", sans-serif; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: #09090c; }
+      #root {
+        position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #09090c;
+        font-family: var(--font-ui); color: #ffffff; -webkit-font-smoothing: antialiased;
+      }
+      .full { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+
+      #cv { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; display: block; }
+
+      #hlw { position: absolute; left: 0; top: 820px; width: 1920px; height: 170px; display: flex; align-items: center; justify-content: center; }
+      #hl {
+        font-size: 124px; line-height: 140px; font-weight: 800; letter-spacing: -0.035em; color: #ffffff; white-space: nowrap;
+        text-shadow: 0 8px 36px rgba(0, 40, 52, 0.35); opacity: 0;
+      }
+
+      #lockw { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+      #lrow { display: flex; align-items: center; gap: 36px; height: 150px; }
+      #lmark { width: 150px; height: 150px; flex: none; display: block; opacity: 0; }
+      #lwm { width: 372px; font-size: 140px; line-height: 150px; font-weight: 800; letter-spacing: -0.035em; color: #ffffff; opacity: 0; white-space: nowrap; }
+      #ltag { margin-top: 30px; height: 56px; font-size: 44px; line-height: 56px; font-weight: 500; letter-spacing: -0.005em; color: rgba(255, 255, 255, 0.94); opacity: 0; white-space: nowrap; }
+
+      #vig {
+        z-index: 8; pointer-events: none;
+        background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0) 60%, rgba(0, 0, 0, 0.24) 100%);
+      }
+      #grain { z-index: 9; pointer-events: none; opacity: 0.06; }
+      #gr { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; display: block; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="11" data-width="1920" data-height="1080">
+
+      <!-- everything picture-wise (scene A, the smear, scene B) is one canvas redrawn from timeline time -->
+      <div id="stage" class="clip full" data-start="0" data-duration="11" data-track-index="0" data-layout-ignore>
+        <canvas id="cv" width="1920" height="1080"></canvas>
+      </div>
+
+      <div id="hlw" class="clip" data-start="0" data-duration="11" data-track-index="1" data-layout-allow-overlap>
+        <div id="hl">Make it move.</div>
+      </div>
+
+      <div id="lockw" class="clip full" data-start="0" data-duration="11" data-track-index="2" data-layout-allow-overlap data-layout-ignore>
+        <div id="lrow">
+          <svg id="lmark" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="mg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#ffa14a" />
+                <stop offset="1" stop-color="#ff3d86" />
+              </linearGradient>
+              <radialGradient id="mh" cx="0.3" cy="0.24" r="0.62">
+                <stop offset="0" stop-color="#ffffff" stop-opacity="0.55" />
+                <stop offset="1" stop-color="#ffffff" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+            <circle cx="50" cy="50" r="48" fill="url(#mg)" />
+            <circle cx="50" cy="50" r="48" fill="url(#mh)" />
+            <path d="M40 31 L71 50 L40 69 Z" fill="#ffffff" stroke="#ffffff" stroke-width="6" stroke-linejoin="round" />
+          </svg>
+          <div id="lwm">Spool</div>
+        </div>
+        <div id="ltag">Edit at the speed of thought.</div>
+      </div>
+
+      <div id="vig" class="clip full" data-start="0" data-duration="11" data-track-index="8" data-layout-ignore></div>
+      <div id="grain" class="clip full" data-start="0" data-duration="11" data-track-index="9" data-layout-ignore>
+        <canvas id="gr" width="480" height="270"></canvas>
+      </div>
+    </div>
+
+    <script>
+      /* ---------- helpers ---------- */
+      function mulberry32(a) {
+        return function () {
+          a |= 0; a = (a + 0x6d2b79f5) | 0;
+          let t = Math.imul(a ^ (a >>> 15), 1 | a);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+      const TAU = Math.PI * 2;
+      const cl = (x, a, b) => Math.min(b === undefined ? 1 : b, Math.max(a === undefined ? 0 : a, x));
+      const sst = (x) => { x = cl(x); return x * x * (3 - 2 * x); };
+      const eo3 = (x) => { x = cl(x); return 1 - Math.pow(1 - x, 3); };
+      const eio3 = (x) => { x = cl(x); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+      const pr = (t, a, b) => cl((t - a) / (b - a));
+      function hsh(a, b, c) {
+        let h = (Math.imul(a, 73856093) ^ Math.imul(b, 19349663) ^ Math.imul(c, 83492791)) >>> 0;
+        h = Math.imul(h ^ (h >>> 15), 2246822519) >>> 0;
+        h = Math.imul(h ^ (h >>> 13), 3266489917) >>> 0;
+        return ((h ^ (h >>> 16)) >>> 0) / 4294967296;
+      }
+      function rr(c, x, y, w, h, r) {
+        if (w <= 0 || h <= 0) { c.beginPath(); return; }
+        r = Math.min(r, w / 2, h / 2);
+        c.beginPath(); c.moveTo(x + r, y);
+        c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r);
+        c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath();
+      }
+      function lg(c, x0, y0, x1, y1, stops) {
+        const g = c.createLinearGradient(x0, y0, x1, y1);
+        stops.forEach((s) => g.addColorStop(s[0], s[1]));
+        return g;
+      }
+      function txt(c, s, x, y, font, color, align) {
+        c.font = font; c.fillStyle = color; c.textAlign = align || "left"; c.textBaseline = "alphabetic"; c.fillText(s, x, y);
+      }
+      const UI = "Inter, sans-serif";
+      const MONO = "ui-monospace, Menlo, Consolas, monospace";
+
+      /* ---------- timing ---------- */
+      const T0 = 3.2;     // smear starts: scene A's last clean frame
+      const TCUT = 5.4;   // I-frame: scene B appears clean
+      const STEPS = Math.round((TCUT - T0) * 30); // 66
+      const EXIT0 = 7.45, EXIT1 = 7.8; // orb is pulled into the lockup spot, then gone
+
+      /* ---------- scene B object path (also drives the smear's motion vectors) ---------- */
+      const ORB_R = 260;           // 1920 space
+      function orbPos(t) {
+        if (t <= TCUT) {
+          const u = cl((t - T0) / (TCUT - T0));
+          return { x: -150 + 1650 * Math.sin(u * Math.PI / 2), y: 540 - 150 * Math.sin(u * Math.PI) };
+        }
+        const e = eio3((t - TCUT) / 1.1);
+        return { x: 1500 + (960 - 1500) * e, y: 540 + (450 - 540) * e };
+      }
+
+      /* ---------- scene A: Spool editor, drawn at any scale ---------- */
+      const wrnd = mulberry32(2025);
+      const WAVE = [];
+      for (let i = 0; i < 214; i++) WAVE.push(0.22 + 0.78 * Math.abs(Math.sin(i * 0.21) * 0.55 + wrnd() * 0.6));
+      const V1 = [
+        [190, 370, "Sunset", "#ff8a3d", "#7a2b9c"],
+        [570, 330, "Alleys", "#6a5cff", "#ff4f9a"],
+        [910, 400, "Harbour", "#19b5c9", "#1b3f9c"],
+        [1320, 320, "Dunes", "#ffc766", "#b2532b"],
+        [1650, 240, "Neon", "#ff3dd6", "#2de2ff"]
+      ];
+      const V2 = [
+        [190, 430, "Title", "#ff5a7a", "#d93a8a"],
+        [650, 330, "Lower third", "#7a6cff", "#5a4be0"],
+        [1160, 300, "Caption", "#ffb347", "#f08a2a"],
+        [1500, 300, "End card", "#19b5c9", "#1b8fb0"]
+      ];
+      const BIN = [
+        ["Sunset", "#ff8a3d", "#7a2b9c", "0:12"], ["Harbour", "#19b5c9", "#1b3f9c", "0:08"],
+        ["Alleys", "#6a5cff", "#ff4f9a", "0:15"], ["Dunes", "#ffc766", "#b2532b", "0:06"],
+        ["Forest", "#3ddc97", "#0f4a46", "0:09"], ["Neon", "#ff3dd6", "#2de2ff", "0:11"]
+      ];
+
+      function clipBlock(c, x, y, w, h, label, c0, c1, g) {
+        const ww = w * g;
+        if (ww < 6) return;
+        c.save();
+        rr(c, x, y, ww, h, 10); c.fillStyle = lg(c, x, y, x + w, y + h, [[0, c0], [1, c1]]); c.fill(); c.clip();
+        c.fillStyle = "rgba(255,255,255,0.16)"; c.fillRect(x, y, ww, 6);
+        txt(c, label, x + 16, y + 52, "600 26px " + UI, "rgba(255,255,255,0.96)");
+        c.restore();
+      }
+
+      function drawSceneA(c, sc, t) {
+        c.save();
+        c.setTransform(sc, 0, 0, sc, 0, 0);
+        c.globalAlpha = 1;
+        c.fillStyle = "#09090c"; c.fillRect(0, 0, 1920, 1080);
+        const gl = c.createRadialGradient(960, 380, 0, 960, 380, 760);
+        gl.addColorStop(0, "rgba(255,90,120,0.16)"); gl.addColorStop(1, "rgba(255,90,120,0)");
+        c.fillStyle = gl; c.fillRect(0, 0, 1920, 1080);
+
+        const pIn = sst(pr(t, 0, 0.6));
+        c.globalAlpha = pIn;
+
+        /* top bar */
+        c.fillStyle = "#101016"; c.fillRect(0, 0, 1920, 76);
+        c.fillStyle = "#1e1e27"; c.fillRect(0, 75, 1920, 2);
+        c.fillStyle = lg(c, 36, 18, 76, 58, [[0, "#ffa14a"], [1, "#ff3d86"]]);
+        c.beginPath(); c.arc(56, 38, 20, 0, TAU); c.fill();
+        c.fillStyle = "#ffffff"; c.beginPath(); c.moveTo(50, 29); c.lineTo(66, 38); c.lineTo(50, 47); c.closePath(); c.fill();
+        txt(c, "Spool", 92, 50, "700 34px " + UI, "#f4f4f7");
+        txt(c, "Summer reel  ·  Draft 3", 960, 49, "500 28px " + UI, "#9b9bab", "center");
+        rr(c, 1696, 15, 168, 46, 12); c.fillStyle = lg(c, 1696, 15, 1864, 61, [[0, "#ff8a3d"], [1, "#ff3d86"]]); c.fill();
+        txt(c, "Export", 1780, 47, "600 28px " + UI, "#ffffff", "center");
+
+        /* media bin */
+        c.fillStyle = "#0d0d12"; c.fillRect(0, 77, 420, 623);
+        txt(c, "Media", 32, 128, "600 30px " + UI, "#d6d6e0");
+        for (let i = 0; i < BIN.length; i++) {
+          const col = i % 2, row = Math.floor(i / 2);
+          const x = 32 + col * 190, y = 150 + row * 180;
+          const g = eo3(pr(t, 0.15 + i * 0.07, 0.75 + i * 0.07));
+          c.globalAlpha = pIn * g;
+          rr(c, x, y, 176, 100, 10); c.fillStyle = lg(c, x, y, x + 176, y + 100, [[0, BIN[i][1]], [1, BIN[i][2]]]); c.fill();
+          rr(c, x + 96, y + 64, 74, 30, 7); c.fillStyle = "rgba(0,0,0,0.55)"; c.fill();
+          txt(c, BIN[i][3], x + 133, y + 87, "600 24px " + UI, "#ffffff", "center");
+          txt(c, BIN[i][0], x, y + 136, "500 26px " + UI, "#a4a4b3");
+        }
+        c.globalAlpha = pIn;
+
+        /* preview */
+        rr(c, 452, 92, 1016, 578, 16); c.fillStyle = "#050507"; c.fill();
+        c.save();
+        rr(c, 460, 100, 1000, 562, 10); c.clip();
+        const zz = 1 + 0.04 * pr(t, 0, 3.2);
+        c.translate(960, 381); c.scale(zz, zz); c.translate(-960, -381);
+        c.fillStyle = lg(c, 0, 100, 0, 662, [[0, "#1d1458"], [0.3, "#7d2a9e"], [0.58, "#ff5c70"], [0.8, "#ffb35e"], [1, "#ffd98a"]]);
+        c.fillRect(440, 80, 1040, 600);
+        const sg = c.createRadialGradient(960, 480, 0, 960, 480, 330);
+        sg.addColorStop(0, "rgba(255,214,140,0.50)"); sg.addColorStop(1, "rgba(255,214,140,0)");
+        c.fillStyle = sg; c.fillRect(440, 80, 1040, 600);
+        c.fillStyle = lg(c, 900, 400, 1020, 560, [[0, "#fff3c4"], [1, "#ffb347"]]);
+        c.beginPath(); c.arc(960, 480, 90, 0, TAU); c.fill();
+        c.fillStyle = "#2a1257"; c.beginPath(); c.moveTo(440, 700);
+        for (let x = 440; x <= 1480; x += 20) c.lineTo(x, 566 + 30 * Math.sin(x * 0.008) + 16 * Math.sin(x * 0.021 + 1));
+        c.lineTo(1480, 700); c.closePath(); c.fill();
+        c.fillStyle = "#150a33"; c.beginPath(); c.moveTo(440, 700);
+        for (let x = 440; x <= 1480; x += 20) c.lineTo(x, 606 + 22 * Math.sin(x * 0.011 + 2) + 10 * Math.sin(x * 0.03));
+        c.lineTo(1480, 700); c.closePath(); c.fill();
+        const pt = sst(pr(t, 0.9, 1.6));
+        c.globalAlpha = pIn * pt;
+        txt(c, "Spool", 964, 340 + (1 - pt) * 16 + 5, "800 150px " + UI, "rgba(60,10,80,0.35)", "center");
+        txt(c, "Spool", 960, 336 + (1 - pt) * 16, "800 150px " + UI, "#ffffff", "center");
+        txt(c, "Summer reel", 960, 402 + (1 - pt) * 16, "500 40px " + UI, "rgba(255,255,255,0.9)", "center");
+        c.globalAlpha = pIn;
+        c.restore();
+        /* timecode */
+        const px = 220 + 900 * pr(t, 0.2, 3.2);
+        const secs = Math.max(0, (px - 190) / 80), ss = Math.floor(secs), ff = Math.floor((secs - ss) * 30);
+        rr(c, 484, 614, 226, 40, 9); c.fillStyle = "rgba(0,0,0,0.55)"; c.fill();
+        txt(c, "00:00:" + String(ss).padStart(2, "0") + ":" + String(ff).padStart(2, "0"), 597, 643, "600 26px " + MONO, "#ffffff", "center");
+
+        /* inspector */
+        c.fillStyle = "#0d0d12"; c.fillRect(1500, 77, 420, 623);
+        txt(c, "Title", 1532, 128, "600 30px " + UI, "#d6d6e0");
+        const rows = [["Scale", "112%", 0.62], ["Opacity", "100%", 1], ["Tracking", "-2.0", 0.35], ["Glow", "24%", 0.24]];
+        for (let i = 0; i < rows.length; i++) {
+          const y = 196 + i * 96;
+          const g = eo3(pr(t, 0.5 + i * 0.1, 1.3 + i * 0.1));
+          txt(c, rows[i][0], 1532, y, "500 28px " + UI, "#9b9bab");
+          txt(c, rows[i][1], 1888, y, "600 28px " + UI, "#f0f0f5", "right");
+          rr(c, 1532, y + 22, 356, 8, 4); c.fillStyle = "#262631"; c.fill();
+          rr(c, 1532, y + 22, 356 * rows[i][2] * g, 8, 4); c.fillStyle = lg(c, 1532, 0, 1888, 0, [[0, "#ff8a3d"], [1, "#ff3d86"]]); c.fill();
+          c.fillStyle = "#ffffff"; c.beginPath(); c.arc(1532 + 356 * rows[i][2] * g, y + 26, 11, 0, TAU); c.fill();
+        }
+        txt(c, "Colour", 1532, 600, "500 28px " + UI, "#9b9bab");
+        const sw = ["#ffffff", "#ff5a7a", "#ffb347", "#7a6cff", "#2de2ff"];
+        for (let i = 0; i < sw.length; i++) {
+          c.fillStyle = sw[i]; c.beginPath(); c.arc(1556 + i * 66, 646, 22, 0, TAU); c.fill();
+        }
+        c.strokeStyle = "#ffffff"; c.lineWidth = 3; c.beginPath(); c.arc(1622, 646, 29, 0, TAU); c.stroke();
+
+        /* timeline */
+        c.fillStyle = "#0b0b0f"; c.fillRect(0, 700, 1920, 380);
+        c.fillStyle = "#16161d"; c.fillRect(0, 700, 1920, 2);
+        for (let x = 190; x <= 1890; x += 40) {
+          const major = (x - 190) % 240 === 0;
+          c.fillStyle = "#3a3a47"; c.fillRect(x, 748 - (major ? 20 : 10), 2, major ? 20 : 10);
+          if (major) {
+            const n = (x - 190) / 240 * 3;
+            txt(c, "0:" + String(n).padStart(2, "0"), x + 8, 736, "500 26px " + UI, "#6e6e7e");
+          }
+        }
+        const rowsY = [764, 860, 956], names = ["V2", "V1", "A1"];
+        for (let i = 0; i < 3; i++) {
+          c.fillStyle = "#101016"; c.fillRect(0, rowsY[i], 170, 84);
+          txt(c, names[i], 40, rowsY[i] + 54, "600 30px " + UI, "#8c8c99");
+        }
+        for (let j = 0; j < V2.length; j++) {
+          const k = V2[j];
+          clipBlock(c, k[0], 764, k[1], 84, k[2], k[3], k[4], eo3(pr(t, 0.55 + j * 0.1, 1.35 + j * 0.1)));
+        }
+        for (let j = 0; j < V1.length; j++) {
+          const k = V1[j];
+          clipBlock(c, k[0], 860, k[1], 84, k[2], k[3], k[4], eo3(pr(t, 0.4 + j * 0.09, 1.25 + j * 0.09)));
+        }
+        const ag = eo3(pr(t, 0.7, 1.7));
+        rr(c, 190, 956, 1700 * ag, 84, 10); c.fillStyle = "#12362a"; c.fill();
+        c.fillStyle = "#3ddc97";
+        for (let i = 0; i < WAVE.length; i++) {
+          const x = 196 + i * 8;
+          if (x > 190 + 1700 * ag - 8) break;
+          const h = WAVE[i] * 56;
+          c.fillRect(x, 998 - h / 2, 4, h);
+        }
+        const sel = eo3(pr(t, 1.2, 1.5));
+        if (sel > 0) { c.globalAlpha = pIn * sel; rr(c, 190, 764, 430, 84, 10); c.strokeStyle = "#ffffff"; c.lineWidth = 3; c.stroke(); c.globalAlpha = pIn; }
+        /* playhead */
+        c.fillStyle = "#ffffff"; c.fillRect(px - 1.5, 702, 3, 360);
+        c.fillStyle = "#ff4f7a"; c.beginPath(); c.moveTo(px - 13, 702); c.lineTo(px + 13, 702); c.lineTo(px, 726); c.closePath(); c.fill();
+        c.restore();
+      }
+
+      /* ---------- scene B: clean colourful frame ---------- */
+      const BOKEH = [
+        [300, 230, 170, "rgba(120,240,225,0.10)"], [1640, 170, 130, "rgba(90,200,255,0.10)"],
+        [1730, 860, 230, "rgba(255,170,110,0.07)"], [170, 850, 120, "rgba(255,110,160,0.07)"],
+        [760, 100, 80, "rgba(255,255,255,0.06)"], [1180, 990, 100, "rgba(120,255,230,0.08)"]
+      ];
+      function drawBgB(c) {
+        c.save();
+        c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1;
+        c.fillStyle = lg(c, 0, 0, 1920, 1080, [[0, "#0b8a92"], [0.55, "#08737f"], [1, "#065766"]]);
+        c.fillRect(0, 0, 1920, 1080);
+        const g = c.createRadialGradient(960, 420, 0, 960, 420, 780);
+        g.addColorStop(0, "rgba(70,220,205,0.22)"); g.addColorStop(1, "rgba(70,220,205,0)");
+        c.fillStyle = g; c.fillRect(0, 0, 1920, 1080);
+        for (let i = 0; i < BOKEH.length; i++) {
+          c.fillStyle = BOKEH[i][3]; c.beginPath(); c.arc(BOKEH[i][0], BOKEH[i][1], BOKEH[i][2], 0, TAU); c.fill();
+        }
+        c.restore();
+      }
+      function drawOrb(c, cx, cy, sc) {
+        const r = ORB_R * sc;
+        if (r < 2) return;
+        c.save();
+        c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1;
+        // floor shadow
+        c.save(); c.translate(cx, cy + r * 1.12); c.scale(1, 0.16);
+        const sh = c.createRadialGradient(0, 0, 0, 0, 0, r * 1.05);
+        sh.addColorStop(0, "rgba(2,38,46,0.55)"); sh.addColorStop(1, "rgba(2,38,46,0)");
+        c.fillStyle = sh; c.beginPath(); c.arc(0, 0, r * 1.05, 0, TAU); c.fill(); c.restore();
+        c.translate(cx, cy);
+        const bg = c.createRadialGradient(-0.32 * r, -0.38 * r, 0.04 * r, 0, 0, 1.02 * r);
+        bg.addColorStop(0, "#ffe9c4"); bg.addColorStop(0.16, "#ffb169"); bg.addColorStop(0.45, "#ff6153");
+        bg.addColorStop(0.78, "#e0206c"); bg.addColorStop(1, "#8a1058");
+        c.fillStyle = bg; c.beginPath(); c.arc(0, 0, r, 0, TAU); c.fill();
+        c.save();
+        c.beginPath(); c.arc(0, 0, r, 0, TAU); c.clip();
+        const rg = c.createRadialGradient(0.5 * r, 0.62 * r, 0, 0.5 * r, 0.62 * r, 0.75 * r);
+        rg.addColorStop(0, "rgba(90,240,225,0.45)"); rg.addColorStop(1, "rgba(90,240,225,0)");
+        c.fillStyle = rg; c.fillRect(-r, -r, 2 * r, 2 * r);
+        c.restore();
+        // specular
+        c.save(); c.rotate(-0.5);
+        const hg = c.createLinearGradient(0, -0.85 * r, 0, -0.5 * r);
+        hg.addColorStop(0, "rgba(255,255,255,0.85)"); hg.addColorStop(1, "rgba(255,255,255,0.05)");
+        c.fillStyle = hg; c.beginPath(); c.ellipse(0, -0.68 * r, 0.34 * r, 0.17 * r, 0, 0, TAU); c.fill();
+        c.restore();
+        // rolling play mark
+        c.rotate((cx - 960) / ORB_R);
+        c.fillStyle = "rgba(255,255,255,0.95)"; c.strokeStyle = "rgba(255,255,255,0.95)";
+        c.lineWidth = 0.09 * r; c.lineJoin = "round";
+        c.beginPath(); c.moveTo(-0.17 * r, -0.27 * r); c.lineTo(0.31 * r, 0); c.lineTo(-0.17 * r, 0.27 * r); c.closePath();
+        c.fill(); c.stroke();
+        c.restore();
+      }
+      function drawSceneB(c, t) {
+        drawBgB(c);
+        const p = orbPos(t);
+        let x = p.x, y = p.y, sc = 1;
+        if (t > EXIT0) {
+          const u = cl((t - EXIT0) / (EXIT1 - EXIT0)), e = eio3(u);
+          x = 960 + (752 - 960) * e; y = 450 + (497 - 450) * e; sc = 1 - u * u;
+        }
+        if (sc > 0.01) drawOrb(c, x, y, sc);
+      }
+
+      /* ---------- datamosh: motion-compensated smear of scene A's last frame ---------- */
+      const SW = 480, SH = 270, BS = 8, BC = 60, BR = 34, ORS = ORB_R / 4;
+      const small = document.createElement("canvas");
+      small.width = SW; small.height = SH;
+      const sctx = small.getContext("2d", { willReadFrequently: true });
+      const outImg = sctx.createImageData(SW, SH);
+      const out32 = new Uint32Array(outImg.data.buffer);
+      let baseA = null, curBuf = null, tmpBuf = null, curK = -1;
+
+      function ensureBase() {
+        if (baseA) return;
+        sctx.setTransform(1, 0, 0, 1, 0, 0);
+        sctx.clearRect(0, 0, SW, SH);
+        drawSceneA(sctx, 0.25, T0);
+        const d = sctx.getImageData(0, 0, SW, SH);
+        baseA = new Uint32Array(d.data.buffer.slice(0));
+        curBuf = new Uint32Array(SW * SH);
+        tmpBuf = new Uint32Array(SW * SH);
+      }
+
+      function step(src, dst, s) {
+        const ts = T0 + s / 30;
+        const P = orbPos(ts), Q = orbPos(ts - 1 / 30);
+        const ox = P.x / 4, oy = P.y / 4, vx0 = (P.x - Q.x) / 4, vy0 = (P.y - Q.y) / 4;
+        const sp = Math.sqrt(vx0 * vx0 + vy0 * vy0);
+        const swAmp = 0.5 + 0.12 * sp;
+        for (let by = 0; by < BR; by++) {
+          const y0 = by * BS, y1 = Math.min(SH, y0 + BS), cy = y0 + BS / 2;
+          for (let bx = 0; bx < BC; bx++) {
+            const x0 = bx * BS, x1 = x0 + BS, cx = x0 + BS / 2;
+            const dx = cx - ox, dy = cy - oy, d = Math.sqrt(dx * dx + dy * dy);
+            const w = 1 - sst((d - ORS) / (0.9 * ORS));
+            let vx = vx0 * w + 0.35 + 0.35 * Math.sin(by * 0.45 + s * 0.21);
+            let vy = vy0 * w + 0.18 * Math.sin(bx * 0.31 - s * 0.17);
+            if (d > 1) {
+              const sw = swAmp * Math.exp(-Math.pow(d / (1.6 * ORS), 2)) * (0.4 + 0.6 * sst((d - 0.3 * ORS) / ORS));
+              vx += (-dy / d) * sw; vy += (dx / d) * sw;
+            }
+            const mx = Math.floor(vx + hsh(bx, by, s));
+            const my = Math.floor(vy + hsh(by + 101, bx + 57, s + 13));
+            for (let y = y0; y < y1; y++) {
+              let sy = y - my; sy = sy < 0 ? 0 : sy > SH - 1 ? SH - 1 : sy;
+              const rowS = sy * SW, rowD = y * SW;
+              for (let x = x0; x < x1; x++) {
+                let sx = x - mx; sx = sx < 0 ? 0 : sx > SW - 1 ? SW - 1 : sx;
+                dst[rowD + x] = src[rowS + sx];
+              }
+            }
+          }
+        }
+        /* residual: the new shot's object bleeds into its footprint, growing step by step */
+        const al = 0.06 + 0.34 * Math.pow(s / STEPS, 1.4);
+        const ya = Math.max(0, Math.floor(oy - ORS)), yb = Math.min(SH - 1, Math.ceil(oy + ORS));
+        const xa = Math.max(0, Math.floor(ox - ORS)), xb = Math.min(SW - 1, Math.ceil(ox + ORS));
+        for (let y = ya; y <= yb; y++) {
+          const ny = (y + 0.5 - oy) / ORS;
+          for (let x = xa; x <= xb; x++) {
+            const nx = (x + 0.5 - ox) / ORS, r2 = nx * nx + ny * ny;
+            if (r2 >= 1) continue;
+            const nz = Math.sqrt(1 - r2);
+            let L = -0.38 * nx - 0.46 * ny + 0.8 * nz; L = cl(L * 0.9 + 0.1);
+            const L2 = Math.pow(L, 1.2);
+            const orr = 170 + 85 * L2, org = 20 + 130 * L2, orb = 95 - 25 * L2;
+            const v = dst[y * SW + x];
+            const r0 = v & 255, g0 = (v >>> 8) & 255, b0 = (v >>> 16) & 255;
+            const r1 = (r0 + (orr - r0) * al) | 0, g1 = (g0 + (org - g0) * al) | 0, b1 = (b0 + (orb - b0) * al) | 0;
+            dst[y * SW + x] = (0xff000000 | (b1 << 16) | (g1 << 8) | r1) >>> 0;
+          }
+        }
+      }
+
+      function moshFrame(k) {
+        ensureBase();
+        if (curK < 0 || k < curK) { curBuf.set(baseA); curK = 0; }
+        while (curK < k) {
+          step(curBuf, tmpBuf, curK + 1);
+          const sw = curBuf; curBuf = tmpBuf; tmpBuf = sw;
+          curK++;
+        }
+        return curBuf;
+      }
+
+      function showBuf(buf, tint) {
+        out32.set(buf);
+        if (tint > 0.002) {
+          // the incoming shot's teal creeps into the smeared frame
+          const tr = 14, tg = 150, tb = 156;
+          for (let i = 0; i < out32.length; i++) {
+            const v = out32[i];
+            const r1 = ((v & 255) + (tr - (v & 255)) * tint) | 0;
+            const g1 = (((v >>> 8) & 255) + (tg - ((v >>> 8) & 255)) * tint) | 0;
+            const b1 = (((v >>> 16) & 255) + (tb - ((v >>> 16) & 255)) * tint) | 0;
+            out32[i] = (0xff000000 | (b1 << 16) | (g1 << 8) | r1) >>> 0;
+          }
+        }
+        sctx.putImageData(outImg, 0, 0);
+      }
+
+      /* ---------- frame ---------- */
+      const cv = document.getElementById("cv");
+      const ctx = cv.getContext("2d");
+      function draw(t) {
+        const c = ctx;
+        c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1;
+        if (t < T0 - 0.2) {
+          drawSceneA(c, 1, t);
+        } else if (t < T0) {
+          drawSceneA(c, 1, t);
+          ensureBase();
+          showBuf(baseA, 0);
+          c.save();
+          c.globalAlpha = (t - (T0 - 0.2)) / 0.2;
+          c.imageSmoothingEnabled = false;
+          c.drawImage(small, 0, 0, 1920, 1080);
+          c.restore();
+        } else if (t < TCUT - 0.0001) {
+          const k = Math.round((t - T0) * 30);
+          const buf = moshFrame(k);
+          showBuf(buf, 0.16 * Math.pow(k / STEPS, 1.5));
+          c.imageSmoothingEnabled = false;
+          c.drawImage(small, 0, 0, 1920, 1080);
+          c.imageSmoothingEnabled = true;
+        } else {
+          drawSceneB(c, t);
+        }
+      }
+
+      /* ---------- grain (small canvas, scaled up, frozen for the lockup hold) ---------- */
+      const gctx = document.getElementById("gr").getContext("2d");
+      const gimg = gctx.createImageData(480, 270);
+      const g32 = new Uint32Array(gimg.data.buffer);
+      let gKey = -1;
+      function grain(t) {
+        const key = Math.floor(Math.min(t, 8.6) * 15);
+        if (key === gKey) return;
+        gKey = key;
+        const r = mulberry32(key * 7919 + 13);
+        for (let i = 0; i < g32.length; i++) { const v = r() < 0.5 ? 0 : 255; g32[i] = (0xff000000 | (v << 16) | (v << 8) | v) >>> 0; }
+        gctx.putImageData(gimg, 0, 0);
+      }
+
+      /* ---------- timeline ---------- */
+      const DUR = 11;
+      const tl = gsap.timeline({ paused: true });
+      const proxy = { v: 0 };
+      function render(t) { draw(t); grain(t); }
+      render(0);
+      tl.to(proxy, { v: 1, duration: DUR, ease: "none", onUpdate: () => render(tl.time()) }, 0);
+
+      // headline over scene B
+      gsap.set("#hl", { y: 26 });
+      tl.to("#hl", { opacity: 1, y: 0, duration: 0.45, ease: "expo.out" }, 5.6);
+      tl.to("#hl", { opacity: 0, y: -18, duration: 0.3, ease: "power2.in" }, 7.5);
+
+      // lockup
+      gsap.set("#lmark", { scale: 0.5, transformOrigin: "50% 50%" });
+      gsap.set("#lwm", { x: -30 });
+      gsap.set("#ltag", { y: 16 });
+      tl.to("#lmark", { opacity: 1, scale: 1, duration: 0.55, ease: "expo.out" }, 7.85);
+      tl.to("#lwm", { opacity: 1, x: 0, duration: 0.55, ease: "expo.out" }, 7.95);
+      tl.to("#ltag", { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 8.1);
+
+      tl.set({}, {}, DUR);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

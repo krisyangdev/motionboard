@@ -16,7 +16,14 @@
     "cat": "D",
     "star": false,
     "video": "particle-sphere",
-    "samples": [],
+    "samples": [
+      {
+        "t": "Gemini 3",
+        "id": "98DcoXwGX6I",
+        "at": "0:54–0:58",
+        "s": 54
+      }
+    ],
     "text": {
       "en": {
         "why": "A sphere of fine particles is read as one object while it spins, so when it condenses the viewer follows the whole mass moving toward the centre and sees the mark appear where the particles end up. Each latitude band turns at its own speed, which makes the sphere shear and swirl before anything else happens, and the 3D tilt with perspective makes front particles larger and brighter than back ones, so the sphere has depth with no lighting. The particles leave the sphere at staggered times and travel in clockwise spirals, so the flow reads as a vortex and the mark fills in gradually from the top down. The last step is a cross-fade from particles to a crisp vector mark in the same position and scale, which gives the film a solid logo to hold on; the glow and the particles stay opaque, so nothing blows out to white. The mark itself is a four-point star passing through gaps in a broken ring, and its centre is brighter than its tips. Only after the particle mark has faded does the mark slide left and the wordmark and tagline arrive, so the lockup never overlaps the previous scene. A few particles stay outside the mark and keep turning slowly, so the hold at the end is still but not dead.",
@@ -111,7 +118,7 @@
     }
   },
   "published": "2026-12-03",
-  "updated": "2026-12-03",
+  "updated": "2026-12-06",
   "en": {
     "keyword": "Particle Logo Animation",
     "demand": {
