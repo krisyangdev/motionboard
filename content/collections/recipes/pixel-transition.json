@@ -16,6 +16,7 @@
     "cat": "E",
     "star": false,
     "video": "pixel-flip",
+    "posterAt": 3.9,
     "samples": [
       {
         "t": "Webflow Campaigns",

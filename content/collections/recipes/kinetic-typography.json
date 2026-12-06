@@ -16,6 +16,7 @@
     "cat": "C",
     "star": false,
     "video": "scattered-spec",
+    "posterAt": 5.0,
     "samples": [
       {
         "t": "Apple MacBook Pro M5",

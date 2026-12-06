@@ -16,6 +16,7 @@
     "cat": "B",
     "star": true,
     "video": "control-driven",
+    "posterAt": 5.0,
     "samples": [
       {
         "t": "Arc Boosts",

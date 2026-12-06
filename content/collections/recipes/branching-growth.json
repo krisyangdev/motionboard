@@ -16,6 +16,7 @@
     "cat": "D",
     "star": false,
     "video": "branching-growth",
+    "posterAt": 5.03,
     "samples": [
       {
         "t": "Claude Fable 5.1",

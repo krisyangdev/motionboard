@@ -16,6 +16,7 @@
     "cat": "A",
     "star": true,
     "video": "x-ray-dissolve",
+    "posterAt": 5.0,
     "samples": [
       {
         "t": "Apple A19 Pro 芯片",

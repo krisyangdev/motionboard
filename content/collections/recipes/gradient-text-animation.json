@@ -16,6 +16,7 @@
     "cat": "C",
     "star": false,
     "video": "gradient-reveal",
+    "posterAt": 1.73,
     "samples": [
       {
         "t": "Google Search with Gemini 3",

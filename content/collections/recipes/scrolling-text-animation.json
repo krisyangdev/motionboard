@@ -16,6 +16,7 @@
     "cat": "C",
     "star": false,
     "video": "ramble-summary",
+    "posterAt": 4.2,
     "samples": [
       {
         "t": "Google Pixel Drop",

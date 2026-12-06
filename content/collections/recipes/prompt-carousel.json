@@ -16,6 +16,7 @@
     "cat": "C",
     "star": false,
     "video": "prompt-carousel",
+    "posterAt": 4.97,
     "samples": [
       {
         "t": "Vercel v0",

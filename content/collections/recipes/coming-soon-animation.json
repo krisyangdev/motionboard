@@ -16,6 +16,7 @@
     "cat": "C",
     "star": false,
     "video": "coming-soon-card",
+    "posterAt": 8.37,
     "samples": [
       {
         "t": "Raycast",

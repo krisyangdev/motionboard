@@ -16,6 +16,7 @@
     "cat": "C",
     "star": false,
     "video": "rhythmic-typing",
+    "posterAt": 5.0,
     "samples": [
       {
         "t": "Linear Releases",

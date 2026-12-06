@@ -16,6 +16,7 @@
     "cat": "E",
     "star": false,
     "video": "collage-disperse",
+    "posterAt": 6.0,
     "samples": [
       {
         "t": "ElevenLabs SFX v3",

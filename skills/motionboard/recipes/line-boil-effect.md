@@ -18,7 +18,7 @@ You are a coding agent. The user wants this shot for their own product. Follow t
 
 1. **Know the product.** If the product is clear from the user's repo or conversation, ask nothing and start. Otherwise ask once for: product name, logo file, brand colors.
 2. **Pick the output.** If the user's message says a video or their website, do that. Otherwise ask once which one they want.
-   - **Video (HyperFrames).** Copy the folder `../source/line-boil/` (next to this file in the skill) into the user's working folder, for example `cp -R <skill dir>/source/line-boil ./line-boil`. Adapt `index.html` (see "What to adapt"). Run `npx --yes hyperframes@0.8.209 check` on the untouched copy first and note its result. Preview with `npx --yes hyperframes@0.8.209 preview`, render an MP4 with `npx --yes hyperframes@0.8.209 render` (into `renders/`, named with a timestamp). The same commands are in `package.json` as `dev`, `check`, `render`; pass flags after `--`, as in `npm run render -- --quality draft`. Rendering needs network access for web fonts and GSAP.
+   - **Video (HyperFrames).** Create a folder named `line-boil`. Download every file under "Source files" below with the curl commands, keeping relative paths. Adapt `index.html` (see "What to adapt"). Run `npx --yes hyperframes@0.8.209 check` on the untouched copy first and note its result. Preview with `npx --yes hyperframes@0.8.209 preview`, render an MP4 with `npx --yes hyperframes@0.8.209 render` (into `renders/`, named with a timestamp). The same commands are in `package.json` as `dev`, `check`, `render`; pass flags after `--`, as in `npm run render -- --quality draft`. Rendering needs network access for web fonts and GSAP.
    - **Website motion.** Port the GSAP timeline in `index.html` into the user's site, using their stack (React, Vue, Svelte, plain HTML). Build the same DOM structure, keep the timeline's durations, delays and easings exactly, and start it when the element scrolls into view (IntersectionObserver or ScrollTrigger). Respect `prefers-reduced-motion: reduce`: show the final frame as a static state and skip the movement.
 3. **What to adapt.**
    - **Brand layer** (product name, logo, colors, fonts, copy): replace directly with the user's.
@@ -62,8 +62,16 @@ Lines keep trembling slightly even when the picture is still, so the frame alway
 
 Runnable HyperFrames project, 3 files.
 
-- ../source/line-boil/hyperframes.json (318 B)
-- ../source/line-boil/index.html (44.5 KB)
-- ../source/line-boil/package.json (298 B)
+- https://motionboard.app/source/line-boil/hyperframes.json (318 B)
+- https://motionboard.app/source/line-boil/index.html (44.5 KB)
+- https://motionboard.app/source/line-boil/package.json (298 B)
 
-Read `../source/line-boil/index.html` in full before adapting it: it holds the whole composition and its GSAP timeline.
+Download all of them:
+
+```sh
+curl -fsSL --create-dirs -o "line-boil/hyperframes.json" "https://motionboard.app/source/line-boil/hyperframes.json"
+curl -fsSL --create-dirs -o "line-boil/index.html" "https://motionboard.app/source/line-boil/index.html"
+curl -fsSL --create-dirs -o "line-boil/package.json" "https://motionboard.app/source/line-boil/package.json"
+```
+
+Read `line-boil/index.html` in full after downloading it, before adapting it: it holds the whole composition and its GSAP timeline.

@@ -16,6 +16,7 @@
     "cat": "B",
     "star": false,
     "video": "publish-press",
+    "posterAt": 4.5,
     "samples": [
       {
         "t": "Framer",

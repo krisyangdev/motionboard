@@ -5,7 +5,7 @@ Motionboard is released under the MIT License (see LICENSE).
 
 THIRD-PARTY SOFTWARE
 
-- HyperFrames (https://github.com/heygen-com/hyperframes): renders the HTML compositions in skills/motionboard/source to video. Each source project runs on it through npx.
+- HyperFrames (https://github.com/heygen-com/hyperframes): renders the HTML compositions in source/ to video. Each source project runs on it through npx.
 - GSAP (https://gsap.com): drives the motion in every composition and on the website. GSAP is distributed under the GreenSock Standard "no charge" license: https://gsap.com/standard-license/
 - Other packages used by the website keep their own licenses, listed in package.json and package-lock.json.
 

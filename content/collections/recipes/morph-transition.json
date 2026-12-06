@@ -16,6 +16,7 @@
     "cat": "B",
     "star": true,
     "video": "morph-relay",
+    "posterAt": 5.2,
     "samples": [
       {
         "t": "Vercel v0",

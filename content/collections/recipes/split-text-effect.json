@@ -16,6 +16,7 @@
     "cat": "C",
     "star": false,
     "video": "split-word",
+    "posterAt": 5.2,
     "samples": [
       {
         "t": "ElevenLabs Huedini",

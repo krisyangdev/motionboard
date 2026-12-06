@@ -36,8 +36,10 @@ export const recipes = defineCollection({
     n: z.number().int().positive(),
     cat: z.enum(['A', 'B', 'C', 'D', 'E']),
     star: z.boolean(),
-    /** media file stem on MEDIA_URL and the source folder in skills/motionboard/source/ */
+    /** media file stem on MEDIA_URL and the source folder in source/ */
     video: z.string().min(1),
+    /** second of the film the poster was taken at; the recipe film starts playing there so the poster does not jump */
+    posterAt: z.number().min(0),
     samples: z.array(sample),
     text: z.strictObject({ en: recipeText, zh: recipeText }),
   }),

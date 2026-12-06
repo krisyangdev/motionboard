@@ -16,6 +16,7 @@
     "cat": "E",
     "star": false,
     "video": "foreground-wipe-flash",
+    "posterAt": 2.43,
     "samples": [
       {
         "t": "Linear 发布片",

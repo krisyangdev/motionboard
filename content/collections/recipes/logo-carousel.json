@@ -16,6 +16,7 @@
     "cat": "B",
     "star": false,
     "video": "logo-marquee",
+    "posterAt": 5.0,
     "samples": [
       {
         "t": "Notion AI",

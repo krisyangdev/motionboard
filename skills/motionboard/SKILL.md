@@ -6,7 +6,7 @@ description: Make product launch videos, promo videos and motion graphics in cod
 
 # Motionboard
 
-Motionboard is shot language broken down from real Apple, Linear, Figma and Google launch films. Each shot is recreated in code as a ~10s HyperFrames film (HTML + GSAP rendered to video). This skill holds 110 recipes and their runnable source projects. You make one shot, plan and build a whole launch film, or turn a product URL or repo into a launch film in one command.
+Motionboard is shot language broken down from real Apple, Linear, Figma and Google launch films. Each shot is recreated in code as a ~10s HyperFrames film (HTML + GSAP rendered to video). This skill holds 110 recipes; each recipe points to its runnable source project, which you download when you use it. You make one shot, plan and build a whole launch film, or turn a product URL or repo into a launch film in one command.
 
 Reply in the user's language. The files here are in English.
 
@@ -18,14 +18,14 @@ Every shot must reach the finish of its preview film on https://motionboard.app.
 
 - `recipes/index.md`: all recipes grouped by position in a launch film, one line each. Scan this to pick shots.
 - `recipes/<slug>.md`: one recipe. Spec table, why it works, the prompt, "matches requests like" phrases, the preview and recipe page links.
-- `source/<video>/`: the runnable HyperFrames project for the recipe (`index.html`, `package.json`, `hyperframes.json`). The `Source files` section of each recipe names the folder.
-- `film/`: the one-command launch film (section 4). `shots.json` lists the recipes that fit a film, with the part of each render that goes in; `join.mjs` cuts and joins the renders on the music's beat, lays the music bed and mixes the sound effects; `music/` holds CC BY 4.0 tracks and `sfx/` CC0 sound effects, each with its credits.
+- `<video>/`: the runnable HyperFrames project for a recipe (`index.html`, `package.json`, `hyperframes.json`). It is not in the skill folder. The `Source files` section of each recipe lists its files and the `curl` commands that download them from `https://motionboard.app/source/<video>/` into a folder named after the video.
+- `film/`: the one-command launch film (section 4). `shots.json` lists the recipes that fit a film, with the part of each render that goes in; `join.mjs` cuts and joins the renders on the music's beat, lays the music bed and mixes the sound effects; `music/CREDITS.md` lists the CC BY 4.0 tracks and `sfx/CREDITS.md` the CC0 sound effects with their credits, and `join.mjs` downloads the ones a film uses on first use, into `~/.cache/motionboard/`.
 
 Each recipe page at `https://motionboard.app/recipes/<slug>/` shows the preview film next to the original it was recreated from. Preview film: `https://media.motionboard.app/<video>.mp4`.
 
 Positions: Opening (`open`), Product reveal (`reveal`), Features (`feature`), Transitions (`bridge`), Ending (`close`).
 
-The source folder name can differ from the recipe slug (`match-cut-transition` uses `source/match-cut/`). Take it from the recipe's `Source files` section.
+The source folder name can differ from the recipe slug (`match-cut-transition` uses `match-cut/`). Take it from the recipe's `Source files` section.
 
 ### Spec, source and preview
 
@@ -54,9 +54,9 @@ npm run render -- --quality delivery # the final
 
 Equivalent: `npx --yes hyperframes@<version> preview | check | render`. `npx --yes hyperframes@<version> snapshot --at <seconds,...> --against <preview.mp4>` writes frames of the composition and a side-by-side sheet against the preview. If the user's agent has the `hyperframes` skills, use them for anything beyond these commands. The "skills out of date" notice HyperFrames prints can be ignored.
 
-Check, render and the quality check need network access: HyperFrames fetches Google Fonts (Inter and others) and GSAP from a CDN, and the preview film downloads from `media.motionboard.app`.
+Downloading a recipe's source project and the film's music needs network access, and so do check, render and the quality check: HyperFrames fetches Google Fonts (Inter and others) and GSAP from a CDN, and the preview film downloads from `media.motionboard.app`.
 
-Network use, all of it on the user's machine: `npx --yes hyperframes@<version>` downloads the HyperFrames CLI from npm, `npm install` fetches the project's dependencies, HyperFrames fetches fonts and GSAP at render time, and the quality check downloads one preview MP4 from `media.motionboard.app`. The skill runs no other network calls, no telemetry and no background processes.
+Network use, all of it on the user's machine: the recipe's `curl` commands download its source project from `motionboard.app`, `join.mjs` downloads music and sound effects from `media.motionboard.app`, `npx --yes hyperframes@<version>` downloads the HyperFrames CLI from npm, `npm install` fetches the project's dependencies, HyperFrames fetches fonts and GSAP at render time, and the quality check downloads one preview MP4 from `media.motionboard.app`. The skill runs no other network calls, no telemetry and no background processes.
 
 ### Reading `npm run check`
 
@@ -75,8 +75,8 @@ Use when the user wants one shot, or names a recipe.
 1. **Find the recipe.** By name or slug: open `recipes/<slug>.md`. By description: match it against `recipes/index.md` and the "Matches requests like" phrases in the likely recipes; read two or three candidates and choose. If two fit, name both in one sentence and let the user pick. Ask nothing else when the choice is clear.
 2. **Know the product.** From the user's repo or message: name, logo, brand colours, fonts, real UI. Ask once for what is missing and cannot be read from the repo.
 3. **Pick the output.** A video by default. Website motion (section 5) when the user mentions their site or a hero animation.
-4. **Read the whole recipe file**, then the whole `source/<video>/index.html`.
-5. **Copy the project** and run `npm run check` on the untouched copy. `cp -R <skill dir>/source/<video> <user folder>/<video>`. Never edit files inside the skill folder.
+4. **Read the whole recipe file.**
+5. **Download the project** into the user's folder: run the `curl` commands from the recipe's `Source files` section there, then read the whole `<video>/index.html`. Run `npm run check` on the untouched download. Never edit files inside the skill folder.
 6. **Adapt two layers only.**
    - Brand layer: names, copy, colours, logo, fonts. Replace directly. Keep text inside its boxes after the swap.
    - UI layer: the product screens, cards, windows and controls in the shot. Rebuild the user's real UI in HTML/CSS, from their components and tokens or from screenshots used as reference only. Follow how the source project builds its UI. When the product has no UI like the source's (a launcher, a calendar), map the same flow onto the product's closest real screen.
@@ -113,7 +113,7 @@ Use when the user wants a launch film, promo, trailer or feature video.
 
 Use when the user gives a product URL or repo and asks for a launch film without planning it with you: "make a launch film for https://…", "turn this repo into a launch video", "/motionboard film <url>". It runs from input to MP4 without questions. Mode B is the version where the user approves the storyboard.
 
-Defaults: 1920x1080, 30 fps, 5 shots, 22–32 seconds, hard cuts on the beat, a music bed from `film/music/`, sound effects from `film/sfx/`, no voice. The user can change length, shot count (4 to 6), the music (their own track or none) or name a recipe to use or avoid, in plain words.
+Defaults: 1920x1080, 30 fps, 5 shots, 22–32 seconds, hard cuts on the beat, a music bed from the tracks in `film/music/CREDITS.md`, sound effects from `film/sfx/CREDITS.md`, no voice. The user can change length, shot count (4 to 6), the music (their own track or none) or name a recipe to use or avoid, in plain words.
 
 Everything stays local: no sign-in, no paid generation, no cloud render. Use `capture` with `--skip-vision` and never run `hyperframes auth login`. Setting `HYPERFRAMES_NO_TELEMETRY=1` turns off HyperFrames' anonymous counters.
 
@@ -137,7 +137,7 @@ Work in `launch-film/` next to the user's project.
    Print the storyboard as a table and continue without waiting.
 3. **Build each shot** with Mode A steps 4 to 8, one folder per shot: `launch-film/shots/01-<slug>/`, `02-<slug>/`, and so on. Only the part between `in` and `out` is seen, so put the product's strongest content there and leave the motion layer as it is. Rebuild screens from the captured markup and CSS (scripts removed, assets copied into the shot) at the source's density; a flat screenshot is never the UI (section 7). Show only screens and features the product has: replace or remove any prop of the source that belongs to its sample brand (a camera lens, a site editor, a phone). Every object in frame is the product, its output, the story's example, or neutral staging (light, a backdrop, a desk); when you cannot name which, remove it. Invented avatars need a fill dark enough for white initials, or `check` fails on contrast. When a dark shot goes on a light brand (or the reverse), change the stage, shadows, reflections and glows with it, not only the text colours. Keep name, colours and type identical across shots. If you can run subagents, build the shots in parallel, one per shot, each given the brief, its recipe and its `in`/`out`.
 4. **Check and render** every shot: `npm run check`, then `npm run render -- --quality delivery`, two renders at a time at most. Take frames at `in`, the middle and `out` with `snapshot --at`. Text inside the window must be readable: about 0.3 seconds per word and at least 0.8 seconds once settled. When text is not readable or a cut lands mid-move, shift `in` or `out` by up to 0.5 seconds in `film.json`; keep typing speed and other motion values.
-5. **Join**: `node <skill dir>/film/join.mjs launch-film/film.json` writes `launch-film/launch-film.mp4` with hard cuts (needs ffmpeg and ffprobe). It uses the newest MP4 in each shot's `renders/` unless the shot names a `render`, and it stops when a window does not fit its render. Add `"fade": 0.4` only for a dark brand that should open and end on black. Music: pick one track from `film/music/` (`CREDITS.md` there says which suits which film) and name it in `music.file`, or the user's own file by path; join cuts it to the film's length, fades it out and levels it. When the track has a slow intro, set `music.start` so a clear beat lands on the first cut. With a bundled track (or `music.bpm` and `music.beat` for the user's own), join moves each cut to the nearest beat by changing `out` by at most half a beat; check the moved cuts in its log. Sound effects: give each shot an `sfx` list of cues on its own render clock, read from its timeline: `{ "file": "key", "at": 0.4, "every": 0.09, "count": 14, "gain": -12 }` for typing, `click` where the cursor presses, `soft` on a match-cut change or a window landing, `select` on a toast, `bell` when the logo lands. Names and uses are in `film/sfx/CREDITS.md` (all CC0). Keep them under the music: typing −10 to −14 dB, clicks −4 to −8, impacts −6 to −10. Confirm with `ffprobe` that the film is 1920x1080, as long as the storyboard and has an audio stream.
+5. **Join**: `node <skill dir>/film/join.mjs launch-film/film.json` writes `launch-film/launch-film.mp4` with hard cuts (needs ffmpeg and ffprobe). It uses the newest MP4 in each shot's `renders/` unless the shot names a `render`, and it stops when a window does not fit its render. Add `"fade": 0.4` only for a dark brand that should open and end on black. Music: pick one track from `film/music/CREDITS.md` (it says which suits which film; join downloads it on first use, needs network, cached in `~/.cache/motionboard/`) and name it in `music.file`, or the user's own file by path; join cuts it to the film's length, fades it out and levels it. When the track has a slow intro, set `music.start` so a clear beat lands on the first cut. With a bundled track (or `music.bpm` and `music.beat` for the user's own), join moves each cut to the nearest beat by changing `out` by at most half a beat; check the moved cuts in its log. Sound effects: give each shot an `sfx` list of cues on its own render clock, read from its timeline: `{ "file": "key", "at": 0.4, "every": 0.09, "count": 14, "gain": -12 }` for typing, `click` where the cursor presses, `soft` on a match-cut change or a window landing, `select` on a toast, `bell` when the logo lands. Names and uses are in `film/sfx/CREDITS.md` (all CC0; join downloads the ones a film uses and caches them the same way). Keep them under the music: typing −10 to −14 dB, clicks −4 to −8, impacts −6 to −10. Confirm with `ffprobe` that the film is 1920x1080, as long as the storyboard and has an audio stream.
 6. **Deliver** the MP4, `film.json`, `brief.md` and the shot folders, with one line per shot on what was changed for the product, and the track's credit line from `film/music/CREDITS.md`: the music is CC BY 4.0, so wherever the film is posted, the credit goes in the description.
 
 ## 5. Website motion

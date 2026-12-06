@@ -16,6 +16,7 @@
     "cat": "D",
     "star": false,
     "video": "map-pin-drop",
+    "posterAt": 5.0,
     "samples": [
       {
         "t": "Stripe Reader S700",

@@ -16,6 +16,7 @@
     "cat": "D",
     "star": false,
     "video": "line-boil",
+    "posterAt": 5.0,
     "samples": [
       {
         "t": "Superhuman",

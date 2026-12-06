@@ -16,6 +16,7 @@
     "cat": "A",
     "star": false,
     "video": "exploded-view",
+    "posterAt": 4.2,
     "samples": [
       {
         "t": "Apple iPhone 18 Pro",

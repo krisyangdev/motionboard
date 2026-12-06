@@ -16,6 +16,7 @@
     "cat": "D",
     "star": false,
     "video": "flipbook-burst",
+    "posterAt": 4.4,
     "samples": [
       {
         "t": "Figma 3D Transforms",

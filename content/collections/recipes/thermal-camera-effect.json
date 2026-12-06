@@ -16,6 +16,7 @@
     "cat": "D",
     "star": false,
     "video": "thermal-scan",
+    "posterAt": 3.4,
     "samples": [
       {
         "t": "Apple iPhone 17 Pro",

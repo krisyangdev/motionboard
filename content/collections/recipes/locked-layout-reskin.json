@@ -16,6 +16,7 @@
     "cat": "B",
     "star": false,
     "video": "locked-reskin",
+    "posterAt": 1.5,
     "samples": [
       {
         "t": "Arc Boosts",

@@ -16,6 +16,7 @@
     "cat": "C",
     "star": false,
     "video": "count-up",
+    "posterAt": 2.03,
     "samples": [
       {
         "t": "Lovable",

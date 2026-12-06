@@ -16,6 +16,7 @@
     "cat": "C",
     "star": false,
     "video": "credits-roll",
+    "posterAt": 3.0,
     "samples": [],
     "text": {
       "en": {

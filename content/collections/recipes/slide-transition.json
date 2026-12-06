@@ -16,6 +16,7 @@
     "cat": "E",
     "star": false,
     "video": "slide-push",
+    "posterAt": 3.6,
     "samples": [
       {
         "t": "Notion AI",

@@ -16,6 +16,7 @@
     "cat": "A",
     "star": false,
     "video": "app-icon-crop",
+    "posterAt": 3.5,
     "samples": [
       {
         "t": "Raycast",

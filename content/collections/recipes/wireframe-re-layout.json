@@ -16,6 +16,7 @@
     "cat": "B",
     "star": true,
     "video": "wireframe-relayout",
+    "posterAt": 5.0,
     "samples": [
       {
         "t": "Framer",

@@ -16,6 +16,7 @@
     "cat": "A",
     "star": false,
     "video": "turntable",
+    "posterAt": 8.37,
     "samples": [
       {
         "t": "Apple AirPods Pro 3",

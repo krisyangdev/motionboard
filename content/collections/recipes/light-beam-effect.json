@@ -16,6 +16,7 @@
     "cat": "A",
     "star": false,
     "video": "projection-beams",
+    "posterAt": 5.6,
     "samples": [
       {
         "t": "Apple MacBook Pro M6",

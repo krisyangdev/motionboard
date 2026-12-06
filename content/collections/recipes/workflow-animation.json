@@ -16,6 +16,7 @@
     "cat": "B",
     "star": false,
     "video": "node-pipeline",
+    "posterAt": 6.93,
     "samples": [
       {
         "t": "ElevenLabs SFX v3",

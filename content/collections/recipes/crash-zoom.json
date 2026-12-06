@@ -16,6 +16,7 @@
     "cat": "A",
     "star": false,
     "video": "crash-zoom",
+    "posterAt": 3.53,
     "samples": [
       {
         "t": "Apple MacBook Pro M6",

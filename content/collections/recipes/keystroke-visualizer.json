@@ -16,6 +16,7 @@
     "cat": "B",
     "star": false,
     "video": "keycap-chips",
+    "posterAt": 4.57,
     "samples": [
       {
         "t": "Raycast",

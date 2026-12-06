@@ -16,6 +16,7 @@
     "cat": "C",
     "star": false,
     "video": "plotter-logo",
+    "posterAt": 6.0,
     "samples": [
       {
         "t": "Linear Orbit",

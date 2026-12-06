@@ -1,5 +1,5 @@
 // Build-time generator for everything derived from the recipe collection, from
-// content/collections/recipes/<slug>.json, content/pages/<id>.json and skills/motionboard/source/<video>/.
+// content/collections/recipes/<slug>.json, content/pages/<id>.json and source/<video>/.
 // Run before every dev start and build (npm predev / prebuild).
 // Writes (all gitignored except the README tables and the skill's recipes/):
 //   src/site/data/gen/index.json (bundled with every page for the cards) and search.json (the home search's
@@ -8,8 +8,8 @@
 //     feeds the template's sitemap, video sitemap, _redirects and llms.txt generation. The recipe pages and
 //     recipe films are not listed here: the template adds them from the collection items
 //   public/r/<slug>.md and index.md (recipe files for agents, fetched with curl) and public/source (copy of
-//     skills/motionboard/source)
-//   skills/motionboard/recipes/<slug>.md and index.md (source files by relative path, committed)
+//     the repo-root source/)
+//   skills/motionboard/recipes/<slug>.md and index.md (source files as site URLs with curl commands, committed)
 //   the recipe tables in README.md and README_CN.md between the recipes:start and recipes:end markers
 // Two variants of the same recipe text, switched by `skill` in recipeMd(): web and skill.
 import { readFileSync, writeFileSync, mkdirSync, rmSync, readdirSync, statSync, existsSync, cpSync } from 'node:fs'
@@ -22,7 +22,7 @@ import { GITHUB_URL, MEDIA_URL, SITE, SITE_URL, SKILL_INSTALL } from '../../src/
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..')
 const SKILL_DIR = `skills/${SITE.id}`
-const SOURCE_DIR = `${SKILL_DIR}/source`
+const SOURCE_DIR = 'source'
 const REPO = GITHUB_URL
 
 const POSITIONS = {
@@ -48,7 +48,7 @@ const recipes = readdirSync(join(ROOT, RECIPES_DIR))
   .filter((f) => f.endsWith('.json'))
   .map((f) => {
     const r = readJson(`${RECIPES_DIR}/${f}`)
-    const { n, cat, star, video, samples, text } = r.data
+    const { n, cat, star, video, posterAt, samples, text } = r.data
     return {
       n,
       slug: r.slug,
@@ -57,6 +57,7 @@ const recipes = readdirSync(join(ROOT, RECIPES_DIR))
       star,
       samples,
       video,
+      posterAt,
       dur: r.media.duration,
       shot: { en: r.en.ownName, zh: r.zh.ownName },
       name: { en: r.en.name, zh: r.zh.name },
@@ -100,6 +101,7 @@ gen(
     star: t.star,
     samples: t.samples,
     video: t.video,
+    posterAt: t.posterAt,
     dur: t.dur,
     def: t.def,
     hub: hubOf(t.slug),
@@ -120,7 +122,7 @@ gen(
 const encodePath = (p) => p.split('/').map(encodeURIComponent).join('/')
 const mdUrl = (slug) => `${SITE_URL}/r/${slug}.md`
 
-// The site serves the source projects from public/source; the skill keeps the originals.
+// The site serves the source projects from public/source; the skill downloads them from there with curl.
 rmSync(join(ROOT, 'public/source'), { recursive: true, force: true })
 cpSync(join(ROOT, SOURCE_DIR), join(ROOT, 'public/source'), { recursive: true })
 
@@ -175,9 +177,7 @@ const fenceFor = (text) => {
 
 function howTo(t, version, skill) {
   const v = version || '<version from package.json>'
-  const video = skill
-    ? `Copy the folder \`../source/${t.video}/\` (next to this file in the skill) into the user's working folder, for example \`cp -R <skill dir>/source/${t.video} ./${t.video}\`. Adapt \`index.html\` (see "What to adapt").`
-    : `Create a folder named \`${t.video}\`. Download every file under "Source files" below with the curl commands, keeping relative paths. Adapt \`index.html\` (see "What to adapt").`
+  const video = `Create a folder named \`${t.video}\`. Download every file under "Source files" below with the curl commands, keeping relative paths. Adapt \`index.html\` (see "What to adapt").`
   return `## How to use this recipe
 
 You are a coding agent. The user wants this shot for their own product. Follow these steps.
@@ -247,11 +247,6 @@ function recipeMd(t, skill) {
   }
 
   L.push('## Source files', '', `Runnable HyperFrames project, ${files.length} files.`, '')
-  if (skill) {
-    for (const f of files) L.push(`- ../source/${t.video}/${f.path} (${formatSize(f.size)})`)
-    L.push('', `Read \`../source/${t.video}/index.html\` in full before adapting it: it holds the whole composition and its GSAP timeline.`, '')
-    return L.join('\n')
-  }
   for (const f of files) L.push(`- ${SITE_URL}/source/${t.video}/${encodePath(f.path)} (${formatSize(f.size)})`)
   L.push('', 'Download all of them:', '', '```sh')
   for (const f of files) {
@@ -259,6 +254,10 @@ function recipeMd(t, skill) {
   }
   L.push('```', '')
 
+  if (skill) {
+    L.push(`Read \`${t.video}/index.html\` in full after downloading it, before adapting it: it holds the whole composition and its GSAP timeline.`, '')
+    return L.join('\n')
+  }
   const indexPath = join(ROOT, SOURCE_DIR, t.video, 'index.html')
   if (existsSync(indexPath)) {
     const html = readFileSync(indexPath, 'utf8').replace(/\s+$/, '')

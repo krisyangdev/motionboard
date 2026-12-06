@@ -16,6 +16,7 @@
     "cat": "A",
     "star": false,
     "video": "text-object-interleave",
+    "posterAt": 5.0,
     "samples": [
       {
         "t": "Apple iPhone 17 Pro",

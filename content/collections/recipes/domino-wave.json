@@ -16,6 +16,7 @@
     "cat": "D",
     "star": false,
     "video": "domino-wave",
+    "posterAt": 5.0,
     "samples": [
       {
         "t": "Linear 发布片",

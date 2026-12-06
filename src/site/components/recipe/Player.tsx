@@ -6,10 +6,10 @@ import { track } from '@/core/track'
 import { media, termName, type Term } from '@/site/data/terms'
 import { useStrings } from '@/site/lib/strings'
 
-type FilmProps = { src: string; mobileSrc?: string; poster: string; posterSmall?: string; name: string; alt?: string; transitionName?: string; slug?: string; radius?: string }
+type FilmProps = { src: string; start?: number; mobileSrc?: string; poster: string; posterSmall?: string; name: string; alt?: string; transitionName?: string; slug?: string; radius?: string }
 
 // Autoplays muted on loop; click toggles. Reduced motion shows the poster and plays only on click.
-export function Film({ src, mobileSrc, poster, posterSmall, name, alt, transitionName, slug, radius = 'rounded-media' }: FilmProps) {
+export function Film({ src, start, mobileSrc, poster, posterSmall, name, alt, transitionName, slug, radius = 'rounded-media' }: FilmProps) {
   const video = useRef<HTMLVideoElement>(null)
   const bar = useRef<HTMLElement>(null)
   const [paused, setPaused] = useState(false)
@@ -52,6 +52,8 @@ export function Film({ src, mobileSrc, poster, posterSmall, name, alt, transitio
       v.pause()
       setPaused(true)
     } else if (v.paused) {
+      // Start on the poster's frame, so the picture does not jump when the film paints over the poster.
+      if (start && v.currentTime === 0) v.currentTime = start
       v.play().catch(() => setPaused(true))
     } else {
       onPlay()
@@ -63,7 +65,7 @@ export function Film({ src, mobileSrc, poster, posterSmall, name, alt, transitio
       v.removeEventListener('pause', onPause)
       v.removeEventListener('seeked', draw)
     }
-  }, [src, mobileSrc, slug, mounted])
+  }, [src, start, mobileSrc, slug, mounted])
 
   const toggle = () => {
     const v = video.current
@@ -131,5 +133,5 @@ export function Film({ src, mobileSrc, poster, posterSmall, name, alt, transitio
 // The full film of a recipe.
 export function Player({ term: t, alt }: { term: Term; alt: string | undefined }) {
   const locale = useLocale()
-  return <Film src={media(t, 'mp4')} mobileSrc={media(t, 'mobile')} poster={media(t, 'jpg')} posterSmall={media(t, 'jpgSmall')} name={termName(t, locale)} alt={alt} transitionName="film" slug={t.slug} radius="rounded-[15px] md:rounded-[24px]" />
+  return <Film src={media(t, 'mp4')} start={t.posterAt} mobileSrc={media(t, 'mobile')} poster={media(t, 'jpg')} posterSmall={media(t, 'jpgSmall')} name={termName(t, locale)} alt={alt} transitionName="film" slug={t.slug} radius="rounded-[15px] md:rounded-[24px]" />
 }

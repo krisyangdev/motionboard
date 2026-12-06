@@ -16,6 +16,7 @@
     "cat": "D",
     "star": false,
     "video": "fluted-glass",
+    "posterAt": 4.2,
     "samples": [
       {
         "t": "Apple MacBook Pro PROLED XDR",

@@ -16,6 +16,7 @@
     "cat": "C",
     "star": false,
     "video": "blur-text",
+    "posterAt": 10.0,
     "samples": [
       {
         "t": "Webflow Campaigns",

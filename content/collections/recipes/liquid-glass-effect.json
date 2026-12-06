@@ -16,6 +16,7 @@
     "cat": "D",
     "star": true,
     "video": "glass-lens",
+    "posterAt": 5.0,
     "samples": [
       {
         "t": "Apple iOS 26 Liquid Glass",

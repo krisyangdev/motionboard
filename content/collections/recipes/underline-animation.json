@@ -16,6 +16,7 @@
     "cat": "C",
     "star": false,
     "video": "hand-underline",
+    "posterAt": 3.2,
     "samples": [
       {
         "t": "Notion AI",

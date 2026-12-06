@@ -16,6 +16,7 @@
     "cat": "A",
     "star": false,
     "video": "sticker-slap",
+    "posterAt": 6.0,
     "samples": [
       {
         "t": "Apple MacBook Neo",

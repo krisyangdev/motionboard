@@ -16,6 +16,7 @@
     "cat": "A",
     "star": true,
     "video": "device-focus",
+    "posterAt": 5.0,
     "samples": [
       {
         "t": "ARION 输入法 onboarding",

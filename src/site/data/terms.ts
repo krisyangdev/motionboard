@@ -2,7 +2,7 @@
 // loads it: loadItem, recipeData). scripts/site/recipes.mjs generates the card index src/site/data/gen/index.json
 // from those files; it is bundled with every page.
 // Adding a film: a recipe file, then media/<video>.mp4, <video>-s.mp4, <video>.jpg (uploaded to R2)
-// and the runnable HyperFrames folder in skills/motionboard/source/<video>/ (copied to public/source at build).
+// and the runnable HyperFrames folder in source/<video>/ (copied to public/source at build).
 import raw from './gen/index.json'
 import type { Item } from '@/core/content/items'
 import { MEDIA_URL, type Locale } from '@/site/config'
@@ -33,6 +33,7 @@ export type RecipeData = {
   cat: Category
   star: boolean
   video: string
+  posterAt: number
   samples: Sample[]
   text: Record<Locale, RecipeText>
 }
@@ -51,6 +52,8 @@ export type Term = {
   star: boolean
   samples: Sample[]
   video: string
+  /** second of the film the poster shows; the recipe film starts there */
+  posterAt: number
   /** length of the preview film in seconds */
   dur: number
   /** one-line concept */

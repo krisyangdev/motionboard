@@ -16,6 +16,7 @@
     "cat": "D",
     "star": false,
     "video": "particle-sphere",
+    "posterAt": 3.2,
     "samples": [
       {
         "t": "Gemini 3",

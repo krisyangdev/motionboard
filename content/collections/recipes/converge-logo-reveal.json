@@ -16,6 +16,7 @@
     "cat": "A",
     "star": true,
     "video": "converge-to-mark",
+    "posterAt": 5.0,
     "samples": [
       {
         "t": "Apple AirPods Pro 3",

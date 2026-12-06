@@ -16,6 +16,7 @@
     "cat": "B",
     "star": false,
     "video": "process-ring",
+    "posterAt": 7.03,
     "samples": [
       {
         "t": "Webflow Campaigns",

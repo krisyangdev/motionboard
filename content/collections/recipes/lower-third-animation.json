@@ -16,6 +16,7 @@
     "cat": "C",
     "star": false,
     "video": "name-strap",
+    "posterAt": 2.33,
     "samples": [
       {
         "t": "Claude Fable 5.1",

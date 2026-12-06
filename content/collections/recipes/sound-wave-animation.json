@@ -16,6 +16,7 @@
     "cat": "B",
     "star": false,
     "video": "voice-wave",
+    "posterAt": 4.6,
     "samples": [
       {
         "t": "Raycast",

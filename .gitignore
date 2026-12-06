@@ -19,7 +19,7 @@ dist-ssr
 
 # films and posters live in R2 (scripts/site/upload-media.sh)
 media/
-# copied from skills/motionboard/source by scripts/site/recipes.mjs
+# copied from source/ by scripts/site/recipes.mjs
 public/source
 public/r/
 public/llms.txt

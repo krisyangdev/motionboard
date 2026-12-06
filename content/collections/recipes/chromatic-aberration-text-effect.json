@@ -16,6 +16,7 @@
     "cat": "C",
     "star": false,
     "video": "chromatic-stretch",
+    "posterAt": 5.0,
     "samples": [
       {
         "t": "Apple AirPods Pro 3",

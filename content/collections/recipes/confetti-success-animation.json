@@ -16,6 +16,7 @@
     "cat": "E",
     "star": false,
     "video": "confirmation-burst",
+    "posterAt": 5.0,
     "samples": [
       {
         "t": "Stripe Reader S700",

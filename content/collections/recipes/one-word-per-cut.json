@@ -16,6 +16,7 @@
     "cat": "E",
     "star": false,
     "video": "word-per-cut",
+    "posterAt": 1.8,
     "samples": [
       {
         "t": "Anthropic What we make of this moment",

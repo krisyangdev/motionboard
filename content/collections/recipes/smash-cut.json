@@ -16,6 +16,7 @@
     "cat": "E",
     "star": false,
     "video": "smash-cut",
+    "posterAt": 1.5,
     "samples": [
       {
         "t": "Apple Watch Series 12",

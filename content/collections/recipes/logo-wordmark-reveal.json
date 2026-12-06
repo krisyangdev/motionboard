@@ -16,6 +16,7 @@
     "cat": "C",
     "star": true,
     "video": "mark-to-wordmark",
+    "posterAt": 5.0,
     "samples": [
       {
         "t": "Linear 发布片",

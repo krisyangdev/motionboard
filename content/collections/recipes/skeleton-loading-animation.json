@@ -16,6 +16,7 @@
     "cat": "B",
     "star": false,
     "video": "skeleton-load",
+    "posterAt": 6.77,
     "samples": [
       {
         "t": "OpenAI",

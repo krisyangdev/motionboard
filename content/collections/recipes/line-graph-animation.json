@@ -16,6 +16,7 @@
     "cat": "B",
     "star": false,
     "video": "bar-to-line",
+    "posterAt": 6.97,
     "samples": [
       {
         "t": "OpenAI",

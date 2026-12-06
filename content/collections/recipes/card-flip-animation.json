@@ -16,6 +16,7 @@
     "cat": "B",
     "star": false,
     "video": "card-flip-code",
+    "posterAt": 5.0,
     "samples": [
       {
         "t": "Vercel v0",
