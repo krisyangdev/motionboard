@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --green: #1fd18a;
+        --font-ui: "Inter", sans-serif;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: #090a10; }
+      #root {
+        position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #090a10;
+        font-family: var(--font-ui); color: #fff; -webkit-font-smoothing: antialiased;
+      }
+      .full { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+      svg { display: block; }
+
+      /* ---------- backdrop ---------- */
+      #bg {
+        z-index: 1;
+        background:
+          radial-gradient(1000px 760px at 30% 46%, rgba(84, 70, 224, 0.26) 0%, rgba(84, 70, 224, 0) 100%),
+          radial-gradient(900px 620px at 80% 56%, rgba(24, 170, 126, 0.12) 0%, rgba(24, 170, 126, 0) 100%),
+          radial-gradient(800px 500px at 100% 0%, rgba(60, 90, 220, 0.14) 0%, rgba(60, 90, 220, 0) 100%),
+          linear-gradient(180deg, #0b0c13 0%, #090a10 100%);
+      }
+      #bgGrain { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; opacity: 0.05; }
+
+      #stage { z-index: 2; overflow: hidden; }
+      #cam { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+      #pm { position: absolute; left: 0; top: 0; width: 676px; height: 1336px; }
+      #phglow {
+        position: absolute; left: -380px; top: -240px; width: 1436px; height: 1816px;
+        background: radial-gradient(closest-side, rgba(104, 90, 255, 0.34) 0%, rgba(104, 90, 255, 0.15) 55%, rgba(104, 90, 255, 0) 100%);
+      }
+
+      /* ---------- phone ---------- */
+      #device {
+        position: absolute; left: 0; top: 0; width: 676px; height: 1336px; border-radius: 104px; background: #060607;
+        box-shadow: 0 0 0 2px #3a3b44, 0 0 0 4px #0c0c0f, inset 0 0 0 2px #1d1e24, 0 0 0 5px rgba(255, 255, 255, 0.07), 0 70px 140px rgba(0, 0, 0, 0.65);
+      }
+      .sbtn { position: absolute; background: #2a2b33; border-radius: 3px; }
+      #screen {
+        position: absolute; left: 18px; top: 18px; width: 640px; height: 1300px; border-radius: 86px; overflow: hidden; background: #000;
+      }
+      #wall {
+        position: absolute; left: 0; top: 0; width: 640px; height: 1300px;
+        background:
+          radial-gradient(620px 560px at 0% 6%, rgba(70, 96, 255, 0.85) 0%, rgba(70, 96, 255, 0) 100%),
+          radial-gradient(560px 600px at 108% 38%, rgba(196, 96, 255, 0.7) 0%, rgba(196, 96, 255, 0) 100%),
+          radial-gradient(720px 520px at 10% 100%, rgba(40, 190, 255, 0.6) 0%, rgba(40, 190, 255, 0) 100%),
+          radial-gradient(520px 420px at 90% 96%, rgba(255, 120, 200, 0.4) 0%, rgba(255, 120, 200, 0) 100%),
+          radial-gradient(500px 420px at 70% 4%, rgba(120, 190, 255, 0.45) 0%, rgba(120, 190, 255, 0) 100%),
+          linear-gradient(168deg, #4658ee 0%, #6a4fe2 46%, #3b3fb9 100%);
+      }
+      #wallGrain { position: absolute; left: 0; top: 0; width: 640px; height: 1300px; opacity: 0.07; }
+
+      #lockui { position: absolute; left: 0; top: 0; width: 640px; height: 1300px; z-index: 1; }
+      #lockicon { position: absolute; left: 305px; top: 92px; }
+      #date { position: absolute; left: 0; top: 132px; width: 640px; text-align: center; font-size: 36px; line-height: 44px; font-weight: 500; color: rgba(255, 255, 255, 0.92); letter-spacing: -0.01em; }
+      #time {
+        position: absolute; left: 0; top: 170px; width: 640px; text-align: center; font-size: 160px; line-height: 172px; font-weight: 300;
+        letter-spacing: -0.03em; color: #fff; font-variant-numeric: tabular-nums; text-shadow: 0 6px 30px rgba(30, 20, 120, 0.25);
+      }
+      .qbtn {
+        position: absolute; top: 1148px; width: 84px; height: 84px; border-radius: 50%;
+        background: rgba(20, 18, 70, 0.38); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+        display: flex; align-items: center; justify-content: center; color: #fff;
+      }
+      #homebar { position: absolute; left: 215px; top: 1276px; width: 210px; height: 8px; border-radius: 4px; background: rgba(255, 255, 255, 0.85); }
+
+      /* notification cards */
+      #notifs { position: absolute; left: 0; top: 0; width: 640px; height: 1300px; z-index: 2; }
+      .card {
+        position: absolute; left: 20px; top: 400px; width: 600px; height: 150px; border-radius: 34px; overflow: hidden; opacity: 0;
+        background: rgba(244, 246, 255, 0.66);
+        backdrop-filter: blur(26px) saturate(1.6); -webkit-backdrop-filter: blur(26px) saturate(1.6);
+        box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.55), 0 14px 36px rgba(24, 16, 100, 0.28);
+      }
+      .card .dim { position: absolute; left: 0; top: 0; width: 600px; height: 150px; background: #1c1860; opacity: 0; }
+      .card .rip { position: absolute; left: 390px; top: 40px; width: 60px; height: 60px; border-radius: 50%; background: rgba(255, 255, 255, 0.9); opacity: 0; }
+      .card .ic { position: absolute; left: 24px; top: 24px; width: 60px; height: 60px; filter: drop-shadow(0 3px 5px rgba(10, 80, 50, 0.3)); }
+      .card .cb { position: absolute; left: 102px; top: 20px; width: 474px; }
+      .card .ct { display: flex; align-items: center; justify-content: space-between; height: 34px; font-size: 28px; line-height: 34px; font-weight: 600; color: #14151f; }
+      .card .ct .cn { font-weight: 400; color: #5d6178; }
+      .card .cx { margin-top: 2px; font-size: 30px; line-height: 36px; font-weight: 500; color: #0d0e18; letter-spacing: -0.012em; }
+      .card .cx svg { display: inline-block; vertical-align: -3px; margin-left: 6px; }
+
+      #tdot {
+        position: absolute; left: 402px; top: 432px; width: 76px; height: 76px; border-radius: 50%; z-index: 4; opacity: 0;
+        background: rgba(255, 255, 255, 0.42); box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.8), 0 6px 18px rgba(20, 10, 90, 0.25);
+      }
+
+      /* app */
+      #app {
+        position: absolute; left: 0; top: 0; width: 640px; height: 1300px; z-index: 5; opacity: 0; background: #f3f5fa; color: #12141c;
+        font-variant-numeric: tabular-nums;
+      }
+      .ai { position: absolute; opacity: 0; }
+      #ahead { left: 40px; top: 104px; font-size: 30px; line-height: 36px; font-weight: 500; color: #6b7083; }
+      #abal { left: 40px; top: 142px; font-size: 72px; line-height: 88px; font-weight: 700; letter-spacing: -0.035em; color: #0e1017; }
+      #achip { left: 40px; top: 250px; height: 54px; padding: 0 22px 0 18px; border-radius: 27px; background: #d9f7e9; color: #07845a; font-size: 28px; font-weight: 600; display: flex; align-items: center; gap: 10px; }
+      #achip i { display: block; width: 14px; height: 14px; border-radius: 50%; background: #18c081; }
+      #achart { left: 20px; top: 330px; width: 600px; height: 246px; border-radius: 32px; background: #fff; box-shadow: 0 10px 30px rgba(30, 40, 90, 0.08); }
+      #achart .t1 { position: absolute; left: 28px; top: 20px; font-size: 30px; line-height: 36px; font-weight: 600; color: #12141c; }
+      #achart .t2 { position: absolute; right: 28px; top: 20px; font-size: 28px; line-height: 36px; font-weight: 500; color: #7a7f93; }
+      #achart .bars { position: absolute; left: 28px; top: 68px; width: 544px; height: 122px; display: flex; align-items: flex-end; justify-content: space-between; padding: 0 8px; }
+      #achart .bars i { display: block; width: 44px; border-radius: 14px; background: #d6efe3; }
+      #achart .bars i.on { background: linear-gradient(180deg, #34e0a0 0%, #12b87c 100%); }
+      #achart .lbls { position: absolute; left: 28px; top: 200px; width: 544px; display: flex; justify-content: space-between; padding: 0 8px; }
+      #achart .lbls span { display: block; width: 44px; text-align: center; font-size: 28px; line-height: 34px; font-weight: 500; color: #8a8fa3; }
+      #achart .lbls span.on { color: #12141c; font-weight: 700; }
+      #arecent { left: 40px; top: 602px; font-size: 32px; line-height: 40px; font-weight: 700; color: #12141c; }
+      .arow { left: 40px; width: 560px; height: 92px; display: flex; align-items: center; gap: 20px; }
+      .arow .av { width: 68px; height: 68px; border-radius: 50%; flex: none; display: flex; align-items: center; justify-content: center; font-size: 30px; font-weight: 600; color: #fff; }
+      .arow .tx { flex: 1; min-width: 0; }
+      .arow .a1 { font-size: 30px; line-height: 36px; font-weight: 600; color: #12141c; white-space: nowrap; }
+      .arow .a2 { font-size: 28px; line-height: 34px; font-weight: 400; color: #7a7f93; white-space: nowrap; }
+      .arow .am { font-size: 30px; font-weight: 700; color: #12141c; white-space: nowrap; }
+      .arow .am.pos { color: #09966a; }
+      #atab { left: 0; top: 1160px; width: 640px; height: 140px; background: #fff; box-shadow: 0 -1px 0 #e4e7f0; }
+      #atab .tab { position: absolute; top: 20px; width: 160px; text-align: center; font-size: 28px; line-height: 34px; font-weight: 500; color: #9a9fb2; }
+      #atab .tab svg { margin: 0 auto 6px; }
+      #atab .tab.on { color: #0fa874; font-weight: 600; }
+      #atab .hb { position: absolute; left: 215px; top: 118px; width: 210px; height: 8px; border-radius: 4px; background: #12141c; }
+
+      #sbar { position: absolute; left: 442px; top: 32px; z-index: 7; color: #fff; }
+      #island { position: absolute; left: 225px; top: 24px; width: 190px; height: 54px; border-radius: 27px; background: #000; z-index: 8; }
+      #gloss { position: absolute; left: 0; top: 0; width: 640px; height: 1300px; z-index: 9; background: linear-gradient(118deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0) 28%); pointer-events: none; }
+
+      /* ---------- final lockup ---------- */
+      #final { z-index: 3; }
+      #lglow {
+        position: absolute; left: 700px; top: 220px; width: 1200px; height: 640px; opacity: 0;
+        background: radial-gradient(closest-side, rgba(31, 209, 138, 0.13) 0%, rgba(31, 209, 138, 0) 100%);
+      }
+      #lock { position: absolute; left: 1044px; top: 425px; width: 640px; height: 230px; }
+      #lrow { position: absolute; left: 0; top: 0; height: 150px; display: flex; align-items: center; gap: 38px; }
+      #mark { width: 150px; height: 150px; flex: none; opacity: 0; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.35)) drop-shadow(0 20px 40px rgba(31, 209, 138, 0.22)); }
+      #wm { font-size: 140px; line-height: 150px; font-weight: 700; letter-spacing: -0.045em; color: #fff; white-space: nowrap; opacity: 0; }
+      #tag { position: absolute; left: 4px; top: 176px; font-size: 44px; line-height: 54px; font-weight: 500; color: #a7aec6; letter-spacing: -0.01em; white-space: nowrap; opacity: 0; }
+
+      #vig { z-index: 4; pointer-events: none; background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0) 60%, rgba(0, 0, 0, 0.3) 100%); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="11" data-width="1920" data-height="1080">
+      <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+        <defs>
+          <linearGradient id="gTally" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#43e6a6" /><stop offset="1" stop-color="#0c9f69" /></linearGradient>
+          <linearGradient id="gHi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.32" /><stop offset="0.55" stop-color="#fff" stop-opacity="0" /></linearGradient>
+        </defs>
+      </svg>
+
+      <div id="bg" class="clip full" data-start="0" data-duration="11" data-track-index="1">
+        <canvas id="bgGrain"></canvas>
+      </div>
+
+      <div id="stage" class="clip full" data-start="0" data-duration="11" data-track-index="2">
+        <div id="cam" data-layout-allow-overlap data-layout-ignore>
+          <div id="pm" data-layout-allow-overlap>
+            <div id="phglow"></div>
+            <div class="sbtn" style="left: -7px; top: 250px; width: 7px; height: 70px"></div>
+            <div class="sbtn" style="left: -7px; top: 360px; width: 7px; height: 120px"></div>
+            <div class="sbtn" style="left: -7px; top: 500px; width: 7px; height: 120px"></div>
+            <div class="sbtn" style="left: 676px; top: 400px; width: 7px; height: 190px"></div>
+            <div id="device">
+              <div id="screen">
+                <div id="wall"></div>
+                <canvas id="wallGrain"></canvas>
+
+                <div id="lockui">
+                  <svg id="lockicon" width="30" height="38" viewBox="0 0 30 38" fill="none">
+                    <rect x="2" y="16" width="26" height="20" rx="5" fill="#fff" fill-opacity="0.92" />
+                    <path d="M7.5 16v-4.5a7.5 7.5 0 0 1 15 0V16" stroke="#fff" stroke-opacity="0.92" stroke-width="3.2" stroke-linecap="round" />
+                  </svg>
+                  <div id="date">Monday, December 7</div>
+                  <div id="time">9:41</div>
+                  <div class="qbtn" style="left: 66px">
+                    <svg width="34" height="40" viewBox="0 0 34 40" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4h14M11 4l-3 8h18l-3-8" /><path d="M8 12v22a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V12" /><path d="M17 20v6" /></svg>
+                  </div>
+                  <div class="qbtn" style="left: 490px">
+                    <svg width="40" height="34" viewBox="0 0 40 34" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10a4 4 0 0 1 4-4h4l3-4h10l3 4h4a4 4 0 0 1 4 4v18a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z" /><circle cx="20" cy="19" r="7" /></svg>
+                  </div>
+                  <div id="homebar"></div>
+                </div>
+
+                <div id="notifs">
+                  <div class="card" id="c1" style="z-index: 1"><div class="dim"></div><div class="rip"></div><div class="ic" data-icon></div><div class="cb"><div class="ct"><span>Tally</span><span class="cn">now</span></div><div class="cx">Sam paid you $24.00 for Dinner</div></div></div>
+                  <div class="card" id="c2" style="z-index: 2"><div class="dim"></div><div class="rip"></div><div class="ic" data-icon></div><div class="cb"><div class="ct"><span>Tally</span><span class="cn">now</span></div><div class="cx">Rent split: 3 of 3 paid<svg width="26" height="26" viewBox="0 0 26 26" fill="none"><circle cx="13" cy="13" r="13" fill="#12b87c" /><path d="M7 13.5l4.2 4.2L19 9" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /></svg></div></div></div>
+                  <div class="card" id="c3" style="z-index: 3"><div class="dim"></div><div class="rip" id="rip3"></div><div class="ic" data-icon></div><div class="cb"><div class="ct"><span>Tally</span><span class="cn">now</span></div><div class="cx">You're $120 under budget this week</div></div></div>
+                </div>
+
+                <div id="tdot"></div>
+
+                <div id="app">
+                  <div id="ahead" class="ai">Balance</div>
+                  <div id="abal" class="ai">$1,284.50</div>
+                  <div id="achip" class="ai"><i></i>$120 under budget this week</div>
+                  <div id="achart" class="ai">
+                    <div class="t1">Last 7 days</div><div class="t2">$412 spent</div>
+                    <div class="bars"><i style="height: 62px"></i><i style="height: 92px"></i><i style="height: 50px"></i><i style="height: 112px"></i><i style="height: 74px"></i><i style="height: 128px"></i><i class="on" style="height: 84px"></i></div>
+                    <div class="lbls"><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span><span class="on">M</span></div>
+                  </div>
+                  <div id="arecent" class="ai">Recent</div>
+                  <div class="arow ai" style="top: 650px"><div class="av" style="background: #7c5cf0">S</div><div class="tx"><div class="a1">Dinner</div><div class="a2">Sam paid you</div></div><div class="am pos">+$24.00</div></div>
+                  <div class="arow ai" style="top: 746px"><div class="av" style="background: #2f9fe0">R</div><div class="tx"><div class="a1">Rent split</div><div class="a2">3 of 3 paid</div></div><div class="am">$2,400.00</div></div>
+                  <div class="arow ai" style="top: 842px"><div class="av" style="background: #f09a3a">G</div><div class="tx"><div class="a1">Groceries</div><div class="a2">Nia · Corner Market</div></div><div class="am">-$86.40</div></div>
+                  <div id="atab" class="ai">
+                    <div class="tab on" style="left: 0"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 19L20 7l14 12v14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2z" /></svg>Home</div>
+                    <div class="tab" style="left: 160px"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="14" cy="14" r="6" /><circle cx="27" cy="26" r="6" /><path d="M6 33c1-5 4-8 8-8M24 12h10M24 17h6" /></svg>Split</div>
+                    <div class="tab" style="left: 320px"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 33V20M16 33V10M25 33V16M34 33V24" /></svg>Budget</div>
+                    <div class="tab" style="left: 480px"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="20" cy="14" r="7" /><path d="M7 35c1.5-7 6-10 13-10s11.500 3 13 10" /></svg>You</div>
+                    <div class="hb"></div>
+                  </div>
+                </div>
+
+                <svg id="sbar" width="150" height="30" viewBox="0 0 150 30" fill="none">
+                  <g fill="currentColor"><rect x="0" y="17" width="7" height="9" rx="2" /><rect x="11" y="12" width="7" height="14" rx="2" /><rect x="22" y="7" width="7" height="19" rx="2" /><rect x="33" y="2" width="7" height="24" rx="2" /></g>
+                  <g stroke="currentColor" stroke-width="3.4" stroke-linecap="round"><path d="M50 12c8-7 22-7 30 0" /><path d="M55.500 17.500c5-4.500 14-4.500 19 0" /></g>
+                  <circle cx="65" cy="23.500" r="3" fill="currentColor" />
+                  <rect x="94" y="3" width="46" height="24" rx="7.500" stroke="currentColor" stroke-opacity="0.5" stroke-width="2.600" />
+                  <rect x="98.500" y="7.500" width="37" height="15" rx="4.500" fill="currentColor" />
+                  <rect x="143" y="11" width="4" height="8" rx="2" fill="currentColor" fill-opacity="0.5" />
+                </svg>
+                <div id="island"></div>
+                <div id="gloss"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="final" class="clip full" data-start="0" data-duration="11" data-track-index="3" data-layout-allow-overlap>
+        <div id="lglow"></div>
+        <div id="lock" data-layout-allow-overlap>
+          <div id="lrow">
+            <div id="mark" data-icon></div>
+            <div id="wm">Tally</div>
+          </div>
+          <div id="tag">Money, split fairly.</div>
+        </div>
+      </div>
+
+      <div id="vig" class="clip full" data-start="0" data-duration="11" data-track-index="4"></div>
+    </div>
+
+    <script>
+      /* ---------- seeded PRNG and grain (drawn once, deterministic) ---------- */
+      function mulberry32(a) {
+        return function () {
+          a |= 0; a = (a + 0x6d2b79f5) | 0;
+          let t = Math.imul(a ^ (a >>> 15), 1 | a);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+      function grain(id, w, h, seed) {
+        const c = document.getElementById(id);
+        c.width = w; c.height = h;
+        const x = c.getContext("2d");
+        const im = x.createImageData(w, h);
+        const r = mulberry32(seed);
+        for (let i = 0; i < w * h; i++) {
+          const v = Math.floor(r() * 256);
+          im.data[i * 4] = v; im.data[i * 4 + 1] = v; im.data[i * 4 + 2] = v; im.data[i * 4 + 3] = 255;
+        }
+        x.putImageData(im, 0, 0);
+      }
+      grain("bgGrain", 480, 270, 7);
+      grain("wallGrain", 320, 650, 21);
+
+      /* ---------- Tally mark ---------- */
+      const TALLY =
+        '<svg viewBox="0 0 100 100" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">' +
+        '<rect width="100" height="100" rx="23" fill="url(#gTally)"/><rect width="100" height="100" rx="23" fill="url(#gHi)"/>' +
+        '<g stroke="#fff" stroke-width="7.5" stroke-linecap="round" fill="none"><path d="M30 27v46M43.5 27v46M57 27v46M70.5 27v46"/><path d="M20 65L80 35"/></g></svg>';
+      document.querySelectorAll("[data-icon]").forEach((el) => { el.innerHTML = TALLY; });
+
+      /* ---------- initial states (applied immediately, not through the timeline) ---------- */
+      gsap.set("#pm", { x: 595, y: 30, scale: 1.08, transformOrigin: "0 0" });
+      gsap.set("#cam", { transformOrigin: "960px 420px" });
+      gsap.set(".card", { y: -60, scale: 0.92, filter: "blur(8px)", transformOrigin: "50% 100%" });
+      gsap.set(".card .rip", { scale: 0.2, transformOrigin: "50% 50%" });
+      gsap.set("#tdot", { scale: 1.3, transformOrigin: "50% 50%" });
+      gsap.set("#app", { clipPath: "inset(400px 20px 750px 20px round 34px)" });
+      gsap.set(".ai", { y: 26 });
+      gsap.set("#mark", { scale: 0.6, x: -24, transformOrigin: "50% 50%" });
+      gsap.set("#wm", { x: 36, filter: "blur(10px)" });
+      gsap.set("#tag", { y: 14 });
+      document.getElementById("mark").innerHTML = TALLY;
+
+      /* ---------- timeline ---------- */
+      const T = { c1: 0.8, c2: 2.3, c3: 3.7, expand: 5.0, tap: 6.05, open: 6.25, move: 7.35 };
+      const tl = gsap.timeline({ paused: true });
+
+      /* slow camera push while the notifications arrive, released into the final move */
+      tl.to("#cam", { scale: 1.025, duration: T.move, ease: "sine.out" }, 0);
+
+      /* arrivals */
+      function arrive(id, at) {
+        tl.to(id, { opacity: 1, duration: 0.22, ease: "power1.out" }, at);
+        tl.to(id, { filter: "blur(0px)", duration: 0.4, ease: "power2.out" }, at);
+        tl.to(id, { y: 0, scale: 1, duration: 0.75, ease: "back.out(1.7)" }, at);
+      }
+      /* older cards compress behind the newest one */
+      const LV = { y: [0, 14, 28], s: [1, 0.94, 0.88], d: [0, 0.22, 0.42] };
+      function toStack(id, lvl, at) {
+        tl.to(id, { y: LV.y[lvl], scale: LV.s[lvl], duration: 0.6, ease: "power3.out" }, at);
+        tl.to(id + " .dim", { opacity: LV.d[lvl], duration: 0.6, ease: "power2.out" }, at);
+      }
+      arrive("#c1", T.c1);
+      arrive("#c2", T.c2); toStack("#c1", 1, T.c2);
+      arrive("#c3", T.c3); toStack("#c2", 1, T.c3); toStack("#c1", 2, T.c3);
+
+      /* the stack expands into a full list */
+      tl.to("#c2", { y: 164, scale: 1, duration: 0.8, ease: "expo.out" }, T.expand);
+      tl.to("#c2 .dim", { opacity: 0, duration: 0.5, ease: "power2.out" }, T.expand);
+      tl.to("#c1", { y: 328, scale: 1, duration: 0.8, ease: "expo.out" }, T.expand + 0.08);
+      tl.to("#c1 .dim", { opacity: 0, duration: 0.5, ease: "power2.out" }, T.expand + 0.08);
+
+      /* tap on the first card */
+      tl.to("#tdot", { opacity: 1, duration: 0.12, ease: "power1.out" }, T.tap);
+      tl.to("#tdot", { scale: 0.82, duration: 0.14, ease: "power2.out" }, T.tap);
+      tl.to("#tdot", { opacity: 0, duration: 0.18, ease: "power1.in" }, T.tap + 0.28);
+      tl.to("#c3", { scale: 0.965, duration: 0.1, ease: "power2.out" }, T.tap + 0.1);
+      tl.to("#c3", { scale: 1, duration: 0.18, ease: "power2.out" }, T.tap + 0.2);
+      tl.to("#rip3", { opacity: 0.7, duration: 0.05, ease: "none" }, T.tap + 0.1);
+      tl.to("#rip3", { scale: 5.2, duration: 0.55, ease: "power2.out" }, T.tap + 0.1);
+      tl.to("#rip3", { opacity: 0, duration: 0.4, ease: "power1.in" }, T.tap + 0.18);
+      tl.to(["#c1", "#c2"], { opacity: 0, duration: 0.25, ease: "power1.in" }, T.tap + 0.15);
+
+      /* the card opens into the Tally app */
+      tl.to("#app", { opacity: 1, duration: 0.12, ease: "none" }, T.open);
+      tl.to("#app", { clipPath: "inset(0px 0px 0px 0px round 86px)", duration: 0.7, ease: "power3.out" }, T.open);
+      tl.to("#sbar", { color: "#12141c", duration: 0.4, ease: "power1.inOut" }, T.open + 0.25);
+
+      /* staggered content, in reading order */
+      const order = ["#ahead", "#abal", "#achip", "#achart", "#arecent"];
+      order.forEach((sel, i) => {
+        tl.to(sel, { opacity: 1, y: 0, duration: 0.6, ease: "expo.out" }, T.open + 0.2 + i * 0.07);
+      });
+      const rows = document.querySelectorAll("#app .arow");
+      rows.forEach((el, i) => {
+        tl.to(el, { opacity: 1, y: 0, duration: 0.6, ease: "expo.out" }, T.open + 0.5 + i * 0.08);
+      });
+      tl.to("#atab", { opacity: 1, y: 0, duration: 0.6, ease: "expo.out" }, T.open + 0.7);
+
+      /* balance counts up */
+      const bal = { v: 1160.5 };
+      const fmt = (v) => {
+        const s = v.toFixed(2).split(".");
+        return "$" + s[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",") + "." + s[1];
+      };
+      tl.to(bal, { v: 1284.5, duration: 0.8, ease: "power2.out", onUpdate: () => { document.getElementById("abal").textContent = fmt(bal.v); } }, T.open + 0.3);
+
+      /* phone moves left and shrinks; camera push releases */
+      tl.to("#pm", { x: 382, y: 45, scale: 0.74, duration: 1.1, ease: "power3.inOut" }, T.move);
+      tl.to("#cam", { scale: 1, duration: 1.1, ease: "power3.inOut" }, T.move);
+
+      /* lockup: settled by 8.7 s, then everything holds still */
+      tl.to("#lglow", { opacity: 1, duration: 0.9, ease: "power1.out" }, 7.7);
+      tl.to("#mark", { opacity: 1, scale: 1, x: 0, duration: 0.8, ease: "back.out(1.5)" }, 7.65);
+      tl.to("#wm", { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.85, ease: "expo.out" }, 7.8);
+      tl.to("#tag", { opacity: 1, y: 0, duration: 0.7, ease: "expo.out" }, 8.0);
+
+      tl.set({}, {}, 11);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

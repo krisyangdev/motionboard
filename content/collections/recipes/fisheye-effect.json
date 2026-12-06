@@ -1,0 +1,194 @@
+{
+  "slug": "fisheye-effect",
+  "category": [
+    "reveal"
+  ],
+  "media": {
+    "kind": "video",
+    "src": "https://media.motionboard.app/fisheye-skate.mp4",
+    "poster": "https://media.motionboard.app/fisheye-skate.jpg",
+    "width": 1920,
+    "height": 1080,
+    "duration": 11
+  },
+  "data": {
+    "n": 114,
+    "cat": "D",
+    "star": false,
+    "video": "fisheye-skate",
+    "posterAt": 3.6,
+    "samples": [],
+    "text": {
+      "en": {
+        "why": "The distortion is a real remap of the whole frame, so every straight line in the scene bends the way a wide lens bends it. Each output pixel samples the scene at a larger radius, r' = r × (1 + k·r²) / (1 + k), which magnifies the centre 1.72× at full strength and squeezes the edges. The shoe sits in the middle and bulges toward the viewer while the ledge, the brick courses and the road lines curve away at the edges. A circular lens mask closes the corners to black as the distortion rises, and the rim darkens with a slight red and blue split, so the eye reads optics. The shoe is the subject and the camera tracks it: it slides along the ledge for 3.4s and stays in the middle third of the frame, so the wall, the sign and the stickers stream past behind it while the bend keeps changing. The snap-on is expo.out with a 3-frame white flash, which gives the cut-in energy of skate footage. The relax at the end opens the corners on a flat frame, so the product shows undistorted before the lockup. The caption sits in screen space outside the lens, so it stays flat and readable. One accent colour, red #ff3b2f, appears on the shoe, on the 01 of the sign and on the lockup mark.",
+        "spec": [
+          [
+            "Timing",
+            "Film 11s. Normal lens 0–1.2s; fisheye snaps on 1.2–2.0s (k 0→0.72) with a white flash at 1.2s (0.55 opacity, 0.05s up, 0.25s down) and a push-in to the shoe; slide and tracking pass 2.0–5.4s (shoe speeds up over 0.5s, runs at about 355px/s, slows over 1.0s from 4.4s); caption Built to take the slam in at 2.3s (0.5s) and out at 5.3s (0.3s); whip and overshoot 5.4–6.2s; distortion relaxes 6.0–6.6s; flat hold 6.6–7.0s; scene fades 7.0–7.5s; mark at 7.55s, wordmark at 7.7s, tagline at 8.1s, settled at 8.65s and held to the end (2.35s)"
+          ],
+          [
+            "Easing",
+            "Fisheye on: expo.out; relax: power2.inOut; push-in: power2.out; roll swings and zoom pull-back: sine.inOut; shoe slide: trapezoid speed profile (0.5s ramp-up, constant, 1.0s ramp-down); whip: a sine bump shaped with power2.inOut; caption in: expo.out, out: power2.in; lockup mark and wordmark: expo.out, tagline: power2.out; handheld bob: sums of sines (1.7 Hz and 4.3 Hz sideways, 2.1 Hz and 5.3 Hz vertical, 2.9 Hz and 6.1 Hz roll)"
+          ],
+          [
+            "Camera",
+            "Flat at 1.0x drifting to 1.035x for 0–1.2s. 1.2–2.0s: push to 1.28x with the frame centre 100px lower and roll -4°. 2.0–5.4s: the camera follows the shoe with a ±70px lead; zoom eases to 1.12x by 3.2s and the centre settles 60px below the start; roll swings -4° → +5° by 3.7s → -6° by 5.4s; a handheld bob of about ±12px vertical and ±0.6° roll fades in over 1.6–2.2s and out over 5.6–6.4s. 5.4–6.2s: the camera swings 200px to the left of the shoe and returns to centre it, roll -6° → +3° → 0° by 6.6s, zoom 1.12x → 1.18x so the whole GRINDLINE 01 sign stays in frame. Motion blur uses up to 9 samples over 1/45s"
+          ],
+          [
+            "Subject",
+            "A street elevation drawn once on a 4000x1700px canvas and moved by the camera: brick wall (96x38px bricks on a 101x43px pitch, a diagonal sun shadow), a painted cream plate #f3ead3 with GRINDLINE 01 at 140px, weight 800, ink #17140f with the 01 in #ff3b2f, a concrete ledge with a steel edge, sidewalk, curb, asphalt road with a white line, dashes and a manhole. The hero shoe is a 700x281px side view drawn with paths: white upper, two diagonal red #ff3b2f bands, gum sole, toe cap with stitching and eight laces, drawn opaque on top of the blurred background with its ledge shadow and sparks while it moves. Lens: 960x540 output sampled from the 1920x1080 scene, k up to 0.72 (about 0.82 in the whip), lens circle radius 1110px → 880px, rim shading up to 55%, red and blue sampled with k ±8%. Caption 48px, weight 700, white on a dark pill (rgba 16,14,12 at 74%)"
+          ],
+          [
+            "Sync",
+            "The white flash, the first distorted frame and the push-in all start at 1.2s. The caption comes in at 2.3s, 0.3s after the push settles, and leaves at 5.3s as the shoe slows to a stop. Sparks run only while the shoe moves faster than 120px/s (2.0–5.4s). The +0.14 distortion boost and the 200px camera swing both run 5.4–6.2s; the relax starts at 6.0s and the corners are fully open at 6.6s; the scene fades at 7.0s after the flat hold, and the mark starts 0.05s after the fade ends"
+          ],
+          [
+            "Style",
+            "Bright daylight street with one accent, red <code>#ff3b2f</code>; bricks <code>#b94e33</code>–<code>#d06f50</code>, concrete <code>#d3cec3</code>, asphalt <code>#464850</code> to <code>#34363b</code>; Inter weight 800 for the sign and the wordmark, 700 for the caption; lockup on <code>#efece4</code> with ink <code>#14120f</code> and a tagline in <code>#5b564c</code> at 44px; a 150px red mark with 36px corners and a white step-ledge line, wordmark 140px; static grain at 6% opacity"
+          ]
+        ],
+        "prompt": "Build an 11-second, 1920x1080, 30 fps daylight street film called Fisheye Skate for a fictional product, Grindline (a skate shoe). Accent colour red #ff3b2f, font Inter. Draw the street once on a 4000x1700 canvas (world x -300..3700, y -250..1450): a brick wall (96x38px bricks on a 101x43px pitch, mortar #d9cfbf, varied reds, a diagonal sun shadow), a concrete coping, a painted cream plate #f3ead3 about 1180x215px at x 910–2090 with GRINDLINE 01 at 140px weight 800 (ink #17140f, the 01 in #ff3b2f), stickers, a downpipe, a concrete ledge with a steel edge at y 716, a sidewalk, a curb, an asphalt road with a white line and dashes, and a lamp post at the far left. Draw the hero shoe once on its own 700x281px sprite with Path2D, side view, toe to the right: white upper, two diagonal red bands, gum sole, toe cap, eight laces, a red heel tab. Put all picture work in one render(t) driven by a linear proxy tween with an onUpdate on the paused GSAP timeline; no CSS animation. Each frame, draw the world with the camera transform (translate, rotate by roll, scale by zoom) onto a 1920x1080 canvas using up to 9 motion-blur samples over 1/45s of the background only, then draw the shoe once on top, opaque, with its ledge shadow and, while it moves faster than 120px/s, 10 short seeded spark strokes at the steel edge. Camera: 0–1.2s flat, drifting to 1.035x; 1.2–2.0s push to 1.28x with power2.out, centre 100px lower, roll -4°; 2.0–5.4s follow the shoe, which slides 940px with a trapezoid speed (0.5s ramp-up, about 355px/s, 1.0s ramp-down), zoom to 1.12x by 3.2s, roll -4° → +5° by 3.7s → -6° by 5.4s (sine.inOut), plus a handheld bob of summed sines (about ±12px, ±0.6°); 5.4–6.2s swing the camera 200px to the left of the shoe and back, roll to +3° then 0° by 6.6s, zoom to 1.18x, centred on the shoe so the whole sign is in frame. Lens: k = 0.72 × expo.out over 1.2–2.0s, a +0.14 bump over 5.4–6.1s, relaxing to 0 over 6.0–6.6s with power2.inOut. When k is above 0, for each pixel of a 960x540 output take dx, dy from the centre divided by half the width, r² = dx² + dy², f = (1 + k·r²) / (1 + k), sample the scene bilinearly at the centre plus (dx, dy) × f and write black outside the scene. Sample red with k × 0.92 and blue with k × 1.08. Mask with a circle of radius 1110 − 230 × k/0.72 px with a 5px soft edge and darken the rim by up to 55% × k/0.72. Show the result scaled to 1920x1080 and hide it when k is 0 so the flat frames stay sharp. At 1.2s add a white flash (opacity 0.55 in 0.05s, out in 0.25s). Caption Built to take the slam at 48px weight 700 white on a pill rgba(16,14,12,0.74): in at 2.3s (0.5s, expo.out, from 26px below), out at 5.3s (0.3s, power2.in). Fade the scene out 7.0–7.5s onto #efece4, then the lockup: a 150px red mark with 36px corners and a white step-ledge line (scale 0.55 and -14° to 1 and 0° at 7.55s, 0.75s expo.out), Grindline at 140px weight 800 rising through a mask at 7.7s, and Built for the drop. at 44px in #5b564c at 8.1s; settled by 8.65s and held still to 11s. Finish with 6% static grain.",
+        "says": [
+          "The whole street bends like skate footage shot on a fisheye lens",
+          "The shoe bulges toward the camera while the ledge and the wall curve away",
+          "The camera follows the shoe along the ledge, then the lens flattens and the corners open"
+        ],
+        "vs": [
+          [
+            "crash-zoom",
+            "Crash Zoom punches in with a fast scale change and trailing blur copies, and straight lines stay straight; Fisheye Effect remaps the whole frame with barrel distortion, so lines bend, the centre bulges and the corners go black."
+          ],
+          [
+            "dolly-zoom-effect",
+            "Dolly Zoom moves the camera and the lens in opposite directions so the subject holds its size while the perspective flattens; here the lens bends every line of the frame and the camera follows a sliding product."
+          ]
+        ]
+      },
+      "zh": {
+        "why": "畸变是对整帧的真实重映射，所以场景里每条直线都像广角镜头那样弯。输出的每个像素都到场景里更大的半径处取样，r' = r × (1 + k·r²) / (1 + k)，k 最大时中心放大 1.72 倍，边缘被压缩。鞋在画面中央，向观众鼓出来，台阶、砖缝和路面线条在边缘向外弯。畸变上升时，一个圆形镜头遮罩把四角收成黑色，画面边缘变暗并带轻微的红蓝分离，眼睛读到的是光学镜头。鞋是主体，镜头跟着它走：它沿台阶滑行 3.4s，始终在画面中间三分之一，墙、招牌和贴纸在它身后掠过，弯曲程度一直在变化。开启用 expo.out 加 3 帧白闪，有滑板视频切入的力度；结尾的松弛让四角重新打开，产品在平直的画面里完整出现，然后才是字标。字幕放在屏幕空间、镜头之外，所以保持平直、读得清。全片只有一个强调色红色 #ff3b2f，用在鞋、招牌上的 01 和字标图形上。",
+        "spec": [
+          [
+            "时长",
+            "全片 11s。正常镜头 0–1.2s；鱼眼 1.2–2.0s 打开（k 0→0.72），1.2s 有一次白闪（不透明度 0.55，0.05s 升起，0.25s 回落），同时推向鞋；滑行跟拍 2.0–5.4s（鞋用 0.5s 加速，约 355px/s 匀速，4.4s 起用 1.0s 减速）；字幕 Built to take the slam 2.3s 进入（0.5s），5.3s 离开（0.3s）；甩镜和过冲 5.4–6.2s；畸变 6.0–6.6s 回落；平直停留 6.6–7.0s；场景 7.0–7.5s 淡出；图形 7.55s、字标 7.7s、标语 8.1s，8.65s 就位并保持到片尾（2.35s）"
+          ],
+          [
+            "缓动",
+            "鱼眼打开：expo.out；回落：power2.inOut；推近：power2.out；倾斜摆动和变焦回拉：sine.inOut；鞋的滑行：梯形速度曲线（0.5s 加速、匀速、1.0s 减速）；甩镜：用 power2.inOut 做的正弦凸起；字幕进入 expo.out，离开 power2.in；字标图形和字标 expo.out，标语 power2.out；手持晃动：正弦叠加（横向 1.7 Hz 和 4.3 Hz，纵向 2.1 Hz 和 5.3 Hz，滚转 2.9 Hz 和 6.1 Hz）"
+          ],
+          [
+            "镜头",
+            "0–1.2s 在 1.0 倍平直，漂到 1.035 倍。1.2–2.0s：推到 1.28 倍，画面中心下移 100px，滚转 -4°。2.0–5.4s：镜头跟着鞋，带 ±70px 的前后摆动；变焦 3.2s 前缓到 1.12 倍，画面中心落在起点下方 60px；滚转 -4° → 3.7s 到 +5° → 5.4s 到 -6°；约 ±12px 的纵向手持晃动和 ±0.6° 的滚转，1.6–2.2s 渐入，5.6–6.4s 渐出。5.4–6.2s：镜头向鞋的左侧摆开 200px 再回到中心，滚转 -6° → +3° → 6.6s 回 0°，变焦 1.12 倍 → 1.18 倍，整块 GRINDLINE 01 招牌都在画面里。动态模糊最多 9 个采样，覆盖 1/45s"
+          ],
+          [
+            "主体",
+            "街景立面在 4000x1700px 画布上画一次，由镜头移动：砖墙（96x38px 的砖，间距 101x43px，一条斜向日影）、奶油色招牌底板 #f3ead3，上面是 140px、字重 800 的 GRINDLINE 01，墨色 #17140f，01 用 #ff3b2f；带钢边的混凝土台阶、人行道、路缘、带白线、虚线和井盖的沥青路。主角鞋是 700x281px 的侧视图，用路径画出：白色鞋面、两条斜向红色 #ff3b2f 条带、生胶底、带缝线的鞋头和八根鞋带，不透明地画在虚化背景之上，带台阶上的影子，移动时有火花。镜头：960x540 输出，从 1920x1080 场景取样，k 最大 0.72（甩镜时约 0.82），镜头圆半径 1110px → 880px，边缘暗化最多 55%，红蓝通道用 k ±8% 取样。字幕 48px，字重 700，白色，深色胶囊底（rgba 16,14,12，74%）"
+          ],
+          [
+            "同步",
+            "白闪、第一帧畸变和推近都在 1.2s 开始。字幕 2.3s 进入，在推近停稳之后 0.3s，5.3s 离开，这时鞋正在减速到停。火花只在鞋速度高于 120px/s 的时候出现（2.0–5.4s）。畸变 +0.14 的增强和 200px 的镜头摆动都在 5.4–6.2s；回落从 6.0s 开始，6.6s 四角完全打开；平直停留之后场景 7.0s 淡出，淡出结束 0.05s 后图形开始"
+          ],
+          [
+            "风格",
+            "明亮的日光街头，只有一个强调色红色 <code>#ff3b2f</code>；砖 <code>#b94e33</code>–<code>#d06f50</code>，混凝土 <code>#d3cec3</code>，沥青 <code>#464850</code> 到 <code>#34363b</code>；招牌和字标用 Inter 800，字幕用 700；字标页底色 <code>#efece4</code>，墨色 <code>#14120f</code>，标语 <code>#5b564c</code>、44px；150px 红色图形带 36px 圆角和白色台阶线，字标 140px；静态颗粒 6% 不透明度"
+          ]
+        ],
+        "prompt": "用「鱼眼效果（Fisheye）」做一支 11 秒、1920x1080、30fps 的日光街头产品片，虚构产品 Grindline（滑板鞋）。强调色红色 #ff3b2f，字体 Inter。先在一块 4000x1700 的画布上画一次街景（世界坐标 x -300..3700，y -250..1450）：砖墙（96x38px 的砖，间距 101x43px，灰缝 #d9cfbf，红色深浅不一，一条斜向日影）、混凝土压顶、一块约 1180x215px 的奶油色招牌底板 #f3ead3（x 910–2090），上面是 140px、字重 800 的 GRINDLINE 01（墨色 #17140f，01 用 #ff3b2f）、贴纸、落水管、y 716 处带钢边的混凝土台阶、人行道、路缘、带白线和虚线的沥青路，最左边一根路灯杆。主角鞋用 Path2D 在自己的 700x281px 精灵画布上画一次，侧视，鞋头朝右：白色鞋面、两条斜向红色条带、生胶底、鞋头、八根鞋带、一块红色后跟片。所有画面处理都放进一个 render(t)，由暂停的 GSAP 时间线上的一个线性代理 tween 的 onUpdate 驱动，不用 CSS 动画。每一帧用镜头变换（平移、按滚转旋转、按变焦缩放）把世界画到 1920x1080 画布上，只对背景做最多 9 个采样、覆盖 1/45s 的动态模糊，然后在上面画一次不透明的鞋，带台阶上的影子；鞋速度超过 120px/s 时，在钢边处画 10 条带种子的短火花线。镜头：0–1.2s 平直，漂到 1.035 倍；1.2–2.0s 用 power2.out 推到 1.28 倍，中心下移 100px，滚转 -4°；2.0–5.4s 跟着鞋，鞋用梯形速度滑行 940px（0.5s 加速，约 355px/s，1.0s 减速），变焦 3.2s 前到 1.12 倍，滚转 -4° → 3.7s 到 +5° → 5.4s 到 -6°（sine.inOut），再叠加正弦手持晃动（约 ±12px、±0.6°）；5.4–6.2s 把镜头摆到鞋左侧 200px 再回来，滚转到 +3° 再在 6.6s 回 0°，变焦到 1.18 倍，以鞋为中心，整块招牌都在画面里。镜头畸变：k = 0.72 × expo.out（1.2–2.0s），5.4–6.1s 加 +0.14 的凸起，6.0–6.6s 用 power2.inOut 回落到 0。k 大于 0 时，对 960x540 输出的每个像素，取距中心的 dx、dy（除以半宽），r² = dx² + dy²，f = (1 + k·r²) / (1 + k)，在中心加 (dx, dy) × f 处对场景做双线性取样，场景之外写黑色。红通道用 k × 0.92，蓝通道用 k × 1.08。用半径 1110 − 230 × k/0.72 px 的圆做遮罩，边缘柔化 5px，边缘最多暗化 55% × k/0.72。结果缩放到 1920x1080 显示，k 为 0 时隐藏它，平直画面保持清晰。1.2s 加一次白闪（不透明度 0.55，0.05s 升起，0.25s 回落）。字幕 Built to take the slam，48px、字重 700、白色，深色胶囊底 rgba(16,14,12,0.74)：2.3s 进入（0.5s，expo.out，从下方 26px），5.3s 离开（0.3s，power2.in）。场景 7.0–7.5s 淡出到 #efece4，然后是字标页：150px 红色图形，36px 圆角，白色台阶线（7.55s 从 0.55 倍、-14° 到 1 倍、0°，0.75s expo.out），Grindline 140px、字重 800，7.7s 从遮罩下升起，8.1s 出现 44px、#5b564c 的 Built for the drop.；8.65s 就位，保持不动到 11s。最后加 6% 的静态颗粒。",
+        "says": [
+          "整条街像用鱼眼镜头拍的滑板视频一样弯了",
+          "鞋向镜头鼓出来，台阶和墙在边缘向外弯",
+          "镜头沿台阶跟着鞋走，最后镜头变平，四角重新打开"
+        ],
+        "vs": [
+          [
+            "crash-zoom",
+            "急推变焦靠快速缩放和拖影副本推近，直线始终是直的；鱼眼效果用桶形畸变重映射整帧，直线会弯，中心鼓起，四角变黑。"
+          ],
+          [
+            "dolly-zoom-effect",
+            "希区柯克变焦让机位和镜头焦距反向变化，主体大小不变而透视被压平；这里镜头把画面里每条线都弯曲，机位跟着一只滑行的产品走。"
+          ]
+        ]
+      }
+    }
+  },
+  "published": "2026-12-07",
+  "updated": "2026-12-07",
+  "related": [
+    "crt-effect",
+    "rolling-credits",
+    "star-wars-text-crawl",
+    "dither-effect",
+    "3d-tilted-ui-depth-of-field",
+    "before-and-after-slider",
+    "count-up-animation",
+    "crash-zoom"
+  ],
+  "en": {
+    "keyword": "Fisheye Effect",
+    "demand": {
+      "source": "dataforseo",
+      "note": "US monthly search volume 2400 for \"fisheye effect\" and 2400 for \"fisheye lens effect\" (DataForSEO keyword overview)",
+      "checked": "2026-12-03"
+    },
+    "title": "Fisheye Effect: Example and Code Recipe",
+    "description": "A fisheye lens on a skate shoe: barrel distortion bends the street, round black corners close in, then the lens flattens. Make it with Claude Code or Codex.",
+    "lede": "A white and red skate shoe sits on a street ledge under a painted GRINDLINE 01 sign. The fisheye snaps on, the shoe bulges toward the lens and the bricks, ledge and road lines bend as the camera follows it along the ledge. The lens whips back and flattens onto the shoe before the Grindline lockup.",
+    "name": "Fisheye Effect",
+    "ownName": "Fisheye Skate Pass",
+    "body": [
+      {
+        "h2": "How to make a Fisheye Effect with Claude Code or Codex",
+        "body": "Draw the scene once on a wide canvas (4000x1700px), move a camera over it, then bend each frame with a barrel remap. For each pixel of a 960x540 output, take dx and dy from the centre divided by half the width, compute r² = dx² + dy², and sample the 1920x1080 scene at the centre plus (dx, dy) × (1 + k·r²) / (1 + k). Write black where the sample falls outside the scene. k runs 0 → 0.72 over 1.2–2.0s with expo.out, so the centre grows 1.72× and the edges squeeze. Mask the frame with a circle that shrinks from 1110px to 880px radius as k rises, darken the rim by up to 55% and sample red and blue with k ±8%. Switch the remap off when k reaches 0 so flat frames stay sharp.\n\nMake it a tracking shot. The shoe (700x281px) slides 940px along the ledge from 2.0s to 5.4s: 0.5s ramp-up, about 355px/s, 1.0s ramp-down. The camera follows with a ±70px lead so the shoe stays in the middle third while the bricks, sign and stickers stream behind it. Roll -4° → +5° → -6°, add a handheld bob of about ±12px, and take up to 9 motion-blur samples of the background only; draw the shoe once on top so it stays solid. Add the caption at 2.3s in screen space so it stays flat. At 5.4s swing the camera 200px off the shoe and whip back, bring the roll to 0° and the zoom to 1.18x, relax k to 0 over 6.0–6.6s and hold the flat frame until 7.0s.\n\nPress the copy button to send this recipe to Claude Code or Codex, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the street, the shoe, the sign and the lens math. Fade the scene out 7.0–7.5s, pop the red mark at 7.55s, rise the word Grindline at 7.7s and fade in the tagline at 8.1s, settled by 8.65s. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
+      }
+    ],
+    "alt": "A white and red skate shoe on a street ledge bulges in a fisheye lens, with a bent brick wall and black round corners.",
+    "faq": [
+      [
+        "What is a fisheye effect in a product film?",
+        "A fisheye effect shoots the scene through a very wide lens, so the centre bulges toward the viewer, straight lines curve near the edges and the corners can fall into black. In skate and street footage it makes a low, close shot feel fast and physical, and here it puts the shoe in the middle of the bend."
+      ],
+      [
+        "How do you make the fisheye look like a real lens?",
+        "Remap every pixel: sample the scene at r' = r × (1 + k·r²) / (1 + k) and write black outside it. Add a circular mask that closes in as k rises, darken the rim by up to 55%, and sample red and blue with slightly different k (±8%) for edge fringing. Keep text outside the remap so it stays flat, and use up to k = 0.72 so the centre grows 1.72×."
+      ],
+      [
+        "Is it free to use?",
+        "Yes. Motionboard is free and MIT licensed, so you can use and modify the recipes and the films they produce in personal and commercial projects. The licence asks only that copies of the recipe files keep the copyright notice."
+      ]
+    ]
+  },
+  "zh": {
+    "keyword": "鱼眼效果",
+    "demand": {
+      "source": "autocomplete",
+      "note": "Google autocomplete for \"鱼眼效果\": 鱼眼效果线上; 鱼眼效果app; 鱼眼效果后制; 鱼眼效果 pr",
+      "checked": "2026-12-07"
+    },
+    "title": "鱼眼效果：示例与代码配方",
+    "description": "鱼眼镜头下的一双滑板鞋：桶形畸变把街道拉弯，四角收成黑色，最后镜头变平。用 Claude Code 或 Codex 按免费配方做出这个鱼眼效果。",
+    "lede": "一双白红配色的滑板鞋放在街边台阶上，后面墙上是喷涂的 GRINDLINE 01 招牌。鱼眼突然打开，鞋向镜头鼓出来，砖墙、台阶和路面线条随着镜头沿台阶跟拍而弯曲；镜头甩回来，在鞋上变平，接着是 Grindline 字标。",
+    "name": "鱼眼效果",
+    "ownName": "鱼眼滑板跟拍",
+    "body": [
+      {
+        "h2": "用 Claude Code 或 Codex 做鱼眼效果",
+        "body": "把场景在一块宽画布（4000x1700px）上画一次，让镜头在上面移动，再对每一帧做桶形重映射。对 960x540 输出的每个像素，取距中心的 dx、dy（除以半宽），算 r² = dx² + dy²，在 1920x1080 的场景里取中心加 (dx, dy) × (1 + k·r²) / (1 + k) 处的样。样点落在场景之外就写黑色。k 在 1.2–2.0s 用 expo.out 从 0 到 0.72，中心放大 1.72 倍，边缘被压缩。再用一个圆做遮罩，随 k 升高半径从 1110px 收到 880px，边缘最多暗化 55%，红蓝通道用 k ±8% 取样。k 回到 0 时关掉重映射，平直画面保持清晰。\n\n做成跟拍。鞋（700x281px）在 2.0s 到 5.4s 沿台阶滑行 940px：0.5s 加速，约 355px/s，1.0s 减速。镜头带 ±70px 的前后摆动跟着它，鞋始终在画面中间三分之一，砖墙、招牌和贴纸在它身后掠过。滚转 -4° → +5° → -6°，加约 ±12px 的手持晃动，只对背景做最多 9 个采样的动态模糊；鞋在最上面画一次，保持实心。字幕 2.3s 进入，放在屏幕空间，保持平直。5.4s 把镜头摆开鞋 200px 再甩回来，滚转回 0°，变焦到 1.18 倍，6.0–6.6s 把 k 回落到 0，平直画面保持到 7.0s。\n\n点击复制按钮，把配方发给 Claude Code 或 Codex，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会做出街景、鞋、招牌和镜头数学。7.0–7.5s 场景淡出，7.55s 红色图形弹出，7.7s Grindline 字标升起，8.1s 标语淡入，8.65s 就位。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
+      }
+    ],
+    "alt": "街边台阶上的白红滑板鞋在鱼眼镜头里鼓起，砖墙弯曲，四角是黑色的圆弧。",
+    "faq": [
+      [
+        "产品片里的鱼眼效果是什么？",
+        "鱼眼效果是用超广角镜头拍摄：中心向观众鼓起，边缘的直线弯曲，四角可能变黑。在滑板和街拍里，它让低而近的镜头显得又快又有分量，这里它把鞋放在弯曲的正中央。"
+      ],
+      [
+        "怎样让鱼眼看起来像真实镜头？",
+        "对每个像素重映射：在 r' = r × (1 + k·r²) / (1 + k) 处取样，场景之外写黑色。再加一个随 k 升高而收紧的圆形遮罩，把边缘最多暗化 55%，红蓝通道用略有差别的 k（±8%）取样，做出边缘色边。文字放在重映射之外，保持平直；k 最大取 0.72，中心放大 1.72 倍。"
+      ],
+      [
+        "可以免费使用吗？",
+        "可以。Motionboard 免费，使用 MIT 许可证，你可以在个人和商业项目里使用、修改配方和它生成的视频。许可证只要求复制配方文件时保留版权声明。"
+      ]
+    ]
+  }
+}

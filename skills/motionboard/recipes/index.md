@@ -1,6 +1,6 @@
 # Motionboard recipes
 
-110 recipes, grouped by where they sit in a launch film. Each line: English name, slug (the file is `./<slug>.md`), what the shot does, film length. Each recipe page on https://motionboard.app shows the preview film next to the original.
+120 recipes, grouped by where they sit in a launch film. Each line: English name, slug (the file is `./<slug>.md`), what the shot does, film length. Each recipe page on https://motionboard.app shows the preview film next to the original.
 
 ## Opening
 
@@ -25,6 +25,9 @@
 - **Selection Box Animation** `selection-box-animation`: A title, Captions that keep up, sits in a blue selection box with eight handles on a dotted canvas. A cursor drags the right handle in and the text re-wraps to two lines and then three, then drags the corner out and the text returns to two lines at a larger size. The box fades, the type shrinks into a tagline and the Glyph lockup settles. (11s)
 - **Lower Third Animation** `lower-third-animation`: A founder talks to camera in a studio. A coral bar grows at the bottom left, the name Maya Lindqvist reveals from behind a mask and the title Founder & CEO, Tessel rises under it. The strap leaves, a white topic pill slides in at the bottom right, and the footage dims behind the Tessel lockup. (11s)
 - **VHS Effect** `vhs-effect`: A blue VCR screen with PLAY in the corner rolls into a phone showing a video diary app, with a large Rewind title beside it, all under tape noise and tracking bands. The display flips to REW, the picture rolls and the date stamp counts back to January 1, then the Rewind lockup settles and holds still. (10.5s)
+- **Earth Zoom Effect** `earth-zoom-effect`: The Earth turns in orbit, then the camera zooms toward one coastline. A region map, a city map, a neighbourhood and a single roof open one inside another around a glowing dot, a pin drops on the roof and a card says Arriving in 9 min before the Porchlight lockup. (11s)
+- **Matrix Rain Effect** `matrix-rain-effect`: Green glyph columns of three sizes fall on black. They slow, and bright cells in the middle lock in to spell CIPHERLINE. The rain falls away, the word becomes a Secrets panel whose values decrypt character by character, and the Cipherline lockup follows. (11s)
+- **Parallax Effect** `parallax-effect`: A dusk landscape made of seven layers drifts sideways: stars, a low sun, pale mountains, blue-green mountains, pine hills, mist and dark foreground trees slide past each other at different speeds. The title Trailhead hangs between the mountains and the trees, a phone with a map and a dotted route rises from behind the hills, and the camera stops before the Trailhead lockup. (10.8s)
 
 ## Product reveal
 
@@ -51,6 +54,8 @@
 - **Ken Burns Effect** `ken-burns-effect`: A coastal village street at golden hour pushes in slowly toward the sea while a label names it Calla Steps. A lake with an alpine cabin pulls out and pans across the water, and a lantern market street pans upward. The last photo shrinks into the trip card of a phone beside the Wayfare lockup. (11s)
 - **Stop Motion Effect** `stop-motion-effect`: Five clay balls roll onto a paper backdrop, bump together and press into one coral clay speaker. The speaker hops twice and two sound arcs pop out, then the clay letters of Pebble drop in beside it and the tagline Sound you can hold. appears. (11s)
 - **Speed Lines Animation** `speed-lines-animation`: On white paper, black speed lines stream right to left while a red Dash phone streaks in from the right and stops in the centre. The phone pulls back and slams forward into a burst of radial focus lines, with two inverted frames and a shake at the hit. A 12 MIN! caption lands beside it, the lines retract, a halftone dot field fades in and the Dash lockup settles. (11s)
+- **Fisheye Effect** `fisheye-effect`: A white and red skate shoe sits on a street ledge under a painted GRINDLINE 01 sign. The fisheye snaps on, the shoe bulges toward the lens and the bricks, ledge and road lines bend as the camera follows it along the ledge. The lens whips back and flattens onto the shoe before the Grindline lockup. (11s)
+- **Holographic Effect** `holographic-effect`: A silver membership card rises into a spotlight on a dark frame and tilts slowly, and a pastel rainbow band, fine diffraction lines and a few star glints slide across its face while the prism emblem changes colour. The card flips to a calmer back that reads Member since 2026 and Tier: Founding, turns face-on at the upper left, and the Prism lockup settles on the right. (11s)
 
 ## Features
 
@@ -81,6 +86,9 @@
 - **Keystroke Visualizer** `keystroke-visualizer`: Keycap chips pop in at the bottom left as each shortcut runs. ⌘ K opens a command bar, two ↓ presses move the highlight down two rows, and ↵ runs Start Timer with a toast, then the Strata lockup. (11s)
 - **Dashboard Animation** `dashboard-animation`: Seven dashboard cards drift in a slow orbit around a Loading analytics… label, then fly one after another into a bento grid. Numbers count up, a line chart draws, bars grow and a donut sweeps, and the grid clears for the Plinth lockup. (11s)
 - **Whiteboard Animation** `whiteboard-animation`: A marker pen draws a lightbulb on a clean whiteboard and writes Idea under it, then an arrow, a checklist with blue ticks and Plan, then an arrow, a rocket and Ship with a red circle around it. The sketch shrinks to the top and the pen writes the Ferry mark, the wordmark and a typed tagline. (11s)
+- **Arrow Animation** `arrow-animation`: A light docs window sits on pale grey. An orange marker draws an oval around Ask Margin and an arrow from a handwritten note, an S-curve arrow to the comment badge, a double underline under the title and an arrow to Share, then the window shrinks and the Margin lockup appears below it. (11s)
+- **Heartbeat Animation** `heartbeat-animation`: A pink ECG trace sweeps across a dark monitor grid with a glowing head dot while a large BPM readout pulses on every spike. The rate climbs from 72 to 128 and recovers to 64, then the trace shrinks into a Halo app card on a phone beside a black ring, and the Halo lockup follows. (11s)
+- **Notification Animation** `notification-animation`: A phone fills the frame on a lock screen. Three notification cards from a budget app arrive one by one, the older ones fold into a stack behind the newest, the stack opens into a list and a tap opens the app. The phone then slides left and the Tally lockup appears beside it. (11s)
 
 ## Transitions
 
@@ -104,6 +112,7 @@
 - **Photo Collage Animation** `photo-collage-animation`: Eleven tilted photo cards sit in a tight stack, turn slowly and shuffle. They then fly out to the edges of the frame, partly cropped, and the headline One prompt, a whole scene. settles in the empty centre before the Foley lockup. (11s)
 - **Datamosh Effect** `datamosh-effect`: A dark Spool editor with a sunset preview and a colourful timeline drops to coarse blocks while a large orange-pink orb sweeps in from the left. The editor's pixels melt and stream along the orb's path in coloured trails until a clean teal frame cuts in, the orb settles under the headline Make it move., and the Spool lockup follows. (11s)
 - **TV Static Effect** `tv-static-effect`: A grey, frozen video call plays on an old CRT in a dim living room. The channel changes to full-screen snow, the camera pushes into the screen until the case is gone, and the picture rolls once into a colourful Relay call before the lockup. (11s)
+- **Paper Cutout Animation** `paper-cutout-animation`: Four paper documents slide in and land in a messy pile. A jagged tear runs down the pile and the halves pull apart, showing a cream screen with three folders: Receipts 48, Invoices 12 and Tax 2026. Green paper checks stamp on, a label reads All sorted, and the letters of Tidy drop in one by one above the tagline Paperwork, sorted. (11s)
 
 ## Ending
 
@@ -126,3 +135,4 @@
 - **Button Click Animation** `button-click-animation`: Three words, Design. Build. Launch., cut in one after another on white. A large blue Publish button scales in, a cursor arrow glides to it, and the click squashes the button and sends ripples out. The label turns into a spinner, then a check with Live, and the film ends on the Plume lockup. (11s)
 - **Glitch Effect** `glitch-effect`: A dark Vanta threat monitor shows a green status dot, a live line chart and three stat tiles. The picture then breaks up in short bursts: horizontal slices slide sideways, rectangular blocks flash in cyan, magenta and white, and one frame drops to black. The panel falls apart into black, and the Vanta lockup glitches in and settles clean. (10s)
 - **Film Grain Effect** `film-grain-effect`: A desert highway at sunset with a vintage convertible, seen as old film with grain, weave, flicker, dust and a wandering scratch. The title MARLOW presents fades over the sky, a burn grows from the right edge and whites out the frame, and the Marlow lockup settles on a dark film leader. (11s)
+- **CRT Effect** `crt-effect`: A black screen lights as a bright line that opens into an amber terminal. A deploy command types, a progress bar fills and two check lines appear under scanlines and a soft glow. The picture then collapses to a line and a dot, and the Termloop lockup lights up on the dark glass. (11s)

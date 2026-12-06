@@ -1,0 +1,572 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --base: #efece4;
+        --accent: #ff3b2f;
+        --ink: #14120f;
+        --mut: #5b564c;
+        --font-ui: "Inter", -apple-system, "SF Pro Display", "Helvetica Neue", sans-serif;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--base); }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: var(--base); font-family: var(--font-ui); color: var(--ink); -webkit-font-smoothing: antialiased; }
+      .full { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+
+      /* ---------- lens scene ---------- */
+      #scene { background: #000; }
+      #cvScene, #cvLens { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; display: block; }
+      #cvLens { visibility: hidden; }
+
+      #cap { display: flex; justify-content: center; align-items: flex-end; padding-bottom: 104px; pointer-events: none; }
+      #capPill { opacity: 0; padding: 16px 44px 20px; border-radius: 999px; background: rgba(16, 14, 12, 0.74); color: #ffffff; font-size: 48px; line-height: 58px; font-weight: 700; letter-spacing: -0.01em; white-space: nowrap; }
+
+      #flash { background: #ffffff; opacity: 0; }
+
+      /* ---------- grain ---------- */
+      #fx { pointer-events: none; }
+      #fx .grain { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; opacity: 0.06; mix-blend-mode: overlay; }
+
+      /* ---------- lockup ---------- */
+      #lk { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+      .lrow { display: flex; align-items: center; gap: 40px; }
+      #lmk { opacity: 0; width: 150px; height: 150px; }
+      #lmk svg { width: 150px; height: 150px; display: block; overflow: visible; }
+      .wmask { overflow: hidden; height: 186px; padding: 0 6px; }
+      #wm { display: block; font-size: 140px; line-height: 186px; font-weight: 800; letter-spacing: -0.04em; color: var(--ink); }
+      #tag { opacity: 0; margin-top: 30px; font-size: 44px; line-height: 56px; font-weight: 500; letter-spacing: -0.005em; color: var(--mut); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="11" data-width="1920" data-height="1080">
+
+      <div id="scene" class="clip full" data-start="0" data-duration="7.6" data-track-index="0" data-layout-allow-overlap>
+        <canvas id="cvScene" width="1920" height="1080"></canvas>
+        <canvas id="cvLens" width="960" height="540"></canvas>
+      </div>
+
+      <div id="cap" class="clip full" data-start="0" data-duration="6.0" data-track-index="1" data-layout-allow-overlap>
+        <div id="capPill">Built to take the slam</div>
+      </div>
+
+      <div id="flash" class="clip full" data-start="1.0" data-duration="0.8" data-track-index="2" data-layout-allow-overlap></div>
+
+      <div id="lock" class="clip full" data-start="7.0" data-duration="4.0" data-track-index="3" data-layout-allow-overlap>
+        <div id="lk" class="full">
+          <div class="lrow">
+            <div id="lmk">
+              <svg viewBox="0 0 150 150">
+                <rect x="0" y="0" width="150" height="150" rx="36" fill="#ff3b2f" />
+                <polyline points="30,114 68,114 68,82 122,82" fill="none" stroke="#ffffff" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" />
+                <line x1="92" y1="58" x2="84" y2="40" stroke="#ffffff" stroke-width="10" stroke-linecap="round" />
+                <line x1="110" y1="62" x2="120" y2="44" stroke="#ffffff" stroke-width="10" stroke-linecap="round" />
+              </svg>
+            </div>
+            <div class="wmask"><span id="wm">Grindline</span></div>
+          </div>
+          <div id="tag">Built for the drop.</div>
+        </div>
+      </div>
+
+      <div id="fx" class="clip full" data-start="0" data-duration="11" data-track-index="4" data-layout-ignore>
+        <svg class="grain" viewBox="0 0 1920 1080" preserveAspectRatio="none"><filter id="nz"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="11"/><feColorMatrix type="saturate" values="0"/></filter><rect width="1920" height="1080" filter="url(#nz)"/></svg>
+      </div>
+    </div>
+
+    <script>
+      const DUR = 11;
+      const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+      const ss = (x) => { x = clamp(x, 0, 1); return x * x * (3 - 2 * x); };
+      const ez = (n) => gsap.parseEase(n);
+      function mulberry32(a) { return function () { a |= 0; a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+
+      const tl = gsap.timeline({ paused: true });
+
+      /* =====================================================================
+         WORLD: one wide, pre-rendered street elevation (4000 x 1700 px).
+         World coords x -300..3700, y -250..1450. Canvas px = world + (300, 250).
+         ===================================================================== */
+      const WX0 = -300, WY0 = -250;
+      const WORLD = document.createElement("canvas");
+      WORLD.width = 4000; WORLD.height = 1700;
+      const FONT = '800 140px Inter, "Helvetica Neue", Arial, sans-serif';
+
+      function speck(c, rnd, x0, y0, w, h, n, cols, smin, smax) {
+        for (let i = 0; i < n; i++) {
+          const s = smin + rnd() * (smax - smin);
+          c.fillStyle = cols[Math.floor(rnd() * cols.length)];
+          c.fillRect(x0 + rnd() * w, y0 + rnd() * h, s, s);
+        }
+      }
+
+      function roughRect(c, rnd, x, y, w, h, j) {
+        c.beginPath();
+        c.moveTo(x, y + (rnd() - 0.5) * j);
+        for (let i = 40; i < w; i += 40) c.lineTo(x + i, y + (rnd() - 0.5) * j);
+        c.lineTo(x + w + (rnd() - 0.5) * j, y);
+        for (let i = 40; i < h; i += 40) c.lineTo(x + w + (rnd() - 0.5) * j, y + i);
+        c.lineTo(x + w, y + h + (rnd() - 0.5) * j);
+        for (let i = w - 40; i > 0; i -= 40) c.lineTo(x + i, y + h + (rnd() - 0.5) * j);
+        c.lineTo(x, y + h);
+        for (let i = h - 40; i > 0; i -= 40) c.lineTo(x + (rnd() - 0.5) * j, y + i);
+        c.closePath();
+      }
+
+      function drawShoe(c, ox, oy) {
+        c.save();
+        c.translate(ox, oy);
+        const upper = new Path2D("M20 228 L24 112 Q26 64 64 50 L118 46 Q166 58 212 76 L262 54 Q292 14 332 20 Q356 26 376 54 L470 114 Q560 152 640 176 Q692 192 696 216 L690 228 Z");
+        const sole = new Path2D("M10 226 L10 262 Q10 281 34 281 L648 281 Q694 281 698 252 Q701 234 690 222 Z");
+
+        // cast shadow onto the wall
+        c.save();
+        c.shadowColor = "rgba(50,25,15,0.38)"; c.shadowBlur = 16; c.shadowOffsetX = 14; c.shadowOffsetY = 8;
+        c.fillStyle = "#ffffff"; c.fill(upper); c.fill(sole);
+        c.restore();
+
+        // gum sole
+        let g = c.createLinearGradient(0, 226, 0, 281);
+        g.addColorStop(0, "#ecc386"); g.addColorStop(1, "#c28a47");
+        c.fillStyle = g; c.fill(sole);
+        c.save(); c.clip(sole);
+        c.fillStyle = "rgba(120,70,20,0.38)"; c.fillRect(0, 268, 720, 20);
+        c.strokeStyle = "rgba(130,80,30,0.5)"; c.lineWidth = 2;
+        c.beginPath(); c.moveTo(14, 242); c.lineTo(694, 242); c.stroke();
+        c.strokeStyle = "rgba(255,235,190,0.8)"; c.lineWidth = 3;
+        c.beginPath(); c.moveTo(14, 230); c.lineTo(694, 230); c.stroke();
+        c.strokeStyle = "rgba(110,66,24,0.45)"; c.lineWidth = 3;
+        for (let x = 40; x < 660; x += 22) { c.beginPath(); c.moveTo(x, 272); c.lineTo(x + 8, 280); c.stroke(); }
+        c.restore();
+
+        // white upper
+        g = c.createLinearGradient(0, 14, 0, 228);
+        g.addColorStop(0, "#ffffff"); g.addColorStop(1, "#e9e5da");
+        c.fillStyle = g; c.fill(upper);
+
+        // collar interior
+        c.fillStyle = "#46403a";
+        c.beginPath();
+        c.moveTo(70, 52); c.lineTo(118, 47); c.quadraticCurveTo(166, 59, 212, 77); c.lineTo(262, 55);
+        c.quadraticCurveTo(236, 70, 216, 92); c.quadraticCurveTo(166, 76, 112, 68); c.quadraticCurveTo(90, 62, 70, 52);
+        c.closePath(); c.fill();
+
+        c.save();
+        c.clip(upper);
+        // red quarter bands (clipped below the collar)
+        c.save();
+        c.beginPath(); c.rect(0, 70, 700, 300); c.clip();
+        c.fillStyle = "#ff3b2f";
+        c.beginPath(); c.moveTo(120, 232); c.lineTo(206, 232); c.lineTo(352, 70); c.lineTo(284, 70); c.closePath(); c.fill();
+        c.beginPath(); c.moveTo(232, 232); c.lineTo(254, 232); c.lineTo(400, 70); c.lineTo(382, 70); c.closePath(); c.fill();
+        c.restore();
+        // heel tab
+        c.fillStyle = "#ff3b2f";
+        c.beginPath(); c.moveTo(18, 70); c.lineTo(48, 64); c.lineTo(48, 128); c.lineTo(20, 134); c.closePath(); c.fill();
+        // heel seam
+        c.strokeStyle = "rgba(150,140,120,0.7)"; c.lineWidth = 2; c.setLineDash([7, 6]);
+        c.beginPath(); c.moveTo(62, 70); c.lineTo(64, 222); c.stroke(); c.setLineDash([]);
+        // toe cap
+        c.fillStyle = "#e9e4d6";
+        c.beginPath(); c.moveTo(566, 140); c.quadraticCurveTo(612, 190, 580, 232); c.lineTo(700, 232); c.lineTo(700, 150); c.closePath(); c.fill();
+        c.strokeStyle = "#b9b2a0"; c.lineWidth = 2; c.setLineDash([7, 6]);
+        c.beginPath(); c.moveTo(566, 146); c.quadraticCurveTo(610, 190, 582, 228); c.stroke(); c.setLineDash([]);
+        c.fillStyle = "rgba(60,50,40,0.55)";
+        [[628, 204], [640, 208], [652, 210], [664, 211]].forEach((p) => { c.beginPath(); c.arc(p[0], p[1], 3.2, 0, Math.PI * 2); c.fill(); });
+        // eyestay
+        c.lineCap = "butt"; c.lineJoin = "round";
+        c.strokeStyle = "rgba(0,0,0,0.13)"; c.lineWidth = 48;
+        c.beginPath(); c.moveTo(318, 62); c.lineTo(470, 130); c.quadraticCurveTo(556, 168, 636, 194); c.stroke();
+        c.strokeStyle = "#f4f0e6"; c.lineWidth = 44;
+        c.beginPath(); c.moveTo(318, 62); c.lineTo(470, 130); c.quadraticCurveTo(556, 168, 636, 194); c.stroke();
+        // laces
+        const P = [[338, 71], [372, 86], [406, 101], [440, 116], [478, 134], [520, 152], [566, 170], [612, 186]];
+        c.lineCap = "round";
+        P.forEach((p, i) => {
+          const a = P[Math.max(0, i - 1)], b = P[Math.min(P.length - 1, i + 1)];
+          let tx = b[0] - a[0], ty = b[1] - a[1]; const L = Math.hypot(tx, ty); tx /= L; ty /= L;
+          const nx = -ty, ny = tx;
+          c.strokeStyle = "rgba(0,0,0,0.26)"; c.lineWidth = 10;
+          c.beginPath(); c.moveTo(p[0] - nx * 26 + 1, p[1] - ny * 26 + 4); c.lineTo(p[0] + nx * 26 + 1, p[1] + ny * 26 + 4); c.stroke();
+          c.strokeStyle = "#ffffff"; c.lineWidth = 9;
+          c.beginPath(); c.moveTo(p[0] - nx * 26, p[1] - ny * 26); c.lineTo(p[0] + nx * 26, p[1] + ny * 26); c.stroke();
+        });
+        // tongue label
+        c.fillStyle = "#ff3b2f";
+        c.beginPath(); c.moveTo(308, 30); c.lineTo(346, 34); c.lineTo(344, 48); c.lineTo(306, 44); c.closePath(); c.fill();
+        // lower shading
+        g = c.createLinearGradient(0, 150, 0, 228);
+        g.addColorStop(0, "rgba(70,55,30,0)"); g.addColorStop(1, "rgba(70,55,30,0.2)");
+        c.fillStyle = g; c.fillRect(0, 150, 720, 80);
+        // soft top highlight
+        g = c.createLinearGradient(0, 30, 0, 90);
+        g.addColorStop(0, "rgba(255,255,255,0.7)"); g.addColorStop(1, "rgba(255,255,255,0)");
+        c.fillStyle = g; c.fillRect(270, 30, 440, 60);
+        c.restore();
+
+        c.strokeStyle = "rgba(160,150,130,0.8)"; c.lineWidth = 2; c.stroke(upper);
+        // foxing seam over the sole
+        c.strokeStyle = "rgba(0,0,0,0.2)"; c.lineWidth = 2;
+        c.beginPath(); c.moveTo(18, 227); c.lineTo(690, 227); c.stroke();
+        c.restore();
+      }
+
+      function buildWorld() {
+        const c = WORLD.getContext("2d");
+        const rnd = mulberry32(114);
+        c.translate(-WX0, -WY0);
+
+        // sky
+        let g = c.createLinearGradient(0, -250, 0, 110);
+        g.addColorStop(0, "#6fbff2"); g.addColorStop(1, "#cfeafb");
+        c.fillStyle = g; c.fillRect(-300, -250, 4000, 360);
+        for (let i = 0; i < 9; i++) {
+          c.fillStyle = "rgba(255,255,255," + (0.55 + rnd() * 0.3).toFixed(2) + ")";
+          c.beginPath(); c.ellipse(-200 + i * 450 + rnd() * 120, 20 + rnd() * 50, 90 + rnd() * 80, 12 + rnd() * 8, 0, 0, Math.PI * 2); c.fill();
+        }
+
+        // brick wall
+        c.fillStyle = "#d9cfbf"; c.fillRect(-300, 115, 4000, 580);
+        const BP = ["#c4593b", "#b94e33", "#cd6547", "#bb583d", "#c96d4d", "#ab482f", "#c15f42", "#d06f50"];
+        for (let r = 0; r < 14; r++) {
+          const y = 115 + r * 43, off = (r % 2) * 48;
+          for (let x = -300 - off; x < 3700; x += 101) {
+            c.fillStyle = BP[Math.floor(rnd() * BP.length)];
+            c.fillRect(x + 2.5, y + 2.5, 96, 38);
+            c.fillStyle = "rgba(255,225,190,0.16)"; c.fillRect(x + 2.5, y + 2.5, 96, 3);
+            c.fillStyle = "rgba(60,20,10,0.14)"; c.fillRect(x + 2.5, y + 37, 96, 3);
+          }
+        }
+        speck(c, rnd, -300, 115, 4000, 580, 2600, ["rgba(70,30,15,0.22)", "rgba(255,235,210,0.18)"], 1.5, 3.5);
+        g = c.createLinearGradient(0, 560, 0, 690);
+        g.addColorStop(0, "rgba(60,40,30,0)"); g.addColorStop(1, "rgba(60,40,30,0.22)");
+        c.fillStyle = g; c.fillRect(-300, 560, 4000, 130);
+        // coping
+        c.fillStyle = "#dedad0"; c.fillRect(-300, 95, 4000, 22);
+        c.fillStyle = "rgba(0,0,0,0.25)"; c.fillRect(-300, 117, 4000, 5);
+        c.fillStyle = "rgba(255,255,255,0.7)"; c.fillRect(-300, 95, 4000, 3);
+        // hard sun shadow on the right part of the wall
+        c.fillStyle = "rgba(34,30,62,0.2)";
+        c.beginPath(); c.moveTo(2330, 122); c.lineTo(3700, 122); c.lineTo(3700, 690); c.lineTo(2980, 690); c.closePath(); c.fill();
+
+        // downpipes
+        [250, 3250].forEach((x) => {
+          c.fillStyle = "#7c888d"; c.fillRect(x - 13, 122, 26, 570);
+          c.fillStyle = "rgba(255,255,255,0.45)"; c.fillRect(x - 9, 122, 6, 570);
+          c.fillStyle = "rgba(0,0,0,0.25)"; c.fillRect(x + 8, 122, 5, 570);
+          for (let y = 170; y < 690; y += 150) { c.fillStyle = "#5c666a"; c.fillRect(x - 19, y, 38, 12); }
+        });
+
+        // stickers above the shoe
+        const SC = ["#ffd23f", "#3bc4c4", "#8e5bd6", "#ff6fa1", "#1d1d1d", "#f4f1e8", "#ff9a3c"];
+        for (let i = 0; i < 9; i++) {
+          const sx = 330 + i * 96 + rnd() * 30, sy = 150 + rnd() * 190, sw = 52 + rnd() * 40, sh = 44 + rnd() * 36;
+          c.save(); c.translate(sx + sw / 2, sy + sh / 2); c.rotate((rnd() - 0.5) * 0.3);
+          c.fillStyle = SC[i % SC.length]; c.fillRect(-sw / 2, -sh / 2, sw, sh);
+          c.fillStyle = "rgba(0,0,0,0.5)";
+          if (i % 3 === 0) { c.beginPath(); c.arc(0, 0, sh * 0.28, 0, Math.PI * 2); c.fill(); }
+          else if (i % 3 === 1) { c.fillRect(-sw * 0.35, -4, sw * 0.7, 8); }
+          else { c.beginPath(); c.moveTo(-sw * 0.3, sh * 0.25); c.lineTo(0, -sh * 0.3); c.lineTo(sw * 0.3, sh * 0.25); c.closePath(); c.fill(); }
+          c.restore();
+        }
+        // tag scribbles and a poster on the right
+        c.lineCap = "round"; c.lineJoin = "round";
+        c.strokeStyle = "#1c1a18"; c.lineWidth = 11;
+        c.beginPath(); c.moveTo(2420, 330); c.bezierCurveTo(2470, 250, 2520, 400, 2580, 300); c.bezierCurveTo(2620, 240, 2680, 380, 2740, 290); c.stroke();
+        c.strokeStyle = "#35c3c0"; c.lineWidth = 6;
+        c.beginPath(); c.moveTo(2428, 342); c.bezierCurveTo(2476, 262, 2526, 412, 2586, 312); c.bezierCurveTo(2626, 252, 2686, 392, 2746, 302); c.stroke();
+        c.fillStyle = "#f4f1e8"; c.fillRect(2830, 230, 150, 210);
+        c.fillStyle = "#ff3b2f"; c.fillRect(2830, 230, 150, 70);
+        c.fillStyle = "#1d1d1d"; for (let i = 0; i < 4; i++) c.fillRect(2848, 322 + i * 24, 114 - (i % 2) * 30, 8);
+
+        // painted sign plate and letters
+        c.font = FONT;
+        const w1 = c.measureText("GRINDLINE ").width, w2 = c.measureText("01").width, tw = w1 + w2;
+        const SCX = 1500, pw = tw + 170, px = SCX - pw / 2, py = 150, ph = 215;
+        c.fillStyle = "rgba(40,20,12,0.4)"; roughRect(c, rnd, px + 10, py + 12, pw, ph, 5); c.fill();
+        c.fillStyle = "#f3ead3"; roughRect(c, rnd, px, py, pw, ph, 5); c.fill();
+        c.fillStyle = "rgba(190,160,110,0.18)"; c.fillRect(px, py + ph - 40, pw, 40);
+        c.textBaseline = "alphabetic";
+        const tx = SCX - tw / 2, by = 305;
+        c.fillStyle = "#17140f"; c.fillText("GRINDLINE ", tx, by);
+        c.fillStyle = "#ff3b2f"; c.fillText("01", tx + w1, by);
+        c.fillStyle = "#17140f"; c.fillRect(tx, by + 20, tw, 10);
+        for (let i = 0; i < 6; i++) { c.fillStyle = "#f3ead3"; c.fillRect(px + 70 + i * 190 + rnd() * 40, py + ph, 5, 14 + rnd() * 40); }
+        speck(c, rnd, px, py, pw, ph, 750, ["rgba(196,89,59,0.55)", "rgba(217,207,191,0.6)", "rgba(120,60,40,0.35)"], 1.2, 3.4);
+
+        // ledge
+        g = c.createLinearGradient(0, 686, 0, 716);
+        g.addColorStop(0, "#f2efe7"); g.addColorStop(1, "#dcd7cb");
+        c.fillStyle = g; c.fillRect(-300, 686, 4000, 30);
+        c.fillStyle = "#bbb5a8"; c.fillRect(-300, 716, 4000, 90);
+        speck(c, rnd, -300, 716, 4000, 90, 2200, ["rgba(0,0,0,0.1)", "rgba(255,255,255,0.22)"], 1.5, 3.5);
+        g = c.createLinearGradient(0, 716, 0, 724);
+        g.addColorStop(0, "#ffffff"); g.addColorStop(1, "#9aa0a6");
+        c.fillStyle = g; c.fillRect(-300, 716, 4000, 8);
+        c.fillStyle = "rgba(0,0,0,0.35)"; c.fillRect(-300, 724, 4000, 4);
+        for (let i = 0; i < 60; i++) { c.fillStyle = "rgba(255,255,255,0.9)"; c.fillRect(-300 + rnd() * 4000, 718 + rnd() * 3, 40 + rnd() * 120, 2); }
+        for (let i = 0; i < 40; i++) { c.fillStyle = "rgba(30,25,20,0.2)"; c.fillRect(-300 + rnd() * 4000, 730 + rnd() * 50, 50 + rnd() * 140, 3); }
+        for (let x = -240; x < 3700; x += 620) { c.fillStyle = "rgba(60,55,45,0.55)"; c.fillRect(x, 728, 4, 78); }
+        c.fillStyle = "rgba(0,0,0,0.3)"; c.fillRect(-300, 806, 4000, 6);
+
+        // sidewalk
+        c.fillStyle = "#d3cec3"; c.fillRect(-300, 806, 4000, 134);
+        for (let x = -300; x < 3700; x += 360) {
+          c.fillStyle = (Math.floor((x + 300) / 360) % 2) ? "rgba(255,255,255,0.12)" : "rgba(0,0,0,0.05)";
+          c.fillRect(x, 812, 360, 128);
+        }
+        speck(c, rnd, -300, 806, 4000, 134, 2800, ["rgba(0,0,0,0.08)", "rgba(255,255,255,0.2)"], 1.5, 3.5);
+        c.fillStyle = "#a9a398";
+        for (let x = -300; x < 3700; x += 360) c.fillRect(x, 812, 4, 128);
+        c.fillRect(-300, 872, 4000, 4);
+        g = c.createLinearGradient(0, 812, 0, 842);
+        g.addColorStop(0, "rgba(40,35,30,0.3)"); g.addColorStop(1, "rgba(40,35,30,0)");
+        c.fillStyle = g; c.fillRect(-300, 812, 4000, 30);
+
+        // curb
+        c.fillStyle = "#ece8de"; c.fillRect(-300, 940, 4000, 18);
+        c.fillStyle = "#a8a39a"; c.fillRect(-300, 958, 4000, 54);
+        speck(c, rnd, -300, 958, 4000, 54, 800, ["rgba(0,0,0,0.12)", "rgba(255,255,255,0.2)"], 1.5, 3);
+        for (let x = -100; x < 3700; x += 480) { c.fillStyle = "rgba(50,46,40,0.5)"; c.fillRect(x, 940, 4, 72); }
+        c.fillStyle = "#f4c430"; c.fillRect(2700, 940, 1000, 72);
+        speck(c, rnd, 2700, 940, 1000, 72, 350, ["rgba(168,163,154,0.7)", "rgba(110,90,20,0.3)"], 1.5, 3.5);
+        c.fillStyle = "rgba(0,0,0,0.3)"; c.fillRect(-300, 1012, 4000, 5);
+
+        // road
+        g = c.createLinearGradient(0, 1012, 0, 1450);
+        g.addColorStop(0, "#464850"); g.addColorStop(1, "#34363b");
+        c.fillStyle = g; c.fillRect(-300, 1012, 4000, 438);
+        speck(c, rnd, -300, 1012, 4000, 438, 9000, ["rgba(255,255,255,0.1)", "rgba(0,0,0,0.16)", "rgba(190,190,200,0.12)"], 1.5, 3.5);
+        c.fillStyle = "rgba(0,0,0,0.16)";
+        c.beginPath(); c.moveTo(380, 1104); c.lineTo(1500, 1098); c.lineTo(1500, 1112); c.lineTo(380, 1118); c.closePath(); c.fill();
+        c.beginPath(); c.moveTo(1900, 1160); c.lineTo(3100, 1154); c.lineTo(3100, 1166); c.lineTo(1900, 1172); c.closePath(); c.fill();
+        c.fillStyle = "#f2f2ec"; c.fillRect(-300, 1056, 4000, 12);
+        for (let x = -300; x < 3700; x += 440) c.fillRect(x, 1240, 240, 13);
+        speck(c, rnd, -300, 1056, 4000, 12, 700, ["rgba(70,72,80,0.7)"], 1.5, 3);
+        c.fillStyle = "#2c2e33"; c.beginPath(); c.ellipse(1150, 1140, 78, 22, 0, 0, Math.PI * 2); c.fill();
+        c.strokeStyle = "#5a5d65"; c.lineWidth = 4; c.stroke();
+        c.beginPath(); c.moveTo(1084, 1140); c.lineTo(1216, 1140); c.moveTo(1150, 1124); c.lineTo(1150, 1156); c.stroke();
+
+      }
+
+      /* shoe sprite (local origin at canvas 30,30) and lamp sprite (world x 40..460, y 80..940) */
+      const SHOE = document.createElement("canvas");
+      SHOE.width = 780; SHOE.height = 340;
+      const LAMP = document.createElement("canvas");
+      LAMP.width = 420; LAMP.height = 860;
+      function buildSprites() {
+        drawShoe(SHOE.getContext("2d"), 30, 30);
+        const c = LAMP.getContext("2d");
+        const rnd = mulberry32(1140);
+        const SC = ["#ffd23f", "#3bc4c4", "#8e5bd6", "#ff6fa1", "#1d1d1d", "#f4f1e8", "#ff9a3c"];
+        c.translate(-40, -80);
+        const LX = 140;
+        c.fillStyle = "#2f6b57"; c.fillRect(LX - 17, 126, 34, 780);
+        c.fillStyle = "rgba(255,255,255,0.25)"; c.fillRect(LX - 12, 126, 7, 780);
+        c.fillStyle = "rgba(0,0,0,0.28)"; c.fillRect(LX + 9, 126, 8, 780);
+        c.fillStyle = "#26584a"; c.fillRect(LX - 30, 860, 60, 48); c.fillRect(LX - 24, 840, 48, 22);
+        c.strokeStyle = "#2f6b57"; c.lineWidth = 22; c.lineCap = "round";
+        c.beginPath(); c.moveTo(LX, 140); c.quadraticCurveTo(LX, 94, LX + 60, 94); c.lineTo(LX + 170, 94); c.stroke();
+        c.fillStyle = "#e6e6e8"; c.beginPath(); c.roundRect(LX + 150, 94, 130, 36, 12); c.fill();
+        c.fillStyle = "#fff6c8"; c.fillRect(LX + 164, 124, 102, 8);
+        for (let i = 0; i < 6; i++) {
+          c.save(); c.translate(LX, 610 + i * 36); c.rotate((rnd() - 0.5) * 0.2);
+          c.fillStyle = SC[(i + 2) % SC.length]; c.fillRect(-17, -16, 34, 30 + rnd() * 8);
+          c.fillStyle = "rgba(0,0,0,0.4)"; c.fillRect(-11, -4, 22, 5);
+          c.restore();
+        }
+      }
+
+      /* =====================================================================
+         CAMERA and LENS as functions of timeline time
+         ===================================================================== */
+      const E = {
+        sine: ez("sine.inOut"), p2o: ez("power2.out"), p1io: ez("power1.inOut"),
+        p3io: ez("power3.inOut"), p2io: ez("power2.inOut"), expo: ez("expo.out"),
+      };
+      const seg = (t, a, b, e) => e(clamp((t - a) / (b - a), 0, 1));
+      // the shoe slides along the ledge: trapezoid speed profile, 940 px in 3.4 s starting at 2.0 s
+      const TS = 3.4, TA = 0.5, TD = 1.0, VS = 940 / (TS - (TA + TD) / 2);
+      function shoeS(t) {
+        const tau = clamp(t - 2.0, 0, TS);
+        if (tau < TA) return (VS * tau * tau) / (2 * TA);
+        const d1 = (VS * TA) / 2;
+        if (tau < TS - TD) return d1 + VS * (tau - TA);
+        const d2 = d1 + VS * (TS - TD - TA), q = tau - (TS - TD);
+        return d2 + VS * q - (VS * q * q) / (2 * TD);
+      }
+      const TAU = Math.PI * 2;
+
+      function cam(t) {
+        // the camera follows the shoe: shoe stays inside the middle third of the frame
+        let x = 1140 - 40 * seg(t, 0, 1.2, E.sine);
+        x += (580 - 1100) * seg(t, 1.2, 2.0, E.p2o);
+        x += shoeS(t);
+        x += ss((t - 2.0) / 0.4) * (1 - ss((t - 4.9) / 0.4)) * 70 * Math.sin(TAU * 0.25 * (t - 2.0));
+        x -= 20 * seg(t, 5.4, 6.6, E.p2io);
+        x -= 200 * Math.sin(Math.PI * seg(t, 5.4, 6.2, E.p2io));
+        let y = 540 + 100 * seg(t, 1.2, 2.0, E.p2o) - 40 * seg(t, 2.0, 2.8, E.sine) + (567 - 600) * seg(t, 5.4, 6.6, E.p2io);
+        let z = 1 + 0.035 * seg(t, 0, 1.2, E.sine) + 0.245 * seg(t, 1.2, 2.0, E.p2o) - 0.16 * seg(t, 2.0, 3.2, E.sine) + 0.06 * seg(t, 5.4, 6.6, E.p2io);
+        let r = -4 * seg(t, 1.2, 2.0, E.p2o) + 9 * seg(t, 2.0, 3.7, E.sine) - 11 * seg(t, 3.7, 5.4, E.sine) + 9 * seg(t, 5.4, 6.0, E.p2o) - 3 * seg(t, 6.0, 6.6, E.p2o);
+        const a = ss((t - 1.6) / 0.6) * (1 - ss((t - 5.6) / 0.8));
+        x += a * (10 * Math.sin(TAU * 1.7 * t + 0.6) + 4 * Math.sin(TAU * 4.3 * t + 2));
+        y += a * (12 * Math.sin(TAU * 2.1 * t) + 6 * Math.sin(TAU * 5.3 * t + 1));
+        r += a * (0.6 * Math.sin(TAU * 2.9 * t + 1) + 0.3 * Math.sin(TAU * 6.1 * t));
+        return { x, y, z, r };
+      }
+
+      const KMAX = 0.72;
+      function kfOf(t) {
+        const on = t < 1.2 ? 0 : E.expo(clamp((t - 1.2) / 0.8, 0, 1));
+        const rel = 1 - E.p2io(clamp((t - 6.0) / 0.6, 0, 1));
+        const boost = 0.14 * Math.sin(Math.PI * clamp((t - 5.4) / 0.7, 0, 1));
+        return on * rel + boost;
+      }
+
+      /* ---------- canvases ---------- */
+      const SW = 1920, SH = 1080, LW = 960, LH = 540;
+      const cvS = document.getElementById("cvScene");
+      const sctx = cvS.getContext("2d", { willReadFrequently: true });
+      const cvL = document.getElementById("cvLens");
+      const lctx = cvL.getContext("2d");
+      const lensImg = lctx.createImageData(LW, LH);
+      const CA = 0.08;
+
+      function drawShoeAt(tt) {
+        const sx = 210 + shoeS(tt);
+        sctx.fillStyle = "rgba(0,0,0,0.3)";
+        sctx.beginPath(); sctx.ellipse(sx + 380, 709, 390, 8, 0, 0, Math.PI * 2); sctx.fill();
+        sctx.drawImage(SHOE, sx - 30, 427 - 30);
+        const v = (shoeS(tt + 0.01) - shoeS(tt - 0.01)) / 0.02;
+        if (v > 120) {
+          const fr = Math.floor(tt * 30);
+          sctx.lineCap = "round";
+          for (let i = 0; i < 10; i++) {
+            const q = mulberry32((fr + 1) * 97 + i * 13);
+            const px = sx + 30 + q() * 220, py = 717 + (q() - 0.5) * 8;
+            const len = (14 + q() * 36) * (v / VS);
+            const up = 0.3 + q() * 0.9;
+            sctx.strokeStyle = q() > 0.5 ? "#ffd36a" : "#fff4cf"; sctx.lineWidth = 3;
+            sctx.beginPath(); sctx.moveTo(px, py); sctx.lineTo(px - len, py - len * up); sctx.stroke();
+          }
+        }
+      }
+
+      function drawScene(t) {
+        const c0 = cam(t), c1 = cam(t + 1 / 120), c2 = cam(t - 1 / 120);
+        const sp = Math.hypot(c1.x - c2.x, c1.y - c2.y) * 60 * c0.z;
+        const n = Math.max(1, Math.min(9, Math.ceil(sp / 45 / 8)));
+        sctx.setTransform(1, 0, 0, 1, 0, 0);
+        sctx.globalAlpha = 1;
+        sctx.fillStyle = "#000";
+        sctx.fillRect(0, 0, SW, SH);
+        sctx.imageSmoothingEnabled = true;
+        sctx.imageSmoothingQuality = "high";
+        for (let i = 0; i < n; i++) {
+          const tt = n === 1 ? t : t + (i / (n - 1) - 0.5) / 45;
+          const c = n === 1 ? c0 : cam(tt);
+          sctx.setTransform(1, 0, 0, 1, 0, 0);
+          sctx.globalAlpha = 1 / (i + 1);
+          sctx.translate(960, 540);
+          sctx.rotate((c.r * Math.PI) / 180);
+          sctx.scale(c.z, c.z);
+          sctx.translate(-c.x, -c.y);
+          sctx.drawImage(WORLD, WX0, WY0);
+          sctx.drawImage(LAMP, 40, 80);
+        }
+        // the shoe is drawn once, opaque, at its current position on top of the blurred background
+        sctx.setTransform(1, 0, 0, 1, 0, 0);
+        sctx.globalAlpha = 1;
+        sctx.translate(960, 540);
+        sctx.rotate((c0.r * Math.PI) / 180);
+        sctx.scale(c0.z, c0.z);
+        sctx.translate(-c0.x, -c0.y);
+        drawShoeAt(t);
+        sctx.setTransform(1, 0, 0, 1, 0, 0);
+        sctx.globalAlpha = 1;
+      }
+
+      function samp(src, sx, sy, ch) {
+        if (sx < 0 || sy < 0 || sx > SW - 1.001 || sy > SH - 1.001) return 0;
+        const ix = sx | 0, iy = sy | 0, fx = sx - ix, fy = sy - iy;
+        const i0 = (iy * SW + ix) * 4 + ch, i1 = i0 + SW * 4;
+        return (src[i0] * (1 - fx) + src[i0 + 4] * fx) * (1 - fy) + (src[i1] * (1 - fx) + src[i1 + 4] * fx) * fy;
+      }
+
+      // barrel distortion: output radius r samples source radius r * (1 + k r^2) / (1 + k)
+      function lens(src, k, kf) {
+        const out = lensImg.data, hw = LW / 2, cx = LW / 2, cy = LH / 2, sc = SW / LW;
+        const kR = k * (1 - CA), kG = k, kB = k * (1 + CA);
+        const iR = 1 / (1 + kR), iG = 1 / (1 + kG), iB = 1 / (1 + kB);
+        const Rm = (1110 - 230 * kf) / 2;
+        const sh0 = 0.55 * Math.min(kf, 1.1);
+        for (let y = 0; y < LH; y++) {
+          const dy = (y + 0.5 - cy) / hw, dy2 = dy * dy;
+          for (let x = 0; x < LW; x++) {
+            const dx = (x + 0.5 - cx) / hw, r2 = dx * dx + dy2;
+            const rho = Math.sqrt(r2);
+            let m = (Rm - rho * hw) / 2.5;
+            const o = (y * LW + x) << 2;
+            if (m <= 0) { out[o] = 0; out[o + 1] = 0; out[o + 2] = 0; out[o + 3] = 255; continue; }
+            if (m > 1) m = 1;
+            let s = (rho - 0.55) / 0.45; s = s < 0 ? 0 : s > 1 ? 1 : s; s = s * s * (3 - 2 * s);
+            const gain = m * (1 - sh0 * s);
+            let f = (1 + kR * r2) * iR;
+            out[o] = samp(src, (cx + dx * f * hw) * sc - 0.5, (cy + dy * f * hw) * sc - 0.5, 0) * gain;
+            f = (1 + kG * r2) * iG;
+            out[o + 1] = samp(src, (cx + dx * f * hw) * sc - 0.5, (cy + dy * f * hw) * sc - 0.5, 1) * gain;
+            f = (1 + kB * r2) * iB;
+            out[o + 2] = samp(src, (cx + dx * f * hw) * sc - 0.5, (cy + dy * f * hw) * sc - 0.5, 2) * gain;
+            out[o + 3] = 255;
+          }
+        }
+        lctx.putImageData(lensImg, 0, 0);
+      }
+
+      function render(t) {
+        const kf = kfOf(t);
+        drawScene(t);
+        if (kf < 0.003) {
+          cvL.style.visibility = "hidden";
+        } else {
+          const src = sctx.getImageData(0, 0, SW, SH).data;
+          lens(src, KMAX * kf, kf);
+          cvL.style.visibility = "visible";
+        }
+      }
+
+      buildWorld();
+      buildSprites();
+
+      /* ---------- initial states ---------- */
+      gsap.set("#capPill", { y: 26 });
+      gsap.set("#wm", { yPercent: 105 });
+      gsap.set("#lmk", { scale: 0.55, rotation: -14 });
+      gsap.set("#tag", { y: 16 });
+
+      /* ---------- driver: all picture work is a function of timeline time ---------- */
+      tl.to({ v: 0 }, { v: 1, duration: DUR, ease: "none", onUpdate: () => { try { render(tl.time()); } catch (e) { console.error("render", e); } } }, 0);
+
+      /* ---------- snap flash, caption ---------- */
+      tl.to("#flash", { opacity: 0.55, duration: 0.05, ease: "none" }, 1.2);
+      tl.to("#flash", { opacity: 0, duration: 0.25, ease: "power2.out" }, 1.25);
+      tl.to("#capPill", { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 2.3);
+      tl.to("#capPill", { opacity: 0, duration: 0.3, ease: "power2.in" }, 5.3);
+
+      /* ---------- scene out, lockup in (no overlap) ---------- */
+      tl.to("#scene", { opacity: 0, duration: 0.5, ease: "power2.inOut" }, 7.0);
+      tl.to("#lmk", { opacity: 1, scale: 1, rotation: 0, duration: 0.75, ease: "expo.out" }, 7.55);
+      tl.to("#wm", { yPercent: 0, duration: 0.8, ease: "expo.out" }, 7.7);
+      tl.to("#tag", { opacity: 1, y: 0, duration: 0.55, ease: "power2.out" }, 8.1);
+
+      tl.set({}, {}, DUR);
+
+      render(0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

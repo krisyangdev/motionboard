@@ -2,7 +2,7 @@
 
 # Motionboard
 
-用 Claude Code 或 Codex 做宣传片和动效：免费的 HyperFrames skill，110 个镜头配方（匹配剪辑转场、Logo 动画、动态文字排版、液态玻璃效果、打字机动画等），每个都拆自苹果、Linear、Figma 等公司的宣传片，用代码复刻。风格类配方包括故障效果和 Datamosh、VHS、胶片颗粒和电视雪花屏、人名条、Ken Burns、黏土定格动画、速度线、白板动画和手绘动画。
+用 Claude Code 或 Codex 做宣传片和动效：免费的 HyperFrames skill，120 个镜头配方（匹配剪辑转场、Logo 动画、动态文字排版、液态玻璃效果、打字机动画等），每个都拆自苹果、Linear、Figma 等公司的宣传片，用代码复刻。风格类配方包括故障效果和 Datamosh、VHS、胶片颗粒和电视雪花屏、人名条、Ken Burns、黏土定格动画、速度线、白板动画和手绘动画。
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Claude Code skill](https://img.shields.io/badge/Claude%20Code-skill-d97757)](#安装)
@@ -12,7 +12,7 @@
 
 [![Motionboard 宣传片，由六个配方拼成](assets/readme/film.gif)](https://motionboard.app/zh/)
 
-对 Agent 说「给我的产品做一支宣传片」「在这两个界面之间加一个匹配剪辑」或「给我们的 Logo 做个出场动画」，它会用代码做出镜头并渲染成 MP4，也可以把动效移植到你的网站。Motionboard 把真实的宣传片拆成 110 个镜头。每个镜头都用代码复刻成约 10 秒的 [HyperFrames](https://github.com/heygen-com/hyperframes) 短片（HTML 加 GSAP，渲染成视频），网站上每个配方都把原片和复刻并排放在一起。这个 skill 让你的 Agent 掌握全部 110 个配方，可以只做一个镜头，也可以为你的产品规划并做出完整的宣传片。
+对 Agent 说「给我的产品做一支宣传片」「在这两个界面之间加一个匹配剪辑」或「给我们的 Logo 做个出场动画」，它会用代码做出镜头并渲染成 MP4，也可以把动效移植到你的网站。Motionboard 把真实的宣传片拆成 120 个镜头。每个镜头都用代码复刻成约 10 秒的 [HyperFrames](https://github.com/heygen-com/hyperframes) 短片（HTML 加 GSAP，渲染成视频），网站上每个配方都把原片和复刻并排放在一起。这个 skill 让你的 Agent 掌握全部 120 个配方，可以只做一个镜头，也可以为你的产品规划并做出完整的宣传片。
 
 [![Motionboard 宣传片，用 Motionboard 技能做成](https://media.motionboard.app/launch-motionboard-motionboard.jpg)](https://media.motionboard.app/launch-motionboard-motionboard.mp4)
 
@@ -58,11 +58,11 @@ ln -s ~/motionboard/skills/motionboard ~/.codex/skills/motionboard
 
 ## 配方
 
-110 个配方，按它们在宣传片中的位置分组。
+120 个配方，按它们在宣传片中的位置分组。
 
 <!-- recipes:start -->
 
-### 开场 (21)
+### 开场 (24)
 
 | 配方 | 镜头 |
 | --- | --- |
@@ -87,8 +87,11 @@ ln -s ~/motionboard/skills/motionboard ~/.codex/skills/motionboard
 | [选框动画](https://motionboard.app/zh/recipes/selection-box-animation/) | 标题 Captions that keep up 放在浅色点阵画布上的一个蓝色选框里，选框有八个手柄。光标把右侧手柄向里拖，文字重新换行成两行再变三行；再从角点向外拖，文字回到两行并放大。选框淡出，标题缩成标语，Glyph 字标落定。 |
 | [人名条动画](https://motionboard.app/zh/recipes/lower-third-animation/) | 创始人在摄影棚里对着镜头讲话。左下角一根珊瑚色竖条长出，姓名 Maya Lindqvist 从遮罩后面展开，职位 Founder & CEO, Tessel 从下面升起。人名条退出后，右下角滑入一条白色话题药丸，画面变暗，落下 Tessel 字标。 |
 | [VHS 效果](https://motionboard.app/zh/recipes/vhs-effect/) | 蓝色的录像机屏幕左上角写着 PLAY，随后滚进一部显示视频日记 App 的手机，旁边是大标题 Rewind，整个画面带着录像带噪点和跟踪条。屏显变成 REW，画面翻滚，日期戳倒数回 1 月 1 日，随后 Rewind 字标落定并静止停住。 |
+| [地球缩放效果](https://motionboard.app/zh/recipes/earth-zoom-effect/) | 地球在轨道上转动，镜头随后推向一段海岸线。地区地图、城市地图、街区和一栋屋顶围着一个发光的点一层套一层展开，定位针落在屋顶上，卡片写着 Arriving in 9 min，接着是 Porchlight 字标。 |
+| [代码雨效果](https://motionboard.app/zh/recipes/matrix-rain-effect/) | 黑底上三种大小的绿色字符列在下落，接着减速，中间一批发亮的字符格停住，拼出 CIPHERLINE。雨落尽，单词变成一块 Secrets 面板，里面的值逐字符解密，最后是 Cipherline 字标。 |
+| [视差效果](https://motionboard.app/zh/recipes/parallax-effect/) | 一幅黄昏风景由七层组成并向侧面漂移：星空、低垂的太阳、淡色远山、蓝绿中景山、松树丘陵、雾和深色前景树以不同的速度互相滑过。标题 Trailhead 悬在山和树之间，一部显示地图和虚线路线的手机从丘陵后面升起，镜头停住后是 Trailhead 落版。 |
 
-### 产品亮相 (23)
+### 产品亮相 (25)
 
 | 配方 | 镜头 |
 | --- | --- |
@@ -115,8 +118,10 @@ ln -s ~/motionboard/skills/motionboard ~/.codex/skills/motionboard
 | [Ken Burns 效果](https://motionboard.app/zh/recipes/ken-burns-effect/) | 黄昏的海边村庄街道缓缓推向海面，左下角的标签写着 Calla Steps；高山湖边的木屋一边拉远一边掠过湖面；灯笼夜市的街道向上摇。最后一张照片缩进手机的行程卡片，旁边是 Wayfare 字标。 |
 | [定格动画效果](https://motionboard.app/zh/recipes/stop-motion-effect/) | 五个黏土球滚到纸背景上，撞在一起，压成一台珊瑚色的黏土音箱；音箱跳两下，弹出两道声波弧线，接着 Pebble 的黏土字母落在它旁边，标语 Sound you can hold. 出现。 |
 | [速度线动画](https://motionboard.app/zh/recipes/speed-lines-animation/) | 白纸上，黑色速度线从右向左飞过，红色的 Dash 手机从右侧冲进来停在中央。手机后撤再撞向镜头，背景换成放射状集中线，撞击时有两帧反相和一次抖动。「12 MIN!」撞到手机旁边，线条收回，网点淡入，Dash 字标落定。 |
+| [鱼眼效果](https://motionboard.app/zh/recipes/fisheye-effect/) | 一双白红配色的滑板鞋放在街边台阶上，后面墙上是喷涂的 GRINDLINE 01 招牌。鱼眼突然打开，鞋向镜头鼓出来，砖墙、台阶和路面线条随着镜头沿台阶跟拍而弯曲；镜头甩回来，在鞋上变平，接着是 Grindline 字标。 |
+| [全息效果](https://motionboard.app/zh/recipes/holographic-effect/) | 一张银色会员卡升入深色画面里的聚光灯并缓慢倾斜，粉彩彩虹带、细衍射线和几个星点从卡面滑过，棱镜徽标随之变色。卡片翻到更平静的背面，上面写着 Member since 2026 和 Tier: Founding，随后转正到左上，Prism 字标出现在右侧。 |
 
-### 功能展示 (27)
+### 功能展示 (30)
 
 | 配方 | 镜头 |
 | --- | --- |
@@ -147,8 +152,11 @@ ln -s ~/motionboard/skills/motionboard ~/.codex/skills/motionboard
 | [按键显示效果](https://motionboard.app/zh/recipes/keystroke-visualizer/) | 每执行一个快捷键，左下角就弹出对应的键帽。⌘ K 打开命令栏，两次 ↓ 把高亮下移两行，↵ 执行 Start Timer 并弹出提示条，接着是 Strata 字标。 |
 | [仪表盘动画](https://motionboard.app/zh/recipes/dashboard-animation/) | 七张仪表盘卡片绕着 Loading analytics… 文字缓缓旋转，然后依次飞进 bento 网格。数字滚动，折线图画出，柱子长高，环形图扫过，网格清走后出现 Plinth 字标。 |
 | [白板动画](https://motionboard.app/zh/recipes/whiteboard-animation/) | 一支马克笔在干净的白板上画出灯泡并在下面写 Idea，接着画箭头、带蓝色勾的清单和 Plan，再画箭头、火箭和 Ship，并在火箭外圈出红圈。画好的草图缩到上方，笔再写出 Ferry 的标志、字标和打字出来的标语。 |
+| [箭头动画](https://motionboard.app/zh/recipes/arrow-animation/) | 浅灰底上是一个浅色的文档窗口。橙色马克笔先在 Ask Margin 外画一个椭圆，再从一段手写字画出箭头，接着用一条 S 形箭头指向评论徽标，在标题下画双下划线，再画一支箭头指向 Share，然后窗口缩小，下方出现 Margin 标识。 |
+| [心跳动画](https://motionboard.app/zh/recipes/heartbeat-animation/) | 一条粉红色的心电图曲线带着发光的扫描头划过深色监护网格，右上角很大的 BPM 数字在每个波峰跳一下。心率从 72 升到 128 再恢复到 64，然后曲线缩进手机里的 Halo App 卡片，旁边是一枚黑色戒指，最后是 Halo 字标。 |
+| [通知动画](https://motionboard.app/zh/recipes/notification-animation/) | 一台大尺寸手机停在锁屏上。记账 App 的三条通知依次落下，旧的叠到最新一条后面，叠起来的通知展开成列表，点一下打开 App。随后手机向左滑开，Tally 字标出现在它右边。 |
 
-### 转场 (20)
+### 转场 (21)
 
 | 配方 | 镜头 |
 | --- | --- |
@@ -172,8 +180,9 @@ ln -s ~/motionboard/skills/motionboard ~/.codex/skills/motionboard
 | [照片拼贴动画](https://motionboard.app/zh/recipes/photo-collage-animation/) | 11 张倾斜的照片卡片叠成紧凑的一堆，缓慢旋转并洗牌，然后飞向画面边缘，被画面裁掉一部分，标题 One prompt, a whole scene. 落在空出来的中央，接着是 Foley 字标。 |
 | [Datamosh 效果](https://motionboard.app/zh/recipes/datamosh-effect/) | 深色的 Spool 编辑器里有日落预览和彩色时间线，画面降成粗糙的色块，同时一颗橙粉色大光球从左边扫进来。编辑器的像素沿着光球的路线融化、流成彩色拖影，直到干净的青绿色画面切进来，光球落在标题 Make it move. 上方，接着是 Spool 字标。 |
 | [电视雪花屏效果](https://motionboard.app/zh/recipes/tv-static-effect/) | 昏暗客厅里的老电视播着灰色、冻结的视频通话。换台后整屏变成雪花，镜头推进屏幕直到机壳消失，画面翻滚一次，落到色彩丰富的 Relay 通话界面，最后是字标。 |
+| [剪纸动画](https://motionboard.app/zh/recipes/paper-cutout-animation/) | 四份纸质文件滑入，落成一堆凌乱的纸。一条锯齿撕裂线从上到下穿过纸堆，两半拉开，露出奶油色界面和三个文件夹：Receipts 48、Invoices 12、Tax 2026。绿色纸对勾逐个盖上，标签写着 All sorted，接着 Tidy 的字母一个一个落下，下面是标语 Paperwork, sorted.。 |
 
-### 结尾 (19)
+### 结尾 (20)
 
 | 配方 | 镜头 |
 | --- | --- |
@@ -196,6 +205,7 @@ ln -s ~/motionboard/skills/motionboard ~/.codex/skills/motionboard
 | [按钮点击动画](https://motionboard.app/zh/recipes/button-click-animation/) | 白底上依次硬切出三个单词：Design. Build. Launch.。一个很大的蓝色 Publish 按钮放大进入，光标箭头滑到按钮上，点击让按钮压扁并扩出涟漪，标签先变成加载圈，再变成对勾加 Live，最后是 Plume 字标。 |
 | [故障效果](https://motionboard.app/zh/recipes/glitch-effect/) | 深色的 Vanta 威胁监控面板上有绿色状态点、实时折线图和三张统计卡。随后画面分几次短爆发崩坏：横向条带左右滑动，矩形色块闪出青、品红和白色，其中一帧掉成全黑。面板崩成黑屏，Vanta 字标以故障方式闪入并干净落定。 |
 | [胶片颗粒效果](https://motionboard.app/zh/recipes/film-grain-effect/) | 沙漠公路日落和一辆老式敞篷车，被做成老胶片的样子：颗粒、抖动、闪烁、灰尘和一条游走的划痕。标题 MARLOW presents 在天空上淡入淡出，一块烧灼从右边缘扩大并把画面烧成全白，Marlow 字标在暗色胶片片头上落定。 |
+| [CRT 效果](https://motionboard.app/zh/recipes/crt-effect/) | 黑屏先亮起一条亮线，再展开成琥珀色终端。一条部署命令敲出，进度条填满，两行打勾结果出现，画面上有扫描线和柔光。随后画面收成一条线、一个光点，Termloop 字标在暗玻璃上亮起。 |
 
 <!-- recipes:end -->
 

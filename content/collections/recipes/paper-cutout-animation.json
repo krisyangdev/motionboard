@@ -1,0 +1,201 @@
+{
+  "slug": "paper-cutout-animation",
+  "category": [
+    "bridge"
+  ],
+  "media": {
+    "kind": "video",
+    "src": "https://media.motionboard.app/paper-cut.mp4",
+    "poster": "https://media.motionboard.app/paper-cut.jpg",
+    "width": 1920,
+    "height": 1080,
+    "duration": 11
+  },
+  "data": {
+    "n": 112,
+    "cat": "E",
+    "star": false,
+    "video": "paper-cut",
+    "posterAt": 3.9,
+    "samples": [
+      {
+        "t": "Claude Fable 5.1",
+        "id": "ROF2Nv_KjOM",
+        "at": "0:53–0:56",
+        "s": 53
+      }
+    ],
+    "text": {
+      "en": {
+        "why": "Everything is flat paper, and three cues make it read as cutout animation: ragged cut edges, a shadow that grows with lift, and motion that jumps in steps. All movement is sampled at 15 steps per second with a seeded jitter of 1px and 0.4 degrees per step, so the pieces shuffle like hand-moved cutouts at half the 30 fps frame rate. The four documents (a letter, an invoice, a receipt and a bank statement) land in a messy pile, each with a small bounce, and then the tear carries the film. A jagged line runs down the whole pile. Each half is a copy of the pile clipped at the tear and sheared about the tear head, so a V gap opens above the head and widens as the head travels down; then the halves rotate away and leave. Both cut edges show a band of white paper fibre, and the cream layer underneath shows only through the gap, with a soft shadow along each torn edge, so the viewer sees paper ripped open onto the next layer. The sorted Tidy screen is calm by comparison: three kraft folders, each with a green paper dot, green checks stamped on one by one with a squash, and a label that flips in. The paper clears off and the four letters of the wordmark drop in one at a time, each with its own shadow, then hold completely still. There is one accent colour, green #2fbf4f, and the desk is a soft blurred felt, so the only texture that draws the eye is the paper.",
+        "spec": [
+          [
+            "Timing",
+            "Film 11s. Documents slide in at 0.05s (letter), 0.5s (invoice), 0.95s (receipt) and 1.4s (statement), each 0.55s plus a 0.38s landing bounce; the pile rests until 2.6s; the tear head runs top to bottom over 2.6–3.55s (0.95s); the halves pull apart over 3.5–4.8s (1.3s); green checks stamp at 4.6s, 4.95s and 5.3s (7 steps each, 0.47s); the All sorted label flips in over 5.6–6.07s and leaves at 7.35s; the panel clears over 7.3–7.8s; the mark drops at 7.62s and the letters T, i, d, y at 7.76s, 7.90s, 8.04s and 8.18s (0.45s each); the tagline fades in over 8.2–8.7s; hold 8.7–11s (2.3s)"
+          ],
+          [
+            "Easing",
+            "Slide-ins power3.out; tear head power2.inOut; the V gap opens with power3.out over 0.7s (shear up to 0.115); the halves pull apart with power2.in (distance 1250px × t²) and rotate 9° × t^1.5 about (970, 990); panel and label exits power3.in; letters fall with power2.in, then a sine hop; the tagline fade is a smoothstep; every movement is sampled at 15 steps per second"
+          ],
+          [
+            "Camera",
+            "Locked frame, no camera move. Time is quantised to <code>tq = floor(t × 15) / 15</code> and every moving piece gets a seeded jitter of 1px and 0.4° per step; the jitter stops when each letter settles, so the hold at 8.7–11s is completely still"
+          ],
+          [
+            "Subject",
+            "Letter 520x620px (#e8e0c8) at (800, 500) tilted -7°, invoice 580x660px (#ece9e0) at (1060, 470) at 5°, receipt 460x540px (#f4f1ea, zigzag bottom) at (700, 660) at -4°, bank statement 640x480px (#dfddd5) at (1150, 700) at 3°, all text 28px or larger: INVOICE #2291 at 40px, Receipt — Corner Market with $38.20 at 64px, Checking ••4471 with $4,812.30 at 48px; torn line at x 970 with waves of 26px and 12px and teeth of 3–12px, white fibre band 6–16px wide; cream panel 1240x800px (#efe2c4) at (340, 140) with a 38px header, three 360x320px kraft folders labelled Receipts 48, Invoices 12 and Tax 2026 at 38px, each with a 52px green dot; green paper checks 110px; dark label All sorted 420x100px with 44px text; wordmark letters Tidy at 190px weight 800 (#efe6d2) and a 150px green mark; tagline 46px"
+          ],
+          [
+            "Sync",
+            "The tear head and the opening of the gap run on the same curve, so the cream layer appears exactly where the paper has parted; the halves are clear of the frame at 4.8s, 0.2s after the first check stamps; checks land 0.35s apart and the label starts flipping 0.3s after the last one; the label is readable from about 5.9s to 7.35s (1.45s); the panel and the label leave in the same 0.5s window; the mark starts to drop at 7.62s from above the frame while the panel leaves below; the last letter settles at 8.63s, before the tagline finishes at 8.7s"
+          ],
+          [
+            "Style",
+            "Desk <code>#141312</code> built from three low-contrast fibre textures blurred by 1.6px; paper pieces carry a multiply fibre texture at 60% opacity and a faint sheen; shadow is <code>drop-shadow(0 1.3×lift px 1.8×lift+1 px rgba(0,0,0,0.6))</code> with lift 2 at rest and up to 6 in the air; one accent green <code>#2fbf4f</code>; kraft folders <code>#d9ae6f</code>; Inter 700–800 for headings; letters get a displacement-map deckle edge and a light rim; vignette reaching 50% at the edges and a soft dark shade behind the lockup"
+          ]
+        ],
+        "prompt": "Build an 11-second, 1920x1080, 30 fps product film called Paper Cutout Animation for a fictional product, Tidy (an app that sorts household paperwork). The desk is near-black #141312 with three low-contrast fibre textures (feTurbulence tiles as data URLs) blurred by 1.6px; one accent colour, green #2fbf4f; font Inter. All flat cut paper: each piece is a div with a clip-path polygon whose edge points are offset by up to 2.2px every 26px (seeded), a multiply fibre texture at 60% opacity, and a drop-shadow of 0 (1.3 × lift)px, blur (1.8 × lift + 1)px, rgba(0,0,0,0.6), lift 2 at rest and up to 6 while moving. Put all state in one render(t) function driven by one linear proxy tween from 0 to 11s, no CSS animations. Quantise time: si = floor(t × 15 + 1e-6), tq = si / 15, and add a seeded jitter of 1px and 0.4 degrees per step to every moving piece. Beat 1, 0–2.6s: four documents slide in from the edges (0.55s each, power3.out, with an extra spin of 14–22 degrees) and land in a pile with a 0.38s bounce (lift 2 + 4 × (1 − q) × |cos(1.5πq)|) and a 9px overshoot. Letter 520x620 at (800, 500), -7 degrees, from the left at 0.05s; invoice 580x660 at (1060, 470), 5 degrees, from the top at 0.5s; receipt 460x540 with a zigzag bottom at (700, 660), -4 degrees, from the bottom at 0.95s; bank statement 640x480 at (1150, 700), 3 degrees, with a six-bar chart, from the right at 1.4s. Text 28px or larger: INVOICE #2291 (40px), Receipt — Corner Market and $38.20 (64px), Checking ••4471 and $4,812.30 (48px). Beat 2, 2.6–4.8s, the tear: draw the pile five times (one copy for the area below the tear head, a body and a brightened fibre copy for each half). A jagged line at x = 970 (waves of 26px and 12px plus 3–12px teeth) splits it. The head runs y 130 to 990 over 2.6–3.55s with power2.inOut. Above the head each half is clipped at the line (the fibre copy, filter: brightness(4.5) saturate(0), at the line and the body 6–16px inside it, which leaves a white fibre band) and sheared about the head by up to 0.115 so a V gap opens (power3.out over 0.7s). From 3.5s the halves pull apart over 1.3s: distance 1250px × t², rotation 9 degrees × t^1.5 about (970, 990). Underneath, a cream Tidy panel (1240x800 at (340, 140), #efe2c4) is clipped to the polygon between the two transformed cut lines, with two 26px black strokes blurred by 7px at 55% opacity along the edges as shadow. Panel: header This week · 62 documents (38px), three 360x320 kraft folders (#d9ae6f) labelled Receipts 48, Invoices 12 and Tax 2026 (38px), each with a 52px green paper dot. Beat 3, 4.6–7.3s: green paper checks (110px) stamp on each folder at 4.6s, 4.95s and 5.3s in seven stepped squash frames (scale 1.9, 1.5, 1.0, then 1.22 by 0.74, 0.95 by 1.1, 1.04, 1.0); a dark label All sorted (420x100, 44px) flips in at 5.6s with seven scaleY steps and stays readable until 7.35s. 7.3–7.8s the panel slides down 1300px with a 6 degree rotation (power3.in) and the label flies right. Lockup: a 150px green paper mark with a cream check drops in at 7.62s, then the letters T, i, d, y (190px, weight 800, cream #efe6d2 with a light rim and a deckle edge) at 7.76s, 7.90s, 8.04s and 8.18s. Each drops 760px over 0.45s (first 55% with power2.in, then a 34px hop and a 9px settle) and rests tilted -1.5, 1.2, -0.8 and 1.6 degrees. The tagline Paperwork, sorted. (46px, #f3ebd8, plain sans) fades in over 8.2–8.7s over a soft dark radial shade. Stop jitter once each piece settles; 8.7–11s is still. Add a vignette.",
+        "says": [
+          "A pile of paper documents is ripped down the middle and the two halves pull apart",
+          "Behind the torn paper a neat row of folders appears and green checks stamp onto them",
+          "Cut-paper letters drop in one by one in a stop-motion rhythm"
+        ],
+        "vs": [
+          [
+            "photo-collage-animation",
+            "Photo Collage Animation bursts a tight cluster of photo cards out to the frame edges under a headline; here the paper stays in layers, a jagged tear splits the pile and a second paper layer shows through the gap, and every movement is stepped at 15 per second."
+          ],
+          [
+            "pile-up-and-clear",
+            "Pile-up and Clear adds items one by one until the screen is full and then clears them in one step to a result; here the pile is ripped open to reveal the result, and every piece is flat cut paper with a lift shadow."
+          ]
+        ]
+      },
+      "zh": {
+        "why": "画面里全是平面纸片，三个线索让它读成剪纸动画：参差的剪切边、随抬起高度变大的阴影、按格跳动的动作。所有运动按每秒 15 格取样，每格再加 1px 和 0.4 度的固定种子抖动，纸片像手动挪动的剪纸，帧率只有 30fps 的一半。四份文件（信件、发票、小票、银行对账单）带着各自的小弹跳落成一堆凌乱的纸，接下来由撕裂撑起全片。一条锯齿线从上到下贯穿整堆纸，左右两半各是这堆纸的一份拷贝，在撕口处裁切，并绕撕裂头做剪切变形，所以撕裂头上方张开一个 V 形缺口，撕裂头往下走，缺口越来越宽；随后两半旋转着离开。两侧撕口都有一圈白色纸纤维，下面的奶油色纸层只从缺口里露出来，每条撕边旁有一道柔和阴影，观众看到的是一叠纸被撕开，露出下一层纸。整理好的 Tidy 界面则很安静：三个牛皮纸文件夹，各带一个绿色纸圆点，绿色对勾逐个盖上并带挤压，一张标签翻进来。纸片清走之后，字标的四个字母逐个落下，各自带阴影，然后完全静止。全片只有一个强调色绿色 #2fbf4f，桌面是柔和虚化的毡面，所以唯一吸引视线的纹理是纸。",
+        "spec": [
+          [
+            "时长",
+            "全片 11s。文件依次滑入：0.05s 信件、0.5s 发票、0.95s 小票、1.4s 对账单，每份 0.55s 加 0.38s 落地弹跳；纸堆停到 2.6s；撕裂头 2.6–3.55s 从上走到下（0.95s）；两半 3.5–4.8s 拉开（1.3s）；绿色对勾 4.6s、4.95s、5.3s 盖上（各 7 格，0.47s）；All sorted 标签 5.6–6.07s 翻入，7.35s 离开；界面 7.3–7.8s 清走；字标图形 7.62s 落下，字母 T、i、d、y 分别在 7.76s、7.90s、8.04s、8.18s 落下（各 0.45s）；标语 8.2–8.7s 淡入；8.7–11s 完全静止（2.3s）"
+          ],
+          [
+            "缓动",
+            "滑入用 power3.out；撕裂头用 power2.inOut；V 形缺口用 power3.out 在 0.7s 内张开（剪切量最大 0.115）；两半用 power2.in 拉开（距离 1250px × t²），绕 (970, 990) 旋转 9° × t^1.5；界面和标签离开用 power3.in；字母下落用 power2.in，再接一次正弦小跳；标语淡入用 smoothstep；所有运动按每秒 15 格取样"
+          ],
+          [
+            "镜头",
+            "画面锁定，不做镜头运动。时间量化为 <code>tq = floor(t × 15) / 15</code>，每个运动的纸片每格带 1px、0.4° 的种子抖动；每个字母落定后抖动停止，所以 8.7–11s 的停留完全静止"
+          ],
+          [
+            "主体",
+            "信件 520x620px（#e8e0c8）中心 (800, 500)，倾斜 -7°；发票 580x660px（#ece9e0）中心 (1060, 470)，5°；小票 460x540px（#f4f1ea，底边锯齿）中心 (700, 660)，-4°；银行对账单 640x480px（#dfddd5）中心 (1150, 700)，3°；所有文字至少 28px：INVOICE #2291 为 40px，Receipt — Corner Market 加 $38.20（64px），Checking ••4471 加 $4,812.30（48px）；撕裂线在 x 970 附近，有 26px 和 12px 的波动与 3–12px 的锯齿，白色纤维带宽 6–16px；奶油色界面 1240x800px（#efe2c4），左上角 (340, 140)，标题 38px；三个 360x320px 牛皮纸文件夹，标签 Receipts 48、Invoices 12、Tax 2026，38px，各带 52px 的绿色圆点；绿色纸对勾 110px；深色标签 All sorted 420x100px，文字 44px；字标字母 Tidy 190px、字重 800（#efe6d2），绿色图形 150px；标语 46px"
+          ],
+          [
+            "同步",
+            "撕裂头和缺口张开用同一条曲线，奶油色纸层恰好出现在纸被撕开的位置；两半 4.8s 离开画面，比第一个对勾盖下晚 0.2s；对勾间隔 0.35s，标签在最后一个对勾之后 0.3s 开始翻；标签从约 5.9s 到 7.35s 可读（1.45s）；界面和标签在同一个 0.5s 窗口里离开；字标图形 7.62s 开始从画面上方落下，此时界面正向下方离开；最后一个字母 8.63s 落定，早于标语在 8.7s 淡入完成"
+          ],
+          [
+            "风格",
+            "桌面 <code>#141312</code>，由三张低对比纤维纹理叠成并虚化 1.6px；纸片带 60% 不透明度的正片叠底纤维纹理和一层淡淡的光泽；阴影为 <code>drop-shadow(0 1.3×抬起量 px 1.8×抬起量+1 px rgba(0,0,0,0.6))</code>，静止时抬起量 2，空中最高 6；唯一强调色绿色 <code>#2fbf4f</code>；牛皮纸文件夹 <code>#d9ae6f</code>；标题 Inter 700–800；字母用位移贴图做毛边，加一圈浅色边；暗角边缘 50%，字标后面有一层柔和的暗色渐变"
+          ]
+        ],
+        "prompt": "用「剪纸动画（Paper Cutout Animation）」做一支 11 秒、1920x1080、30fps 的产品片，虚构产品 Tidy（整理家庭纸质文件的 App）。桌面是近黑色 #141312，上面叠三张低对比纤维纹理（SVG feTurbulence 瓦片，只生成一次并用 data URL），整体虚化 1.6px；唯一强调色绿色 #2fbf4f；字体 Inter。画面里所有东西都是平面剪纸：每个纸片是一个带 clip-path 多边形的 div，边缘每 26px 取一个点，按固定种子偏移最多 2.2px；再叠一层 60% 不透明度的正片叠底纤维纹理，以及 CSS drop-shadow：0 (1.3 × 抬起量)px，模糊 (1.8 × 抬起量 + 1)px，rgba(0,0,0,0.6)，静止时抬起量为 2，运动中最高 6。把全部状态放进一个 render(t) 函数，由一个 0 到 11s 的线性代理 tween 的 onUpdate 驱动，不用 CSS 动画。时间量化：si = floor(t × 15 + 1e-6)，tq = si / 15，每个运动的纸片每格再加 1px、0.4 度的固定种子抖动。第 1 段，0–2.6s：四份文件从画面边缘滑入（各 0.55s，power3.out，起始额外旋转 14–22 度），带 0.38s 落地弹跳（抬起量 2 + 4 × (1 − q) × |cos(1.5πq)|）和 9px 过冲，落成一堆。顺序和落点：信件 520x620，中心 (800, 500)，-7 度，0.05s 从左侧进入；发票 580x660，中心 (1060, 470)，5 度，0.5s 从上方进入；小票 460x540，底边锯齿，中心 (700, 660)，-4 度，0.95s 从下方进入；银行对账单 640x480，中心 (1150, 700)，3 度，带六根柱的图表（最后一根是黑色），1.4s 从右侧进入。所有文字至少 28px：INVOICE #2291（40px）、Receipt — Corner Market 加 $38.20（64px）、Checking ••4471 加 $4,812.30（48px）。第 2 段，2.6–4.8s，撕裂：把这堆纸画五份（撕裂头下方一份，左右两半各有一份正片和一份提亮的纤维拷贝）。一条锯齿线 x = 970（26px 和 12px 的波动加 3–12px 的锯齿，每 14px 一个点）把纸堆分开。撕裂头 2.6–3.55s 用 power2.inOut 从 y 130 走到 990。撕裂头上方，每一半按这条线裁切（纤维拷贝用 filter: brightness(4.5) saturate(0)，裁在线上，正片裁在线内侧 6–16px，留出一圈白色纤维带），并绕撕裂头做最大 0.115 的剪切变形，张开 V 形缺口（用 power3.out 在 0.7s 内展开）。3.5s 起两半用 1.3s 拉开：距离 1250px × t²，绕 (970, 990) 旋转 9 度 × t^1.5。下面是奶油色 Tidy 界面（1240x800，左上角 (340, 140)，#efe2c4，边缘锯齿），裁成两条变换后撕边之间的多边形，沿两条撕边各画一条 26px 的黑色描边，虚化 7px、55% 不透明度，当作撕开的纸的阴影。界面内容：标题 This week · 62 documents（38px），三个 360x320 牛皮纸文件夹（#d9ae6f），标签 Receipts 48、Invoices 12、Tax 2026（38px），各带 52px 绿色纸圆点。第 3 段，4.6–7.3s：绿色纸对勾（110px）在 4.6s、4.95s、5.3s 依次盖在每个文件夹上，用 7 格挤压动画（缩放 1.9、1.5、1.0，然后 1.22 x 0.74、0.95 x 1.1、1.04、1.0）；深色纸标签 All sorted（420x100，44px）5.6s 开始翻入，用 7 格 scaleY（0.04、0.35、0.8、1.12、0.94、1.03、1），保持可读到 7.35s。7.3–7.8s 界面向下滑出 1300px 并旋转 6 度（power3.in），标签向右飞出。字标：150px 的绿色纸图形（带奶油色对勾）7.62s 落下，接着字母 T、i、d、y（190px，字重 800，奶油色 #efe6d2，带浅色边和位移贴图毛边，各自有阴影）分别在 7.76s、7.90s、8.04s、8.18s 落下。每个字母 0.45s 落 760px（前 55% 用 power2.in，再接 34px 的小跳和 9px 的回落，落地时挤压 1.07 x 0.9），最终分别倾斜 -1.5、1.2、-0.8、1.6 度。标语 Paperwork, sorted.（46px，#f3ebd8，普通无衬线）8.2–8.7s 淡入，字标后面有一层柔和的深色径向渐变。每个纸片落定后停止抖动，让 8.7–11s 完全静止。最后加边缘 50% 黑的暗角。",
+        "says": [
+          "一堆纸质文件被从中间撕开，两半向左右拉开",
+          "撕开的纸后面露出整齐的文件夹，绿色对勾一个个盖上去",
+          "剪纸字母像定格动画一样一个接一个落下来"
+        ],
+        "vs": [
+          [
+            "photo-collage-animation",
+            "照片拼贴动画是一团照片卡片在标题下向画面边缘散开；这里的纸始终是分层的，一条锯齿撕裂线把纸堆撕开，缺口里露出第二层纸，所有动作都按每秒 15 格跳动。"
+          ],
+          [
+            "pile-up-and-clear",
+            "堆叠再清空是一项项内容叠满屏幕，再一步清成一个结果；这里的纸堆被撕开后露出结果，每个元素都是带抬起阴影的平面剪纸。"
+          ]
+        ]
+      }
+    }
+  },
+  "published": "2026-12-07",
+  "updated": "2026-12-07",
+  "related": [
+    "arrow-animation",
+    "branching-growth",
+    "stop-motion-effect",
+    "line-drawing-logo-animation",
+    "datamosh-effect",
+    "domino-wave",
+    "flipbook-animation",
+    "glass-droplet-split"
+  ],
+  "en": {
+    "keyword": "Paper Cutout Animation",
+    "demand": {
+      "source": "dataforseo",
+      "note": "US monthly search volume 1600 for \"paper cut out\", 1000 for \"cutout animation\", 480 for \"torn paper effect\" and 210 for \"paper cutout effect\" (DataForSEO keyword overview)",
+      "checked": "2026-12-03"
+    },
+    "title": "Paper Cutout Animation: Example and Code Recipe",
+    "description": "A pile of paper documents is torn apart to show tidy folders, then cut-paper letters drop in as a lockup. Make it with Claude Code or Codex.",
+    "lede": "Four paper documents slide in and land in a messy pile. A jagged tear runs down the pile and the halves pull apart, showing a cream screen with three folders: Receipts 48, Invoices 12 and Tax 2026. Green paper checks stamp on, a label reads All sorted, and the letters of Tidy drop in one by one above the tagline Paperwork, sorted.",
+    "name": "Paper Cutout Animation",
+    "ownName": "Torn Paper Sort",
+    "body": [
+      {
+        "h2": "How to make a Paper Cutout Animation with Claude Code or Codex",
+        "body": "Draw every piece as a div with a jagged clip-path polygon (seeded offsets of up to 2.2px every 26px), a multiply fibre texture and a drop-shadow that grows with lift. Sample all movement at 15 steps per second: tq = floor(t × 15 + 1e-6) / 15, with a seeded jitter of 1px and 0.4° per step. Slide four documents in from the edges at 0.05s, 0.5s, 0.95s and 1.4s (0.55s each, power3.out) and give each a 0.38s landing bounce where the lift falls from 6 to 2 and a 9px overshoot returns.\n\nBuild the tear from five copies of the pile. A jagged line at x 970 splits it; the tear head runs from 130px to 990px over 2.6–3.55s (power2.inOut). Above the head, clip each half at the line and shear it about the head by up to 0.115, so a V gap opens as the head travels. Clip a brightened copy at the line itself and the normal copy 6–16px inside it to leave a white fibre band, then pull the halves apart from 3.5s over 1.3s (1250px × t², rotation 9° × t^1.5). Clip the cream Tidy panel (1240x800px) to the polygon between the two cut lines and blur two 26px black strokes along them for shadow. On the panel sit three 360x320px kraft folders with 38px labels and 52px green dots. Stamp a green check on each at 4.6s, 4.95s and 5.3s in seven stepped squash frames, then flip in the dark All sorted label at 5.6s and keep it readable until 7.35s.\n\nPress the copy button to send this recipe to Claude Code or Codex, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the pieces, the tear geometry and the stepped timing. Clear the panel over 7.3–7.8s, drop the 150px mark at 7.62s and the letters T, i, d, y (190px) at 7.76s, 7.90s, 8.04s and 8.18s, and fade in the 46px tagline over 8.2–8.7s. Stop all jitter once the letters settle so 8.7–11s is still. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
+      }
+    ],
+    "alt": "A paper pile torn down the middle, with cream folders Receipts 48, Invoices 12 and Tax 2026 showing through the gap.",
+    "faq": [
+      [
+        "What is a paper cutout animation in a product film?",
+        "A paper cutout animation builds the scene from flat pieces of paper that have cut edges, a small lift shadow and motion that jumps in steps, like stop-motion cutout films. In a product film it works for anything that is physically paper (documents, receipts, folders), and the stepped 15 per second movement gives it a handmade feel."
+      ],
+      [
+        "How do you make a torn paper effect read clearly?",
+        "Show a visible tear edge and show what is under it. Run a jagged line down the pile with a moving tear head, open a V gap above the head with a shear, leave a white fibre band along both edges and reveal the next layer only through the gap, with a soft shadow along each torn edge. Pull the halves apart on an accelerating curve (1250px × t² over 1.3s) with a 9° rotation."
+      ],
+      [
+        "Is it free to use?",
+        "Yes. Motionboard is free and MIT licensed, so you can use and modify the recipes and the films they produce in personal and commercial projects. The licence asks only that copies of the recipe files keep the copyright notice."
+      ]
+    ]
+  },
+  "zh": {
+    "keyword": "剪纸动画",
+    "demand": {
+      "source": "autocomplete",
+      "note": "Google autocomplete for \"剪纸动画\": 剪纸动画; 剪纸动画 制作; 剪纸动画 英文",
+      "checked": "2026-12-07"
+    },
+    "title": "剪纸动画：示例与代码配方",
+    "description": "一堆纸质文件被撕开，露出整齐的文件夹，最后剪纸字母逐个落下成字标。用 Claude Code 或 Codex 按免费配方做出这个剪纸动画。",
+    "lede": "四份纸质文件滑入，落成一堆凌乱的纸。一条锯齿撕裂线从上到下穿过纸堆，两半拉开，露出奶油色界面和三个文件夹：Receipts 48、Invoices 12、Tax 2026。绿色纸对勾逐个盖上，标签写着 All sorted，接着 Tidy 的字母一个一个落下，下面是标语 Paperwork, sorted.。",
+    "name": "剪纸动画",
+    "ownName": "撕纸整理动画",
+    "body": [
+      {
+        "h2": "用 Claude Code 或 Codex 做剪纸动画",
+        "body": "把每个纸片画成一个带锯齿 clip-path 多边形的 div（按固定种子，每 26px 偏移最多 2.2px），加上正片叠底纤维纹理和随抬起量变大的 drop-shadow。所有运动按每秒 15 格取样：tq = floor(t × 15 + 1e-6) / 15，每格加 1px、0.4° 的种子抖动。四份文件分别在 0.05s、0.5s、0.95s、1.4s 从画面边缘滑入（各 0.55s，power3.out），每份带 0.38s 的落地弹跳：抬起量从 6 降到 2，再有一次 9px 的过冲回落。\n\n撕裂用五份纸堆拷贝搭出来。一条 x 970 的锯齿线把纸堆分开，撕裂头 2.6–3.55s 从 130px 走到 990px（power2.inOut）。撕裂头上方，每一半沿线裁切，并绕撕裂头做最大 0.115 的剪切变形，撕裂头往下走时 V 形缺口随之张开。再把一份提亮的拷贝裁在线上，正常拷贝裁在线内侧 6–16px，就留出一圈白色纤维带；3.5s 起用 1.3s 把两半拉开（1250px × t²，旋转 9° × t^1.5）。把奶油色 Tidy 界面（1240x800px）裁成两条撕边之间的多边形，沿两条撕边各画一条 26px 黑色描边并虚化当作阴影。界面上放三个 360x320px 牛皮纸文件夹，标签 38px，带 52px 绿色圆点。4.6s、4.95s、5.3s 在每个文件夹上盖一个绿色对勾（7 格挤压动画），5.6s 翻入深色的 All sorted 标签，保持可读到 7.35s。\n\n点击复制按钮，把配方发给 Claude Code 或 Codex，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会做出纸片、撕裂的几何和按格取样的时间线。7.3–7.8s 清走界面，7.62s 落下 150px 的字标图形，字母 T、i、d、y（190px）分别在 7.76s、7.90s、8.04s、8.18s 落下，46px 标语 8.2–8.7s 淡入。字母落定后停止全部抖动，让 8.7–11s 静止。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
+      }
+    ],
+    "alt": "一堆纸被从中间撕开，缺口里露出奶油色纸面上的 Receipts 48、Invoices 12、Tax 2026 三个文件夹。",
+    "faq": [
+      [
+        "产品片里的剪纸动画是什么？",
+        "剪纸动画用平面纸片搭画面：纸片有剪切边、小幅抬起阴影，动作按格跳动，像定格剪纸片。在产品片里，它适合本来就是纸的东西（文件、小票、文件夹），每秒 15 格的跳动给画面一种手作感。"
+      ],
+      [
+        "怎样让撕纸效果一眼能看懂？",
+        "让观众看到清楚的撕边，也看到撕边下面是什么。让一条锯齿线带着撕裂头从上到下穿过纸堆，用剪切变形在撕裂头上方张开 V 形缺口，两侧撕边留一圈白色纤维带，下一层纸只从缺口里露出来，并且每条撕边旁有一道柔和阴影。两半用加速曲线拉开（1.3s 内 1250px × t²），再加 9° 旋转。"
+      ],
+      [
+        "可以免费使用吗？",
+        "可以。Motionboard 免费，使用 MIT 许可证，你可以在个人和商业项目里使用、修改配方和它生成的视频。许可证只要求复制配方文件时保留版权声明。"
+      ]
+    ]
+  }
+}

@@ -125,10 +125,10 @@
     "flipbook-animation",
     "signature-animation",
     "underline-animation",
+    "arrow-animation",
     "bar-chart-animation",
     "card-flip-animation",
-    "chat-animation",
-    "confetti-success-animation"
+    "chat-animation"
   ],
   "en": {
     "keyword": "Whiteboard Animation",

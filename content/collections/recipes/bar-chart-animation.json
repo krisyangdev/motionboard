@@ -131,10 +131,10 @@
     "before-and-after-slider",
     "dither-effect",
     "thermal-camera-effect",
+    "arrow-animation",
     "card-flip-animation",
     "chat-animation",
-    "confetti-success-animation",
-    "control-driven-change"
+    "confetti-success-animation"
   ],
   "en": {
     "keyword": "Bar Chart Animation",

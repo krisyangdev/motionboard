@@ -131,10 +131,10 @@
     "wireframe-re-layout",
     "focus-hop",
     "dock-arrival",
+    "arrow-animation",
     "bar-chart-animation",
     "card-flip-animation",
-    "chat-animation",
-    "confetti-success-animation"
+    "chat-animation"
   ],
   "en": {
     "keyword": "Pile-up and Clear",

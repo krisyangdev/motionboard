@@ -1,0 +1,194 @@
+{
+  "slug": "earth-zoom-effect",
+  "category": [
+    "open"
+  ],
+  "media": {
+    "kind": "video",
+    "src": "https://media.motionboard.app/orbit-zoom.mp4",
+    "poster": "https://media.motionboard.app/orbit-zoom.jpg",
+    "width": 1920,
+    "height": 1080,
+    "duration": 11
+  },
+  "data": {
+    "n": 113,
+    "cat": "D",
+    "star": false,
+    "video": "orbit-zoom",
+    "posterAt": 1.5,
+    "samples": [],
+    "text": {
+      "en": {
+        "why": "One camera value drives everything. The zoom is an exponential, scale = e^(u·ln 4320), with u eased by power2.inOut, so the speed feels constant in log space while the ease gives a slow start, a fast middle and a gentle landing. Five levels are nested, each drawn at the exact position and size it has inside the level above, with the same target point at the centre of every one. The ratios between levels are 9, 12, 10 and 4, so a new level is always a small patch around the target before it becomes a full frame. The hand-offs are invisible because each level is built from the geometry of the one above: the city map draws the same coast and river as the region map, scaled 12 times, and the roof level is the neighbourhood level redrawn 4 times larger. A level fades in only while it is small, from 0.2 to 0.34 of the frame, and the parent keeps showing the same place underneath. The globe-to-region hand-off uses a round mask with a wide feather, and the region map starts in the globe's own colours and shifts to the lighter map palette between 2.0 and 3.0s, so the viewer never sees two coastlines. A glowing dot at the target on every level lets the eye follow one point. Cloud wisps fly past the camera at about 2.2s, which sells the first drop through the atmosphere. The pin and the courier card come only after the camera has stopped, so the end of the move is a place the product can point at. There is one accent color, orange #ff6a1a.",
+        "spec": [
+          [
+            "Timing",
+            "Film 11s. The globe turns 0–2.2s and slows to rest; zoom 0.8–6.4s (4320 times in total); the target glides to the screen centre by about 2.5s; cloud wisps pass the camera 1.7–3.4s (about 2.2s at the middle); the region map takes over 1.8–2.8s, the city map 3.2–3.8s, the neighbourhood 4.0–4.8s and the roof 4.7–6.4s; the guide dot fades 6.2–6.5s; the pin falls 6.3–6.65s and settles by 7.2s; pulse rings at 6.65s and 7.15s; the card slides up 6.5–7.0s; card and pin clear 8.0–8.25s; the map dims 8.0–8.5s; the lockup arrives 8.25–8.75s and holds to the end"
+          ],
+          [
+            "Easing",
+            "Camera u uses power2.inOut computed in code (2x² for the first half, 1−2(1−x)² for the second) and scale = e^(u·ln 4320); the target glide and the level fades use smoothstep; the globe spin eases to rest with (1−x)²; the pin falls with power2.in, squashes and bounces with power2.out and power2.in; the card slide and the lockup mark and wordmark use expo.out; the tagline uses power2.out; the rings use power2.out; card exit uses power2.in; the dim uses power2.inOut"
+          ],
+          [
+            "Camera",
+            "One zoom into one fixed target point, with no pan after about 2.5s. Level n has screen scale s_n = e^(ln Z − ln P_n), where P is the product of the earlier ratios (1, 9, 108, 1080, 4320). A level is drawn once s_n reaches 0.2, fades in as s_n goes 0.2 to 0.34 and becomes the base once s_n reaches 1. Square levels feather 7% of the frame width at the edges. The region level uses a round mask of radius 700 × s, clear inside 30% of the radius and opening to the full frame as s goes 0.55 to 0.95. The starfield scales with e^(0.45·ln Z)"
+          ],
+          [
+            "Subject",
+            "Globe 860px across (rendered at 760px and scaled up), from 1024x512 seeded value-noise textures for elevation, dryness and cloud, lit from the upper left with an atmosphere rim and a soft terminator; region map with a coast, green land, a river, a pale urban area, six city dots and labels at 32px and 38px; city map with an 84x60px block grid, 8px streets, pale yellow avenues every 7th and 4th street, the park Mill Park, the river and sea in #86c0e2 and labels at 28px; neighbourhood with 760x520px blocks of 10 lots, roofs, trees, four cars and an orange scooter dot moving at 320px/s; the roof level is the same world 4 times larger, with the target house at 116x80px, roof #e2754d, solar panels, a chimney and a porch-lamp glow; the pin is 120x150px; the card is 680x150px with a 92px courier avatar and Arriving in 9 min at 36px; the lockup is a 150px mark, Porchlight at 140px and a 44px tagline"
+          ],
+          [
+            "Sync",
+            "The target dot sits at the same point on every level, so each new level opens around it; the region map starts in the globe's colours at 1.8s and reaches the map palette by 3.0s; the scooter crosses the street above the target during the neighbourhood level; the guide dot fades 6.2–6.5s while the pin falls onto the same point; the card rises as the pin lands at 6.65s and the first ring starts on the landing; the canvas is frozen from 8.0s so nothing moves behind the lockup hold"
+          ],
+          [
+            "Style",
+            "Space background <code>#02030a</code>, one accent orange <code>#ff6a1a</code>; map palette with sea <code>#86c0e2</code>, blocks <code>#cfe2b8</code>, streets <code>#fbfaf6</code>, avenues <code>#fde8a6</code>; Inter throughout, wordmark weight 700; the dim before the lockup is <code>#0a1124</code> at 90%; a vignette reaching 26% at the edges"
+          ]
+        ],
+        "prompt": "Build an 11-second, 1920x1080, 30 fps film called Orbit Zoom for a fictional product, Porchlight (a local delivery app). It is one continuous zoom from the Earth in orbit down to a single house, built as nested levels on one canvas that is redrawn from timeline time in an onUpdate callback. Never crossfade between unrelated pictures. Use GSAP 3.14.2 with one paused timeline, a seeded PRNG and no Math.random, CSS animations or WebGL. Background #02030a, accent orange #ff6a1a, font Inter.\n\nCamera: u = power2.inOut over 0.8–6.4s (2x² for x < 0.5, otherwise 1−2(1−x)²), ln Z = u × ln 4320. Five levels with ratios 9, 12, 10 and 4 between them, so level n has screen scale s_n = e^(ln Z − ln P_n) with P = 1, 9, 108, 1080, 4320. Every level is a 1920x1080 frame with the target at its centre, drawn at scale s_n around one anchor; the anchor starts on the globe's target point and moves to the screen centre by ln Z = 1.6 with smoothstep. Draw the highest level with s_n ≥ 1 as the base and each level above it as a child with alpha smoothstep(0.2, 0.34, s_n), feathered 7% of the frame width at its edges. The globe-to-region child uses a round mask of radius 700 × s, clear inside 30% of the radius, opening to the full frame as s goes 0.55 to 0.95.\n\nLevels. (1) A globe 860px across, rendered every frame at 760px by inverse sphere mapping from 1024x512 seeded 3D value-noise textures (elevation, dryness, clouds): deep blue sea, green and ochre land, a separate cloud layer drifting 0.05 rad/s, a blue atmosphere rim and a soft terminator lit from the upper left, on 320 stars. It turns 0.5 rad and eases to rest at 2.2s. Force a coast through the target point, land to the north. (2) A region map: sea with shallow bands along the coast, green land, a river from the upper right to a mouth beside the target, a pale urban area under the target, six city dots and labels at 32px. Its sea and land start in the globe's colours and shift to the lighter map palette (sea #86c0e2) between 2.0 and 3.0s. (3) A city map in map-app style: 84x60px blocks with 8px streets, avenues in #fde8a6 every 7th vertical and 4th horizontal street, house footprints, the park Mill Park, the same coast and river as level 2 scaled 12 times, labels at 28px. (4) The neighbourhood from above: the same grid scaled 10 times, 760x520px blocks of 10 lots, coloured roofs, trees, four cars and an orange scooter dot moving along the street at 320px/s. (5) The same world drawn 4 times larger, with shingle lines, a chimney, flowerbeds, lawn stripes and the target house (116x80px, roof #e2754d, solar panels). Derive levels 3 to 5 from one shared set of coordinates.\n\nExtras. Six soft white cloud wisps fly outward past the camera between 1.7 and 3.4s. Draw a glowing guide dot (4.5px core, 8px orange ring, 28px glow) at the anchor on every level and fade it out 6.2–6.5s.\n\nAfter the zoom. A pin (120x150px teardrop, orange gradient, white house glyph) falls onto the roof 6.3–6.65s with power2.in, squashes, bounces 34px then 9px and settles by 7.2s; two rings grow from scale 0.3 to 3.4 at 6.65s and 7.15s; a white card (680x150px, radius 32px) slides up 6.5–7.0s with expo.out, holding a courier avatar and Arriving in 9 min at 36px. At 8.0s freeze the canvas, clear the card and pin in 0.25s and dim the map to 90% #0a1124 over 0.5s. Lockup 8.25–8.75s: an orange 150px mark, Porchlight at 140px weight 700 and the tagline From anywhere to your door. at 44px, holding still to 11s.",
+        "says": [
+          "The camera falls from orbit through the clouds down to one house",
+          "Zooming into a map until you can see the street and the roof",
+          "The whole planet to a single address in one move"
+        ],
+        "vs": [
+          [
+            "infinite-zoom",
+            "Infinite Zoom dives through four nested UI screens and lands back on the first so it loops; Orbit Zoom is one dive from orbit through a region map, a city and a block down to one house, and it ends on a pin and a lockup."
+          ],
+          [
+            "map-pin-animation",
+            "Map Pin Drop starts on a map, drops a pin and zooms out to draw a route; Orbit Zoom zooms in from space to a single address and drops the pin at the end of the dive."
+          ]
+        ]
+      },
+      "zh": {
+        "why": "全片由一个镜头值驱动。缩放是指数式的，scale = e^(u·ln 4320)，u 用 power2.inOut 缓动，所以在对数空间里速度是恒定的，缓动让它慢起步、中段快、轻轻落地。五个层级互相嵌套，每一层都画在它在上一层里的准确位置和大小，每一层的中心都是同一个目标点。层级之间的比例是 9、12、10、4，所以新的一层总是先以目标点周围的一小块出现，再长成整个画面。换层看不出来，因为每一层都由上一层的几何生成：城市地图画的是和地区地图相同的海岸和河流，放大 12 倍；屋顶层就是街区层放大 4 倍重画。一层只在还很小的时候淡入，从画面的 0.2 到 0.34，上一层始终在下面显示同一个地方。地球到地区的交接用带宽羽化的圆形遮罩，地区地图一开始用地球自己的颜色，在 2.0 到 3.0s 之间过渡到较浅的地图色，所以观众看不到两条海岸线。目标点在每一层上都有一个发光的小点，让眼睛跟着同一个点。云丝在约 2.2s 从镜头边飞过，交代出第一段穿过大气的下落。定位针和骑手卡片在镜头停下之后才出现，所以动作的终点是一个产品可以指向的地方。全片只用一个强调色橙色 #ff6a1a。",
+        "spec": [
+          [
+            "时长",
+            "全片 11s。地球 0–2.2s 转动并减速到静止；缩放 0.8–6.4s（总共 4320 倍）；目标点约 2.5s 滑到画面中心；云丝 1.7–3.4s 从镜头边飞过（中点约 2.2s）；地区地图 1.8–2.8s 接管，城市地图 3.2–3.8s，街区 4.0–4.8s，屋顶 4.7–6.4s；引导点 6.2–6.5s 淡出；定位针 6.3–6.65s 落下，7.2s 前稳定；脉冲圈 6.65s 和 7.15s 各一次；卡片 6.5–7.0s 升起；卡片和定位针 8.0–8.25s 退出；地图 8.0–8.5s 变暗；字标 8.25–8.75s 出现并保持到片尾"
+          ],
+          [
+            "缓动",
+            "镜头 u 用代码算出的 power2.inOut（前半段 2x²，后半段 1−2(1−x)²），scale = e^(u·ln 4320)；目标点滑动和各层淡入用 smoothstep；地球自转用 (1−x)² 缓到静止；定位针落下用 power2.in，挤压和弹跳用 power2.out 与 power2.in；卡片升起、字标图形和字标文字用 expo.out；标语用 power2.out；脉冲圈用 power2.out；卡片退出用 power2.in；变暗用 power2.inOut"
+          ],
+          [
+            "镜头",
+            "对一个固定目标点做一次缩放，约 2.5s 之后不再平移。第 n 层的屏幕缩放 s_n = e^(ln Z − ln P_n)，P 是前面各比例的乘积（1、9、108、1080、4320）。s_n 到 0.2 时开始绘制，s_n 从 0.2 到 0.34 淡入，到 1 时成为底层。方形层的边缘羽化画面宽度的 7%。地区层用半径 700 × s 的圆形遮罩，半径 30% 以内完全显示，s 从 0.55 到 0.95 时展开到整个画面。星空随 e^(0.45·ln Z) 放大"
+          ],
+          [
+            "主体",
+            "地球直径 860px（按 760px 渲染再放大），由 1024x512 的种子值噪声纹理（海拔、干燥度、云）生成，左上方打光，带大气边缘光和柔和的明暗界线；地区地图有海岸、绿色陆地、河流、浅色城区、6 个城市点和 32px、38px 的标注；城市地图是 84x60px 的街区网格，街道 8px，每隔第 7 条竖街和第 4 条横街是浅黄色大道，有 Mill Park 公园，河流和海面 #86c0e2，标注 28px；街区层是 760x520px、每块 10 个地块的街区，有屋顶、树、四辆车和一个以 320px/s 移动的橙色送货点；屋顶层是同一个世界放大 4 倍，目标房子 116x80px，屋顶 #e2754d，带太阳能板、烟囱和门廊灯的光晕；定位针 120x150px；卡片 680x150px，带 92px 的骑手头像和 36px 的 Arriving in 9 min；字标是 150px 的图形、140px 的 Porchlight 和 44px 的标语"
+          ],
+          [
+            "同步",
+            "目标点在每一层上都在同一个位置，所以每个新层都围着它展开；地区地图 1.8s 起用地球的颜色，3.0s 前过渡到地图色；街区层期间送货点从目标上方的街道穿过；引导点 6.2–6.5s 淡出，同时定位针落在同一个点上；定位针 6.65s 落地时卡片升起，第一圈脉冲从落地开始；画布从 8.0s 起冻结，字标保持期间背后没有任何运动"
+          ],
+          [
+            "风格",
+            "太空背景 <code>#02030a</code>，唯一强调色橙色 <code>#ff6a1a</code>；地图配色：海面 <code>#86c0e2</code>、街区 <code>#cfe2b8</code>、街道 <code>#fbfaf6</code>、大道 <code>#fde8a6</code>；全片 Inter，字标 700；字标前的变暗层是 <code>#0a1124</code>，90% 不透明度；暗角边缘 26%"
+          ]
+        ],
+        "prompt": "用「轨道缩放（Orbit Zoom）」做一支 11 秒、1920x1080、30fps 的产品片，虚构产品 Porchlight（本地配送 App）。整支片是一次连续的缩放，从轨道上的地球一路降到一栋房子，用嵌套的层级在一张画布上完成，画布在 onUpdate 里按时间线时间重画。不要在无关的画面之间做交叉淡化。用 GSAP 3.14.2、一条暂停的时间线、带种子的随机数和值噪声，不用 Math.random、CSS 动画和 WebGL。背景 #02030a，强调色橙色 #ff6a1a，字体 Inter。\n\n镜头：u 在 0.8–6.4s 用 power2.inOut（x < 0.5 时 2x²，否则 1−2(1−x)²），ln Z = u × ln 4320。五个层级，层间比例 9、12、10、4，第 n 层的屏幕缩放 s_n = e^(ln Z − ln P_n)，P = 1、9、108、1080、4320。每一层是 1920x1080 的画面，目标点在画面中心，围绕同一个锚点按 s_n 缩放绘制；锚点一开始在地球的目标点上，用 smoothstep 在 ln Z = 1.6 之前移到屏幕中心。把 s_n ≥ 1 的最高一层画成底层，它之上的每一层作为子层，透明度 smoothstep(0.2, 0.34, s_n)，边缘羽化画面宽度的 7%。地球到地区的子层用半径 700 × s 的圆形遮罩，半径 30% 以内完全显示，s 从 0.55 到 0.95 时展开到整个画面。\n\n层级。（1）直径 860px 的地球，每帧按 760px 用反向球面映射渲染，纹理是 1024x512 的种子 3D 值噪声（海拔、干燥度、云）：深蓝海面、绿色和赭色陆地、单独的云层（每秒漂移 0.05 弧度）、蓝色大气边缘光、左上方打光的柔和明暗界线和很弱的海面高光，背景 320 颗星。地球转 0.5 弧度，2.2s 缓到静止。强制让一条海岸线穿过目标点，陆地在北侧。（2）地区地图：沿海岸的浅水带、带柔和噪声起伏的绿色陆地、从右上流到目标点旁入海口的河流、目标点下的浅色城区、6 个城市点、标注 Port Aldern（32px）和 Aldern Bay。海面和陆地先用地球的颜色，在 2.0 到 3.0s 之间过渡到较浅的地图色（海面 #86c0e2）。（3）地图 App 风格的城市地图：84x60px 的街区、8px 的街道、每隔第 7 条竖街和第 4 条横街是 #fde8a6 的大道、房屋轮廓、带水池的 Mill Park 公园、和第 2 层相同的海岸与河流（放大 12 倍）、28px 的标注（Harbor St、Mill Ave、Aldern River）。（4）俯视街区：同一张网格放大 10 倍，760x520px 的街区、每块 10 个地块、彩色屋顶、树、四辆车和一个以 320px/s 沿街移动的橙色送货点。（5）同一个世界放大 4 倍，加上瓦片线、烟囱、花坛、草坪条纹和目标房子（116x80px，屋顶 #e2754d，太阳能板，门廊灯的暖色光晕）。第 3 到第 5 层从同一套坐标派生，保证每次换层看到的是同一个地方。\n\n附加。6 团柔和的白色云丝在 1.7–3.4s 向外飞过镜头，大小按 e^(1.5 × ln Z 的变化) 增长。每一层都在锚点画一个发光的引导点（4.5px 内核、8px 橙色圆环、28px 光晕），6.2–6.5s 淡出。\n\n缩放之后。定位针（120x150px 水滴形，橙色渐变，白色房子图标）6.3–6.65s 用 power2.in 落在屋顶上，挤压，弹起 34px 再 9px，7.2s 前稳定；两圈脉冲在 6.65s 和 7.15s 从缩放 0.3 扩到 3.4；白色卡片（680x150px，圆角 32px）6.5–7.0s 用 expo.out 升起，里面是骑手头像和 36px 的 Arriving in 9 min。8.0s 冻结画布，0.25s 内清掉卡片和定位针，0.5s 内把地图压暗到 90% 的 #0a1124。字标 8.25–8.75s：150px 橙色图形、700 字重 140px 的 Porchlight 和 44px 的标语 From anywhere to your door.，保持静止到 11s。最后加一层边缘 26% 的暗角。",
+        "says": [
+          "镜头从轨道穿过云层，落到一栋房子上",
+          "在地图上一路放大，直到看见街道和屋顶",
+          "从整个星球到一个地址，一气呵成"
+        ],
+        "vs": [
+          [
+            "infinite-zoom",
+            "无限缩放是穿过四层嵌套的界面再落回第一屏，所以能循环；轨道缩放是一次从轨道出发，穿过地区地图、城市和街区，落到一栋房子上，最后是定位针和字标。"
+          ],
+          [
+            "map-pin-animation",
+            "地图定位针动画从地图上开始，落下定位针后拉远画出路线；轨道缩放是从太空推进到一个地址，在下潜的终点落下定位针。"
+          ]
+        ]
+      }
+    }
+  },
+  "published": "2026-12-07",
+  "updated": "2026-12-07",
+  "related": [
+    "showcase-wall",
+    "holographic-effect",
+    "stop-motion-effect",
+    "parallax-effect",
+    "3d-ribbon-text-animation",
+    "aurora-background",
+    "branching-growth",
+    "gradient-text-animation"
+  ],
+  "en": {
+    "keyword": "Earth Zoom Effect",
+    "demand": {
+      "source": "dataforseo",
+      "note": "US monthly search volume 74000 for \"zoom to earth\", 2400 for \"earth zoom\" and 480 for \"zoom out from earth\" (DataForSEO keyword overview)",
+      "checked": "2026-12-03"
+    },
+    "title": "Earth Zoom Effect: Example and Code Recipe",
+    "description": "An earth zoom effect: one continuous zoom from orbit through a region, a city and a block down to a single house. Make it with Claude Code or Codex.",
+    "lede": "The Earth turns in orbit, then the camera zooms toward one coastline. A region map, a city map, a neighbourhood and a single roof open one inside another around a glowing dot, a pin drops on the roof and a card says Arriving in 9 min before the Porchlight lockup.",
+    "name": "Earth Zoom Effect",
+    "ownName": "Orbit Zoom",
+    "body": [
+      {
+        "h2": "How to make an Earth Zoom Effect with Claude Code or Codex",
+        "body": "Drive every level from one zoom value: scale = e^(u·ln 4320), with u eased by power2.inOut over 0.8–6.4s. Nest five levels, each drawn at the exact position and size it has inside the level above and each with the target point at its centre: globe, region map, city map, neighbourhood and one roof, with ratios of 9, 12, 10 and 4. This is one continuous zoom through nested levels, never a crossfade between unrelated pictures. A new level appears as a small patch around the target, fades in while it is still between 0.2 and 0.34 of the frame, and the level above keeps showing the same place underneath.\n\nBuild each level from the geometry of the one above so the hand-offs match. The region map and the city map draw the same coast and river at different scales, the city grid is the neighbourhood world seen 10 times smaller, and the roof level is the neighbourhood drawn 4 times larger with shingles and a chimney added. Use a round mask with a wide feather for the globe-to-region hand-off, start the region map in the globe's own colours and move it to the lighter map palette between 2.0 and 3.0s. Put a glowing guide dot at the target on every level and let six cloud wisps fly past the camera at about 2.2s.\n\nPress the copy button to send this recipe to Claude Code or Codex, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the noise globe, the maps and the camera math. After the camera lands at 6.4s, drop the pin on the roof at 6.3–6.65s, slide up a courier card saying Arriving in 9 min at 6.5s, then dim the map at 8.0s and settle the Porchlight lockup by 8.75s. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
+      }
+    ],
+    "alt": "The Earth in orbit against a starfield, with clouds, a green island and a glowing dot marking the target on its coast.",
+    "faq": [
+      [
+        "What is an earth zoom effect?",
+        "An earth zoom starts on the planet seen from orbit and zooms down through a region, a city and a street to one building. A good one is a single continuous zoom through nested levels, never a crossfade between unrelated pictures, so the viewer feels the camera falling toward one place."
+      ],
+      [
+        "How do you keep a zoom through five levels continuous?",
+        "Draw each level at the exact position and size it has inside the level above, with the target at the centre of every level, and drive all of them from one exponential zoom value. Build each level from the geometry of the one above (the same coast, river and street grid at another scale), fade a level in only while it is a small patch, and put a glowing dot on the target so the eye can follow it."
+      ],
+      [
+        "Is it free to use?",
+        "Yes. Motionboard is free and MIT licensed, so you can use and modify the recipes and the films they produce in personal and commercial projects. The licence asks only that copies of the recipe files keep the copyright notice."
+      ]
+    ]
+  },
+  "zh": {
+    "keyword": "地球缩放效果",
+    "demand": {
+      "source": "autocomplete",
+      "note": "Google autocomplete for \"从太空\": 从太空看地球; 从太空望向地球 影像 (\"地球缩放\" and \"地球变焦\" returned no suggestions)",
+      "checked": "2026-12-07"
+    },
+    "title": "地球缩放效果：示例与代码配方",
+    "description": "从太空看地球开始，连续缩放穿过地区、城市和街区，落到一栋房子上。用 Claude Code 或 Codex 按免费配方做出地球缩放效果。",
+    "lede": "地球在轨道上转动，镜头随后推向一段海岸线。地区地图、城市地图、街区和一栋屋顶围着一个发光的点一层套一层展开，定位针落在屋顶上，卡片写着 Arriving in 9 min，接着是 Porchlight 字标。",
+    "name": "地球缩放效果",
+    "ownName": "轨道缩放",
+    "body": [
+      {
+        "h2": "用 Claude Code 或 Codex 做地球缩放效果",
+        "body": "用一个缩放值驱动所有层级：scale = e^(u·ln 4320)，u 在 0.8–6.4s 用 power2.inOut 缓动。嵌套五个层级，每一层都画在它在上一层里的准确位置和大小，并且每一层的中心都是目标点：地球、地区地图、城市地图、街区和一栋屋顶，层间比例 9、12、10、4。这是一次穿过嵌套层级的连续缩放，没有在无关画面之间做交叉淡化。新的一层先以目标点周围的一小块出现，在还占画面 0.2 到 0.34 的时候淡入，上一层始终在下面显示同一个地方。\n\n每一层都由上一层的几何生成，这样换层才对得上。地区地图和城市地图用不同比例画同一条海岸和河流，城市网格就是街区世界缩小 10 倍，屋顶层是街区放大 4 倍再加上瓦片和烟囱。地球到地区的交接用带宽羽化的圆形遮罩，地区地图一开始用地球自己的颜色，在 2.0 到 3.0s 之间过渡到较浅的地图色。每一层的目标点上都放一个发光的引导点，约 2.2s 让 6 团云丝从镜头边飞过。\n\n点击复制按钮，把配方发给 Claude Code 或 Codex，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会做出噪声地球、各层地图和镜头计算。镜头 6.4s 落定后，在 6.3–6.65s 把定位针落在屋顶上，6.5s 升起写着 Arriving in 9 min 的骑手卡片，8.0s 把地图压暗，8.75s 前让 Porchlight 字标落定。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
+      }
+    ],
+    "alt": "星空中的地球，有云层和一座绿色岛屿，岛的海岸上有一个发光的点标出目标位置。",
+    "faq": [
+      [
+        "地球缩放效果是什么？",
+        "地球缩放从轨道上看到的星球开始，一路放大穿过地区、城市和街道，落到一栋建筑上。好的地球缩放是一次穿过嵌套层级的连续缩放，没有在无关画面之间做交叉淡化，观众感觉到镜头在朝一个地方坠落。"
+      ],
+      [
+        "怎样让穿过五个层级的缩放保持连续？",
+        "把每一层画在它在上一层里的准确位置和大小，每一层的中心都是目标点，并用一个指数缩放值驱动所有层级。每一层都由上一层的几何生成（同一条海岸、河流和街道网格，只是比例不同），一层只在还是一小块的时候淡入，再在目标点上放一个发光的点，让眼睛能跟着它。"
+      ],
+      [
+        "可以免费使用吗？",
+        "可以。Motionboard 免费，使用 MIT 许可证，你可以在个人和商业项目里使用、修改配方和它生成的视频。许可证只要求复制配方文件时保留版权声明。"
+      ]
+    ]
+  }
+}

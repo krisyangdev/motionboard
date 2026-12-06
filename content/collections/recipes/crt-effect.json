@@ -1,0 +1,201 @@
+{
+  "slug": "crt-effect",
+  "category": [
+    "close"
+  ],
+  "media": {
+    "kind": "video",
+    "src": "https://media.motionboard.app/crt-power.mp4",
+    "poster": "https://media.motionboard.app/crt-power.jpg",
+    "width": 1920,
+    "height": 1080,
+    "duration": 11
+  },
+  "data": {
+    "n": 118,
+    "cat": "D",
+    "star": false,
+    "video": "crt-power",
+    "posterAt": 4.9,
+    "samples": [
+      {
+        "t": "Claude Fable 5.1",
+        "id": "ROF2Nv_KjOM",
+        "at": "0:34–0:37",
+        "s": 34
+      }
+    ],
+    "text": {
+      "en": {
+        "why": "A CRT is recognised from a few signals that all come from the glass, so every one of them is a separate layer on top of a clean picture: a dark line every 4px, fine red, green and blue stripes, a soft glow around bright text, a 1px red and blue offset, edge darkening inside a rounded glass and a faint flicker. None of them uses snow, noise bars or tracking errors, which keeps the picture sharp enough to read at 40px and keeps the look apart from tape and static. The power-on and power-off give the shot its story: a line opens into a picture, and later the picture collapses to a line, then a dot, then dark. The terminal content fits the screen, because a deploy command with a filling progress bar and two check lines is a short sequence with a clear result, and the result lines land with more than 1.4s left before the power-off. The lockup comes back on the same dark glass, so the tube that went out is the tube that shows the brand, and it holds still after the phosphor has warmed up. There is one color, amber #ffb000.",
+        "spec": [
+          [
+            "Timing",
+            "Film 11s. Beam line 0.3s (0.18s); picture opens 0.5–1.0s with a 5% overshoot and a flash; title letters 1.0–1.63s (0.09s apart); status line 1.75–2.35s; command types 1.9–2.85s; build line 2.95s; progress bar fills 3.0–3.85s; result lines 3.95s and 4.15s; prompt 4.4s; refresh band rolls 1.4–5.3s; power-off squash 5.6–5.85s (0.25s); line to dot 5.85–6.15s (0.3s); dot fades 6.2–6.75s and the afterglow to 7.06s; lockup mark 7.1s (0.6s), wordmark letters from 7.3s (0.07s apart), tagline 7.95s (0.5s); settled at 8.45s and held to the end (2.55s)"
+          ],
+          [
+            "Easing",
+            "Line snap-on and picture opening expo.out, settle sine.inOut; white-out and flash power2.out; power-off squash power2.in and line shrink power3.in; afterglow and lockup fades power2.out; typing is stepped from timeline time with a seeded 26–54ms gap per character, the progress bar fills with a cubic ease-in-out in 26 character steps, the cursor blinks every 0.4s; the refresh band is linear"
+          ],
+          [
+            "Camera",
+            "Locked, straight-on, no camera move. The picture sits inside a 1600x900px glass centred in the frame, in a 1800x1020px bezel; the curved-glass feel comes from the rounded mask, a 130px inner shadow and a radial edge darkening, with no lens warp on the content"
+          ],
+          [
+            "Subject",
+            "Glass radius 110px by 90px, bezel radius 130px. Title TERMLOOP from 5x7 cells, 15px squares on a 17px pitch, 119px tall and 800px wide, left edge of the text block at 360px in the glass; status line 32px mono at 68% opacity; command and output lines 40px mono on a 60px line height; progress bar 26 characters of █ and ░ with a percentage; two ✓ lines; block cursor 22x38px. The beam is 1600x8px with a glow; the dot is 14px with a 240px radial afterglow. Lockup: a 150px amber rounded square mark with a dark > and _, the wordmark Termloop at 140px and the tagline at 44px mono, centred in the glass"
+          ],
+          [
+            "Sync",
+            "The line is on screen 0.2s before the picture opens and the flash peaks 0.05s after it starts; the first result line lands 0.1s after the bar reaches 100%; the squash ends on the frame the line takes over and the line becomes the dot on the frame it reaches 14px; the bezel's amber spill rises with the picture, falls with the power-off and returns for the lockup; flicker and the refresh band stop before the lockup, so nothing moves from 8.45s"
+          ],
+          [
+            "Style",
+            "Black, one accent amber <code>#ffb000</code> with the title highlight <code>#ffd05a</code>; scanline 2px at 34% black on a 4px period; 3px R/G/B multiply mask; bloom copies at 6px blur (50%) and 26px blur (60%); red <code>#ff3a14</code> copy 1px left at 62% and blue <code>#4a78ff</code> copy 1px right at 50%; flicker ±1.5% from 0.95s to 5.6s; wordmark Inter 700 with a soft amber glow, terminal text in the system monospace"
+          ]
+        ],
+        "prompt": "Build an 11-second, 1920x1080, 30 fps product film called CRT Power Cycle for a fictional product, Termloop (a terminal app). The frame is black with one amber phosphor color, #ffb000. Draw a dark bezel 1800x1020px (radius 130px, near-black brown gradient) with a glass 1600x900px centred in the frame (radius 110px by 90px, overflow hidden) and a soft amber spill on the bezel that follows the picture's brightness. Put each CRT effect on top of the picture as its own layer: scanlines (a repeating 4px pattern with 2px of black at 34%), an aperture-grille mask (3px-period stripes of light red, green and blue with mix-blend-mode multiply), bloom (two blurred copies of the picture, 6px at 50% and 26px at 60%, mix-blend-mode screen, placed under the scanlines), convergence (a red #ff3a14 copy 1px to the left at 62% and a blue #4a78ff copy 1px to the right at 50%, mix-blend-mode screen), edge darkening (a radial gradient that is clear to 42% and 68% black at the rim, plus a 130px inset shadow), a very soft diagonal sheen at the top left (peak 5%), a brightness flicker of ±1.5% from two summed sines between 0.95s and 5.6s, and one 300px refresh band (10% amber) that rolls down the glass from 1.4s to 5.3s. Use no snow, no noise bars and no tracking errors. Drive everything from one render(t) function on a single paused GSAP timeline; typed text, the progress bar and the cursor are computed from timeline time. Power-on: black until 0.3s; an 8px bright line grows from the centre to full width (0.3s, 0.18s, expo.out); at 0.5s the picture opens from a line at 0.8% height to 105% (0.34s, expo.out) and settles to 100% (0.16s, sine.inOut) while a white layer fades out over 0.55s and a glass flash peaks at 50% at 0.55s. Terminal, monospace 40px with a 60px line height, text block left edge at x=360 in the glass: the title TERMLOOP built from 5x7 cells (15px squares on a 17px pitch, 119px tall) appears one letter every 0.09s from 1.0s; at 1.75s the line v2.4.1 · tty1 · 48 sessions restored (32px, 68% opacity) types at 60 characters per second; at 1.9s the command $ termloop deploy --prod types over about 0.95s with a block cursor; building 14 services... appears at 2.95s; a 26-character bar made of █ and ░ with a percentage fills from 3.0s to 3.85s with a cubic ease-in-out; ✓ 14 services live in 8.2s appears at 3.95s and ✓ rollback point r-2291 saved at 4.15s; a new $ prompt with a block cursor blinking every 0.4s appears at 4.4s. Draw the checkmark as an SVG path so it does not depend on a font. Power-off: at 5.6s the picture squashes to a white line 0.8% high in 0.25s (power2.in); an 8px bright line takes over at 5.85s and shrinks to a 14px dot in 0.3s (power3.in); the dot fades over 0.55s from 6.2s while a 240px radial afterglow fades over 0.85s from 6.21s; the bezel spill drops to zero from 5.65s over 0.6s. Lockup on the same dark glass, with the scanlines and mask still on and everything else static: from 7.1s the mark (a 150px amber rounded square with a dark > and _) fades in over 0.6s, the wordmark Termloop (Inter 700, 140px, amber with a soft glow) lights up letter by letter from 7.3s every 0.07s, and the tagline Your shell, remembered. (44px monospace) fades in at 7.95s. Everything is settled by 8.45s and holds still to the end at 11s.",
+        "says": [
+          "The screen switches on as a bright line that opens into a picture",
+          "An old amber monitor with visible scanlines and a glow around the text",
+          "The picture shrinks to a line, then a dot, and the brand lights up on the dark glass"
+        ],
+        "vs": [
+          [
+            "vhs-effect",
+            "VHS Effect adds tape errors: noise bands, colour bleed, tracking shifts and a rolling picture. Here the picture stays clean, and the CRT look comes from scanlines, a phosphor mask, bloom, edge darkening and a power on and off."
+          ],
+          [
+            "tv-static-effect",
+            "TV Static Effect changes the channel into full-screen snow and rolls the picture. This film has no snow and no roll: the screen stays stable, shows a terminal and ends with the tube collapsing to a dot."
+          ]
+        ]
+      },
+      "zh": {
+        "why": "显像管靠几个特征被认出来，这些特征都来自玻璃屏本身，所以每一个都做成压在干净画面上的独立图层：每 4px 一条暗线、细小的红绿蓝竖条、亮字周围的柔光、红蓝 1px 错位、圆角玻璃里的边缘变暗和很轻的闪烁。全片不用雪花、噪点条和跟踪错误，字在 40px 下仍然清楚，也和录像带、电视雪花两种风格分得开。开机和关机给这个镜头一个完整的过程：一条亮线展开成画面，最后画面收成一条线、一个点、再归于黑暗。终端内容和屏幕相配：一条部署命令、一个填满的进度条和两行打勾结果，过程短、结果明确，结果行出现时离关机还有 1.4s 以上。字标回到同一块暗玻璃上，熄灭的那根显像管就是亮出品牌的那根，荧光粉点亮之后字标保持不动。全片只有一个颜色，琥珀色 #ffb000。",
+        "spec": [
+          [
+            "时长",
+            "全片 11s。亮线 0.3s 出现（0.18s）；画面 0.5–1.0s 展开，带 5% 过冲和一次闪光；标题字母 1.0–1.63s 逐个出现（间隔 0.09s）；状态行 1.75–2.35s；命令 1.9–2.85s 敲出；构建行 2.95s；进度条 3.0–3.85s 填满；结果行 3.95s 和 4.15s；提示符 4.4s；刷新带 1.4–5.3s 下移；关机压扁 5.6–5.85s（0.25s）；亮线收成光点 5.85–6.15s（0.3s）；光点 6.2–6.75s 淡出，余晖到 7.06s；字标图形 7.1s（0.6s），字母 7.3s 起逐个点亮（间隔 0.07s），标语 7.95s（0.5s）；8.45s 全部到位，静止保持到片尾（2.55s）"
+          ],
+          [
+            "缓动",
+            "亮线出现和画面展开 expo.out，回落 sine.inOut；白屏和闪光 power2.out；关机压扁 power2.in，亮线收缩 power3.in；余晖和字标淡入 power2.out；打字由时间线时间按步进算出，每个字符间隔取 26–54ms 的固定随机数，进度条用三次缓入缓出、26 格步进，光标每 0.4s 闪一次；刷新带线性"
+          ],
+          [
+            "镜头",
+            "固定正对，没有镜头运动。画面在 1600x900px 的玻璃里，玻璃居中放在 1800x1020px 的外框中；弧面玻璃的感觉来自圆角遮罩、130px 的内阴影和径向边缘变暗，画面内容本身不做镜头畸变"
+          ],
+          [
+            "主体",
+            "玻璃圆角 110px x 90px，外框圆角 130px。标题 TERMLOOP 用 5x7 的点阵格拼成，每格 15px 方块、间距 17px，高 119px、宽 800px，文字块左边在玻璃内 360px 处；状态行 32px 等宽字，不透明度 68%；命令和输出行 40px 等宽字，行高 60px；进度条 26 个 █ 和 ░ 字符加百分数；两行 ✓；块状光标 22x38px。亮线 1600x8px 带光晕，光点 14px，余晖是 240px 的径向渐变。字标：150px 的琥珀色圆角方块里是暗色 > 和 _，字标 Termloop 140px，标语 44px 等宽字，居中在玻璃内"
+          ],
+          [
+            "同步",
+            "亮线在画面展开前 0.2s 已经在屏幕上，闪光在展开开始后 0.05s 达到峰值；第一行结果在进度条到 100% 后 0.1s 出现；压扁结束的那一帧亮线接手，亮线收到 14px 的那一帧换成光点；外框的琥珀色漫射光随画面升起，随关机落下，字标出现时再回来；闪烁和刷新带在字标之前已经停掉，8.45s 之后画面里没有任何东西在动"
+          ],
+          [
+            "风格",
+            "黑底，唯一强调色琥珀色 <code>#ffb000</code>，标题高亮 <code>#ffd05a</code>；扫描线每 4px 一条、2px、黑 34%；3px 红绿蓝正片叠底栅格；辉光副本模糊 6px（50%）和 26px（60%）；红色 <code>#ff3a14</code> 副本向左 1px、62%，蓝色 <code>#4a78ff</code> 副本向右 1px、50%；0.95–5.6s 闪烁 ±1.5%；字标 Inter 700 带柔和琥珀光，终端文字用系统等宽字体"
+          ]
+        ],
+        "prompt": "用「显像管开关机（CRT Power Cycle）」做一支 11 秒、1920x1080、30fps 的产品片，虚构产品 Termloop（终端 App）。画面是黑底，只有一个荧光粉琥珀色 #ffb000。画一个 1800x1020px 的深色外框（圆角 130px，近黑的棕色渐变），中间放一块 1600x900px 的玻璃，居中，圆角 110px x 90px，内容溢出隐藏；外框上有一圈琥珀色漫射光，亮度跟着画面走。每个 CRT 效果都做成压在画面上的独立图层：扫描线（4px 周期，每 4px 里 2px 黑色，不透明度 34%）、荫罩栅格（3px 周期的浅红、浅绿、浅蓝竖条，mix-blend-mode: multiply）、辉光（画面的两份模糊副本，6px 模糊 50% 和 26px 模糊 60%，mix-blend-mode: screen，放在扫描线下面）、色彩会聚（红色 #ff3a14 副本向左 1px、62%，蓝色 #4a78ff 副本向右 1px、50%，mix-blend-mode: screen）、边缘变暗（径向渐变，42% 以内透明，边缘 68% 黑，再加 130px 的内阴影）、左上角一道很淡的斜向高光（峰值 5%）、0.95–5.6s 之间由两个正弦叠加出的 ±1.5% 亮度闪烁，以及一条 300px 高、10% 琥珀色的刷新带，1.4–5.3s 从上往下滚过玻璃。不用雪花、噪点条和跟踪错误。全部由一个 render(t) 函数和一条暂停的 GSAP 时间线驱动，打字、进度条和光标都按时间线时间算。开机：0.3s 之前全黑；0.3s 一条 8px 高的亮线从中心长到满宽（0.18s，expo.out）；0.5s 画面从 0.8% 高度的线展开到 105%（0.34s，expo.out）再回到 100%（0.16s，sine.inOut），同时白屏用 0.55s 淡出，玻璃上的闪光在 0.55s 达到 50% 峰值。终端用 40px 等宽字、行高 60px，文字块左边在玻璃内 x=360：标题 TERMLOOP 用 5x7 点阵格拼成（15px 方块、间距 17px、高 119px），从 1.0s 起每 0.09s 出现一个字母；1.75s 一行 v2.4.1 · tty1 · 48 sessions restored（32px，不透明度 68%）按每秒 60 个字符敲出；1.9s 命令 $ termloop deploy --prod 带块状光标用约 0.95s 敲出；2.95s 出现 building 14 services...；3.0–3.85s 一个 26 格、用 █ 和 ░ 拼的进度条加百分数，三次缓入缓出填满；3.95s 出现 ✓ 14 services live in 8.2s，4.15s 出现 ✓ rollback point r-2291 saved；4.4s 出现新的 $ 提示符，光标每 0.4s 闪一次。对勾用 SVG 路径画，不依赖字体。关机：5.6s 画面用 0.25s（power2.in）压成 0.8% 高的白线；5.85s 一条 8px 的亮线接手，用 0.3s（power3.in）收成 14px 的光点；光点从 6.2s 起用 0.55s 淡出，同时 240px 的径向余晖从 6.21s 起用 0.85s 淡出；外框的漫射光从 5.65s 起用 0.6s 降到 0。字标出现在同一块暗玻璃上，扫描线和栅格仍然保留，其余全部静止：7.1s 起图形（150px 琥珀色圆角方块，里面是暗色 > 和 _）用 0.6s 淡入，字标 Termloop（Inter 700，140px，琥珀色带柔光）从 7.3s 起每 0.07s 点亮一个字母，标语 Your shell, remembered.（44px 等宽字）7.95s 起用 0.5s 淡入。8.45s 全部到位，静止保持到 11s 片尾。",
+        "says": [
+          "屏幕开机时先是一条亮线，再展开成画面",
+          "老式琥珀色显示器，有看得见的扫描线，字周围有一层光晕",
+          "画面缩成一条线再缩成一个点，品牌在暗玻璃上亮起来"
+        ],
+        "vs": [
+          [
+            "vhs-effect",
+            "录像带效果加的是磁带错误：噪点带、色彩溢出、跟踪偏移和滚动的画面；这里画面始终干净，显像管的感觉来自扫描线、荧光粉栅格、辉光、边缘变暗和开关机。"
+          ],
+          [
+            "tv-static-effect",
+            "电视雪花效果把频道切到满屏雪花并让画面滚动；这支片子没有雪花也不滚动，屏幕稳定地显示终端，最后显像管收成一个光点。"
+          ]
+        ]
+      }
+    }
+  },
+  "published": "2026-12-07",
+  "updated": "2026-12-07",
+  "related": [
+    "rolling-credits",
+    "fisheye-effect",
+    "star-wars-text-crawl",
+    "dither-effect",
+    "app-icon-animation",
+    "blur-text-animation",
+    "button-click-animation",
+    "checkmark-animation"
+  ],
+  "en": {
+    "keyword": "CRT Effect",
+    "demand": {
+      "source": "dataforseo",
+      "note": "US monthly search volume 2400 for \"scan lines\", 1900 for \"crt filter\", 1000 for \"crt effect\" and 480 for \"crt shader\" (DataForSEO keyword overview)",
+      "checked": "2026-12-03"
+    },
+    "title": "CRT Effect: Example and Code Recipe",
+    "description": "A CRT power-on, amber phosphor terminal and power-off, with scanlines, phosphor mask and bloom. Make it with Claude Code or Codex.",
+    "lede": "A black screen lights as a bright line that opens into an amber terminal. A deploy command types, a progress bar fills and two check lines appear under scanlines and a soft glow. The picture then collapses to a line and a dot, and the Termloop lockup lights up on the dark glass.",
+    "name": "CRT Effect",
+    "ownName": "CRT Power Cycle",
+    "body": [
+      {
+        "h2": "How to make a CRT Effect with Claude Code or Codex",
+        "body": "Build the picture clean, then add each CRT signal as its own layer. Use 2px black scanlines at 34% on a 4px period, a 3px red, green and blue stripe mask with multiply blending, two blurred copies of the picture for bloom (6px at 50% and 26px at 60%, screen blending), a red copy 1px left and a blue copy 1px right, edge darkening plus a 130px inner shadow, and a ±1.5% flicker. Put the picture in a 1600x900px glass with a 110px by 90px radius inside a 1800x1020px bezel. Leave out snow, noise bars and tracking errors, so the text stays readable at 40px and the look stays apart from VHS and TV static.\n\nPower it on and off with transforms. At 0.3s an 8px line grows across the glass in 0.18s with expo.out. At 0.5s the picture opens from a line to 105% height in 0.34s and settles to 100% in 0.16s while a white layer fades out. Type the terminal from timeline time: the TERMLOOP title from 1.0s, the command $ termloop deploy --prod at 1.9s, a 26-character bar from 3.0s to 3.85s and the check lines at 3.95s and 4.15s. At 5.6s squash the picture to a line in 0.25s with power2.in, shrink the line to a dot in 0.3s with power3.in, and fade the dot with a 240px afterglow.\n\nPress the copy button to send this recipe to Claude Code or Codex, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the bezel, the glass, the effect layers and the terminal. Light the lockup on the same dark glass from 7.1s: the mark first, the word Termloop letter by letter from 7.3s and the tagline at 7.95s. Stop the flicker and the refresh band before it, and hold everything still from 8.45s. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
+      }
+    ],
+    "alt": "An amber terminal on a curved CRT screen with scanlines, showing the TERMLOOP title and a deploy command.",
+    "faq": [
+      [
+        "What is a CRT effect in a product film?",
+        "A CRT effect makes a flat picture look like it is shown on a cathode-ray tube: visible scanlines, a fine phosphor mask, a glow around bright areas, slightly curved edges and a power-on and power-off. In this film it frames a terminal app, so the screen works as a set for the product."
+      ],
+      [
+        "How do you add scanlines and bloom without making the text hard to read?",
+        "Keep the scanlines at about 34% black on a 4px period, put the bloom in blurred copies of the picture (6px and 26px) so it fills the gaps a little, and set body text at 40px or larger. Avoid noise and tracking errors, which break up letter shapes. Check a frame at full size before you keep the opacity values."
+      ],
+      [
+        "Is it free to use?",
+        "Yes. Motionboard is free and MIT licensed, so you can use and modify the recipes and the films they produce in personal and commercial projects. The licence asks only that copies of the recipe files keep the copyright notice."
+      ]
+    ]
+  },
+  "zh": {
+    "keyword": "CRT 效果",
+    "demand": {
+      "source": "autocomplete",
+      "note": "Google autocomplete for \"CRT效果\": crt效果; and for \"扫描线效果\": 扫描线效果",
+      "checked": "2026-12-07"
+    },
+    "title": "CRT 效果：示例与代码配方",
+    "description": "显像管屏幕开机亮线、琥珀色终端、关机收成光点，带扫描线、荧光粉栅格和辉光。用 Claude Code 或 Codex 按免费配方做出这个 CRT 效果。",
+    "lede": "黑屏先亮起一条亮线，再展开成琥珀色终端。一条部署命令敲出，进度条填满，两行打勾结果出现，画面上有扫描线和柔光。随后画面收成一条线、一个光点，Termloop 字标在暗玻璃上亮起。",
+    "name": "CRT 效果",
+    "ownName": "显像管开关机",
+    "body": [
+      {
+        "h2": "用 Claude Code 或 Codex 做 CRT 效果",
+        "body": "先把画面做干净，再把每个 CRT 特征做成独立图层。扫描线每 4px 一条、2px、黑 34%；3px 的红绿蓝竖条栅格用正片叠底；辉光用画面的两份模糊副本（6px 50% 和 26px 60%，滤色混合）；红色副本向左 1px，蓝色副本向右 1px；边缘变暗加 130px 的内阴影；再加 ±1.5% 的闪烁。画面放在 1600x900px、圆角 110px x 90px 的玻璃里，玻璃在 1800x1020px 的外框中。不用雪花、噪点条和跟踪错误，这样 40px 的字依然清楚，也和录像带、电视雪花两种风格分得开。\n\n开机和关机用变换来做。0.3s 一条 8px 的亮线用 0.18s（expo.out）长满玻璃宽度；0.5s 画面用 0.34s 从一条线展开到 105% 高度，再用 0.16s 回到 100%，白屏同时淡出。终端按时间线时间敲出：1.0s 起出现标题 TERMLOOP，1.9s 敲命令 $ termloop deploy --prod，3.0–3.85s 填满一个 26 格的进度条，3.95s 和 4.15s 出现两行打勾结果。5.6s 用 0.25s（power2.in）把画面压成一条线，再用 0.3s（power3.in）把线收成光点，光点带着 240px 的余晖淡出。\n\n点击复制按钮，把配方发给 Claude Code 或 Codex，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会做出外框、玻璃、效果图层和终端。7.1s 起字标在同一块暗玻璃上亮起：先是图形，7.3s 起 Termloop 逐个字母点亮，7.95s 出现标语。闪烁和刷新带在这之前就停掉，8.45s 起所有东西都保持不动。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
+      }
+    ],
+    "alt": "弯曲的显像管屏幕上，琥珀色终端带着扫描线，显示 TERMLOOP 标题和部署命令。",
+    "faq": [
+      [
+        "产品片里的 CRT 效果是什么？",
+        "CRT 效果让平面的画面看起来像显示在显像管上：看得见的扫描线、细小的荧光粉栅格、亮处周围的光晕、略带弧度的边缘，以及开机和关机的过程。这支片子用它包住一个终端 App，屏幕就成了产品的场景。"
+      ],
+      [
+        "加了扫描线和辉光之后怎么保证字还能读？",
+        "扫描线保持在约 34% 的黑、4px 一个周期；辉光用画面的模糊副本（6px 和 26px）来做，它会把扫描线的缝隙稍微填亮；正文用 40px 或更大。避免噪点和跟踪错误，它们会打碎字形。定下不透明度之前，先看一帧原始尺寸的画面。"
+      ],
+      [
+        "可以免费使用吗？",
+        "可以。Motionboard 免费，使用 MIT 许可证，你可以在个人和商业项目里使用、修改配方和它生成的视频。许可证只要求复制配方文件时保留版权声明。"
+      ]
+    ]
+  }
+}

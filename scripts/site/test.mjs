@@ -101,6 +101,22 @@ const bundle = join(assets, '../bundle')
 const bundled = existsSync(bundle) ? readdirSync(bundle, { recursive: true }).filter((f) => String(f).endsWith('.js')) : []
 check('D1 stats in the Worker', [null], () => (bundled.some((f) => readFileSync(join(bundle, String(f)), 'utf8').includes('FROM stats')) ? '' : 'no "FROM stats" query in the Worker bundle'))
 
+// Claude Code plugin folder: the same skill files and licence as the sources it is copied from (recipes.mjs)
+{
+  const files = (d) => readdirSync(join(root, d), { recursive: true, withFileTypes: true })
+    .filter((e) => e.isFile())
+    .map((e) => join(e.parentPath, e.name).slice(join(root, d).length + 1))
+    .sort()
+  const skill = files(`skills/${SITE.id}`)
+  const copy = files(`plugins/${SITE.id}/skills/${SITE.id}`)
+  const pairs = [...skill.map((f) => [`skills/${SITE.id}/${f}`, `plugins/${SITE.id}/skills/${SITE.id}/${f}`]), ['LICENSE', `plugins/${SITE.id}/LICENSE`]]
+  check('plugin copy in step', pairs, ([a, b]) =>
+    !existsSync(join(root, b)) ? `${b} missing` : readFileSync(join(root, a), 'utf8') !== readFileSync(join(root, b), 'utf8') ? `${b} differs from ${a}` : '')
+  check('plugin copy has no extra files', copy, (f) => (skill.includes(f) ? '' : `plugins/${SITE.id}/skills/${SITE.id}/${f} has no source`))
+  const plugin = json(`plugins/${SITE.id}/.claude-plugin/plugin.json`)
+  check('plugin manifest', [plugin], (p) => (p.name === SITE.id && p.version ? '' : 'plugin.json needs name and version'))
+}
+
 if (failures.length) {
   console.error(`\n${failures.length} failure(s):\n` + failures.map((f) => '  ' + f).join('\n'))
   process.exit(1)

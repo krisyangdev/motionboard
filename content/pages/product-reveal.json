@@ -2,13 +2,13 @@
   "id": "product-reveal",
   "kind": "hub",
   "path": "/product-reveal/",
-  "updated": "2026-12-06",
+  "updated": "2026-12-07",
   "en": {
     "title": "Product Reveal Animation Examples and Code Recipes",
-    "description": "23 product reveal animation recipes from launch films: light reveal, turntable, x-ray, exploded view and more. Copy one into Claude Code or Codex.",
+    "description": "26 product reveal animation recipes from launch films: light reveal, turntable, earth zoom, holographic foil, parallax. Copy one into Claude Code or Codex.",
     "h1": "Product reveal animation examples from launch films",
-    "short": "23 product reveals from real launch films. Open one and copy it to your agent.",
-    "lede": "A product reveal animation is the shot where a launch video first shows the product, brought in with light, camera movement or object motion. These 23 recipes cover product turntables, thermal camera effects, phone mockups, stickers, bar charts, before and after sliders, dither and halftone reveals, light reveals, macro pull-outs, x-ray dissolves, accessory line-ups, fluted glass, dolly zoom, light beams, lens flare, count-up numbers, rack focus, exploded views and clay stop motion, taken from product launch videos. Each film runs 10 to 12 seconds at 1920x1080, is built in code with HyperFrames and is shown next to the original clip, with camera and timing numbers for every move.",
+    "short": "26 product reveals from real launch films. Open one and copy it to your agent.",
+    "lede": "A product reveal animation is the shot where a launch video first shows the product, brought in with light, camera movement or object motion. These 26 recipes cover product turntables, thermal camera effects, phone mockups, stickers, bar charts, before and after sliders, dither and halftone reveals, light reveals, macro pull-outs, x-ray dissolves, accessory line-ups, fluted glass, dolly zoom, light beams, lens flare, count-up numbers, rack focus, exploded views and clay stop motion, taken from product launch videos. Each film runs 10 to 12 seconds at 1920x1080, is built in code with HyperFrames and is shown next to the original clip, with camera and timing numbers for every move.",
     "blocks": [
       {
         "t": "films",
@@ -35,7 +35,10 @@
           "thermal-camera-effect",
           "product-turntable",
           "stop-motion-effect",
-          "showcase-wall"
+          "showcase-wall",
+          "earth-zoom-effect",
+          "holographic-effect",
+          "parallax-effect"
         ]
       },
       {
@@ -71,8 +74,12 @@
         "text": "The common types are light reveals, where the product fades up out of black; pull-back reveals, where the camera backs away to show the whole page or device; open-and-push-in reveals on a laptop; x-ray and exploded-view reveals that show the inside; outline-to-solid reveals that draw the product before filling it; and flare, focus-pull or count-up reveals that land on a title or a number. They open launch films and landing-page hero sections, and they work as short clips for social posts."
       },
       {
+        "t": "p",
+        "text": "Three more recipes reveal the product from far away or in layers. [Earth Zoom Effect](/recipes/earth-zoom-effect/) zooms 4320 times in one continuous move between 0.8 and 6.4 s, from a turning globe through a region map, a city map and a neighbourhood to one roof. [Holographic Effect](/recipes/holographic-effect/) tilts a foil membership card under a spotlight so a rainbow band and fine diffraction lines slide across it, then flips it to the back. [Parallax Effect](/recipes/parallax-effect/) slides seven landscape layers past each other at different speeds while a phone with a trail map rises from behind the hills."
+      },
+      {
         "t": "h2",
-        "text": "The 23 product reveal recipes"
+        "text": "The 26 product reveal recipes"
       },
       {
         "t": "ul",
@@ -138,10 +145,10 @@
   },
   "zh": {
     "title": "产品揭示动画：发布片示例与代码配方",
-    "description": "23 个产品揭示动画配方，来自真实发布片：光线揭示、产品旋转、X 光透视、爆炸图等，附原片对照，可复制给 Claude Code 或 Codex。",
+    "description": "26 个产品揭示动画配方，来自真实发布片：光线揭示、产品旋转、地球缩放、全息镭射、视差等，附原片对照，可复制给 Claude Code 或 Codex。",
     "h1": "发布片里的产品揭示动画示例",
-    "short": "23 个发布片产品揭示。点开一个，复制给你的 agent。",
-    "lede": "产品揭示动画是发布视频第一次展示产品的镜头，用光线、运镜或物体运动把产品带出来。这 23 个配方来自产品发布视频，覆盖产品 360 度旋转、热成像效果、手机样机、贴纸、柱状图、前后对比滑块、半色调显现、光线揭示、微距拉出、X 光叠化、配件排列、棱镜玻璃、希区柯克变焦、光束、镜头光晕、数字滚动、拉焦、爆炸图和黏土定格动画。每个都是用 HyperFrames 写代码做出的 10 到 12 秒 1920x1080 短片，旁边附上原片，并标出每个运镜和动作的时间数据。",
+    "short": "26 个发布片产品揭示。点开一个，复制给你的 agent。",
+    "lede": "产品揭示动画是发布视频第一次展示产品的镜头，用光线、运镜或物体运动把产品带出来。这 26 个配方来自产品发布视频，覆盖产品 360 度旋转、热成像效果、手机样机、贴纸、柱状图、前后对比滑块、半色调显现、光线揭示、微距拉出、X 光叠化、配件排列、棱镜玻璃、希区柯克变焦、光束、镜头光晕、数字滚动、拉焦、爆炸图和黏土定格动画。每个都是用 HyperFrames 写代码做出的 10 到 12 秒 1920x1080 短片，旁边附上原片，并标出每个运镜和动作的时间数据。",
     "blocks": [
       {
         "t": "films",
@@ -168,7 +175,10 @@
           "thermal-camera-effect",
           "product-turntable",
           "stop-motion-effect",
-          "showcase-wall"
+          "showcase-wall",
+          "earth-zoom-effect",
+          "holographic-effect",
+          "parallax-effect"
         ]
       },
       {
@@ -204,8 +214,12 @@
         "text": "常见类型有：产品从黑场亮起的光线揭示；镜头后退交代整页或整机的后拉揭示；在笔记本上开盖再推近的揭示；展示内部结构的 X 光和爆炸图揭示；先画轮廓再填实体的描边转实心揭示；以及落在标题或数字上的光晕、拉焦和数字滚动揭示。它们常用来开启发布片和网站首屏，也适合做成社交媒体上的短片。"
       },
       {
+        "t": "p",
+        "text": "另外三个配方从远处或分层揭示产品。[地球缩放效果](/recipes/earth-zoom-effect/)在 0.8 到 6.4 秒之间连续推近 4320 倍，从转动的地球经过地区地图、城市地图和街区，一直推到一栋屋顶。[全息效果](/recipes/holographic-effect/)让一张镭射会员卡在聚光灯下倾斜，彩虹光带和细衍射线从卡面滑过，然后翻到背面。[视差效果](/recipes/parallax-effect/)让七层风景以不同速度互相滑过，一部显示徒步路线的手机从丘陵后面升起。"
+      },
+      {
         "t": "h2",
-        "text": "23 个产品揭示配方"
+        "text": "26 个产品揭示配方"
       },
       {
         "t": "ul",

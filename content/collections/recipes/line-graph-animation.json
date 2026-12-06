@@ -125,10 +125,10 @@
     "sound-wave-animation",
     "skeleton-loading-animation",
     "siri-animation",
+    "arrow-animation",
     "bar-chart-animation",
     "card-flip-animation",
-    "chat-animation",
-    "confetti-success-animation"
+    "chat-animation"
   ],
   "en": {
     "keyword": "Line Graph Animation",

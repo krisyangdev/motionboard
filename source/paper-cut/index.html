@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --ink: #34312b;
+        --green: #2fbf4f;
+        --font-ui: "Inter", -apple-system, "SF Pro Text", "Helvetica Neue", sans-serif;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: #141312; }
+      #root {
+        position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #141312;
+        font-family: var(--font-ui); color: var(--ink); -webkit-font-smoothing: antialiased;
+      }
+      .full { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+      svg { display: block; flex: none; }
+
+      #bg { z-index: 0; background-color: #141312; overflow: hidden; }
+      #felt { position: absolute; left: -12px; top: -12px; width: 1944px; height: 1104px; filter: blur(1.6px); }
+      #screen { z-index: 1; }
+      #pile { z-index: 2; }
+      #lock { z-index: 3; }
+      #vig { z-index: 4; pointer-events: none; background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0) 52%, rgba(0, 0, 0, 0.5) 100%); }
+
+      /* ---------- paper pieces ---------- */
+      .pc { position: absolute; left: 0; top: 0; transform-origin: 50% 50%; display: none; }
+      .paper { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: hidden; }
+      .tex { position: absolute; left: 0; top: 0; width: 100%; height: 100%; mix-blend-mode: multiply; opacity: 0.6; }
+      .sheen { position: absolute; left: 0; top: 0; width: 100%; height: 100%; background: linear-gradient(120deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0) 45%, rgba(0, 0, 0, 0.07) 100%); }
+      .in { position: relative; z-index: 2; }
+      .row { display: flex; justify-content: space-between; white-space: nowrap; }
+      .tr { display: grid; grid-template-columns: 252px 84px 1fr; height: 48px; align-items: center; padding: 0 12px; border-bottom: 2px solid #c9c4b6; font-size: 28px; white-space: nowrap; }
+      .tr span:last-child { text-align: right; }
+      .tr.hd { background: #d6d2c5; font-weight: 700; }
+
+      /* ---------- tear layers ---------- */
+      .half { transform-origin: 0 0; display: none; }
+      .pile { display: none; }
+
+      /* ---------- screen ---------- */
+      #panelWrap { position: absolute; left: 340px; top: 140px; width: 1240px; height: 800px; transform-origin: 50% 50%; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.55)); }
+      .fw { position: absolute; width: 360px; height: 320px; transform-origin: 50% 60%; filter: drop-shadow(0 5px 6px rgba(70, 45, 10, 0.42)); }
+      .ck { position: absolute; width: 110px; height: 110px; transform-origin: 50% 60%; display: none; }
+      #tag { position: absolute; left: 1130px; top: 790px; width: 420px; height: 100px; transform-origin: 50% 50%; display: none; }
+
+      /* ---------- lockup ---------- */
+      #lockrow { position: absolute; left: 0; top: 350px; width: 1920px; height: 260px; display: flex; align-items: center; justify-content: center; }
+      .lw { flex: none; display: none; }
+      #tagline { position: absolute; left: 0; top: 646px; width: 1920px; text-align: center; font-size: 46px; font-weight: 500; letter-spacing: -0.01em; color: #f3ebd8; opacity: 0; }
+      #lockshade { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; background: radial-gradient(ellipse 980px 380px at 50% 56%, rgba(8, 7, 6, 0.5) 0%, rgba(8, 7, 6, 0) 100%); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="11" data-width="1920" data-height="1080">
+      <div id="bg" class="clip full" data-start="0" data-duration="11" data-track-index="0"></div>
+      <div id="screen" class="clip full" data-start="0" data-duration="11" data-track-index="1">
+        <div id="scr" class="full" data-layout-allow-overlap style="display:none">
+          <div id="panelWrap" data-layout-allow-overlap></div>
+          <svg id="shade" class="full" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0">
+            <g filter="url(#bl7)" opacity="0.55">
+              <polyline id="shL" fill="none" stroke="#000" stroke-width="26" stroke-linejoin="round" points="0,0" />
+              <polyline id="shR" fill="none" stroke="#000" stroke-width="26" stroke-linejoin="round" points="0,0" />
+            </g>
+          </svg>
+          <div id="tag" data-layout-allow-overlap></div>
+        </div>
+      </div>
+      <div id="pile" class="clip full" data-start="0" data-duration="11" data-track-index="2">
+        <div id="pBase" class="full pile" data-layout-allow-overlap></div>
+        <div id="hL" class="full half" data-layout-allow-overlap>
+          <div id="fL" class="full" style="filter: brightness(4.5) saturate(0)"></div>
+          <div id="bL" class="full"></div>
+        </div>
+        <div id="hR" class="full half" data-layout-allow-overlap>
+          <div id="fR" class="full" style="filter: brightness(4.5) saturate(0)"></div>
+          <div id="bR" class="full"></div>
+        </div>
+      </div>
+      <div id="lock" class="clip full" data-start="0" data-duration="11" data-track-index="3">
+        <div id="lockshade"></div>
+        <div id="lockrow" data-layout-allow-overlap></div>
+        <div id="tagline">Paperwork, sorted.</div>
+      </div>
+      <div id="vig" class="clip full" data-start="0" data-duration="11" data-track-index="4"></div>
+    </div>
+
+    <script>
+      /* ---------- helpers ---------- */
+      function mulberry32(a) {
+        return function () {
+          a |= 0; a = (a + 0x6d2b79f5) | 0;
+          let t = Math.imul(a ^ (a >>> 15), 1 | a);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+      function hash01(a, b) {
+        let h = (Math.imul(a | 0, 374761393) + Math.imul(b | 0, 668265263)) | 0;
+        h = Math.imul(h ^ (h >>> 13), 1274126177);
+        h ^= h >>> 16;
+        return (h >>> 0) / 4294967296;
+      }
+      const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+      const lerp = (a, b, u) => a + (b - a) * u;
+      const eOutC = (x) => 1 - Math.pow(1 - clamp(x), 3);
+      const eInC = (x) => Math.pow(clamp(x), 3);
+      const eIO2 = (x) => { x = clamp(x); return x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2; };
+      const jit = (id, si) => [(hash01(id * 7 + 1, si) - 0.5) * 2, (hash01(id * 7 + 2, si) - 0.5) * 2, (hash01(id * 7 + 3, si) - 0.5) * 0.8];
+
+      function S(el, p, v) { const c = el.__c || (el.__c = {}); if (c[p] !== v) { c[p] = v; el.style[p] = v; } }
+      function A(el, a, v) { const c = el.__a || (el.__a = {}); if (c[a] !== v) { c[a] = v; el.setAttribute(a, v); } }
+
+      /* ---------- affine matrices ---------- */
+      const mul = (A_, B) => [
+        A_[0] * B[0] + A_[2] * B[1], A_[1] * B[0] + A_[3] * B[1],
+        A_[0] * B[2] + A_[2] * B[3], A_[1] * B[2] + A_[3] * B[3],
+        A_[0] * B[4] + A_[2] * B[5] + A_[4], A_[1] * B[4] + A_[3] * B[5] + A_[5],
+      ];
+      const trans = (dx, dy) => [1, 0, 0, 1, dx, dy];
+      const rotAbout = (deg, px, py) => {
+        const r = (deg * Math.PI) / 180, c = Math.cos(r), s = Math.sin(r);
+        return [c, s, -s, c, px - c * px + s * py, py - s * px - c * py];
+      };
+      const shearM = (s, head) => [1, 0, s, 1, -s * head, 0];
+      const applyM = (M, x, y) => [M[0] * x + M[2] * y + M[4], M[1] * x + M[3] * y + M[5]];
+      const cssM = (M) => "matrix(" + M.map((v) => v.toFixed(4)).join(",") + ")";
+
+      /* ---------- jagged cut edges ---------- */
+      function jagEdge(p0, p1, r, amp, step, out) {
+        const dx = p1[0] - p0[0], dy = p1[1] - p0[1], len = Math.hypot(dx, dy), n = Math.max(1, Math.round(len / step));
+        const nx = dy / len, ny = -dx / len;
+        for (let i = 0; i < n; i++) {
+          const f = i / n, o = i === 0 ? 0 : (r() - 0.5) * 2 * amp;
+          out.push([p0[0] + dx * f + nx * o, p0[1] + dy * f + ny * o]);
+        }
+      }
+      function jagPoly(outline, seed, amp, step) {
+        const r = mulberry32(seed), out = [];
+        for (let i = 0; i < outline.length; i++) jagEdge(outline[i], outline[(i + 1) % outline.length], r, amp, step, out);
+        return out;
+      }
+      const rectO = (w, h) => [[0, 0], [w, 0], [w, h], [0, h]];
+      const pStr = (pts) => pts.map((p) => p[0].toFixed(1) + "," + p[1].toFixed(1)).join(" ");
+      const cssPoly = (pts) => "polygon(" + pts.map((p) => p[0].toFixed(1) + "px " + p[1].toFixed(1) + "px").join(",") + ")";
+      function circlePts(cx, cy, r, seed, n, amp) {
+        const rr = mulberry32(seed);
+        return Array.from({ length: n || 22 }, (_, i) => {
+          const a = (i / (n || 22)) * Math.PI * 2, k = r + (rr() - 0.5) * 2 * (amp === undefined ? 1.6 : amp);
+          return [cx + Math.cos(a) * k, cy + Math.sin(a) * k];
+        });
+      }
+      const CHECK = [[6, 54], [24, 38], [40, 56], [76, 12], [94, 28], [40, 90]];
+
+      /* ---------- textures (generated once as data URLs) ---------- */
+      const svgURI = (s) => "data:image/svg+xml;utf8," + encodeURIComponent(s);
+      const noiseTile = (w, bf, seed, matrix) =>
+        svgURI('<svg xmlns="http://www.w3.org/2000/svg" width="' + w + '" height="' + w + '"><filter id="f" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="' + bf + '" numOctaves="3" seed="' + seed + '" stitchTiles="stitch"/><feColorMatrix values="' + matrix + '"/></filter><rect width="' + w + '" height="' + w + '" filter="url(#f)"/></svg>');
+      const tilePaper = noiseTile(320, "0.7 0.1", 4, "0.3 0 0 0 0.72 0.3 0 0 0 0.72 0.3 0 0 0 0.72 0 0 0 0 1");
+      const bgA = noiseTile(400, "0.9 0.06", 7, "0 0 0 0 0.93 0 0 0 0 0.9 0 0 0 0 0.83 0.45 0 0 0 -0.17");
+      const bgB = noiseTile(512, "0.05 0.9", 13, "0 0 0 0 0.93 0 0 0 0 0.9 0 0 0 0 0.83 0.45 0 0 0 -0.17");
+      const bgC = noiseTile(640, "0.012", 21, "0 0 0 0 0.9 0 0 0 0 0.88 0 0 0 0 0.8 0.3 0 0 0 -0.12");
+      const st = document.createElement("style");
+      st.textContent =
+        '#felt{background-image:url("' + bgA + '"),url("' + bgB + '"),url("' + bgC + '");background-size:400px 400px,512px 512px,640px 640px;}' +
+        '.tex{background-image:url("' + tilePaper + '");background-size:320px 320px;}';
+      document.head.appendChild(st);
+
+      document.getElementById("bg").innerHTML =
+        '<div id="felt"></div><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>' +
+        '<pattern id="pp" patternUnits="userSpaceOnUse" width="320" height="320"><image href="' + tilePaper + '" width="320" height="320"/></pattern>' +
+        '<filter id="deckle" x="-12%" y="-12%" width="124%" height="124%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="6" xChannelSelector="R" yChannelSelector="G"/></filter>' +
+        '<filter id="bl7" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="7"/></filter>' +
+        "</defs></svg>";
+
+      /* ---------- documents ---------- */
+      const INK = "#34312b", INK2 = "#6b675c";
+      const rcPts = (() => {
+        const r = mulberry32(31), p = [];
+        jagEdge([0, 0], [460, 0], r, 2, 26, p);
+        jagEdge([460, 0], [460, 526], r, 2, 26, p);
+        for (let i = 0; i < 23; i++) { const x = 460 - i * 20; p.push([x, 526]); p.push([x - 10, 540]); }
+        p.push([0, 526]);
+        jagEdge([0, 526], [0, 0], r, 2, 26, p);
+        return p;
+      })();
+
+      const rcHTML =
+        '<div class="in" style="padding:32px 34px 0;font-size:28px;line-height:40px;color:' + INK + '">' +
+        '<div style="font-weight:800;white-space:nowrap">Receipt — Corner Market</div>' +
+        '<div style="color:' + INK2 + '">12 Mar · 6:42 PM</div>' +
+        '<div style="font-size:64px;line-height:84px;font-weight:800;letter-spacing:-0.02em;margin-top:6px">$38.20</div>' +
+        '<div style="border-top:3px dashed #a39f93;margin:10px 0"></div>' +
+        [["Oat milk", "4.20"], ["Sourdough", "6.50"], ["Eggs, dozen", "5.80"], ["Tomatoes", "7.10"], ["Coffee beans", "14.60"]]
+          .map((r) => '<div class="row"><span>' + r[0] + "</span><span>" + r[1] + "</span></div>").join("") +
+        '<div style="border-top:3px dashed #a39f93;margin:10px 0"></div>' +
+        '<div style="text-align:center;color:' + INK2 + '">Thank you!</div></div>';
+
+      const ltHTML =
+        '<div class="in" style="padding:40px 38px;font-size:28px;line-height:42px;color:' + INK + '">' +
+        '<div style="font-size:30px;font-weight:800;letter-spacing:0.07em;white-space:nowrap">HARLOW COUNTY</div>' +
+        '<div style="height:4px;background:#b9ad8c;margin:8px 0 18px"></div>' +
+        '<div style="font-size:34px;font-weight:700;line-height:44px;margin-bottom:14px;white-space:nowrap">Tax notice — 2026</div>' +
+        ["Dear Ms. Alvarez,", "Your 2026 property tax bill", "is enclosed. Payment is due", "by April 15. Please keep this", "letter with your records.", "&nbsp;", "Sincerely,", "County Revenue Office"]
+          .map((l) => '<div style="white-space:nowrap">' + l + "</div>").join("") + "</div>";
+
+      const ivHTML =
+        '<div class="in" style="padding:34px;color:' + INK + '">' +
+        '<div class="row" style="align-items:baseline"><b style="font-size:40px;font-weight:800;letter-spacing:-0.01em">INVOICE #2291</b><span style="font-size:28px;color:' + INK2 + '">Due Mar 28</span></div>' +
+        '<div style="font-size:30px;font-weight:600;margin-top:10px;line-height:40px">Northline Studio</div>' +
+        '<div style="font-size:28px;color:' + INK2 + ';line-height:40px">Bill to: Harlow &amp; Co.</div>' +
+        '<div style="margin-top:22px">' +
+        '<div class="tr hd"><span>Item</span><span>Qty</span><span>Amount</span></div>' +
+        [["Logo refresh", "1", "$840.00"], ["Hosting", "12", "$216.00"], ["Print proofs", "3", "$96.50"], ["Rush fee", "1", "$120.00"]]
+          .map((r) => '<div class="tr"><span>' + r[0] + "</span><span>" + r[1] + "</span><span>" + r[2] + "</span></div>").join("") +
+        "</div>" +
+        '<div class="row" style="margin-top:22px;font-size:34px;align-items:baseline"><b>Total due</b><b>$1,272.50</b></div>' +
+        '<div style="margin-top:12px;font-size:28px;color:' + INK2 + '">Net 14 days. Thank you.</div></div>';
+
+      const bars = [60, 88, 72, 118, 146, 170];
+      const months = ["Oct", "Nov", "Dec", "Jan", "Feb", "Mar"];
+      const bsHTML =
+        '<div class="in" style="padding:30px 36px;color:' + INK + '">' +
+        '<div class="row" style="align-items:baseline"><b style="font-size:30px">Checking ••4471</b><span style="font-size:28px;color:' + INK2 + '">March</span></div>' +
+        '<div style="font-size:28px;color:' + INK2 + ';margin-top:6px">Available balance</div>' +
+        '<div style="font-size:48px;font-weight:800;letter-spacing:-0.02em;line-height:60px">$4,812.30</div>' +
+        '<div style="display:flex;align-items:flex-end;gap:26px;height:170px;margin-top:20px;border-bottom:3px solid #5d594f">' +
+        bars.map((h, i) => '<div style="width:58px;height:' + h + "px;background:" + (i === 5 ? "#1d1c19" : "#9f9c91") + '"></div>').join("") + "</div>" +
+        '<div style="display:flex;gap:26px;margin-top:6px">' +
+        months.map((m) => '<div style="width:58px;text-align:center;font-size:28px;color:' + INK2 + '">' + m + "</div>").join("") + "</div></div>";
+
+      // z order: first = bottom. fx,fy = off-frame start centre; cx,cy = rest centre
+      const DOCS = [
+        { id: 0, w: 520, h: 620, bg: "#e8e0c8", html: ltHTML, pts: jagPoly(rectO(520, 620), 11, 2.2, 26), cx: 800, cy: 500, rot: -7, fx: -420, fy: 560, spin: -22, t0: 0.05, dur: 0.55 },
+        { id: 1, w: 580, h: 660, bg: "#ece9e0", html: ivHTML, pts: jagPoly(rectO(580, 660), 12, 2.2, 26), cx: 1060, cy: 470, rot: 5, fx: 1060, fy: -480, spin: 18, t0: 0.5, dur: 0.55 },
+        { id: 2, w: 460, h: 540, bg: "#f4f1ea", html: rcHTML, pts: rcPts, cx: 700, cy: 660, rot: -4, fx: 700, fy: 1500, spin: -14, t0: 0.95, dur: 0.55 },
+        { id: 3, w: 640, h: 480, bg: "#dfddd5", html: bsHTML, pts: jagPoly(rectO(640, 480), 14, 2.2, 26), cx: 1150, cy: 700, rot: 3, fx: 2400, fy: 720, spin: 16, t0: 1.4, dur: 0.55 },
+      ];
+      DOCS.forEach((d) => {
+        d.clip = cssPoly(d.pts);
+        const dx = d.cx - d.fx, dy = d.cy - d.fy, len = Math.hypot(dx, dy);
+        d.ux = dx / len; d.uy = dy / len;
+      });
+      const pieceHTML = (d) =>
+        '<div class="pc" style="width:' + d.w + "px;height:" + d.h + 'px"><div class="paper" style="background:' + d.bg + ";clip-path:" + d.clip + '"><div class="tex"></div><div class="sheen"></div>' + d.html + "</div></div>";
+      const pileHTML = DOCS.map(pieceHTML).join("");
+
+      // copies: 0 base, 1 fibre L, 2 body L, 3 fibre R, 4 body R
+      const copyIds = ["pBase", "fL", "bL", "fR", "bR"];
+      const PIECES = copyIds.map((id) => {
+        const host = document.getElementById(id);
+        host.innerHTML = pileHTML;
+        return Array.from(host.children);
+      });
+      const els = {
+        base: document.getElementById("pBase"), hL: document.getElementById("hL"), hR: document.getElementById("hR"),
+        fL: document.getElementById("fL"), bL: document.getElementById("bL"), fR: document.getElementById("fR"), bR: document.getElementById("bR"),
+        scr: document.getElementById("scr"), panel: document.getElementById("panelWrap"), shL: document.getElementById("shL"), shR: document.getElementById("shR"),
+        tag: document.getElementById("tag"),
+      };
+      const shadow = (lift) => "drop-shadow(0 " + (1.3 * lift).toFixed(1) + "px " + (1.8 * lift + 1).toFixed(1) + "px rgba(0,0,0,0.6))";
+
+      /* ---------- Tidy screen ---------- */
+      const GREEN = "#2fbf4f";
+      function folderSVG(label, cBack, cFront, seed) {
+        const back = jagPoly([[0, 34], [14, 10], [160, 10], [184, 40], [360, 40], [360, 320], [0, 320]], seed, 1.6, 24);
+        const front = jagPoly([[0, 90], [360, 82], [360, 320], [0, 320]], seed + 1, 1.8, 24);
+        const sh1 = jagPoly([[26, 56], [330, 48], [334, 100], [24, 104]], seed + 2, 1, 30);
+        const sh2 = jagPoly([[44, 40], [318, 38], [322, 90], [40, 92]], seed + 3, 1, 30);
+        const dot = circlePts(312, 138, 26, seed + 4, 20, 1.4);
+        return '<svg width="360" height="320" viewBox="0 0 360 320" style="overflow:visible">' +
+          '<polygon points="' + pStr(back) + '" fill="' + cBack + '"/>' +
+          '<polygon points="' + pStr(sh2) + '" fill="#e4dac0"/>' +
+          '<polygon points="' + pStr(sh1) + '" fill="#f4eedd"/>' +
+          '<polygon points="' + pStr(front) + '" fill="' + cFront + '"/>' +
+          '<polygon points="' + pStr(front) + '" fill="url(#pp)" style="mix-blend-mode:multiply" opacity="0.5"/>' +
+          '<text x="30" y="178" font-family="Inter, sans-serif" font-size="38" font-weight="700" fill="#3a2b17">' + label + "</text>" +
+          '<polygon points="' + pStr(dot) + '" fill="' + GREEN + '"/></svg>';
+      }
+      const FOLDERS = [
+        { label: "Receipts 48", cb: "#b98d55", cf: "#d9ae6f", rot: -1.2 },
+        { label: "Invoices 12", cb: "#b4884f", cf: "#d4a96a", rot: 0.8 },
+        { label: "Tax 2026", cb: "#bb9059", cf: "#dcb274", rot: -0.6 },
+      ];
+      const checkSVG = (seed, size) =>
+        '<svg width="' + size + '" height="' + size + '" viewBox="0 0 100 100"><polygon points="' + pStr(jagPoly(CHECK, seed, 1.2, 16)) + '" fill="' + GREEN + '"/><polygon points="' + pStr(jagPoly(CHECK, seed, 1.2, 16)) + '" fill="url(#pp)" style="mix-blend-mode:multiply" opacity="0.45"/></svg>';
+
+      els.panel.innerHTML =
+        '<div class="paper" style="background:#efe2c4;clip-path:' + cssPoly(jagPoly(rectO(1240, 800), 77, 3, 30)) + '">' +
+        '<div class="tex"></div><div class="sheen"></div>' +
+        '<div style="position:absolute;left:56px;top:44px;font-size:38px;font-weight:700;color:#2f2616;letter-spacing:-0.01em">This week · 62 documents</div>' +
+        '<div style="position:absolute;right:56px;top:48px;font-size:32px;font-weight:600;color:#5a4a2b">Auto-sorted</div>' +
+        '<div style="position:absolute;left:56px;right:56px;top:112px;height:4px;background:#d9c8a2"></div>' +
+        FOLDERS.map((f, i) => '<div class="fw" id="fw' + i + '" style="left:' + (40 + 400 * i) + 'px;top:190px">' + folderSVG(f.label, f.cb, f.cf, 500 + i * 10) + "</div>").join("") +
+        FOLDERS.map((f, i) => '<div class="ck" id="ck' + i + '" style="left:' + (40 + 400 * i + 205) + 'px;top:380px">' + checkSVG(900 + i, 110) + "</div>").join("") +
+        '<div style="position:absolute;left:56px;top:722px;font-size:30px;font-weight:500;color:#5a4a2b">Next scan: Friday, 9:00 AM</div>' +
+        "</div>";
+
+      els.tag.innerHTML =
+        '<div class="pc" style="display:block;left:0;top:0;width:420px;height:100px;filter:drop-shadow(0 5px 6px rgba(0,0,0,0.5))">' +
+        '<div class="paper" style="background:#24211b;clip-path:' + cssPoly(jagPoly(rectO(420, 100), 91, 2.4, 24)) + ';display:flex;align-items:center;justify-content:center;gap:16px">' +
+        '<div class="sheen"></div>' +
+        '<div style="position:relative;z-index:2;display:flex;align-items:center;gap:16px"><div style="width:46px;height:46px">' + checkSVG(950, 46) + '</div><div style="font-size:44px;font-weight:800;letter-spacing:-0.01em;color:#f4ecd8;white-space:nowrap">All sorted</div></div>' +
+        "</div></div>";
+
+      const FW = [0, 1, 2].map((i) => document.getElementById("fw" + i));
+      const CK = [0, 1, 2].map((i) => document.getElementById("ck" + i));
+
+      /* ---------- lockup ---------- */
+      const LETTERS = [
+        { ch: "T", w: 124, s: 7.76, rf: -1.5, r0: 14, id: 311 },
+        { ch: "i", w: 62, s: 7.9, rf: 1.2, r0: -16, id: 312 },
+        { ch: "d", w: 130, s: 8.04, rf: -0.8, r0: 12, id: 313 },
+        { ch: "y", w: 118, s: 8.18, rf: 1.6, r0: -14, id: 314 },
+      ];
+      const letterSVG = (l) =>
+        '<svg width="' + l.w + '" height="260" viewBox="0 0 ' + l.w + ' 260" style="overflow:visible"><g filter="url(#deckle)">' +
+        '<text x="' + l.w / 2 + '" y="195" text-anchor="middle" font-family="Inter, sans-serif" font-size="190" font-weight="800" fill="#efe6d2" stroke="#fbf7ec" stroke-width="5" stroke-linejoin="round" paint-order="stroke fill">' + l.ch + "</text>" + "</g></svg>";
+      const markPts = circlePts(75, 75, 70, 777, 26, 1.8);
+      const markCheck = CHECK.map((p) => [39 + p[0] * 0.72, 43 + p[1] * 0.62]);
+      const markSVG =
+        '<svg width="150" height="150" viewBox="0 0 150 150" style="overflow:visible"><g filter="url(#deckle)">' +
+        '<polygon points="' + pStr(markPts) + '" fill="' + GREEN + '"/>' +
+        '<polygon points="' + pStr(markPts) + '" fill="url(#pp)" style="mix-blend-mode:multiply" opacity="0.45"/>' +
+        '<polygon points="' + pStr(markCheck) + '" fill="#f4ecd8" stroke="#fbf7ec" stroke-width="2" stroke-linejoin="round"/></g></svg>';
+      document.getElementById("lockrow").innerHTML =
+        '<div class="lw" id="mk" style="width:150px;height:150px;margin-right:34px;transform-origin:50% 90%">' + markSVG + "</div>" +
+        LETTERS.map((l, i) => '<div class="lw" id="lw' + i + '" style="width:' + l.w + 'px;height:260px;transform-origin:50% 75%">' + letterSVG(l) + "</div>").join("");
+      const LK = [
+        { el: document.getElementById("mk"), s: 7.62, rf: 0, r0: -18, id: 310 },
+        ...LETTERS.map((l, i) => ({ el: document.getElementById("lw" + i), s: l.s, rf: l.rf, r0: l.r0, id: l.id })),
+      ];
+      const tagline = document.getElementById("tagline");
+
+      /* ---------- tear geometry ---------- */
+      const TEAR = { x0: 970, y0: 90, step: 14, t0: 2.6, dur: 0.95, hy0: 130, hy1: 990, p2: 3.5, p2d: 1.3 };
+      const PIVOT = [970, 990];
+      const ys = [], J1 = [], J2L = [], J2R = [];
+      (() => {
+        const r = mulberry32(4242);
+        for (let y = TEAR.y0, i = 0; y <= 1010; y += TEAR.step, i++) {
+          ys.push(y);
+          const wander = 26 * Math.sin(y / 118) + 12 * Math.sin(y / 43 + 1.3);
+          const tooth = (i % 2 ? 1 : -1) * (3 + r() * 9) + (r() - 0.5) * 6;
+          J1.push(TEAR.x0 + wander + tooth);
+          J2L.push(-(6 + r() * 9));
+          J2R.push(6 + r() * 10);
+        }
+      })();
+      const interp = (arr, y) => {
+        const f = (y - TEAR.y0) / TEAR.step, i = clamp(Math.floor(f), 0, arr.length - 2);
+        return lerp(arr[i], arr[i + 1], clamp(f - i, 0, 1));
+      };
+      function halfPoly(side, head, fib) {
+        const pts = [], ex = side < 0 ? -400 : 2400, arr2 = side < 0 ? J2L : J2R;
+        pts.push([ex, ys[0]]);
+        for (let i = 0; i < ys.length && ys[i] < head; i++) pts.push([J1[i] + (fib ? 0 : arr2[i]), ys[i]]);
+        pts.push([interp(J1, head) + (fib ? 0 : interp(arr2, head)), head]);
+        pts.push([interp(J1, head) + (fib ? 0 : interp(arr2, head)), head + 4]);
+        pts.push([ex, head + 4]);
+        return cssPoly(pts);
+      }
+
+      /* ---------- piece state ---------- */
+      function docState(d, tq, si) {
+        if (tq < d.t0) return null;
+        const u = (tq - d.t0) / d.dur, p = eOutC(u);
+        let x = lerp(d.fx, d.cx, p), y = lerp(d.fy, d.cy, p), rot = d.rot + d.spin * (1 - p), lift = 6;
+        const post = tq - (d.t0 + d.dur);
+        if (post > 0) {
+          const q = clamp(post / 0.38), o = clamp(post / 0.24);
+          lift = 2 + 4 * (1 - q) * Math.abs(Math.cos(q * Math.PI * 1.5));
+          const ov = 9 * Math.sin(Math.PI * o) * (1 - o);
+          x += d.ux * ov; y += d.uy * ov;
+        }
+        const j = jit(d.id, si);
+        return { x: x + j[0], y: y + j[1], rot: rot + j[2], sc: 1 + 0.008 * (lift - 2), lift };
+      }
+      function dropState(s, tq, si, rf, r0, id) {
+        if (tq < s) return null;
+        const u = (tq - s) / 0.45;
+        if (u >= 1) return { y: 0, sx: 1, sy: 1, rot: rf, lift: 2 };
+        let y = 0, sx = 1, sy = 1, rot = rf, lift = 2;
+        if (u < 0.55) { const a = u / 0.55; y = -760 * (1 - a * a); rot = rf + (r0 - rf) * (1 - a); lift = Math.min(10, -y / 60 + 2); }
+        else if (u < 0.8) { const a = (u - 0.55) / 0.25; y = -34 * Math.sin(Math.PI * a); lift = 2 + Math.min(6, -y / 6); if (u < 0.65) { sx = 1.07; sy = 0.9; } }
+        else { const a = (u - 0.8) / 0.2; y = -9 * Math.sin(Math.PI * a); lift = 2 + Math.min(4, -y / 4); }
+        const j = jit(id, si);
+        return { y: y + j[1], x: j[0], sx, sy, rot: rot + j[2], lift };
+      }
+      const STAMP = [
+        { sx: 1.9, sy: 1.9, r: -14, l: 9, o: 0.4 }, { sx: 1.5, sy: 1.5, r: -9, l: 6, o: 0.75 }, { sx: 1.0, sy: 1.0, r: -3, l: 2, o: 1 },
+        { sx: 1.22, sy: 0.74, r: 0, l: 0, o: 1 }, { sx: 0.95, sy: 1.1, r: 1.5, l: 1.5, o: 1 }, { sx: 1.04, sy: 0.97, r: 0, l: 1, o: 1 }, { sx: 1, sy: 1, r: 0, l: 1, o: 1 },
+      ];
+      const STAMP_T = [4.6, 4.95, 5.3];
+      const FLIP = [0.04, 0.35, 0.8, 1.12, 0.94, 1.03, 1.0];
+      const TAG_T = 5.6, EXIT_T = 7.3, EXIT_END = 7.85;
+
+      /* ---------- render ---------- */
+      function render(t) {
+        const si = Math.floor(t * 15 + 1e-6), tq = si / 15;
+
+        // pile pieces in every copy
+        const states = DOCS.map((d) => docState(d, tq, si));
+        for (let c = 0; c < 5; c++) {
+          for (let i = 0; i < 4; i++) {
+            const el = PIECES[c][i], s = states[i], d = DOCS[i];
+            if (!s) { S(el, "display", "none"); continue; }
+            S(el, "display", "block");
+            S(el, "transform", "translate(" + (s.x - d.w / 2).toFixed(2) + "px," + (s.y - d.h / 2).toFixed(2) + "px) rotate(" + s.rot.toFixed(3) + "deg) scale(" + s.sc.toFixed(4) + ")");
+            S(el, "filter", c === 1 || c === 3 ? "none" : shadow(s.lift));
+          }
+        }
+
+        // tear
+        const tearOn = tq >= TEAR.t0;
+        const head = tearOn ? TEAR.hy0 + (TEAR.hy1 - TEAR.hy0) * eIO2((tq - TEAR.t0) / TEAR.dur) : -1;
+        const halvesOn = tearOn && tq < TEAR.p2 + TEAR.p2d + 0.05;
+        if (!tearOn) { S(els.base, "display", "block"); S(els.base, "clipPath", "none"); }
+        else if (head >= TEAR.hy1 - 0.5) { S(els.base, "display", "none"); }
+        else {
+          S(els.base, "display", "block");
+          S(els.base, "clipPath", "polygon(-10px " + head.toFixed(1) + "px,1930px " + head.toFixed(1) + "px,1930px 1090px,-10px 1090px)");
+        }
+        S(els.hL, "display", halvesOn ? "block" : "none");
+        S(els.hR, "display", halvesOn ? "block" : "none");
+
+        let gapClip = "none", scrOn = tearOn && tq < EXIT_END;
+        if (halvesOn) {
+          const kr = 0.115 * eOutC((tq - TEAR.t0) / 0.7);
+          const q = clamp((tq - TEAR.p2) / TEAR.p2d);
+          const k = tq < TEAR.p2 ? kr : lerp(0.115, 0.04, eIO2(q));
+          const dx = 1250 * q * q, rot = 9 * Math.pow(q, 1.5);
+          const jL = jit(101, si), jR = jit(104, si);
+          const ML = mul(trans(-dx + jL[0], jL[1]), mul(rotAbout(-rot + jL[2], PIVOT[0], PIVOT[1]), shearM(k, head)));
+          const MR = mul(trans(dx + jR[0], jR[1]), mul(rotAbout(rot + jR[2], PIVOT[0], PIVOT[1]), shearM(-k, head)));
+          S(els.hL, "transform", cssM(ML));
+          S(els.hR, "transform", cssM(MR));
+          S(els.fL, "clipPath", halfPoly(-1, head, true));
+          S(els.bL, "clipPath", halfPoly(-1, head, false));
+          S(els.fR, "clipPath", halfPoly(1, head, true));
+          S(els.bR, "clipPath", halfPoly(1, head, false));
+          // gap between the two torn edges: shows the paper layer underneath
+          const Lp = [], Rp = [];
+          for (let i = 0; i < ys.length && ys[i] < head; i++) { Lp.push(applyM(ML, J1[i], ys[i])); Rp.push(applyM(MR, J1[i], ys[i])); }
+          const jt = interp(J1, head);
+          Lp.push(applyM(ML, jt, head)); Rp.push(applyM(MR, jt, head));
+          const gap = Lp.concat(Rp.slice().reverse());
+          gapClip = cssPoly(gap);
+          A(els.shL, "points", pStr(Lp));
+          A(els.shR, "points", pStr(Rp));
+        }
+        S(els.scr, "display", scrOn ? "block" : "none");
+        S(els.scr, "clipPath", halvesOn ? gapClip : "none");
+        S(document.getElementById("shade"), "display", halvesOn ? "block" : "none");
+
+        // screen contents
+        if (scrOn) {
+          const jp = jit(201, si);
+          const ue = clamp((tq - EXIT_T) / 0.5), ey = 1300 * eInC(ue), er = 6 * eInC(ue);
+          S(els.panel, "transform", "translate(" + jp[0].toFixed(2) + "px," + (jp[1] + ey).toFixed(2) + "px) rotate(" + (jp[2] + er).toFixed(3) + "deg)");
+          FOLDERS.forEach((f, i) => {
+            const j = jit(210 + i, si);
+            S(FW[i], "transform", "translate(" + j[0].toFixed(2) + "px," + j[1].toFixed(2) + "px) rotate(" + (f.rot + j[2]).toFixed(3) + "deg)");
+            const ts = STAMP_T[i];
+            if (tq < ts) { S(CK[i], "display", "none"); return; }
+            const idx = Math.min(6, Math.floor((tq - ts) * 15 + 1e-6)), sp = STAMP[idx];
+            S(CK[i], "display", "block");
+            S(CK[i], "opacity", String(sp.o));
+            S(CK[i], "transform", "rotate(" + sp.r + "deg) scale(" + sp.sx + "," + sp.sy + ")");
+            S(CK[i], "filter", "drop-shadow(0 " + (1 + sp.l * 1.1).toFixed(1) + "px " + (2 + sp.l * 1.4).toFixed(1) + "px rgba(40,25,5,0.5))");
+          });
+          if (tq < TAG_T) { S(els.tag, "display", "none"); }
+          else {
+            const fi = Math.min(6, Math.floor((tq - TAG_T) * 15 + 1e-6)), jt2 = jit(220, si);
+            const ut = clamp((tq - (EXIT_T + 0.05)) / 0.45), tx = 1400 * eInC(ut), ty = -50 * eInC(ut), tr = 12 * eInC(ut);
+            S(els.tag, "display", "block");
+            S(els.tag, "transform", "translate(" + (tx + jt2[0]).toFixed(2) + "px," + (ty + jt2[1]).toFixed(2) + "px) rotate(" + (-3 + tr + jt2[2]).toFixed(3) + "deg) scale(1," + FLIP[fi] + ")");
+          }
+        }
+
+        // lockup
+        LK.forEach((l) => {
+          const s = dropState(l.s, tq, si, l.rf, l.r0, l.id);
+          if (!s) { S(l.el, "display", "none"); return; }
+          S(l.el, "display", "block");
+          S(l.el, "transform", "translate(" + (s.x || 0).toFixed(2) + "px," + s.y.toFixed(2) + "px) rotate(" + s.rot.toFixed(3) + "deg) scale(" + (s.sx || 1) + "," + (s.sy || 1) + ")");
+          S(l.el, "filter", shadow(s.lift));
+        });
+        const fo = clamp((t - 8.2) / 0.5), fe = fo * fo * (3 - 2 * fo);
+        S(tagline, "opacity", fe.toFixed(3));
+      }
+
+      /* ---------- timeline ---------- */
+      const DUR = 11;
+      const tl = gsap.timeline({ paused: true });
+      tl.to({ v: 0 }, { v: 1, duration: DUR, ease: "none", onUpdate: () => { try { render(tl.time()); } catch (e) { console.error("render", e); } } }, 0);
+      tl.set({}, {}, DUR);
+      try { render(0); } catch (e) { console.error("render0", e); }
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

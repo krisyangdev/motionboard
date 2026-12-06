@@ -128,9 +128,9 @@
   "updated": "2026-12-06",
   "related": [
     "liquid-glass-effect",
+    "arrow-animation",
     "dashboard-animation",
-    "workflow-animation",
-    "keystroke-visualizer",
+    "heartbeat-animation",
     "bar-chart-animation",
     "card-flip-animation",
     "chat-animation",

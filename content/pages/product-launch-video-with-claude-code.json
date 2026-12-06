@@ -7,7 +7,7 @@
     "title": "Make a Product Launch Video with Claude Code (GitHub Skill)",
     "description": "Make a product launch video with Claude Code or Codex: install the free Motionboard skill from GitHub and render a 6-shot, 15.8 s film. Commands and prompt.",
     "h1": "How to Make a Product Launch Video with Claude Code",
-    "lede": "To make a product launch video with Claude Code, install the Motionboard skill from GitHub (krisyangdev/motionboard, MIT), describe your product, and let the agent plan a 4 to 6 shot film from 110 recipes, build each shot in HyperFrames and render it to MP4. The example film below has 6 shots and runs 15.8 seconds.",
+    "lede": "To make a product launch video with Claude Code, install the Motionboard skill from GitHub (krisyangdev/motionboard, MIT), describe your product, and let the agent plan a 4 to 6 shot film from 120 recipes, build each shot in HyperFrames and render it to MP4. The example film below has 6 shots and runs 15.8 seconds.",
     "blocks": [
       {
         "t": "hero"
@@ -59,7 +59,7 @@
       },
       {
         "t": "p",
-        "text": "The 110 recipes are grouped by where they sit in a launch film: Opening (21 recipes), Product reveal (23), Features (27), Transitions (20) and Ending (19). The skill proposes 4 to 6 shots in that order: one Opening, one Product reveal, one to three Features, optionally one Transition, and one Ending. A recipe is chosen when its mechanism shows something true about your product."
+        "text": "The 120 recipes are grouped by where they sit in a launch film: Opening (24 recipes), Product reveal (25), Features (30), Transitions (21) and Ending (20). The skill proposes 4 to 6 shots in that order: one Opening, one Product reveal, one to three Features, optionally one Transition, and one Ending. A recipe is chosen when its mechanism shows something true about your product."
       },
       {
         "t": "p",
@@ -214,7 +214,7 @@
             "checked": "2026-11-16"
           },
           {
-            "label": "GitHub: krisyangdev/motionboard (110 recipes, MIT, skill and source projects)",
+            "label": "GitHub: krisyangdev/motionboard (120 recipes, MIT, skill and source projects)",
             "url": "https://github.com/krisyangdev/motionboard",
             "checked": "2026-11-16"
           },
@@ -231,7 +231,7 @@
     "title": "用 Claude Code 制作产品发布视频（GitHub skill）",
     "description": "用 Claude Code 或 Codex 制作产品发布视频：从 GitHub 安装免费的 Motionboard skill，渲染 6 镜头、15.8 秒发布片，附命令和提示词。",
     "h1": "用 Claude Code 制作产品发布视频",
-    "lede": "用 Claude Code 制作产品发布视频：从 GitHub 安装 Motionboard skill（krisyangdev/motionboard，MIT），描述你的产品，让 agent 从 110 个配方里规划 4 到 6 个镜头，在 HyperFrames 里逐个搭建并渲染成 MP4。下面的示例片有 6 个镜头，时长 15.8 秒。",
+    "lede": "用 Claude Code 制作产品发布视频：从 GitHub 安装 Motionboard skill（krisyangdev/motionboard，MIT），描述你的产品，让 agent 从 120 个配方里规划 4 到 6 个镜头，在 HyperFrames 里逐个搭建并渲染成 MP4。下面的示例片有 6 个镜头，时长 15.8 秒。",
     "blocks": [
       {
         "t": "hero"
@@ -283,7 +283,7 @@
       },
       {
         "t": "p",
-        "text": "110 个配方按它们在发布片里的位置分组：开场 21 个、产品亮相 23 个、功能 27 个、转场 20 个、结尾 19 个。skill 按这个顺序提出 4 到 6 个镜头：一个开场、一个产品亮相、一到三个功能、可选的一个转场，以及一个结尾。只有当配方的机制能表现你产品的真实特点时，才会被选中。"
+        "text": "120 个配方按它们在发布片里的位置分组：开场 24 个、产品亮相 25 个、功能 30 个、转场 21 个、结尾 20 个。skill 按这个顺序提出 4 到 6 个镜头：一个开场、一个产品亮相、一到三个功能、可选的一个转场，以及一个结尾。只有当配方的机制能表现你产品的真实特点时，才会被选中。"
       },
       {
         "t": "p",
@@ -438,7 +438,7 @@
             "checked": "2026-11-16"
           },
           {
-            "label": "GitHub: krisyangdev/motionboard (110 recipes, MIT, skill and source projects)",
+            "label": "GitHub: krisyangdev/motionboard (120 recipes, MIT, skill and source projects)",
             "url": "https://github.com/krisyangdev/motionboard",
             "checked": "2026-11-16"
           },

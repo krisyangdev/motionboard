@@ -128,13 +128,13 @@
   "updated": "2026-12-06",
   "related": [
     "dither-effect",
+    "matrix-rain-effect",
     "tv-static-effect",
     "pixel-transition",
-    "chromatic-aberration-text-effect",
+    "arrow-animation",
     "bar-chart-animation",
     "card-flip-animation",
-    "chat-animation",
-    "confetti-success-animation"
+    "chat-animation"
   ],
   "en": {
     "keyword": "Dot Matrix Animation",

@@ -1,0 +1,194 @@
+{
+  "slug": "notification-animation",
+  "category": [
+    "feature"
+  ],
+  "media": {
+    "kind": "video",
+    "src": "https://media.motionboard.app/notif-stack.mp4",
+    "poster": "https://media.motionboard.app/notif-stack.jpg",
+    "width": 1920,
+    "height": 1080,
+    "duration": 11
+  },
+  "data": {
+    "n": 117,
+    "cat": "B",
+    "star": false,
+    "video": "notif-stack",
+    "posterAt": 5.9,
+    "samples": [],
+    "text": {
+      "en": {
+        "why": "Every notification arrives with the same three moves (slide down 60px, scale 0.92 to 1, blur 8px to 0), so the viewer learns the pattern on the first card and reads the next two without effort. Older cards stay and compress behind the newest one at scale 0.94 and 0.88 with a 14px offset and a darker overlay, which shows the count and the order at once and keeps the newest card as the only fully lit element. The cards are 600px wide with 30px body text on a phone drawn at 1.08x with its bottom cropped by the frame, so each message is large enough to read in a contact sheet. Arrivals are about 1.4s apart (0.8s, 2.3s, 3.7s), long enough to read a one-line message. At 5.0s the stack expands into a list so all three messages can be read again, and a tap on the top card opens the app, so the notifications lead into the product's own screen. The balance counts up to $1,284.50 at 72px, the largest number in the film. One accent, green #1fd18a, comes from the app icon. The phone then shrinks and moves left and the lockup takes the space it leaves.",
+        "spec": [
+          [
+            "Timing",
+            "Film 11s. Cards arrive at 0.8s, 2.3s and 3.7s (0.75s each); as each new card lands the older ones move to the next stack level over 0.6s; the stack expands into a list 5.0–5.9s; tap dot at 6.05s and card press at 6.15s; the card opens into the app 6.25–6.95s; app content staggers in from 6.45s and the balance counts up over 6.55–7.35s; the phone moves left and shrinks 7.35–8.45s; icon 7.65–8.45s, wordmark 7.8–8.65s, tagline 8.0–8.7s; the lockup holds still 8.7–11.0s (2.3s)"
+          ],
+          [
+            "Easing",
+            "Card arrival: slide and scale <code>back.out(1.7)</code> over 0.75s, opacity power1.out over 0.22s, blur power2.out over 0.4s; stack compression power3.out over 0.6s; list expansion expo.out over 0.8s; app opening power3.out over 0.7s; content stagger expo.out over 0.6s; balance count power2.out; phone move and camera release power3.inOut over 1.1s; icon back.out(1.5); wordmark and tagline expo.out; camera push sine.out"
+          ],
+          [
+            "Camera",
+            "Straight-on and level. The phone (676x1336px) sits at 1.08x, centred, with its top at y=30 and its bottom cropped by the frame. A slow push from 1.0x to 1.025x around (960, 420) runs 0–7.35s. At 7.35s the push releases to 1.0x while the phone moves to x=382, y=45 at 0.74x (500x989px, fully in frame) over 1.1s. After 8.45s nothing moves"
+          ],
+          [
+            "Subject",
+            "Phone body 676x1336px, 104px corner radius, black bezel with a thin lighter edge; screen 640x1300px inset 18px, 86px radius, a 190x54px black island and signal, wifi and battery icons at the top right. Lock screen: blue-violet wallpaper, padlock, Monday, December 7 at 36px, 9:41 at 160px weight 300, two 84px round buttons and a home bar. Cards 600x150px, 34px radius, left 20px and top 400px on the screen, transform origin at the bottom centre; a 60px Tally icon (green rounded square, four white tally strokes and one diagonal strike), Tally at 28px, now at 28px, body at 30px. Stack levels: scale 1, 0.94, 0.88; y 0, 14px, 28px; overlay opacity 0, 22%, 42%. List: card tops 164px apart. Tap dot 76px, ripple 60px growing to 5.2x. App: Balance 30px, $1,284.50 at 72px, a chip at 28px, a Last 7 days chart with seven bars, three Recent rows and a four-tab bar. Lockup: 150px icon, Tally at 140px, tagline at 44px, left edge at x=1044"
+          ],
+          [
+            "Sync",
+            "Opacity, blur, slide and scale of each card start on the same frame; the older cards start moving to the next stack level on the frame the new card starts to arrive (2.3s and 3.7s); the tap dot lands at 6.05s, the card presses 0.1s later with the ripple starting on that frame, and the two lower cards fade 6.2–6.45s while the opening starts at 6.25s; the balance starts counting 0.3s after the opening starts and stops at 7.35s, the frame the phone starts to move; the icon pops in 0.3s into the phone's move"
+          ],
+          [
+            "Style",
+            "Backdrop <code>#090a10</code> with a violet glow behind the phone and 5% static grain; wallpaper gradient <code>#4658ee</code> to <code>#6a4fe2</code> to <code>#3b3fb9</code> with cyan, magenta and violet tints and 7% static grain against banding; cards <code>rgba(244,246,255,0.66)</code> with a 26px backdrop blur; one accent green <code>#1fd18a</code> (icon gradient <code>#43e6a6</code> to <code>#0c9f69</code>); Inter throughout, wordmark weight 700, tagline weight 500 in <code>#a7aec6</code>; a vignette reaching 30% at the edges"
+          ]
+        ],
+        "prompt": "Build an 11-second, 1920x1080, 30 fps product film called Notification Stack for a fictional product, Tally (a shared-budget app). Background #090a10 with a violet radial glow behind the phone and 5% static grain from a seeded PRNG; one accent colour, green #1fd18a; font Inter. Draw a phone in CSS: a 676x1336px body with a black bezel, 104px corner radius, and a 640x1300px screen inset 18px with an 86px radius, a 190x54px black island and status icons at the top right. Place it centred at 1.08x with its top at y=30, so the frame crops its bottom. The lock screen has a blue-violet wallpaper (gradient #4658ee, #6a4fe2, #3b3fb9 with radial tints and 7% static grain), the date Monday, December 7 at 36px and the time 9:41 at 160px weight 300. Notification cards are 600x150px with a 34px radius, at left 20px and top 400px on the screen, all in the same slot with transform-origin at the bottom centre. Each card is frosted (rgba(244,246,255,0.66), backdrop-filter blur 26px saturate 1.6) with a 60px Tally icon (green rounded square, four white tally strokes, one diagonal strike), the title Tally at 28px weight 600, now at 28px grey on the right and a 30px weight 500 body. The messages are Sam paid you $24.00 for Dinner, Rent split: 3 of 3 paid with an SVG green check, and You're $120 under budget this week. Hide cards in CSS (opacity 0) and set y -60, scale 0.92, blur 8px before the timeline. Cards arrive at 0.8s, 2.3s and 3.7s: opacity to 1 over 0.22s, blur to 0 over 0.4s, and y to 0 with scale to 1 over 0.75s with back.out(1.7). When a new card arrives the older cards move to the next stack level over 0.6s with power3.out: level 1: scale 0.94, y 14px, dark overlay 22%; level 2: scale 0.88, y 28px, overlay 42%. At 5.0s the stack expands into a list over 0.8s with expo.out: the middle card goes to y 164px at scale 1, the back card follows 0.08s later to y 328px. At 6.05s a 76px translucent tap dot appears on the top card (scale 1.3 to 0.82); at 6.15s the card presses to 0.965 and back while a 60px white ripple circle grows to 5.2x inside it and fades; the two lower cards fade out 6.2–6.45s. At 6.25s a light app layer (#f3f5fa) opens from the card: animate clip-path from inset(400px 20px 750px 20px round 34px) to inset(0 round 86px) over 0.7s with power3.out while its opacity reaches 1 in 0.12s, and the status icons turn from white to dark. The app shows Balance at 30px, $1,284.50 at 72px weight 700 (counting up from $1,160.50 over 0.8s from 6.55s, power2.out), a chip $120 under budget this week at 28px, a Last 7 days bar chart with seven bars (the last one green), a Recent list (Dinner +$24.00, Rent split $2,400.00, Groceries -$86.40) and a four-tab bar; its items stagger in from 26px below with expo.out from 6.45s. Run a slow camera push 1.0x to 1.025x over 0–7.35s with sine.out around (960, 420). At 7.35s the push releases and the phone moves to x 382, y 45 at 0.74x over 1.1s with power3.inOut. The lockup sits to the right, left edge x 1044 and top 425: the 150px Tally icon pops in at 7.65s (scale 0.6 to 1, back.out(1.5), 0.8s), the word Tally at 140px weight 700 slides in from 36px right with a 10px blur-out at 7.8s (expo.out, 0.85s) and the tagline Money, split fairly. at 44px in #a7aec6 rises at 8.0s over 0.7s. Everything settles by 8.7s and holds still to 11s. Add a faint green glow behind the lockup and a 30% vignette.",
+        "says": [
+          "Notifications drop in one by one and fold into a stack behind the newest",
+          "The stack opens into a list, then a tap opens the app",
+          "The phone slides left to make room for the product name"
+        ],
+        "vs": [
+          [
+            "phone-mockup-animation",
+            "Phone Mockup Animation pulls back from a keyboard to a phone and plays a typed request with a streamed reply; here the phone stays large on a lock screen and the content is incoming notifications that stack, expand and open the app."
+          ],
+          [
+            "dock-arrival",
+            "Dock Arrival shows a new app arriving in a desktop Dock and opening a window with a cursor click; here messages arrive on a phone lock screen and a tap on the top card opens the app."
+          ]
+        ]
+      },
+      "zh": {
+        "why": "每条通知都用同样的三个动作进场（下滑 60px、缩放 0.92→1、模糊 8px→0），观众看第一张就学会了这个节奏，后两张不用费力就能读完。旧通知留在原处，向最新一张后面压缩成缩放 0.94 和 0.88、偏移 14px、更暗的叠层，数量和先后顺序一眼可见，最新一张始终是画面里唯一完全点亮的元素。卡片宽 600px，正文 30px，手机按 1.08 倍绘制，底部被画面裁掉，所以每条消息都够大，缩略图里也读得清。每条通知相隔约 1.4s（0.8s、2.3s、3.7s），够读完一行消息。5.0s 通知堆展开成列表，三条消息可以再读一遍，点一下最上面的卡片就打开 App，通知顺势进入产品自己的界面。余额数字滚到 $1,284.50，72px，是全片最大的数字。唯一的强调色是绿色 #1fd18a，取自 App 图标。随后手机缩小并向左移，字标占用它让出的位置。",
+        "spec": [
+          [
+            "时长",
+            "全片 11s。通知 0.8s、2.3s、3.7s 进场（各 0.75s）；每来一张新通知，旧通知用 0.6s 移到下一个堆叠层级；5.0–5.9s 通知堆展开成列表；6.05s 点按圆点出现，6.15s 卡片被按下；6.25–6.95s 卡片展开成 App；6.45s 起 App 内容依次进入，余额 6.55–7.35s 滚动；7.35–8.45s 手机向左移并缩小；图标 7.65–8.45s，字标 7.8–8.65s，标语 8.0–8.7s；字标定格 8.7–11.0s（2.3s）"
+          ],
+          [
+            "缓动",
+            "通知进场：滑入和缩放 <code>back.out(1.7)</code>，0.75s，透明度 power1.out 0.22s，模糊 power2.out 0.4s；堆叠压缩 power3.out 0.6s；列表展开 expo.out 0.8s；App 展开 power3.out 0.7s；内容依次进入 expo.out 0.6s；余额滚动 power2.out；手机移动和镜头回位 power3.inOut 1.1s；图标 back.out(1.5)；字标和标语 expo.out；镜头缓推 sine.out"
+          ],
+          [
+            "镜头",
+            "正面、水平。手机（676x1336px）按 1.08 倍居中，顶边在 y=30，底部被画面裁掉。0–7.35s 绕 (960, 420) 从 1.0 倍缓推到 1.025 倍。7.35s 缓推回到 1.0 倍，同时手机用 1.1s 移到 x=382、y=45，缩到 0.74 倍（500x989px，完整在画面内）。8.45s 之后全部静止"
+          ],
+          [
+            "主体",
+            "手机机身 676x1336px，圆角 104px，黑色边框带一圈略亮的边；屏幕 640x1300px，内缩 18px，圆角 86px，顶部有 190x54px 的黑色灵动岛，右上角信号、Wi-Fi、电量图标。锁屏：蓝紫壁纸、小锁、Monday, December 7（36px）、9:41（160px，字重 300）、两个 84px 圆形按钮和底部横条。通知卡 600x150px，圆角 34px，位于屏幕内 left 20px、top 400px，变换原点在底边中点；60px 的 Tally 图标（绿色圆角方块，四道白色竖线加一道斜划线），Tally 28px，now 28px，正文 30px。堆叠层级：缩放 1、0.94、0.88；y 0、14px、28px；叠层不透明度 0、22%、42%。列表：卡片顶边间隔 164px。点按圆点 76px，涟漪 60px，放大到 5.2 倍。App：Balance 30px，$1,284.50 72px，一个 28px 的标签，Last 7 days 七根柱的图表，三行 Recent 和四个标签的底栏。字标：150px 图标，Tally 140px，标语 44px，左边缘在 x=1044"
+          ],
+          [
+            "同步",
+            "每张通知的透明度、模糊、下滑和缩放同一帧开始；旧通知在新通知开始进场的那一帧开始移向下一层级（2.3s 和 3.7s）；6.05s 点按圆点落下，0.1s 后卡片被按下，涟漪同帧开始，下面两张卡片 6.2–6.45s 淡出，同时 6.25s 开始展开；余额在展开开始 0.3s 后滚动，7.35s 停下，正是手机开始移动的那一帧；图标在手机移动开始 0.3s 后弹出"
+          ],
+          [
+            "风格",
+            "背景 <code>#090a10</code>，手机后面一团紫色光晕，5% 静态颗粒；壁纸渐变 <code>#4658ee</code>、<code>#6a4fe2</code>、<code>#3b3fb9</code>，叠青、品红和紫色的色块，加 7% 静态颗粒防止色带；通知卡 <code>rgba(244,246,255,0.66)</code>，26px 背景模糊；唯一强调色绿色 <code>#1fd18a</code>（图标渐变 <code>#43e6a6</code> 到 <code>#0c9f69</code>）；全片 Inter，字标字重 700，标语字重 500，颜色 <code>#a7aec6</code>；暗角边缘 30%"
+          ]
+        ],
+        "prompt": "用「通知堆叠（Notification Stack）」做一支 11 秒、1920x1080、30fps 的产品片，虚构产品 Tally（共享记账预算 App）。背景 #090a10，手机后面一团紫色径向光晕，加 5% 的静态颗粒（用带种子的伪随机数生成）；唯一强调色绿色 #1fd18a；字体 Inter。用 CSS 画一台手机：机身 676x1336px，黑色边框，圆角 104px，带一圈略亮的细边；屏幕 640x1300px，内缩 18px，圆角 86px，顶部 190x54px 的黑色灵动岛，右上角小的信号、Wi-Fi、电量图标。手机按 1.08 倍居中放置，顶边在 y=30，底部被画面裁掉。锁屏壁纸是蓝紫渐变（#4658ee、#6a4fe2、#3b3fb9，叠青、品红和紫色径向色块，再加 7% 静态颗粒防色带），一个小锁，日期 Monday, December 7（36px），时间 9:41（160px，字重 300）。通知卡 600x150px，圆角 34px，位于屏幕内 left 20px、top 400px，三张卡放在同一个位置，transform-origin 设在底边中点。每张卡是毛玻璃（rgba(244,246,255,0.66)，backdrop-filter blur 26px saturate 1.6，1.5px 白色内描边，柔和阴影），左边 60px 的 Tally 图标（绿色圆角方块，四道白色竖线加一道斜划线），标题 Tally（28px，字重 600），右边灰色的 now（28px），正文 30px、字重 500，最多两行。三条消息：Sam paid you $24.00 for Dinner；Rent split: 3 of 3 paid，后面用 SVG 画一个绿色对勾圆；You're $120 under budget this week。每张卡在 CSS 里先隐藏（opacity 0），起始状态在时间线之前设好（y -60、scale 0.92、blur 8px）。通知在 0.8s、2.3s、3.7s 进场：opacity 用 0.22s 到 1，blur 用 0.4s 到 0，y 到 0 且 scale 到 1 用 0.75s，缓动 back.out(1.7)。新通知到来时，旧通知用 0.6s、power3.out 移到下一个堆叠层级：层级 1 为 scale 0.94、y 14px、深色叠层 22% 不透明度；层级 2 为 scale 0.88、y 28px、叠层 42%。5.0s 通知堆用 0.8s、expo.out 展开成列表：中间那张到 y 164px、scale 1，最后面那张晚 0.08s 到 y 328px，叠层清除。6.05s 最上面那张卡上出现 76px 的半透明点按圆点（scale 1.3 到 0.82）；6.15s 卡片被按到 0.965 再回弹，同时卡内一个 60px 的白色圆形涟漪放大到 5.2 倍并淡出；下面两张卡 6.2–6.45s 淡出。6.25s 一个浅色 App 层（#f3f5fa）从这张卡展开：clip-path 从 inset(400px 20px 750px 20px round 34px) 变到 inset(0 round 86px)，用 0.7s、power3.out，同时它的不透明度 0.12s 内到 1，状态栏图标从白色变成深色。App 内容：Balance（30px），$1,284.50（72px，字重 700，从 6.55s 起用 0.8s 从 $1,160.50 滚到位，power2.out，等宽数字），28px 的标签 $120 under budget this week，Last 7 days 七根柱的图表（最后一根是绿色），Recent 列表（Dinner、Sam paid you、+$24.00；Rent split、3 of 3 paid、$2,400.00；Groceries、Nia · Corner Market、-$86.40）和四个标签的底栏；内容从 6.45s 起从下方 26px 处用 expo.out 依次进入。镜头在 0–7.35s 绕 (960, 420) 用 sine.out 从 1.0 倍缓推到 1.025 倍。7.35s 缓推回位，手机用 1.1s、power3.inOut 移到 x 382、y 45，缩到 0.74 倍。字标在右边，左边缘 x 1044，顶边 top 425：7.65s 150px 的 Tally 图标弹出（scale 0.6 到 1，back.out(1.5)，0.8s），7.8s 140px、字重 700 的 Tally 文字从右侧 36px 处滑入并从 10px 模糊变清楚（expo.out，0.85s），8.0s 标语 Money, split fairly.（44px，#a7aec6）用 0.7s 升起。全部在 8.7s 到位，静止到 11s。在字标后面加一团很淡的绿色光晕，再加边缘 30% 的暗角。",
+        "says": [
+          "通知一条条落下来，叠在最新一条后面",
+          "通知堆展开成列表，点一下就打开 App",
+          "手机向左让位，给产品名留出位置"
+        ],
+        "vs": [
+          [
+            "phone-mockup-animation",
+            "手机样机动画从键盘特写拉远到手机，演示输入请求和流式回复；通知动画里手机一直很大，停在锁屏上，内容是不断到来的通知，它们叠起来、展开，再打开 App。"
+          ],
+          [
+            "dock-arrival",
+            "程序坞到达动画是新 App 出现在桌面程序坞里，再用光标点击打开窗口；通知动画是消息到达手机锁屏，点一下最上面的卡片打开 App。"
+          ]
+        ]
+      }
+    }
+  },
+  "published": "2026-12-07",
+  "updated": "2026-12-07",
+  "related": [
+    "heartbeat-animation",
+    "arrow-animation",
+    "map-pin-animation",
+    "liquid-glass-effect",
+    "bar-chart-animation",
+    "card-flip-animation",
+    "chat-animation",
+    "confetti-success-animation"
+  ],
+  "en": {
+    "keyword": "Notification Animation",
+    "demand": {
+      "source": "dataforseo",
+      "note": "US monthly search volume 590 for \"notification animation\" (DataForSEO keyword overview)",
+      "checked": "2026-12-03"
+    },
+    "title": "Notification Animation: Example and Code Recipe",
+    "description": "Notification cards drop onto a phone lock screen, stack, expand into a list and open the app. Make it with Claude Code or Codex.",
+    "lede": "A phone fills the frame on a lock screen. Three notification cards from a budget app arrive one by one, the older ones fold into a stack behind the newest, the stack opens into a list and a tap opens the app. The phone then slides left and the Tally lockup appears beside it.",
+    "name": "Notification Animation",
+    "ownName": "Notification Stack",
+    "body": [
+      {
+        "h2": "How to make a Notification Animation with Claude Code or Codex",
+        "body": "Draw the phone in CSS and place it at 1.08x with its top at y=30, so the frame crops its bottom and the 30px card text stays large. Each card is 600x150px with a 34px radius and sits in the same slot, 400px from the top of the screen, with its transform origin at the bottom centre. A card arrives with three moves at once: it slides down 60px and scales from 0.92 to 1 over 0.75s with back.out(1.7), and its blur falls from 8px to 0 over 0.4s. Cards arrive at 0.8s, 2.3s and 3.7s. Each new card pushes the older ones back to scale 0.94 and then 0.88, with offsets of 14px and 28px and a dark overlay at 22% and then 42%, so a strip of each older card shows under the front one.\n\nAt 5.0s the stack expands into a list over 0.8s with expo.out, 164px between card tops. At 6.05s a tap dot lands on the top card, the card presses to 0.965 and a ripple grows inside it. At 6.25s the card opens into the app: animate clip-path from the card rectangle, inset(400px 20px 750px 20px round 34px), to the full screen, inset(0 round 86px), over 0.7s with power3.out. The balance at 72px counts from $1,160.50 to $1,284.50 over 0.8s. At 7.35s the phone moves left to x=382 at 0.74x over 1.1s with power3.inOut.\n\nPress the copy button to send this recipe to Claude Code or Codex, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the phone, the three cards and the app screen. Start the lockup at 7.65s with the green icon at 150px, the word Tally at 140px and the tagline Money, split fairly. at 44px, all settled by 8.7s and still until the end of the film. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
+      }
+    ],
+    "alt": "Phone lock screen with three Tally notification cards listed under the clock on a blue-violet wallpaper.",
+    "faq": [
+      [
+        "What is a notification animation in a product film?",
+        "A notification animation shows messages from a product arriving on a phone screen, usually the lock screen. The viewer sees what the product tells its users and when, through short real messages. In this film three cards arrive, stack, expand into a list and a tap opens the app."
+      ],
+      [
+        "How do you keep stacked notifications readable?",
+        "Keep the front card fully sharp and compress older cards only a little: scale 0.94 then 0.88, 14px offsets and a dark overlay, so they show as strips behind it. Give each arrival 1.4s or more before the next covers it, keep body text at 30px or larger, and expand the stack into a list at 5.0s so all three messages can be read again."
+      ],
+      [
+        "Is it free to use?",
+        "Yes. Motionboard is free and MIT licensed, so you can use and modify the recipes and the films they produce in personal and commercial projects. The licence asks only that copies of the recipe files keep the copyright notice."
+      ]
+    ]
+  },
+  "zh": {
+    "keyword": "通知动画",
+    "demand": {
+      "source": "autocomplete",
+      "note": "Google autocomplete for \"通知动画\": 三星 通知动画",
+      "checked": "2026-12-07"
+    },
+    "title": "通知动画：示例与代码配方",
+    "description": "通知卡片依次落在手机锁屏上，叠成一摞、展开成列表，再点开进入 App。用 Claude Code 或 Codex 按免费配方做出这个通知动画。",
+    "lede": "一台大尺寸手机停在锁屏上。记账 App 的三条通知依次落下，旧的叠到最新一条后面，叠起来的通知展开成列表，点一下打开 App。随后手机向左滑开，Tally 字标出现在它右边。",
+    "name": "通知动画",
+    "ownName": "通知堆叠",
+    "body": [
+      {
+        "h2": "用 Claude Code 或 Codex 做通知动画",
+        "body": "用 CSS 画手机，按 1.08 倍放置，顶边在 y=30，底部被画面裁掉，卡片上的 30px 文字才够大。每张通知卡 600x150px，圆角 34px，放在同一个位置（距屏幕顶边 400px），变换原点设在底边中点。通知进场是三个动作同时发生：下滑 60px、缩放从 0.92 到 1，用 0.75s，缓动 back.out(1.7)，模糊用 0.4s 从 8px 降到 0。通知在 0.8s、2.3s、3.7s 进场。每来一张新通知，把旧通知推到缩放 0.94、再到 0.88，偏移 14px、再到 28px，叠层不透明度 22%、再到 42%，这样最前面一张的下方露出旧通知的一条边。\n\n5.0s 通知堆用 0.8s、expo.out 展开成列表，卡片顶边相隔 164px。6.05s 点按圆点落在最上面那张卡上，卡片被按到 0.965，卡内涟漪扩散。6.25s 卡片展开成 App：clip-path 从卡片矩形 inset(400px 20px 750px 20px round 34px) 变到整屏 inset(0 round 86px)，用 0.7s、power3.out。72px 的余额用 0.8s 从 $1,160.50 滚到 $1,284.50。7.35s 手机用 1.1s、power3.inOut 向左移到 x=382，缩到 0.74 倍。\n\n点击复制按钮，把配方发给 Claude Code 或 Codex，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会做出手机、三张通知卡和 App 界面。7.65s 开始字标：150px 的绿色图标、140px 的 Tally 和 44px 的标语 Money, split fairly.，8.7s 全部到位，静止到片尾。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
+      }
+    ],
+    "alt": "手机锁屏上，时间下方列着三条 Tally 通知卡片，壁纸是蓝紫色渐变。",
+    "faq": [
+      [
+        "产品片里的通知动画是什么？",
+        "通知动画是让产品发出的消息依次出现在手机屏幕上，通常是锁屏。观众通过几条简短的真实消息，看到产品会在什么时候告诉用户什么。这支片子里三条通知依次落下、叠起来、展开成列表，再点一下打开 App。"
+      ],
+      [
+        "叠在一起的通知怎样保持可读？",
+        "最前面一张保持完全清晰，旧通知只压缩一点：缩放 0.94 再到 0.88，偏移 14px，加深色叠层，露出一条边。每条通知进场后至少留 1.4s 再被下一条盖住，正文保持 30px 或更大，5.0s 把通知堆展开成列表，让三条消息可以再读一遍。"
+      ],
+      [
+        "可以免费使用吗？",
+        "可以。Motionboard 免费，使用 MIT 许可证，你可以在个人和商业项目里使用、修改配方和它生成的视频。许可证只要求复制配方文件时保留版权声明。"
+      ]
+    ]
+  }
+}

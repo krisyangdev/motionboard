@@ -1,0 +1,194 @@
+{
+  "slug": "arrow-animation",
+  "category": [
+    "feature"
+  ],
+  "media": {
+    "kind": "video",
+    "src": "https://media.motionboard.app/arrow-callout.mp4",
+    "poster": "https://media.motionboard.app/arrow-callout.jpg",
+    "width": 1920,
+    "height": 1080,
+    "duration": 11
+  },
+  "data": {
+    "n": 111,
+    "cat": "B",
+    "star": false,
+    "video": "arrow-callout",
+    "posterAt": 6.2,
+    "samples": [],
+    "text": {
+      "en": {
+        "why": "Each callout is drawn in the order a person would draw it: the shape or note first, then the arrow, then the arrowhead, so the viewer already knows where to look when the arrow arrives. Strokes run on a dash offset at one pen speed with a slow start and a quick finish, which reads as a hand drawing. The arrowhead is two short strokes drawn after the shaft in 0.12s, and the pointed-at element reacts on that frame with a 1.04 pop and an orange highlight, so every arrow has a visible effect. Handwritten words are drawn stroke by stroke and never faded in, so they look written. One marker colour, #ff5a1f, on a pale interface keeps three callouts from competing with the UI, and each callout stays on screen, so the last frame before the move-out is a complete annotated screen. The window scales down before the lockup, which puts the lockup on empty paper below it with no annotation behind it.",
+        "spec": [
+          [
+            "Timing",
+            "Film 11s. Window in 0.05–0.85s; oval 0.7–1.3s; note ask anything 1.35–2.3s; arrow shaft 2.32–2.6s; arrowhead 2.6–2.72s (0.12s); Ask Margin pops at 2.72s; note 12 replies 2.85–3.5s; S-curve arrow 3.52–4.15s; arrowhead 4.15–4.27s; badge pops at 4.27s; double underline 4.45–4.7s and 4.72–4.92s; note one click 5.0–5.6s; arrow 5.62–5.85s; arrowhead 5.85–5.97s; Share pops at 5.97s; hold 5.97–6.4s; window and ink scale to 0.62 over 6.4–7.4s; mark at 7.35s, wordmark at 7.4s, tagline at 7.9s, settled by 8.4s and held to the end (2.6s)"
+          ],
+          [
+            "Easing",
+            "Window in expo.out; oval, arrow shafts and underlines power2.inOut; handwriting power1.inOut per stroke at one constant pen speed; arrowheads power1.out; pop power2.out in 0.12s then power2.inOut back in 0.3s; highlight power2.out over 0.25s; scale-down power3.inOut; mark and wordmark expo.out, mark lines power2.out and power2.inOut, tagline power3.out"
+          ],
+          [
+            "Camera",
+            "Locked camera, no push or drift. The only move is the whole stage (window and ink together) scaling from 1 to 0.62 and rising 155px about the frame centre (960px, 540px) over 6.4–7.4s, which leaves room under the window for the lockup"
+          ],
+          [
+            "Subject",
+            "White window 1440x840px, corner radius 22px, at (240, 150) with a 300px sidebar (six docs, Q3 launch plan active), a 72px top bar and three 52px-high buttons: Ask Margin 230px wide, comment badge 12 100px, Share 112px; document title 56px, UI text 28px, a four-item checklist with two struck-through items. Ink: oval 9px, centre (1281, 186), 136x42px, swept from -165° to 230° with radius 0.95→1.06 so the end overshoots the start; arrows 8px; arrowheads two strokes of 36px at ±29° (40px at ±22° on the Share arrow); underlines 9px and 8px; notes 7.5px from a hand-made stroke font with 66px ascenders and a 40px x-height, 394px wide for ask anything, 294px for 12 replies and 264px for one click; the first note sits above the window"
+          ],
+          [
+            "Sync",
+            "Each arrowhead is the last stroke of its callout and the pop and highlight start on the frame it ends (2.72s, 4.27s, 5.97s); each note is written before its arrow so the shaft starts at the finished note; each callout starts 0.13–0.18s after the previous one ends"
+          ],
+          [
+            "Style",
+            "Paper <code>#eceef1</code>, white window, one marker colour <code>#ff5a1f</code>, UI indigo <code>#4f52e0</code>, body text <code>#3b3d46</code>, checked items <code>#7b8190</code>; Inter throughout (title 56px 700, UI 28px); roughness from feTurbulence 0.045 with a displacement scale of 5; grain at 8% and a light vignette; lockup mark 128px, wordmark Margin 130px 700, tagline 44px <code>#5d5d66</code>"
+          ]
+        ],
+        "prompt": "Build an 11-second, 1920x1080, 30 fps light product film called Hand-Drawn Callouts for a fictional product, Margin (a team docs app). Background #eceef1 with a faint white lift, 8% static grain and a light vignette, font Inter, one marker colour #ff5a1f. The shot is a white app window, 1440x840px, 22px corners, soft shadow, at (240, 150): a 300px sidebar (the Margin mark and six docs: Q3 launch plan active, Roadmap, Brand kit, Hiring plan, Team notes, Pricing), a 72px top bar with the breadcrumb Docs / Q3 launch plan and three 52px-high buttons on the right: Ask Margin with a sparkle icon (230px wide), a comment badge 12 (100px) and Share (112px, indigo #4f52e0, white text). The document has the title Q3 launch plan at 56px bold, two short paragraphs and a Launch checklist of four items, the first two struck through in grey #7b8190. All UI text is 28px or larger.\n\nInk layer: one SVG over the window with a turbulence displacement filter (feTurbulence baseFrequency 0.045, 2 octaves, feDisplacementMap scale 5) so every line wobbles. Each stroke is its own path with pathLength=1, stroke-dasharray 1 2, stroke-dashoffset 1, round caps and joins, and opacity 0 in the markup. A tl.set makes a path visible at its start time and a .to tween takes the dashoffset to 0. A list of strokes plays in order at one pen speed: each stroke lasts its length divided by the speed plus 8ms, with 6ms between strokes. Draw the handwriting from a stroke font you write yourself (cubic paths, ascenders 66px, x-height 40px, 7.5px stroke) with seeded jitter per letter and a small upward tilt per word. Never fade in a font for the notes. Use mulberry32 at build time only.\n\nTimeline. From 0.05s the window fades in and rises 24px from scale 0.97 over 0.8s (expo.out). Callout 1: 0.7–1.3s a 9px loose oval around Ask Margin (centre (1281, 186), 136x42px, swept clockwise from -165° to 230° so the end overshoots the start, power2.inOut); 1.35–2.3s the note ask anything above the window; 2.32–2.6s a curved 8px arrow into the oval; 2.6–2.72s two 36px arrowhead strokes at ±29°. When the head lands at 2.72s the button scales to 1.04 over 0.12s and back over 0.3s while an orange tint with a 3px ring fades in over 0.25s. Callout 2: 2.85–3.5s the note 12 replies in the right margin, 3.52–4.15s one long S-curve arrow to the comment badge, head 4.15–4.27s, pop at 4.27s. Callout 3: 4.45–4.7s and 4.72–4.92s a double underline under the title, 5.0–5.6s the note one click, 5.62–5.85s a short straight arrow with a sharp head (40px wings at ±22°, 5.85–5.97s), pop on Share at 5.97s. Annotations stay on screen. Hold to 6.4s, then over 6.4–7.4s scale the whole stage (window and ink) to 0.62 and move it up 155px about the frame centre (power3.inOut). Lockup below the window: a 128px mark (dark rounded square, orange line, white M drawn in) at 7.35s, Margin at 130px weight 700 rising letter by letter from 7.4s (0.6s expo.out) and the tagline Docs your team actually reads. at 44px from 7.9s. Everything settles by 8.4s and holds still to 11s.",
+        "says": [
+          "An orange marker circles a button, then draws an arrow to it from a handwritten note",
+          "Each arrow lands and the button underneath pops and lights up",
+          "A quick double underline, one more arrow, and the whole annotated window shrinks away"
+        ],
+        "vs": [
+          [
+            "underline-animation",
+            "Hand-Drawn Underline marks one word with an orange stroke and a marker band; Hand-Drawn Callouts point at several parts of a UI with an oval, arrows and written notes, and each target reacts when an arrowhead lands."
+          ],
+          [
+            "zoom-to-cursor",
+            "Zoom-to-Cursor moves the camera to one element and holds for a click; here the camera stays still and drawn arrows send the eye to three elements one after another."
+          ]
+        ]
+      },
+      "zh": {
+        "why": "每个批注按人手画的顺序来：先圈或写，再画箭头，最后补箭头头部，所以箭头到达之前观众已经知道该看哪里。笔画靠 dash 偏移按同一个笔速画出，起笔慢、收笔快，读起来像手在画。箭头头部是两笔短线，在箭杆之后用 0.12s 画完，被指到的元素在这一帧用 1.04 倍弹一下并亮起橙色高亮，每支箭头都有看得见的结果。手写的字逐笔画出，不用淡入，所以看起来是写上去的。浅色界面上只用一种笔色 #ff5a1f，三处批注不会和界面抢眼，批注画完都留在画面上，移出前的最后一帧就是一张标注完整的界面。窗口先缩小再出标识，标识落在窗口下方的空白纸面上，后面没有任何批注。",
+        "spec": [
+          [
+            "时长",
+            "全片 11s。窗口 0.05–0.85s 进入；椭圆 0.7–1.3s；手写 ask anything 1.35–2.3s；箭杆 2.32–2.6s；箭头 2.6–2.72s（0.12s）；Ask Margin 2.72s 弹起；手写 12 replies 2.85–3.5s；S 形箭头 3.52–4.15s；箭头 4.15–4.27s；评论徽标 4.27s 弹起；双下划线 4.45–4.7s 和 4.72–4.92s；手写 one click 5.0–5.6s；箭头 5.62–5.85s；箭头头部 5.85–5.97s；Share 5.97s 弹起；停留 5.97–6.4s；窗口和笔迹 6.4–7.4s 缩到 0.62；标记 7.35s，字标 7.4s，标语 7.9s，8.4s 落定并保持到片尾（2.6s）"
+          ],
+          [
+            "缓动",
+            "窗口进入 expo.out；椭圆、箭杆和下划线 power2.inOut；手写每笔 power1.inOut，整段按同一个笔速；箭头头部 power1.out；弹起 0.12s power2.out，回落 0.3s power2.inOut；高亮 0.25s power2.out；缩小 power3.inOut；标记和字标 expo.out，标记线条 power2.out 和 power2.inOut，标语 power3.out"
+          ],
+          [
+            "镜头",
+            "机位锁定，没有推拉和漂移。唯一的运动是整个舞台（窗口和笔迹一起）6.4–7.4s 绕画面中心（960px、540px）从 1 缩到 0.62 并上移 155px，在窗口下方给标识让出位置"
+          ],
+          [
+            "主体",
+            "白色窗口 1440x840px，圆角 22px，左上角在 (240, 150)，有 300px 侧栏（六个文档，Q3 launch plan 为当前）、72px 顶栏和三个高 52px 的按钮：Ask Margin 宽 230px，评论徽标 12 宽 100px，Share 宽 112px；文档标题 56px，界面文字 28px，四项清单，前两项带删除线。笔迹：椭圆 9px，中心 (1281, 186)，136x42px，从 −165° 画到 230°，半径 0.95→1.06，末端越过起点；箭头 8px；箭头头部两笔，每笔 36px，夹角 ±29°（Share 箭头 40px，±22°）；下划线 9px 和 8px；手写字 7.5px，来自自制的笔画字体，上伸 66px，x 高 40px，ask anything 宽 394px，12 replies 宽 294px，one click 宽 264px；第一条手写放在窗口上方"
+          ],
+          [
+            "同步",
+            "每支箭头的头部是该批注的最后一笔，弹起和高亮在它画完的那一帧开始（2.72s、4.27s、5.97s）；每条手写都先于它的箭头写完，箭杆从写完的字出发；每个批注在上一个结束后 0.13–0.18s 开始"
+          ],
+          [
+            "风格",
+            "纸面 <code>#eceef1</code>，白色窗口，唯一笔色 <code>#ff5a1f</code>，界面靛蓝 <code>#4f52e0</code>，正文 <code>#3b3d46</code>，已完成项 <code>#7b8190</code>；全片 Inter（标题 56px 700，界面 28px）；粗糙感来自 feTurbulence 0.045 加位移 5；8% 的颗粒和轻微暗角；标识：标记 128px，字标 Margin 130px 700，标语 44px <code>#5d5d66</code>"
+          ]
+        ],
+        "prompt": "用「手绘批注（Hand-Drawn Callouts）」做一支 11 秒、1920x1080、30fps 的浅色产品片，虚构产品 Margin（团队文档 App）。背景 #eceef1，加一层很淡的白色中心提亮、8% 的静态颗粒和轻微暗角，字体 Inter，只用一种笔色 #ff5a1f。画面是一个白色应用窗口，1440x840px，圆角 22px，带柔和阴影，左上角在 (240, 150)：左侧 300px 侧栏（Margin 标记加六个文档：Q3 launch plan 为当前，Roadmap、Brand kit、Hiring plan、Team notes、Pricing），72px 顶栏，面包屑 Docs / Q3 launch plan，右侧三个高 52px 的按钮：带星光图标的 Ask Margin（宽 230px）、评论徽标 12（宽 100px）和 Share（宽 112px，靛蓝 #4f52e0，白字）。文档标题 Q3 launch plan 56px 粗体，两段短正文和一个 Launch checklist 清单共四项，前两项用灰色 #7b8190 加删除线。所有界面文字不小于 28px。\n\n笔迹层：窗口上方放一个 SVG，套一个湍流位移滤镜（feTurbulence baseFrequency 0.045，2 层，feDisplacementMap scale 5），让每条线都有一点抖动。每一笔是一条独立的 path，设 pathLength=1、stroke-dasharray 1 2、stroke-dashoffset 1，圆头圆角，标记里先设 opacity 0。用 tl.set 在起始时刻把 path 设为可见，再用 .to 把 dashoffset 补间到 0。一组笔画按顺序用同一个笔速播放：每笔时长 = 长度 ÷ 笔速 + 8ms，笔与笔之间隔 6ms。手写字用你自己写的笔画字体来画（三次贝塞尔路径，上伸 66px，x 高 40px，笔宽 7.5px），每个字母带种子随机的小抖动，每个词略微上斜。批注文字不要用字体淡入。随机数只用 mulberry32，并且只在构建时调用。\n\n时间线：0.05s 起窗口用 0.8s 淡入并从缩放 0.97、下方 24px 升起（expo.out）。批注 1：0.7–1.3s 在 Ask Margin 外画一圈 9px 的松散椭圆（中心 (1281, 186)，136x42px，顺时针从 −165° 画到 230°，末端越过起点，power2.inOut）；1.35–2.3s 在窗口上方写 ask anything；2.32–2.6s 画一条 8px 的弧形箭杆指向椭圆；2.6–2.72s 画两笔 36px 的箭头头部，夹角 ±29°。2.72s 箭头落下的那一帧，按钮用 0.12s 放大到 1.04，再用 0.3s 回落，同时橙色底色和 3px 描边用 0.25s 淡入。批注 2：2.85–3.5s 在右侧空白处写 12 replies，3.52–4.15s 用一条三次贝塞尔长 S 形箭头指向评论徽标，4.15–4.27s 画箭头头部，4.27s 弹起。批注 3：4.45–4.7s 和 4.72–4.92s 在标题下画双下划线，5.0–5.6s 写 one click，5.62–5.85s 画一条短直箭头，头部尖锐（40px，夹角 ±22°，5.85–5.97s），5.97s Share 弹起。所有批注留在画面上，停留到 6.4s，然后 6.4–7.4s 把整个舞台（窗口和笔迹）缩到 0.62，绕画面中心上移 155px（power3.inOut）。标识放在窗口下方：7.35s 出 128px 的标记（深色圆角方块、橙色竖线、画出来的白色 M），7.4s 起字标 Margin（130px，700）逐字母升起（0.6s expo.out），7.9s 起标语 Docs your team actually reads.（44px）。8.4s 全部落定，静止保持到 11s。",
+        "says": [
+          "橙色马克笔圈住一个按钮，再从一段手写字画出箭头指向它",
+          "每支箭头一落下，下面的按钮就弹一下并亮起来",
+          "快速画一道双下划线，再来一支箭头，然后整个标注好的窗口缩小退场"
+        ],
+        "vs": [
+          [
+            "underline-animation",
+            "手绘下划线用一笔橙色线和荧光笔底色标出一个词；手绘批注用椭圆、箭头和手写字指向界面的好几个位置，箭头一落下，被指到的元素就有反应。"
+          ],
+          [
+            "zoom-to-cursor",
+            "自动缩放把镜头推到一个元素上，停留一次点击；手绘批注里镜头不动，画出来的箭头依次把视线带到三个元素上。"
+          ]
+        ]
+      }
+    }
+  },
+  "published": "2026-12-07",
+  "updated": "2026-12-07",
+  "related": [
+    "branching-growth",
+    "paper-cutout-animation",
+    "stop-motion-effect",
+    "line-drawing-logo-animation",
+    "bar-chart-animation",
+    "card-flip-animation",
+    "chat-animation",
+    "confetti-success-animation"
+  ],
+  "en": {
+    "keyword": "Arrow Animation",
+    "demand": {
+      "source": "dataforseo",
+      "note": "US monthly search volume 1000 for \"hand drawn arrow\", 880 for \"arrow animation\" and 720 for \"hand drawn circle\" (DataForSEO keyword overview)",
+      "checked": "2026-12-03"
+    },
+    "title": "Arrow Animation: Example and Code Recipe",
+    "description": "Hand-drawn orange arrows, an oval, a double underline and written notes draw on over a docs app and point at its buttons. Make it with Claude Code or Codex.",
+    "lede": "A light docs window sits on pale grey. An orange marker draws an oval around Ask Margin and an arrow from a handwritten note, an S-curve arrow to the comment badge, a double underline under the title and an arrow to Share, then the window shrinks and the Margin lockup appears below it.",
+    "name": "Arrow Animation",
+    "ownName": "Hand-Drawn Callouts",
+    "body": [
+      {
+        "h2": "How to make an Arrow Animation with Claude Code or Codex",
+        "body": "Draw every mark as its own SVG path with pathLength=1, stroke-dasharray 1 2 and a dash offset that a tween takes from 1 to 0, with round caps and opacity 0 until the stroke starts. Play a list of strokes one after another at a constant pen speed and ease the long strokes with power2.inOut. The first callout is a 9px loose oval around the Ask Margin button, drawn at 0.7–1.3s with its end overshooting its start, then the note ask anything written stroke by stroke over 1.35–2.3s from a hand-made stroke font (66px ascenders, 7.5px strokes), then a curved arrow at 2.32–2.6s. Add a turbulence displacement filter (baseFrequency 0.045, scale 5) so every line wobbles a little.\n\nFinish each arrow with two short strokes, 36px at ±29°, drawn in 0.12s after the shaft (2.6–2.72s). On the frame the head lands, scale the target to 1.04 over 0.12s and back over 0.3s and fade in an orange tint with a 3px ring over 0.25s. Repeat for the comment badge at 2.85–4.27s with a long S-curve arrow and the note 12 replies, then at 4.45–5.97s with a double underline under the title and a short straight arrow with a sharp head (40px wings at ±22°) to Share with the note one click. Leave every annotation on screen. At 6.4–7.4s scale the window and ink to 0.62 and move them up 155px with power3.inOut.\n\nPress the copy button to send this recipe to Claude Code or Codex, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the window, the stroke font and the callouts. Replace the three targets with the buttons you want to point at and rewrite the three notes as short labels of your own. Place the mark, the word Margin (130px) and the tagline at 7.35–8.4s below the window and hold them still to the end. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
+      }
+    ],
+    "alt": "A light doc app window with orange hand-drawn oval, arrows and notes pointing at Ask Margin, a comment badge and Share.",
+    "faq": [
+      [
+        "What is an arrow animation in a product film?",
+        "An arrow animation draws arrows, circles and short handwritten notes over a product screen to point at the parts that matter. In this film each arrow is drawn from a note to a button, and the button reacts when the arrowhead lands, so the viewer sees what the arrow was for."
+      ],
+      [
+        "How do you make drawn arrows look hand-drawn?",
+        "Draw each stroke as an SVG path with pathLength=1 and animate its dash offset from 1 to 0 with power2.inOut, so the pen starts slowly and finishes fast. Add a turbulence displacement filter with baseFrequency 0.045 and scale 5 for the wobble, let the ends of loops overshoot, and draw the arrowhead as two separate 0.12s strokes after the shaft."
+      ],
+      [
+        "Is it free to use?",
+        "Yes. Motionboard is free and MIT licensed, so you can use and modify the recipes and the films they produce in personal and commercial projects. The licence asks only that copies of the recipe files keep the copyright notice."
+      ]
+    ]
+  },
+  "zh": {
+    "keyword": "箭头动画",
+    "demand": {
+      "source": "autocomplete",
+      "note": "Google autocomplete for \"箭头动画\": 箭头动画; ae 箭头动画; ppt 箭头动画; and for \"手绘箭头\": 手绘箭头素材; 手绘箭头 png",
+      "checked": "2026-12-07"
+    },
+    "title": "箭头动画：示例与代码配方",
+    "description": "橙色手绘箭头、椭圆和双下划线逐笔画在文档应用上，手写批注指向按钮。用 Claude Code 或 Codex 按免费配方做出这个箭头动画。",
+    "lede": "浅灰底上是一个浅色的文档窗口。橙色马克笔先在 Ask Margin 外画一个椭圆，再从一段手写字画出箭头，接着用一条 S 形箭头指向评论徽标，在标题下画双下划线，再画一支箭头指向 Share，然后窗口缩小，下方出现 Margin 标识。",
+    "name": "箭头动画",
+    "ownName": "手绘批注",
+    "body": [
+      {
+        "h2": "用 Claude Code 或 Codex 做箭头动画",
+        "body": "把每一笔画成独立的 SVG path，设 pathLength=1、stroke-dasharray 1 2，用补间把 dash 偏移从 1 变到 0，圆头，笔画开始前 opacity 为 0。一组笔画按顺序用同一个笔速播放，长笔画用 power2.inOut 缓动。第一个批注是围住 Ask Margin 按钮的 9px 松散椭圆，0.7–1.3s 画出，末端越过起点；随后 1.35–2.3s 用自制的笔画字体（上伸 66px，笔宽 7.5px）逐笔写出 ask anything，2.32–2.6s 画一条弧形箭头。再加一个湍流位移滤镜（baseFrequency 0.045，scale 5），让每条线都有一点抖动。\n\n每支箭头在箭杆之后用 0.12s 画两笔短线作头部（每笔 36px，夹角 ±29°，2.6–2.72s）。头部落下的那一帧，被指到的元素用 0.12s 放大到 1.04，再用 0.3s 回落，同时用 0.25s 淡入橙色底色和 3px 描边。评论徽标在 2.85–4.27s 重复一遍：一条长 S 形箭头加手写 12 replies；然后 4.45–5.97s 在标题下画双下划线，再画一支头部尖锐的短直箭头（40px，夹角 ±22°）指向 Share，旁边写 one click。所有批注留在画面上。6.4–7.4s 用 power3.inOut 把窗口和笔迹缩到 0.62，并上移 155px。\n\n点击复制按钮，把配方发给 Claude Code 或 Codex，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会做出窗口、笔画字体和批注。把三个目标换成你想指的按钮，把三条手写字改成自己的短标签。7.35–8.4s 在窗口下方放标记、字标 Margin（130px）和标语，并保持静止到片尾。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
+      }
+    ],
+    "alt": "浅色文档应用窗口上，橙色手绘椭圆、箭头和手写字指向 Ask Margin、评论徽标和 Share。",
+    "faq": [
+      [
+        "产品片里的箭头动画是什么？",
+        "箭头动画是在产品界面上画出箭头、圆圈和简短的手写字，把观众的视线指向重要的位置。这支片子里每支箭头从一段手写字画到一个按钮，箭头头部一落下按钮就有反应，观众能看到箭头指的是什么。"
+      ],
+      [
+        "怎样让画出来的箭头看起来像手绘？",
+        "把每一笔画成 SVG path，设 pathLength=1，用 power2.inOut 把 dash 偏移从 1 变到 0，笔尖起笔慢、收笔快。再加 baseFrequency 0.045、scale 5 的湍流位移滤镜做抖动，让圈的末端越过起点，箭头头部在箭杆之后用 0.12s 单独画两笔。"
+      ],
+      [
+        "可以免费使用吗？",
+        "可以。Motionboard 免费，使用 MIT 许可证，你可以在个人和商业项目里使用、修改配方和它生成的视频。许可证只要求复制配方文件时保留版权声明。"
+      ]
+    ]
+  }
+}

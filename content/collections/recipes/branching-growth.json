@@ -126,13 +126,13 @@
   "updated": "2026-12-06",
   "related": [
     "stop-motion-effect",
+    "arrow-animation",
     "line-drawing-logo-animation",
-    "underline-animation",
-    "signature-animation",
+    "paper-cutout-animation",
     "3d-ribbon-text-animation",
     "aurora-background",
-    "gradient-text-animation",
-    "iris-transition"
+    "earth-zoom-effect",
+    "gradient-text-animation"
   ],
   "en": {
     "keyword": "Branching Growth",

@@ -131,10 +131,10 @@
     "dither-effect",
     "rack-focus",
     "sticker-animation",
+    "arrow-animation",
     "bar-chart-animation",
     "card-flip-animation",
-    "chat-animation",
-    "confetti-success-animation"
+    "chat-animation"
   ],
   "en": {
     "keyword": "Phone Mockup Animation",

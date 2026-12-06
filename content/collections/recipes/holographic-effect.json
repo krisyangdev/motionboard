@@ -1,0 +1,194 @@
+{
+  "slug": "holographic-effect",
+  "category": [
+    "reveal"
+  ],
+  "media": {
+    "kind": "video",
+    "src": "https://media.motionboard.app/holo-foil.mp4",
+    "poster": "https://media.motionboard.app/holo-foil.jpg",
+    "width": 1920,
+    "height": 1080,
+    "duration": 11
+  },
+  "data": {
+    "n": 119,
+    "cat": "A",
+    "star": false,
+    "video": "holo-foil",
+    "posterAt": 3.0,
+    "samples": [],
+    "text": {
+      "en": {
+        "why": "The foil is computed from one tilt value, so every layer answers the same angle on the same frame and the card reads as a real foil surface catching a fixed light. Two rainbow bands cross the card in opposite directions, a wide one and a thin one, so at any angle there is some spectrum on the face and the band is in a clearly different place at 2.0s, 3.5s and 5.0s. The faceted prism emblem changes hue with the tilt, which makes it the most colourful part of the card. Fine diagonal diffraction lines, a sliding white highlight and a few star glints that brighten only at certain angles add the sparkle of printed foil. The move has three readable steps: the card rises into the light, tilts slowly so the band sweeps across it, then flips to a calmer back with a single foil stripe. The card turns face-on and shrinks to the upper left while the lockup arrives on the right, so the foil and the brand mark never fight for the same space, and the last 2.25s are completely still. Sparkles stay out of the text lines, so every label remains readable while the foil moves. The colour comes from the foil itself: a pastel spectrum on a silver card in a dark room.",
+        "spec": [
+          [
+            "Timing",
+            "Film 11s. Card rises 0–1.4s; slow tilts 1.4–5.6s (rotateY −25°→25° over 1.4–3.9s, then →−10° over 3.9–5.6s; rotateX 12°→−10° over 1.4–5.6s); flip to the back 5.6–6.6s; back holds and drifts 6.6–7.5s; card turns face-on and moves to the upper left 7.5–8.4s; lockup 8.1–8.75s; everything holds still from 8.75s to 11s"
+          ],
+          [
+            "Easing",
+            "Rise expo.out; both tilt legs and rotateX sine.inOut; flip power2.inOut; back drift sine.inOut; turn and move power3.inOut; spotlight fade power2.out and its move power3.inOut; lockup rises expo.out, 0.55s each, starting 8.1s, 8.15s and 8.2s"
+          ],
+          [
+            "Camera",
+            "Locked frame; CSS perspective 1600px with the origin at frame centre. The card starts 760px below, tipped 28° back, rises to rotateX 12°, floats ±5px (sin(1.5t)) during the tilts, rotates 200° to rotateY 190° in the flip, drifts to 172°, then turns to rotateY −6°, rotateX −3°, scale 0.62, centred at (600, 450). The spotlight fades from 35% to 100% over 0–1.4s and follows the card 300px left over 7.5–8.4s"
+          ],
+          [
+            "Subject",
+            "Card 1000x630px, corner radius 36px, 6px thick (five 1px slices between a front face at +3px and a back face at −3px). Front: silver gradient base, embossed PRISM 72px weight 800 with 0.24em spacing, MEMBERSHIP PASS and FOUNDING MEMBER 28px, No. 0042 28px, a 320px faceted prism emblem of six facets in a double ring on the right, a 1.5px inner border 20px in. Foil layers: a 520px rainbow band rotated 24° in <code>color-dodge</code>, a 300px counter-band at 60% opacity rotated 30°, an ambient spectrum in <code>overlay</code> at 30%, 1px diagonal lines every 5px, coloured fine lines, a radial specular of 560x320px, a 90px streak and 18 star glints of 44px. Back: a 124px foil stripe at 60% opacity, Member since 2026 and Tier: Founding at 30px, prism.pass/0042 at 28px, a 140px muted emblem and 6 glints"
+          ],
+          [
+            "Sync",
+            "One value s = clamp(0.035 × rotateY − 0.02 × rotateX, −1.4, 1.4) drives the foil. The main band centre is at x = 500 + 520s, the counter-band at 520 − 430s, hue-rotate is 100s° on the main band, and the emblem hue is 190 + 58 × facet + 300s. The band centre sits near x = 60px at 2.0s, 890px at 3.5s and 590px at 5.0s. A glint is lit by sin(phase + ry × ka + rx × kb)^5, and three of them are phased to be lit at the final angle, so the hold still shows sparkle. The lockup starts at 8.1s, after the card's right edge has moved left of x ≈ 991px"
+          ],
+          [
+            "Style",
+            "Background <code>#0b0b10</code> with a top spotlight and a blurred light cone; the only colour is the pastel spectrum <code>#7df9ff</code> <code>#b388ff</code> <code>#ff9ed8</code> <code>#ffe08a</code> <code>#8dffd0</code> on a silver card; Inter throughout; lockup mark 130px, wordmark 140px weight 700, tagline 44px <code>#aab0c6</code>; static 5% grain from a 480x270 canvas and a vignette reaching 50% at the edges"
+          ]
+        ],
+        "prompt": "Build an 11-second, 1920x1080, 30 fps dark product film called Holographic Effect for a fictional product, Prism (a membership pass). Background #0b0b10 with a soft spotlight from above (a radial glow and a blurred light cone), a static 5% grain from a 480x270 canvas and a vignette; font Inter. The hero is a 1000x630px card with 36px corners in CSS 3D: parent perspective 1600px, transform-style preserve-3d, 6px thick (five 1px slices between a front face at +3px and a back face at -3px, backface-visibility hidden). Put all state in one render(t) function driven by a linear proxy tween with onUpdate; no CSS animations, no random calls (seed any randomness). Motion: the card rises from 760px below over 0-1.4s (expo.out, rotateX 28deg to 12deg); rotateY -25 to 25 over 1.4-3.9s and 25 to -10 over 3.9-5.6s while rotateX goes 12 to -10 over 1.4-5.6s (sine.inOut); a +-5px float; a flip to rotateY 190 over 5.6-6.6s (power2.inOut), a drift to 172 over 6.6-7.5s, then a turn to rotateY -6, rotateX -3, scale 0.62 centred at (600, 450) over 7.5-8.4s (power3.inOut). Foil: compute s = clamp(0.035*ry - 0.02*rx, -1.4, 1.4) from the face's wrapped angles every frame and use it for everything. Front face layers in order (isolation: isolate, overflow hidden): a silver gradient base (background-position x = 50 + 40s %); an ambient spectrum of #7df9ff, #b388ff, #ff9ed8, #ffe08a, #8dffd0 at 300% width in overlay, 30% opacity, position 50 + 50s %; the text; a 520px-wide rainbow band rotated 24deg in mix-blend-mode color-dodge, centred at x = 500 + 520s, with hue-rotate(100s deg), using dark pastel stops so the dodge lands on pastels, plus a 300px counter-band at 60% opacity centred at 520 - 430s; 1px diagonal lines every 5px at 118deg and coloured fine lines at 62deg, both overlay, shifting with s; a 320px faceted emblem of six triangles in a double ring whose fills are hsl(190 + 58i + 300s, 88%, 66%) with a glow; a white radial specular at (50 + 1.9ry)% (44 - 2.2rx)% and a 90px streak; 18 seeded star glints whose opacity is sin(phase + ry*ka + rx*kb)^5, placed only outside the text lines; a dark shade of 0.45*(1 - cos ry * cos rx). Front text: PRISM 72px weight 800 with 0.24em spacing, embossed; MEMBERSHIP PASS and FOUNDING MEMBER 28px; No. 0042 28px. Back: a calmer 124px foil stripe at 60% opacity, Member since 2026 and Tier: Founding at 30px, prism.pass/0042 at 28px. Lockup 8.1-8.75s on the right of the card: a 130px faceted Prism mark, the word Prism at 140px weight 700 and the tagline Membership that shines. at 44px, each rising 20px with expo.out in 0.55s, then everything holds completely still to 11s. The spotlight fades 35% to 100% over 0-1.4s and moves 300px left over 7.5-8.4s.",
+        "says": [
+          "The rainbow band slides across the card as it tilts",
+          "A holographic foil card catching the light",
+          "A membership card flips over to show its back"
+        ],
+        "vs": [
+          [
+            "card-flip-animation",
+            "Card Flip to Code turns a UI card 180° to show code on its back; Holographic Effect keeps the card tilting slowly and the interest is the foil that changes with the angle, with the flip used once at the end."
+          ],
+          [
+            "product-turntable",
+            "Product Turntable turns a solid object through 360° under changing light on white; here a thin dark-room card tilts only ±25° and a foil finish computed from the tilt does the work."
+          ]
+        ]
+      },
+      "zh": {
+        "why": "光泽由同一个倾斜值算出，所以每一层在同一帧响应同一个角度，卡片读起来像一块被固定灯光照亮的真实箔面。两条彩虹带在卡面上反向移动，一条宽、一条窄，任何角度卡面上都有光谱，彩虹带在 2.0s、3.5s、5.0s 的位置明显不同。棱面棱镜徽标的色相随倾斜变化，是卡上最鲜艳的部分。细斜向衍射线、滑动的白色高光和只在特定角度变亮的几个星点，带来印刷箔面的闪烁感。动作分三步看得清：卡片升入灯光，缓慢倾斜让彩虹带扫过卡面，然后翻到更平静的背面，只留一条箔条。卡片转正并缩到左上，字标在右侧出现，光泽和品牌标识不抢同一块空间，最后 2.25s 完全静止。星点避开文字行，光泽在动时每个标签都读得清。颜色全部来自箔面本身：深色房间里银色卡片上的粉彩光谱。",
+        "spec": [
+          [
+            "时长",
+            "全片 11s。卡片 0–1.4s 升起；1.4–5.6s 缓慢倾斜（rotateY 1.4–3.9s 从 −25° 到 25°，3.9–5.6s 再到 −10°；rotateX 1.4–5.6s 从 12° 到 −10°）；5.6–6.6s 翻到背面；6.6–7.5s 背面停留并轻微漂移；7.5–8.4s 卡片转正并移到左上；字标 8.1–8.75s 出现；8.75s 到 11s 全部静止"
+          ],
+          [
+            "缓动",
+            "升起用 expo.out；两段倾斜和 rotateX 用 sine.inOut；翻面用 power2.inOut；背面漂移用 sine.inOut；转正和移动用 power3.inOut；聚光灯淡入用 power2.out，移动用 power3.inOut；字标升起用 expo.out，每个 0.55s，分别从 8.1s、8.15s、8.2s 开始"
+          ],
+          [
+            "镜头",
+            "机位不动；CSS perspective 1600px，透视原点在画面中心。卡片起点在下方 760px，向后仰 28°，升到 rotateX 12°，倾斜期间有 ±5px 的浮动（sin(1.5t)），翻面时转 200° 到 rotateY 190°，再漂到 172°，最后转到 rotateY −6°、rotateX −3°、缩放 0.62，中心在 (600, 450)。聚光灯 0–1.4s 从 35% 淡入到 100%，7.5–8.4s 跟着卡片向左移 300px"
+          ],
+          [
+            "主体",
+            "卡片 1000x630px，圆角 36px，厚 6px（正面在 +3px、背面在 −3px，中间五层 1px 切片）。正面：银色渐变底，压花 PRISM 72px、字重 800、字距 0.24em，MEMBERSHIP PASS 和 FOUNDING MEMBER 28px，No. 0042 28px，右侧 320px 的六棱面棱镜徽标加双圈，距边 20px 的 1.5px 内边框。箔层：520px 彩虹带旋转 24°，<code>color-dodge</code> 混合；300px 反向窄带 60% 不透明度、旋转 30°；30% 的 <code>overlay</code> 环境光谱；每 5px 一条的 1px 斜线；彩色细线；560x320px 径向高光；90px 光条；18 个 44px 星点。背面：124px 箔条 60% 不透明度，Member since 2026 和 Tier: Founding 30px，prism.pass/0042 28px，140px 的低饱和徽标和 6 个星点"
+          ],
+          [
+            "同步",
+            "一个值 s = clamp(0.035 × rotateY − 0.02 × rotateX, −1.4, 1.4) 驱动箔面。主带中心 x = 500 + 520s，窄带 520 − 430s，主带色相旋转 100s°，徽标色相 190 + 58 × 棱面序号 + 300s。主带中心在 2.0s 约 x = 60px，3.5s 约 890px，5.0s 约 590px。星点亮度取 sin(相位 + ry × ka + rx × kb)^5，其中三个的相位设成在最终角度下是亮的，所以静止段仍有闪光。字标 8.1s 开始，此时卡片右边缘已移到 x ≈ 991px 以左"
+          ],
+          [
+            "风格",
+            "背景 <code>#0b0b10</code>，顶部聚光灯加一道虚化光锥；唯一的颜色是银色卡片上的粉彩光谱 <code>#7df9ff</code> <code>#b388ff</code> <code>#ff9ed8</code> <code>#ffe08a</code> <code>#8dffd0</code>；全片 Inter；字标图形 130px，文字 140px、字重 700，标语 44px <code>#aab0c6</code>；480x270 画布生成的 5% 静态颗粒，暗角边缘 50%"
+          ]
+        ],
+        "prompt": "做一支 11 秒、1920x1080、30fps 的深色产品片「全息效果（Holographic Effect）」，虚构产品 Prism（会员通行卡）。背景 #0b0b10，顶部一束柔和聚光灯（径向光晕加一道虚化光锥），480x270 画布生成的 5% 静态颗粒和暗角，字体 Inter。主角是 1000x630px、圆角 36px 的卡片，用 CSS 3D：父级 perspective 1600px，transform-style preserve-3d，厚 6px（正面在 +3px、背面在 -3px，中间五层 1px 切片，backface-visibility hidden）。所有状态放进一个 render(t) 函数，由线性代理 tween 的 onUpdate 驱动；不用 CSS 动画，不用随机函数（随机量用种子）。动作：0-1.4s 卡片从下方 760px 升起（expo.out，rotateX 从 28deg 到 12deg）；rotateY 在 1.4-3.9s 从 -25 到 25，3.9-5.6s 从 25 到 -10，rotateX 在 1.4-5.6s 从 12 到 -10（sine.inOut）；±5px 浮动；5.6-6.6s 翻到 rotateY 190（power2.inOut），6.6-7.5s 漂到 172，7.5-8.4s 转到 rotateY -6、rotateX -3、缩放 0.62，中心在 (600, 450)（power3.inOut）。箔面：每帧用该面的折算角度算 s = clamp(0.035*ry - 0.02*rx, -1.4, 1.4)，所有效果都取这个值。正面图层从下到上（isolation: isolate、overflow hidden）：银色渐变底（background-position x = 50 + 40s %）；#7df9ff、#b388ff、#ff9ed8、#ffe08a、#8dffd0 的环境光谱，300% 宽，overlay，30% 不透明度，位置 50 + 50s %；文字；520px 宽的彩虹带旋转 24deg，mix-blend-mode color-dodge，中心 x = 500 + 520s，hue-rotate(100s deg)，用偏暗的粉彩色标让 dodge 的结果落在粉彩上，再加一条 300px 反向窄带，60% 不透明度，中心 520 - 430s；118deg 每 5px 一条的 1px 斜线和 62deg 的彩色细线，都用 overlay，随 s 平移；右侧 320px 的棱面徽标，六个三角形加双圈，填充 hsl(190 + 58i + 300s, 88%, 66%) 并带光晕；位置 (50 + 1.9ry)% (44 - 2.2rx)% 的白色径向高光和 90px 光条；18 个带种子的星点，不透明度 sin(相位 + ry*ka + rx*kb)^5，位置只放在文字行以外；暗色遮罩 0.45*(1 - cos ry * cos rx)。正面文字：PRISM 72px、字重 800、字距 0.24em、压花效果；MEMBERSHIP PASS 和 FOUNDING MEMBER 28px；No. 0042 28px。背面：更平静的 124px 箔条，60% 不透明度，Member since 2026 和 Tier: Founding 30px，prism.pass/0042 28px。字标 8.1-8.75s 出现在卡片右侧：130px 的棱面 Prism 标志、140px 字重 700 的 Prism 文字、44px 的标语 Membership that shines.，各自用 expo.out 在 0.55s 内上升 20px，之后全部完全静止到 11s。聚光灯 0-1.4s 从 35% 淡入到 100%，7.5-8.4s 向左移 300px。",
+        "says": [
+          "卡片一倾斜，彩虹光带就在卡面上滑过",
+          "一张在灯光下闪着全息箔光的卡片",
+          "会员卡翻过来，露出背面"
+        ],
+        "vs": [
+          [
+            "card-flip-animation",
+            "卡片翻转到代码把界面卡片转 180° 显示背面的代码；全息效果让卡片缓慢倾斜，看点是随角度变化的箔面，翻面只在后段用一次。"
+          ],
+          [
+            "product-turntable",
+            "产品转台让一个实体在白底上转 360°，灯光变化；这里一张薄卡片在暗室里只倾斜 ±25°，靠按倾斜计算出的箔面出效果。"
+          ]
+        ]
+      }
+    }
+  },
+  "published": "2026-12-07",
+  "updated": "2026-12-07",
+  "related": [
+    "earth-zoom-effect",
+    "parallax-effect",
+    "showcase-wall",
+    "stop-motion-effect",
+    "3d-tilted-ui-depth-of-field",
+    "before-and-after-slider",
+    "count-up-animation",
+    "crash-zoom"
+  ],
+  "en": {
+    "keyword": "Holographic Effect",
+    "demand": {
+      "source": "dataforseo",
+      "note": "US monthly search volume 590 for \"holographic effect\" and 590 for \"hologram effect\" (DataForSEO keyword overview)",
+      "checked": "2026-12-03"
+    },
+    "title": "Holographic Effect: Example and Code Recipe",
+    "description": "A silver membership card tilts in a spotlight while a rainbow foil band, diffraction lines and sparkles follow its angle. Make it with Claude Code or Codex.",
+    "lede": "A silver membership card rises into a spotlight on a dark frame and tilts slowly, and a pastel rainbow band, fine diffraction lines and a few star glints slide across its face while the prism emblem changes colour. The card flips to a calmer back that reads Member since 2026 and Tier: Founding, turns face-on at the upper left, and the Prism lockup settles on the right.",
+    "name": "Holographic Effect",
+    "ownName": "Holo Foil Pass",
+    "body": [
+      {
+        "h2": "How to make a Holographic Effect with Claude Code or Codex",
+        "body": "Compute every foil effect from one tilt value and redraw it each frame from timeline time. Put the card in CSS 3D with perspective 1600px, then tilt it with sine.inOut: rotateY -25° to 25° over 1.4–3.9s and back to -10° over 3.9–5.6s, rotateX 12° to -10° over 1.4–5.6s. Each frame set s = clamp(0.035 × rotateY − 0.02 × rotateX, −1.4, 1.4) and use it to place a 520px pastel rainbow band in <code>color-dodge</code> at x = 500 + 520s, a 300px counter-band moving the other way, an ambient spectrum in <code>overlay</code>, 1px diagonal diffraction lines and the hue of a faceted emblem. Add a white specular that slides with the angle and 18 seeded star glints that light up only at certain angles.\n\nKeep the card legible. Silver is the base, with embossed PRISM at 72px and 28px labels, and the glints stay outside the text lines. Rise from 760px below in 0–1.4s while the spotlight comes up. Flip to the back at 5.6–6.6s (power2.inOut), where a 124px foil stripe is calmer and Member since 2026 and Tier: Founding sit at 30px, and hold it for about 1.5s. Turn the card face-on and move it to the upper left at 0.62 scale over 7.5–8.4s.\n\nPress the copy button to send this recipe to Claude Code or Codex, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the card, the foil layers and the tilt math. Start the lockup at 8.1s on the right of the card: a 130px Prism mark, the word Prism at 140px and a 44px tagline rising together, settled by 8.75s. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
+      }
+    ],
+    "alt": "A silver membership card with a faceted prism emblem and a pastel rainbow foil band, tilted in a dark spotlight.",
+    "faq": [
+      [
+        "What is a holographic effect in a product film?",
+        "It is a shiny, colour-shifting foil finish on a surface, like a holographic card or sticker. The colours slide across the surface as the angle changes, so a slow tilt shows a rainbow band moving over the object. In a launch film it makes a membership pass, a badge or a limited edition read as premium."
+      ],
+      [
+        "How do you make foil that reacts to the tilt?",
+        "Compute one value from the card's rotateY and rotateX every frame and drive every layer from it. Move a pastel rainbow band in color-dodge across the face, shift its hue, slide a white specular, shift thin diagonal diffraction lines and brighten seeded star glints at certain angles. Tilt with sine.inOut, for example rotateY -25° to 25° over 2.5s, so the sweep is visible."
+      ],
+      [
+        "Is it free to use?",
+        "Yes. Motionboard is free and MIT licensed, so you can use and modify the recipes and the films they produce in personal and commercial projects. The licence asks only that copies of the recipe files keep the copyright notice."
+      ]
+    ]
+  },
+  "zh": {
+    "keyword": "全息效果",
+    "demand": {
+      "source": "autocomplete",
+      "note": "Google autocomplete for \"全息效果\": 全息效果; and for \"镭射效果\": 镭射效果; 镭射效果 英文",
+      "checked": "2026-12-07"
+    },
+    "title": "全息效果：示例与代码配方",
+    "description": "银色会员卡在聚光灯下倾斜，彩虹箔带、衍射细线和星点随角度移动，再翻到背面。用 Claude Code 或 Codex 按免费配方做出全息效果。",
+    "lede": "一张银色会员卡升入深色画面里的聚光灯并缓慢倾斜，粉彩彩虹带、细衍射线和几个星点从卡面滑过，棱镜徽标随之变色。卡片翻到更平静的背面，上面写着 Member since 2026 和 Tier: Founding，随后转正到左上，Prism 字标出现在右侧。",
+    "name": "全息效果",
+    "ownName": "全息箔会员卡",
+    "body": [
+      {
+        "h2": "用 Claude Code 或 Codex 做全息效果",
+        "body": "用一个倾斜值算出所有箔面效果，每帧按时间线时间重新计算。把卡片放进 perspective 1600px 的 CSS 3D，用 sine.inOut 倾斜：rotateY 1.4–3.9s 从 -25° 到 25°，3.9–5.6s 回到 -10°，rotateX 1.4–5.6s 从 12° 到 -10°。每帧取 s = clamp(0.035 × rotateY − 0.02 × rotateX, −1.4, 1.4)，用它放置 x = 500 + 520s 处 520px 宽、<code>color-dodge</code> 混合的粉彩彩虹带，一条反向移动的 300px 窄带，<code>overlay</code> 的环境光谱，1px 斜向衍射线，以及棱面徽标的色相。再加一个随角度滑动的白色高光，和 18 个只在特定角度亮起的带种子星点。\n\n保证卡面可读。银色为底，压花 PRISM 72px、标签 28px，星点留在文字行以外。0–1.4s 卡片从下方 760px 升起，同时聚光灯亮起。5.6–6.6s 翻到背面（power2.inOut），背面的 124px 箔条更平静，Member since 2026 和 Tier: Founding 用 30px，保持约 1.5s。7.5–8.4s 把卡片转正，缩放到 0.62 并移到左上。\n\n点击复制按钮，把配方发给 Claude Code 或 Codex，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会做出卡片、箔层和倾斜计算。8.1s 在卡片右侧开始字标：130px 的 Prism 标志、140px 的 Prism 文字和 44px 的标语一起升起，8.75s 就位。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
+      }
+    ],
+    "alt": "聚光灯下倾斜的银色会员卡，带棱面棱镜徽标和粉彩彩虹箔带。",
+    "faq": [
+      [
+        "产品片里的全息效果是什么？",
+        "全息效果是物体表面一层闪亮、随角度变色的箔面，像全息卡片或贴纸。角度变化时颜色在表面上滑动，所以缓慢倾斜就能看到一条彩虹带在物体上移动。在发布片里，它让会员卡、徽章或限量款显得高级。"
+      ],
+      [
+        "怎样做出随倾斜变化的箔面？",
+        "每帧用卡片的 rotateY 和 rotateX 算出一个值，所有图层都由它驱动：用 color-dodge 让粉彩彩虹带划过卡面并改变色相，滑动白色高光，平移细斜向衍射线，并让带种子的星点在特定角度变亮。倾斜用 sine.inOut，例如 2.5s 内 rotateY 从 -25° 到 25°，扫过的过程才看得清。"
+      ],
+      [
+        "可以免费使用吗？",
+        "可以。Motionboard 免费，使用 MIT 许可证，你可以在个人和商业项目里使用、修改配方和它生成的视频。许可证只要求复制配方文件时保留版权声明。"
+      ]
+    ]
+  }
+}

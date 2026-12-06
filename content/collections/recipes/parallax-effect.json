@@ -1,0 +1,194 @@
+{
+  "slug": "parallax-effect",
+  "category": [
+    "open"
+  ],
+  "media": {
+    "kind": "video",
+    "src": "https://media.motionboard.app/parallax-layers.mp4",
+    "poster": "https://media.motionboard.app/parallax-layers.jpg",
+    "width": 1920,
+    "height": 1080,
+    "duration": 10.8
+  },
+  "data": {
+    "n": 120,
+    "cat": "D",
+    "star": false,
+    "video": "parallax-layers",
+    "posterAt": 5.6,
+    "samples": [],
+    "text": {
+      "en": {
+        "why": "Each layer takes its own share of one camera move, so depth reads from how fast things slide past each other. The sky moves 2% of the camera travel, the far mountains 12%, the mid mountains 30%, the hills 60%, the fog 80% and the foreground trees 160%. The near trees leave the frame first while the far peaks barely shift, which is the cue the eye uses when travelling past real scenery. The title sits between layers at 90% of the travel, in front of the mountains and behind the foreground trees, so it belongs to the scene. A near tree may sweep across its left end in the first second; after that no trunk or crown touches the letters, because a title that a tree keeps cutting in half stops reading as a title. The phone rises from behind the hills at 4.0s and moves at 45% of the travel, between the mid mountains and the hills, so the product enters the same depth system as the scenery. Camera and layers share one decelerating curve and stop on the same frame at 6.4s, which lets the lockup hold on a still landscape. One accent color, orange #ff6a2b, appears in the route, the button and the mark against a blue-violet dusk.",
+        "spec": [
+          [
+            "Timing",
+            "Film 10.8s. Camera move 0–6.4s (trucks right 640px at full depth, rises 40px, pushes in 1→1.06); title letters reveal from 0.02s (0.8s each, 0.04s apart); phone appears at 3.95s and rises 4.0–5.4s (1.4s); phone bob 4.8–6.4s; start marker 4.9s, route draws 5.0–6.3s (1.3s), summit marker 5.55s; camera, phone and route at rest from 6.4s; title leaves 6.6–7.2s (0.6s); left scrim 7.0–8.0s; lockup mark 7.3s (0.8s), wordmark letters from 7.35s (0.8s each, 0.04s apart), tagline 7.85s (0.6s); lockup settled by 8.5s and held to the end (2.3s)"
+          ],
+          [
+            "Easing",
+            "Camera and every layer share one decelerating curve, <code>1 − (1 − t)^1.6</code> (a power ease-out), so all layers stop on the same frame; title letters, lockup mark, wordmark and tagline expo.out; phone rise back.out(1.1) with a slight overshoot; phone bob sine.inOut; route draw power1.inOut; marker pops back.out(2); title exit power2.in; scrim power2.out"
+          ],
+          [
+            "Camera",
+            "A move on a locked frame: for 0–6.4s the camera trucks right 640px at full depth and rises 40px while a push-in scales the whole stage 1→1.06 around its centre. Each layer takes its share of that move: sky 0.02, sun 0.04, far mountains 0.12, mid mountains 0.3, phone 0.45, hills 0.6, fog 0.8, title 0.9, foreground 1.6 (13, 26, 77, 192, 288, 384, 512, 576 and 1,024px of travel, and 0.8 to 64px of rise). The move is 12% done at 0.5s, 64% at 3.0s and 99% at 6.0s, so the near and far layers sit in clearly different relative positions at those times. Each layer is cut wider than the frame by its travel plus 120px for the push-in. From 6.4s neither the camera nor any layer moves"
+          ],
+          [
+            "Subject",
+            "Seven layers drawn as SVG in stage coordinates. Sky: gradient <code>#10153f</code> to <code>#ffd9a8</code> with 80 stars and 16 cloud streaks. Sun: disc of radius 92px at (1180, 520) with a 520px glow, sinking 26px over the move. Far mountains: periwinkle <code>#7381c2</code> to <code>#aaa0cd</code>, ridge base y 590, peaks up to 230px high, a darker shaded right face on each peak. Mid mountains: blue-green <code>#3f7088</code> to <code>#6a97a6</code>, base y 660, peaks up to 190px; both mountain layers dip near x 1180 so the sun stays visible. Hills: two bands at y 840 and 902 with seeded pines 28–50px and 52–96px tall. Fog: a 150px soft band at y 800 plus 18 mist ellipses. Foreground: nine near-black pines 380–860px tall, 9 rocks with a warm edge light, 34 bushes and 220 grass blades. Title Trailhead 150px, weight 800, white, centred at y 380 and drifting from x 1316 to 740; the tall tree at x 880 (240px wide) is the only one that overlaps its box, and only in the first second. Phone 400x700px, radius 62px, screen 376x676px: a white header card with Ridge Loop · 6.4 mi at 30px, chips 2h 10m and +1,240 ft and a Start hike button at 28px, and a topo map below with a lake and a dotted orange route loop"
+          ],
+          [
+            "Sync",
+            "Camera, layers, phone bob and route all finish between 6.3s and 6.4s, so the landscape is still before the title leaves at 6.6s. The phone appears at 4.0s, when 79% of the camera move is done and the layers are already slowing, so it rises into a nearly settled scene and can be read. The start marker pops at 4.9s, the route draws from 5.0s, the summit marker pops at 5.55s when the route reaches the top of the loop, and the loop closes at 6.3s. The title is free of every tree from 1.0s to 6.6s (5.6s). The scrim starts at 7.0s to darken the left side, and the lockup mark starts at 7.3s, 0.1s after the title is gone"
+          ],
+          [
+            "Style",
+            "Dusk palette: sky <code>#10153f</code> to <code>#ffd9a8</code>, mountains from periwinkle to blue-green, near-black foreground <code>#09141a</code>; one accent orange <code>#ff6a2b</code> for the route, the button, 6.4 mi and the lockup mark; Inter 800 for the title and wordmark (150px and 140px), 28–30px for phone UI, 44px tagline; white title with a soft dark shadow; a navy scrim on the left behind the lockup (76% at the edge); film grain at 28% in overlay mode re-rolled every 1/24s until 6.6s and then frozen, and a vignette reaching 42% at the corners"
+          ]
+        ],
+        "prompt": "Build a 10.8-second, 1920x1080, 30 fps film called Parallax Layers for a fictional product, Trailhead (a hiking app): an illustrated dusk landscape in 7 SVG layers, each drawn in stage coordinates and wider than the frame by its travel plus 120px. From back to front: sky (gradient #10153f to #ffd9a8, 80 stars, 16 pink cloud streaks), a low sun (disc radius 92px at (1180, 520) with a 520px glow), far mountains (periwinkle #7381c2 to #aaa0cd, a darker shaded right face on every peak), mid mountains (blue-green #3f7088 to #6a97a6, base y 660), hills with pines (two bands at y 840 and 902), a fog band (soft band at y 800 plus 18 mist ellipses) and foreground trees and rocks in near-black #09141a (nine pines 380–860px tall, rocks, bushes, grass blades). Leave a low gap in both mountain layers near x 1180 so the sun stays visible. One camera move drives everything. For 0–6.4s each layer moves left by 640px and down by 40px, multiplied by its depth factor: sky 0.02, sun 0.04, far mountains 0.12, mid mountains 0.3, phone 0.45, hills 0.6, fog 0.8, title 0.9, foreground 1.6. The whole stage scales 1→1.06 around its centre. Every layer uses the same ease, 1 − (1 − t)^1.6, so all of them stop on the same frame at 6.4s. Stack order: sky, sun, far, mid, phone, hills, fog, title, foreground. The title Trailhead (150px, weight 800, white, soft dark shadow) sits between the fog and the foreground, centred at y 380 and drifting from x 1316 to 740; its letters rise from 60px below with a 12px blur, 0.8s each, 0.04s apart, expo.out, from 0.02s. Place the foreground trees so that after 1.0s no trunk or crown overlaps the title box; one tall tree at x 880 may sweep its left end in the first second. At 4.0s a phone (400x700px, radius 62px, screen 376x676px) rises 900px into place behind the hills over 1.4s with back.out(1.1) and a 5° tilt that settles to 0, then bobs 14px up and back 4.8–6.4s (sine.inOut). Its screen is the Trailhead map: a white card at the top reading Ridge Loop · 6.4 mi (30px, 6.4 mi in orange #ff6a2b), chips 2h 10m and +1,240 ft and a Start hike button (28px), and below it a light topo map with contour lines, a lake and a dotted orange route loop that draws 5.0–6.3s (power1.inOut), with a start marker at 4.9s and a summit flag at 5.55s. From 6.4s nothing moves. At 6.6–7.2s the title slides 150px left and fades (power2.in). A navy scrim fades in on the left 7.0–8.0s. The lockup sits on the left: at 7.3s an orange mark 150px (rounded square, white mountain, dotted trail) scales 0.82→1 (0.8s, expo.out); at 7.35s the wordmark Trailhead (140px, weight 800) enters letter by letter, 0.04s apart, 0.8s each, from 40px left with a 10px blur; at 7.85s the tagline Find your next trail. (44px) rises 14px (0.6s). It is settled by 8.5s and holds still to 10.8s. Add film grain at 28% in overlay mode, re-rolled every 1/24s until 6.6s and then frozen, and a vignette reaching 42% at the corners. Use one paused GSAP timeline and no CSS animations.",
+        "says": [
+          "The far mountains barely move while the trees in front sweep past",
+          "The title hangs between the mountains and the trees in front of the scene",
+          "A phone rises from behind the hills and floats in the middle of the landscape"
+        ],
+        "vs": [
+          [
+            "ken-burns-effect",
+            "Ken Burns Effect pans and zooms across one flat photo at a time; here the scene is cut into seven layers that move at different speeds, so the layers slide past each other."
+          ],
+          [
+            "dolly-zoom-effect",
+            "Dolly Zoom changes the perspective by moving the camera and the lens in opposite directions; here the camera trucks sideways and the depth comes from layers that move at different speeds."
+          ]
+        ]
+      },
+      "zh": {
+        "why": "每一层按自己的深度分到同一次镜头移动的一部分，所以观众从各层滑过的快慢读出前后关系。天空只走镜头行程的 2%，远山 12%，中景山 30%，丘陵 60%，雾 80%，前景树 160%。近处的树先划出画面，远处的山峰几乎不动，这和人在真实风景里移动时眼睛用的线索相同。标题夹在图层之间，走 90% 的行程，在山的前面、前景树的后面，所以它属于这个场景。第一秒里一棵近树可以从标题左端扫过，之后没有任何树干或树冠碰到字母，因为被树反复切开的标题读不成标题。手机 4.0s 从丘陵后面升起，走 45% 的行程，在中景山和丘陵之间，产品因此进入和风景相同的景深体系。镜头和所有图层共用一条减速曲线，6.4s 在同一帧停住，落版因此可以停在静止的风景上。全片一个强调色橙色 #ff6a2b，出现在路线、按钮和图标上，背景是蓝紫色的黄昏。",
+        "spec": [
+          [
+            "时长",
+            "全片 10.8s。镜头移动 0–6.4s（按全深度向右平移 640px、上升 40px、推近 1→1.06）；标题字母从 0.02s 起逐个出现（每个 0.8s，间隔 0.04s）；手机 3.95s 出现，4.0–5.4s 升起（1.4s）；手机上下浮动 4.8–6.4s；起点标记 4.9s，路线 5.0–6.3s 画出（1.3s），山顶标记 5.55s；镜头、手机和路线 6.4s 起静止；标题 6.6–7.2s 离开（0.6s）；左侧暗幕 7.0–8.0s；落版图标 7.3s 出现（0.8s），字标字母从 7.35s 起（每个 0.8s，间隔 0.04s），标语 7.85s（0.6s）；落版 8.5s 前到位，保持到片尾（2.3s）"
+          ],
+          [
+            "缓动",
+            "镜头和每一层共用一条减速曲线 <code>1 − (1 − t)^1.6</code>（幂函数 ease-out），所有图层在同一帧停住；标题字母、落版图标、字标、标语用 expo.out；手机升起 back.out(1.1)，带轻微回弹；手机浮动 sine.inOut；路线绘制 power1.inOut；标记弹出 back.out(2)；标题离开 power2.in；暗幕 power2.out"
+          ],
+          [
+            "镜头",
+            "固定画幅里的一次移动：0–6.4s 镜头按全深度向右平移 640px、上升 40px，同时推近把整个舞台以中心放大 1→1.06。每一层分到这次移动的一部分：天空 0.02、太阳 0.04、远山 0.12、中景山 0.3、手机 0.45、丘陵 0.6、雾 0.8、标题 0.9、前景 1.6（行程分别是 13、26、77、192、288、384、512、576 和 1,024px，上升 0.8 到 64px）。移动在 0.5s 完成 12%，3.0s 完成 64%，6.0s 完成 99%，所以这几个时刻近处和远处图层的相对位置明显不同。每一层都比画幅宽出它的行程再加 120px，给推近留余量。6.4s 起镜头和所有图层都不再移动"
+          ],
+          [
+            "主体",
+            "七个图层都是舞台坐标里画的 SVG。天空：渐变 <code>#10153f</code> 到 <code>#ffd9a8</code>，80 颗星和 16 条云。太阳：半径 92px 的圆盘，中心 (1180, 520)，外面 520px 的光晕，整段移动里下沉 26px。远山：淡紫蓝 <code>#7381c2</code> 到 <code>#aaa0cd</code>，山脚线 y 590，峰高最多 230px，每座山峰右侧有一块较暗的背光面。中景山：蓝绿 <code>#3f7088</code> 到 <code>#6a97a6</code>，底线 y 660，峰高最多 190px；两层山在 x 1180 附近都留了低处，让太阳露出来。丘陵：y 840 和 902 两条，种子随机的松树高 28–50px 和 52–96px。雾：y 800 处一条 150px 的柔边带，加 18 团雾椭圆。前景：9 棵近黑的松树，高 380–860px，9 块带暖色边光的岩石，34 丛灌木和 220 根草叶。标题 Trailhead 150px，字重 800，白色，中心 y 380，从 x 1316 漂到 740；x 880 处那棵 240px 宽的高树是唯一碰到标题框的树，并且只在第一秒。手机 400x700px，圆角 62px，屏幕 376x676px：白色信息卡写着 Ridge Loop · 6.4 mi（30px），标签 2h 10m 和 +1,240 ft、按钮 Start hike（28px），下面是地形图，有一个湖和一圈橙色虚线路线"
+          ],
+          [
+            "同步",
+            "镜头、图层、手机浮动和路线都在 6.3s 到 6.4s 之间结束，所以标题 6.6s 离开之前风景已经静止。手机 4.0s 出现时镜头移动已完成 79%、各层正在减速，它升进一个几乎静止的场景，可以读清。起点标记 4.9s 弹出，路线 5.0s 开始画，路线到达环线顶部时山顶标记 5.55s 弹出，环线 6.3s 闭合。从 1.0s 到 6.6s（5.6s）标题不被任何树遮挡。暗幕 7.0s 开始压暗左侧，落版图标 7.3s 出现，比标题离开晚 0.1s"
+          ],
+          [
+            "风格",
+            "黄昏配色：天空 <code>#10153f</code> 到 <code>#ffd9a8</code>，山从淡紫蓝过渡到蓝绿，前景近黑 <code>#09141a</code>；唯一强调色橙色 <code>#ff6a2b</code>，用在路线、按钮、6.4 mi 和落版图标上；标题和字标 Inter 800（150px 和 140px），手机界面 28–30px，标语 44px；白色标题带柔和的深色阴影；落版后面左侧有一块海军蓝暗幕（边缘 76%）；颗粒 28% 叠加模式，6.6s 前每 1/24s 重取一次，之后冻结，暗角边缘 42%"
+          ]
+        ],
+        "prompt": "用「视差分层（Parallax Layers）」做一支 10.8 秒、1920x1080、30fps 的产品片，虚构产品 Trailhead（徒步 App）：一幅插画风格的黄昏风景，分成 7 个 SVG 图层，每层都按舞台坐标绘制，比画幅宽出它的行程再加 120px。从后到前依次是：天空（渐变 #10153f 到 #ffd9a8，80 颗星，16 条粉色云）、低垂的太阳（半径 92px 的圆盘，中心 (1180, 520)，外面 520px 的光晕）、远山（淡紫蓝 #7381c2 到 #aaa0cd，每座山峰右侧有一块较暗的背光面）、中景山（蓝绿 #3f7088 到 #6a97a6，底线 y 660）、带松树的丘陵（y 840 和 902 两条）、雾带（y 800 处一条柔边带加 18 团雾椭圆）、近黑 #09141a 的前景树和岩石（9 棵高 380–860px 的松树，岩石，灌木，草叶）。两层山在 x 1180 附近都留出低处，让太阳露出来。全片由一次镜头移动驱动：0–6.4s 每一层向左移动 640px、向下移动 40px，再乘以它的深度系数：天空 0.02，太阳 0.04，远山 0.12，中景山 0.3，手机 0.45，丘陵 0.6，雾 0.8，标题 0.9，前景 1.6；整个舞台以中心从 1 放大到 1.06。所有图层共用同一条缓动 1 − (1 − t)^1.6，6.4s 在同一帧停住。叠放顺序：天空、太阳、远山、中景山、手机、丘陵、雾、标题、前景。标题 Trailhead（150px，字重 800，白色，柔和的深色阴影）夹在雾和前景之间，中心 y 380，随标题系数从 x 1316 漂到 740；字母从下方 60px、12px 模糊处升起，每个 0.8s，间隔 0.04s，expo.out，从 0.02s 开始。摆放前景树，让 1.0s 之后没有任何树干或树冠压到标题框；x 880 处一棵高树可以在第一秒里扫过标题左端。4.0s 一部手机（400x700px，圆角 62px，屏幕 376x676px）从下方 900px 处升到丘陵层后面的位置，用 1.4s，back.out(1.1)，带 5° 倾斜并回正到 0，然后在 4.8–6.4s 上下浮动 14px（sine.inOut）。屏幕是 Trailhead 地图：顶部白色信息卡写 Ridge Loop · 6.4 mi（30px，6.4 mi 用橙色 #ff6a2b），标签 2h 10m 和 +1,240 ft，按钮 Start hike（28px），下面是浅色地形图，有等高线、一个湖和一圈橙色虚线路线，路线 5.0–6.3s 画出（power1.inOut），起点标记 4.9s、山顶旗标 5.55s 出现。6.4s 起所有东西停住。6.6–7.2s 标题向左滑出 150px 并淡出（power2.in）。左侧一块海军蓝暗幕 7.0–8.0s 淡入。落版在左侧：7.3s 一个 150px 的橙色图标（圆角方块，白色山，虚线小径）从 0.82 缩放到 1（0.8s，expo.out）；7.35s 字标 Trailhead（140px，字重 800）逐字母进入，间隔 0.04s，每个 0.8s，从左侧 40px、10px 模糊处进入；7.85s 标语 Find your next trail.（44px）上移 14px 出现（0.6s）。8.5s 前到位，保持静止到 10.8s。再加 28% 叠加模式的颗粒，6.6s 前每 1/24s 重取一次，之后冻结，以及边缘 42% 的暗角。用一条暂停的 GSAP 时间线，不用 CSS 动画。",
+        "says": [
+          "远处的山几乎不动，近处的树从旁边扫过去",
+          "标题夹在远山和前景的树之间，像放在风景里",
+          "手机从丘陵后面升起来，停在风景中间"
+        ],
+        "vs": [
+          [
+            "ken-burns-effect",
+            "肯·伯恩斯效果在一张平面照片上平移和缩放，一次一张；视差分层把场景切成七层，各层速度不同，层与层之间互相滑过。"
+          ],
+          [
+            "dolly-zoom-effect",
+            "滑动变焦让机位和镜头往相反方向动来改变透视；视差分层的机位是横向平移，景深来自速度不同的图层。"
+          ]
+        ]
+      }
+    }
+  },
+  "published": "2026-12-07",
+  "updated": "2026-12-07",
+  "related": [
+    "holographic-effect",
+    "earth-zoom-effect",
+    "showcase-wall",
+    "stop-motion-effect",
+    "3d-ribbon-text-animation",
+    "aurora-background",
+    "branching-growth",
+    "gradient-text-animation"
+  ],
+  "en": {
+    "keyword": "Parallax Effect",
+    "demand": {
+      "source": "dataforseo",
+      "note": "US monthly search volume 6600 for \"parallax effect\" and 1600 for \"parallax scrolling\" (DataForSEO keyword overview)",
+      "checked": "2026-12-03"
+    },
+    "title": "Parallax Effect: Example and Code Recipe",
+    "description": "Layers of an illustrated landscape slide past each other at different speeds, with a title between them. Make it with Claude Code or Codex.",
+    "lede": "A dusk landscape made of seven layers drifts sideways: stars, a low sun, pale mountains, blue-green mountains, pine hills, mist and dark foreground trees slide past each other at different speeds. The title Trailhead hangs between the mountains and the trees, a phone with a map and a dotted route rises from behind the hills, and the camera stops before the Trailhead lockup.",
+    "name": "Parallax Effect",
+    "ownName": "Parallax Layers",
+    "body": [
+      {
+        "h2": "How to make a Parallax Effect with Claude Code or Codex",
+        "body": "Cut the scene into seven layers and give each a depth factor: sky 0.02, sun 0.04, far mountains 0.12, mid mountains 0.3, hills 0.6, fog 0.8 and foreground trees 1.6. Move the camera once, 640px right and 40px up over 0–6.4s with a 1→1.06 push-in, and move each layer by 640px times its factor, so the sky shifts 13px and the foreground 1,024px. Use one shared ease, 1 − (1 − t)^1.6, so every layer stops on the same frame. Make each layer wider than the frame by its travel plus 120px, otherwise its edge shows at the end of the move.\n\nPlace text and product between layers. The 150px title Trailhead sits at factor 0.9, in front of the mountains and the fog and behind the foreground trees. Arrange the near trees so that after 1.0s none of them overlaps the title box; one tall tree may sweep its left end in the first second for depth. Give the product its own middle depth: at 4.0s a 400x700px phone rises over 1.4s from behind the hills layer at factor 0.45, and its map screen draws a dotted route from 5.0s to 6.3s.\n\nPress the copy button to send this recipe to Claude Code or Codex, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the seven layers, the phone screen and the camera move. Everything is still from 6.4s. The title slides out at 6.6–7.2s, the orange #ff6a2b mark and the word Trailhead enter on the left at 7.3s, and the tagline Find your next trail. follows at 7.85s. The lockup holds still from 8.5s to the end at 10.8s. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
+      }
+    ],
+    "alt": "Layered dusk mountains under the title Trailhead, with a phone showing a topo map and a dotted orange route.",
+    "faq": [
+      [
+        "What is a parallax effect in a product film?",
+        "A parallax effect moves layers of a scene at different speeds while the camera travels, so near layers slide past quickly and far layers barely move. The viewer reads depth from that difference. In this film seven illustrated layers and a phone move by factors from 0.02 to 1.6 of one camera move."
+      ],
+      [
+        "How do you keep a title readable between the layers?",
+        "Place the title at its own depth factor, 0.9 here, in front of the mountains and behind the foreground trees, and arrange the near trees so that after the first second none of them overlaps the title box. A tree can sweep the title once for depth, but letters that stay cut by a trunk stop reading as a title."
+      ],
+      [
+        "Is it free to use?",
+        "Yes. Motionboard is free and MIT licensed, so you can use and modify the recipes and the films they produce in personal and commercial projects. The licence asks only that copies of the recipe files keep the copyright notice."
+      ]
+    ]
+  },
+  "zh": {
+    "keyword": "视差效果",
+    "demand": {
+      "source": "autocomplete",
+      "note": "Google autocomplete for \"视差效果\": unity 视差效果; iphone 视差效果; figma 视差效果; and \"视差动画\"",
+      "checked": "2026-12-07"
+    },
+    "title": "视差效果：示例与代码配方",
+    "description": "插画风景分成 7 层，各层按远近以不同速度滑过，标题夹在山和前景树之间，手机从丘陵后升起。用 Claude Code 或 Codex 按免费配方做出视差效果。",
+    "lede": "一幅黄昏风景由七层组成并向侧面漂移：星空、低垂的太阳、淡色远山、蓝绿中景山、松树丘陵、雾和深色前景树以不同的速度互相滑过。标题 Trailhead 悬在山和树之间，一部显示地图和虚线路线的手机从丘陵后面升起，镜头停住后是 Trailhead 落版。",
+    "name": "视差效果",
+    "ownName": "视差分层",
+    "body": [
+      {
+        "h2": "用 Claude Code 或 Codex 做视差效果",
+        "body": "把场景切成七层，给每层一个深度系数：天空 0.02，太阳 0.04，远山 0.12，中景山 0.3，丘陵 0.6，雾 0.8，前景树 1.6。镜头只动一次，0–6.4s 向右 640px、向上 40px，同时推近 1→1.06，每一层移动 640px 乘以它的系数，所以天空移动 13px，前景移动 1,024px。所有图层共用一条缓动 1 − (1 − t)^1.6，在同一帧停住。每一层都要比画幅宽出它的行程再加 120px，否则移动结束时会露出图层边缘。\n\n文字和产品也放在图层之间。150px 的标题 Trailhead 用系数 0.9，在山和雾的前面、前景树的后面。摆放近处的树，让 1.0s 之后没有任何一棵压到标题框；一棵高树可以在第一秒里扫过标题左端，增加景深。产品有自己的中间深度：4.0s 一部 400x700px 的手机用 1.4s 从丘陵层后面升起，系数 0.45，它的地图屏幕 5.0s 到 6.3s 画出一条虚线路线。\n\n点击复制按钮，把配方发给 Claude Code 或 Codex，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会做出七个图层、手机屏幕和镜头移动。6.4s 起一切静止。标题 6.6–7.2s 滑出，7.3s 橙色 #ff6a2b 的图标和字标 Trailhead 在左侧进入，7.85s 出现标语 Find your next trail.。落版 8.5s 起保持静止，到 10.8s 片尾。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
+      }
+    ],
+    "alt": "分层的黄昏山景，上方是标题 Trailhead，一部手机显示带橙色虚线路线的地形图。",
+    "faq": [
+      [
+        "产品片里的视差效果是什么？",
+        "视差效果是在镜头移动时让场景的各层以不同速度移动，近处的层很快滑过，远处的层几乎不动，观众从这种差别读出深度。这支片子里七个插画图层和一部手机，按 0.02 到 1.6 的系数分享同一次镜头移动。"
+      ],
+      [
+        "标题夹在图层之间怎样保持可读？",
+        "给标题单独的深度系数（这里是 0.9），放在山的前面、前景树的后面，并摆放近处的树，让第一秒之后没有任何树压到标题框。树可以为了景深扫过标题一次，但被树干持续切开的字母读不成标题。"
+      ],
+      [
+        "可以免费使用吗？",
+        "可以。Motionboard 免费，使用 MIT 许可证，你可以在个人和商业项目里使用、修改配方和它生成的视频。许可证只要求复制配方文件时保留版权声明。"
+      ]
+    ]
+  }
+}

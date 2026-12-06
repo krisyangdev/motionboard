@@ -2,13 +2,13 @@
   "id": "transitions",
   "kind": "hub",
   "path": "/transitions/",
-  "updated": "2026-12-06",
+  "updated": "2026-12-07",
   "en": {
     "title": "Transition Effects and Match Cuts Made with Code",
-    "description": "28 transition recipes from launch films: match cut, glitch, datamosh, VHS, TV static, Ken Burns, film grain, whip pan and more, made with HyperFrames.",
+    "description": "30 transition recipes from launch films: match cut, glitch, datamosh, VHS, paper cutout, fisheye, film grain, whip pan and more, made with HyperFrames.",
     "h1": "Transition effects from launch films",
-    "short": "28 transitions from real launch films. Open one and copy it to your agent.",
-    "lede": "A transition carries the viewer from one scene to the next in a launch film. These 28 recipes cover the match cut, morph transition, wipe transition, iris transition, infinite zoom, flipbook animation, ripple effect, light leak, rack focus, smash cut, whip pan, crash zoom, slide transition, shooting star, glitch, datamosh, VHS, TV static, Ken Burns, film grain, speed lines and several others. Each film runs 10 to 11 seconds at 1920x1080, is built in code with HyperFrames and is shown next to the original clip, with exact frame timing for every cut, sweep and dissolve.",
+    "short": "30 transitions from real launch films. Open one and copy it to your agent.",
+    "lede": "A transition carries the viewer from one scene to the next in a launch film. These 30 recipes cover the match cut, morph transition, wipe transition, iris transition, infinite zoom, flipbook animation, ripple effect, light leak, rack focus, smash cut, whip pan, crash zoom, slide transition, shooting star, glitch, datamosh, VHS, TV static, Ken Burns, film grain, speed lines and several others. Each film runs 10 to 11 seconds at 1920x1080, is built in code with HyperFrames and is shown next to the original clip, with exact frame timing for every cut, sweep and dissolve.",
     "blocks": [
       {
         "t": "films",
@@ -40,7 +40,9 @@
           "tv-static-effect",
           "ken-burns-effect",
           "film-grain-effect",
-          "speed-lines-animation"
+          "speed-lines-animation",
+          "paper-cutout-animation",
+          "fisheye-effect"
         ]
       },
       {
@@ -64,8 +66,12 @@
         "text": "Five more recipes change the scene with focus, light or a hard cut. Blur Text Animation blurs one line away word by word as the next arrives, and the blurred app behind it sharpens on the line about focus. Ripple Effect expands concentric rings from a headline, and each ring reveals the next scene. Light Leak Transition drifts a warm glow in until the cut frame is nearly white and develops the next screen out of the overexposure. Rack Focus pulls focus from a foreground card to the laptop behind it and then onto the headline. Smash Cut hard-cuts from a loud crowd scene to pure black in one frame, then types a line in."
       },
       {
+        "t": "p",
+        "text": "Two more recipes change the scene with paper and with a lens. [Paper Cutout Animation](/recipes/paper-cutout-animation/) tears a pile of documents from top to bottom over 2.6 to 3.55 s and pulls the halves apart over 3.5 to 4.8 s to show the next screen. [Fisheye Effect](/recipes/fisheye-effect/) snaps a fisheye lens on at 1.2 s, follows the product along a ledge with the whole frame bent, then whips back and flattens at 6.6 s."
+      },
+      {
         "t": "h2",
-        "text": "The 28 transition recipes"
+        "text": "The 30 transition recipes"
       },
       {
         "t": "ul",
@@ -124,10 +130,10 @@
   },
   "zh": {
     "title": "转场效果与匹配剪辑示例",
-    "description": "28 个来自发布片的转场配方，包括匹配剪辑、故障效果、Datamosh、VHS、电视雪花屏、Ken Burns、胶片颗粒、甩镜等。每个都是用 HyperFrames 做出的短片，并与原片对照。",
+    "description": "30 个来自发布片的转场配方，包括匹配剪辑、故障效果、Datamosh、VHS、剪纸、鱼眼、胶片颗粒、甩镜等。每个都是用 HyperFrames 做出的短片，并与原片对照。",
     "h1": "发布片里的转场效果示例",
-    "short": "28 个发布片转场效果。点开一个，复制给你的 agent。",
-    "lede": "转场负责把观众从一个场景带到下一个场景。这 28 个配方覆盖匹配剪辑、形变转场、擦除转场、光圈转场、无限缩放、翻页动画、波纹效果、漏光、拉焦、Smash Cut 硬切、甩镜转场、急推镜头、滑动转场、流星动画、故障效果、Datamosh、VHS、电视雪花屏、Ken Burns、胶片颗粒、速度线等做法。每个都是用 HyperFrames 写代码做出的 10 到 11 秒 1920x1080 短片，旁边附上原片，每一次切换、横扫和叠化都标出了精确的帧时间。",
+    "short": "30 个发布片转场效果。点开一个，复制给你的 agent。",
+    "lede": "转场负责把观众从一个场景带到下一个场景。这 30 个配方覆盖匹配剪辑、形变转场、擦除转场、光圈转场、无限缩放、翻页动画、波纹效果、漏光、拉焦、Smash Cut 硬切、甩镜转场、急推镜头、滑动转场、流星动画、故障效果、Datamosh、VHS、电视雪花屏、Ken Burns、胶片颗粒、速度线等做法。每个都是用 HyperFrames 写代码做出的 10 到 11 秒 1920x1080 短片，旁边附上原片，每一次切换、横扫和叠化都标出了精确的帧时间。",
     "blocks": [
       {
         "t": "films",
@@ -159,7 +165,9 @@
           "tv-static-effect",
           "ken-burns-effect",
           "film-grain-effect",
-          "speed-lines-animation"
+          "speed-lines-animation",
+          "paper-cutout-animation",
+          "fisheye-effect"
         ]
       },
       {
@@ -183,8 +191,12 @@
         "text": "另有五个配方用对焦、光线或硬切来换场。模糊文字动画让一行文字逐词虚化散去，下一行接着出现，背后虚化的应用界面随着「对焦」一句变清楚。波纹效果让同心环从标题向外展开，每个圈里露出下一个场景。漏光转场让一团暖色柔光飘进来，在切点那一帧亮到近乎纯白，下一个界面从过曝里显影出来。拉焦让焦点从前景卡片拉到后面的笔记本，再拉到标题。Smash Cut 硬切在一帧里从嘈杂的人群画面切到纯黑，再逐词打出一行字。"
       },
       {
+        "t": "p",
+        "text": "另外两个配方用纸和镜头换场。[剪纸动画](/recipes/paper-cutout-animation/)在 2.6 到 3.55 秒把一叠文件从上到下撕开，在 3.5 到 4.8 秒把两半拉开，露出下一个画面。[鱼眼效果](/recipes/fisheye-effect/)在 1.2 秒打开鱼眼镜头，画面整体弯曲着跟拍产品沿台阶滑过，然后甩回，在 6.6 秒变平。"
+      },
+      {
         "t": "h2",
-        "text": "28 个转场配方"
+        "text": "30 个转场配方"
       },
       {
         "t": "ul",

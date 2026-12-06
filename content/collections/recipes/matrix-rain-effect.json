@@ -1,0 +1,194 @@
+{
+  "slug": "matrix-rain-effect",
+  "category": [
+    "open"
+  ],
+  "media": {
+    "kind": "video",
+    "src": "https://media.motionboard.app/code-rain.mp4",
+    "poster": "https://media.motionboard.app/code-rain.jpg",
+    "width": 1920,
+    "height": 1080,
+    "duration": 11
+  },
+  "data": {
+    "n": 115,
+    "cat": "D",
+    "star": false,
+    "video": "code-rain",
+    "posterAt": 4.4,
+    "samples": [],
+    "text": {
+      "en": {
+        "why": "The whole film is drawn on one canvas from timeline time, so any frame can be rendered by itself. The rain has three depth layers: far glyphs are small, dim and slow, near glyphs are 36px, bright and fast, so depth reads at once. Each column has a near-white head with a glow and a trail that fades to dark green, and glyphs change on seeded frames, so the rain keeps shimmering. The word forms from cells of the rain itself that light up and stop changing while the rain keeps falling around them, so the viewer sees the rain turn into the brand name. Then no new columns start, the rain falls off the bottom, and the word's cells fall with it as a dark product panel fades in; its secret values decrypt character by character, which shows what the product does in the same frame. The panel clears before the wordmark appears, and the lockup then holds completely still for 2.25s with no rain. There is one accent color, phosphor green #38ff7a.",
+        "spec": [
+          [
+            "Timing",
+            "Film 11s. Rain fills the frame 0–3.0s (35% of the columns are already falling at frame 0, the rest start within 1.2s); columns slow 3.0–4.1s; the word's cells lock 3.0–4.1s, each flickering for the 0.4s before its lock, and the full word is held 4.1–5.3s; no new columns from 5.0s; the rain is wiped off the bottom 5.05–6.4s; the word's cells fall 5.3–5.85s; the panel fades in 5.45–5.95s; rows decrypt 5.75–6.65s; the panel is legible 6.65–8.08s and fades out 8.08–8.3s; mark 8.32–8.62s; wordmark letters settle 8.4–8.67s; tagline 8.48–8.72s; the lockup holds still 8.75–11.0s (2.25s)"
+          ],
+          [
+            "Easing",
+            "The rain is linear in a warped clock; speed changes use smoothstep (slow-down 3.0–4.1s, speed-up 5.0–5.9s); the wipe edge accelerates as y = −250 + 1700 × q² over 5.05–6.4s and the word's cells fall under gravity of 1800px/s²; panel fades and scale use smoothstep; the mark pop and the row checks use power3.out"
+          ],
+          [
+            "Camera",
+            "Locked frame with no camera move. The motion comes from the rain speed: 1× until 3.0s, 0.32× from 4.1 to 5.0s, 2.4× from 5.9s. Bloom is two downscaled copies of the canvas added back with lighter blending (480x270 at 40% and 240x135 at 32%), plus a vignette that reaches 55% at the edges"
+          ],
+          [
+            "Subject",
+            "Three rain layers on fixed grids: far 16px cells (72% of columns, 150–250px/s, trails of 12–30 glyphs, brightness 0.42), mid 24px (76%, 330–520px/s, trails 10–26, brightness 0.78), near 36px (60%, 560–820px/s, trails 10–22, brightness 1.0); trail alpha falls as (1 − d/(n+1))^1.6; 38 katakana-like glyphs drawn as strokes, the digits 0–9 and eight capitals, 30% mirrored; head glyphs change every 3 frames and trail glyphs every 8–25 frames. The word CIPHERLINE is a 5x7 letter grid of 22px cells, 154px tall and 1298px wide, with a soft dark ellipse (up to 78%) and a black backing behind each cell. The panel is 1160x640px with a 22px radius, a Secrets title at 44px and four rows STRIPE_KEY, DB_PASSWORD, OPENAI_TOKEN and DEPLOY_KEY in 30px monospace on a 104px pitch. The mark is a 140px hexagon with a keyhole cut-out"
+          ],
+          [
+            "Sync",
+            "Each word cell flashes near-white for 0.13s at its lock time; the word's cells fall at 5.3–5.85s while the panel fades in from 5.45s; rows start 0.12s apart, each character settles at 0.16 + 0.02 × its index seconds after its row starts and flashes white for 0.1s, and a check appears 0.05s after the last character of a row; the panel is fully gone at 8.3s, 0.02s before the mark appears"
+          ],
+          [
+            "Style",
+            "Black <code>#010503</code> with a faint green haze, one accent phosphor green <code>#38ff7a</code>, head glyphs <code>#eafff1</code>, locked word cells <code>#78ffa6</code>, decrypted values <code>#c8ffdc</code>, tagline <code>#9bc7ab</code>; Inter for the title, chip and wordmark (Cipher white, line green), a monospace stack for the rows; no grain"
+          ]
+        ],
+        "prompt": "Build an 11-second, 1920x1080, 30 fps product film called Matrix Rain for a fictional product, Cipherline (a secrets manager for developers). Draw everything on one 1920x1080 canvas from timeline time: one paused GSAP timeline whose onUpdate calls render(t), with no requestAnimationFrame, Math.random or Date. Background #010503 with a faint green haze at the centre, phosphor green #38ff7a, head glyphs #eafff1 with a glow. Pre-render glyph sprites: 38 katakana-like glyphs drawn as stroke polylines, digits 0–9 and a few capitals, 30% mirrored horizontally. Rain has three depth layers on fixed grids: far 16px cells (72% of columns, 150–250 px/s, trails of 12–30 glyphs, brightness 0.42), mid 24px (76%, 330–520 px/s, trails 10–26, brightness 0.78) and near 36px (60%, 560–820 px/s, trails 10–22, brightness 1.0). Each column has a bright head glyph and a trail whose alpha falls as (1 − d/(n+1))^1.6. Make every column a function of a warped global clock tau(t) so any frame can be drawn: head row = floor(speed × (tau − delay) / cell), a random gap of up to 450px before a column restarts, 35% of columns already falling at frame 0 and the rest starting after 0–1.2s. Pick glyph ids from an integer hash of layer, column, row and frame block: head glyphs change every 3 frames, trail glyphs every 8–25 frames. Rain speed factor: 1 until 3.0s, smoothstep down to 0.32 by 4.1s, 0.32 until 5.0s, smoothstep up to 2.4 by 5.9s. From 3.0 to 4.1s assemble the word CIPHERLINE in the centre from a 5x7 letter grid with 22px cells (154px tall, 1298px wide): each cell flickers random glyphs for 0.4s, locks at 3.0 + 1.1 × (0.6 × x position + 0.4 × random) seconds, flashes near-white for 0.13s, then stays #78ffa6 with a glow and a fixed glyph. Put a black backing behind each lit cell and a soft dark ellipse (up to 78%) behind the word so it reads over the rain. From 5.0s no column starts a new cycle, and from 5.05 to 6.4s a soft edge sweeps down the frame (y = −250 + 1700 × q²) and erases the rain above it. At 5.3–5.85s the word's cells fall (gravity 1800 px/s², fade over 0.5s) while a dark 1160x640px panel with a green border fades in over 5.45–5.95s: header Secrets (44px, weight 700), a production chip and four rows STRIPE_KEY, DB_PASSWORD, OPENAI_TOKEN and DEPLOY_KEY in 30px monospace on a 104px pitch. Each value starts as masked dots and decrypts character by character from 5.75s (rows 0.12s apart; a character shows random symbols until 0.16 + 0.02 × index seconds after its row starts, flashes white for 0.1s, then settles at #c8ffdc) and a green check pops in at the end of each row; all rows are legible from 6.65 to 8.08s. Fade the panel out over 8.08–8.3s. Lockup: a 140px green hexagon mark with a keyhole cut-out pops in over 8.32–8.62s, the word Cipherline (Inter 700, 140px; Cipher white, line #38ff7a) decrypts letter by letter from 8.33s and is settled by 8.67s, and the tagline Secrets, kept. (44px, #9bc7ab) fades in over 8.48–8.72s. Hold completely still from 8.75 to 11.0s with no rain. Add bloom with two downscaled copies of the canvas (480x270 at 40% and 240x135 at 32%) drawn with lighter blending, and a vignette.",
+        "says": [
+          "Green code falls down the screen and the glyphs in the middle stop to spell a word",
+          "The rain falls away and the word turns into a panel of secrets",
+          "Masked values flicker through random symbols and settle into real text"
+        ],
+        "vs": [
+          [
+            "dot-matrix-animation",
+            "Dot-Matrix Glyph quantizes one graphic into a grid of points; Matrix Rain drops columns of glyphs and locks selected cells into a word."
+          ],
+          [
+            "glitch-effect",
+            "Glitch Effect tears and shifts a finished frame in hard steps; here the rain is generated from glyphs and the cells that stop changing assemble a word."
+          ]
+        ]
+      },
+      "zh": {
+        "why": "全片画在一块 Canvas 上，所有状态由时间线时间算出，所以任何一帧都能单独渲染。雨有三层景深：远层字符小、暗、慢，近层字符 36px、亮、快，层次一眼可读。每列有一个近白色带光晕的头部字符，后面是逐渐暗到深绿的拖尾，字符在固定的帧上更换，雨一直在闪动。单词由雨里的字符格亮起并停止更换拼成，雨在它周围继续下落，观众看到的是雨自己变成了品牌名。之后不再生成新列，雨从底边落尽，单词的字符格跟着落下，同时一块暗色产品面板淡入，面板里的密钥值逐字符解密，在同一个画面里演出产品的用途。面板清走之后才出现字标，字标出现后整片保持不动 2.25s，不再有雨。全片只用一个强调色荧光绿 #38ff7a。",
+        "spec": [
+          [
+            "时长",
+            "全片 11s。雨 0–3.0s 铺满画面（35% 的列在第 0 帧已在下落，其余 1.2s 内陆续开始）；3.0–4.1s 列减速；单词的字符格 3.0–4.1s 依次锁定，每个格子锁定前先乱闪 0.4s，完整单词保持 4.1–5.3s；5.0s 起不再生成新列；5.05–6.4s 雨从底边被扫净；单词的字符格 5.3–5.85s 落下；面板 5.45–5.95s 淡入；各行 5.75–6.65s 解密；面板 6.65–8.08s 全部可读，8.08–8.3s 淡出；标志 8.32–8.62s；字标字母 8.4–8.67s 定下；标语 8.48–8.72s；字标版面 8.75–11.0s 保持不动（2.25s）"
+          ],
+          [
+            "缓动",
+            "雨在变速时钟里线性下落；速度变化用 smoothstep（3.0–4.1s 减速，5.0–5.9s 加速）；5.05–6.4s 的扫除边按 y = −250 + 1700 × q² 加速，单词的字符格按 1800px/s² 的重力下落；面板淡入淡出和缩放用 smoothstep；标志弹出和各行对勾用 power3.out"
+          ],
+          [
+            "镜头",
+            "机位固定，没有镜头运动。动感来自雨速：3.0s 前 1 倍，4.1–5.0s 为 0.32 倍，5.9s 起 2.4 倍。辉光是把画布缩小后的两份副本用 lighter 混合叠回（480x270 取 40%，240x135 取 32%），再加边缘 55% 的暗角"
+          ],
+          [
+            "主体",
+            "三层雨按固定网格排列：远层 16px 格（72% 的列，150–250px/s，拖尾 12–30 个字符，亮度 0.42），中层 24px（76%，330–520px/s，拖尾 10–26，亮度 0.78），近层 36px（60%，560–820px/s，拖尾 10–22，亮度 1.0）；拖尾透明度按 (1 − d/(n+1))^1.6 衰减；字符有 38 个用笔画画出的片假名风格字形、数字 0–9 和 8 个大写字母，30% 水平镜像；头部字符每 3 帧更换，拖尾字符每 8–25 帧更换。单词 CIPHERLINE 是 5x7 的字母点阵，格子 22px，高 154px、宽 1298px，后面有一块柔和的暗色椭圆（最深 78%），每个格子下还有黑色衬底。面板 1160x640px，圆角 22px，标题 Secrets 44px，四行 STRIPE_KEY、DB_PASSWORD、OPENAI_TOKEN、DEPLOY_KEY 用 30px 等宽字体，行距 104px。标志是 140px 的六边形，中间挖出锁孔"
+          ],
+          [
+            "同步",
+            "每个单词字符格在锁定时刻闪 0.13s 近白色；单词的字符格 5.3–5.85s 落下，面板 5.45s 同时开始淡入；各行相隔 0.12s 开始，每个字符在所在行开始后 0.16 + 0.02 × 序号 秒定下并闪 0.1s 白色，一行最后一个字符定下 0.05s 后出现对勾；面板 8.3s 完全消失，0.02s 后标志出现"
+          ],
+          [
+            "风格",
+            "黑底 <code>#010503</code> 带极淡的绿色雾光，唯一强调色荧光绿 <code>#38ff7a</code>，头部字符 <code>#eafff1</code>，锁定的单词格 <code>#78ffa6</code>，解密后的值 <code>#c8ffdc</code>，标语 <code>#9bc7ab</code>；标题、标签和字标用 Inter（Cipher 白色，line 绿色），各行用等宽字体；没有颗粒"
+          ]
+        ],
+        "prompt": "用「字符雨（Glyph Rain）」做一支 11 秒、1920x1080、30fps 的黑底产品片，虚构产品 Cipherline（开发者的密钥管理工具）。所有内容画在一块 1920x1080 的 Canvas 上，由时间线时间算出：一条暂停的 GSAP 时间线，onUpdate 里调用 render(t)，不用 requestAnimationFrame、Math.random 和 Date。背景 #010503，中心带极淡的绿色雾光，荧光绿 #38ff7a，头部字符 #eafff1 加光晕。预先渲染字符精灵图：38 个用笔画折线画出的片假名风格字形，加数字 0–9 和几个大写字母，30% 水平镜像。雨分三层景深，各自按固定网格排列：远层 16px 格（72% 的列，150–250 px/s，拖尾 12–30 个字符，亮度 0.42），中层 24px（76%，330–520 px/s，拖尾 10–26，亮度 0.78），近层 36px（60%，560–820 px/s，拖尾 10–22，亮度 1.0）。每列有一个明亮的头部字符和一条拖尾，拖尾透明度按 (1 − d/(n+1))^1.6 衰减。让每一列都是一个变速全局时钟 tau(t) 的函数，这样任何一帧都能直接画出：头部所在行 = floor(速度 × (tau − 延迟) / 格宽)，列重新开始前有最多 450px 的随机间隔，35% 的列在第 0 帧已在下落，其余 0–1.2s 内陆续开始。字符编号由层、列、行和帧段的整数哈希取得：头部字符每 3 帧换一次，拖尾字符每 8–25 帧换一次。雨速倍率：3.0s 前为 1，到 4.1s 用 smoothstep 降到 0.32，保持到 5.0s，再用 smoothstep 升到 2.4，到 5.9s 完成。3.0–4.1s 在画面中央用 5x7 的字母点阵（格子 22px，高 154px，宽 1298px）拼出单词 CIPHERLINE：每个格子先乱闪随机字符 0.4s，在 3.0 + 1.1 × (0.6 × x 位置 + 0.4 × 随机数) 秒锁定，闪 0.13s 近白色，之后固定字形，颜色 #78ffa6 带光晕。每个亮起的格子下面放黑色衬底，单词后面放一块柔和的暗色椭圆（最深 78%），让单词在雨上读得清。5.0s 起任何列都不再开始新一轮，5.05–6.4s 一条柔边从上向下扫过画面（y = −250 + 1700 × q²），把边上方的雨抹掉。5.3–5.85s 单词的字符格落下（重力 1800 px/s²，0.5s 内淡出），同时一块带绿色边框的暗色面板（1160x640px）在 5.45–5.95s 淡入：标题 Secrets（44px，700），一个 production 标签，以及四行 STRIPE_KEY、DB_PASSWORD、OPENAI_TOKEN、DEPLOY_KEY，30px 等宽字体，行距 104px。每个值先是一串遮罩圆点，从 5.75s 起逐字符解密（各行相隔 0.12s；每个字符在所在行开始后 0.16 + 0.02 × 序号 秒之前显示随机符号，然后闪 0.1s 白色，最后定为 #c8ffdc），每行结束时弹出一个绿色对勾；6.65–8.08s 所有行都可读。8.08–8.3s 面板淡出。字标版面：140px 的绿色六边形标志（中间挖出锁孔）在 8.32–8.62s 弹出，单词 Cipherline（Inter 700，140px；Cipher 白色，line 为 #38ff7a）从 8.33s 起逐字母解密，8.67s 全部定下，标语 Secrets, kept.（44px，#9bc7ab）在 8.48–8.72s 淡入。8.75–11.0s 完全保持不动，没有雨。辉光用画布缩小后的两份副本（480x270 取 40%，240x135 取 32%）以 lighter 混合叠回，再加暗角。",
+        "says": [
+          "绿色代码从屏幕上落下，中间的字符停住拼成一个单词",
+          "雨落尽之后，单词变成一块密钥面板",
+          "遮住的值先乱闪各种符号，再定成真正的文字"
+        ],
+        "vs": [
+          [
+            "dot-matrix-animation",
+            "点阵字符把一幅图形量化成点阵；代码雨让字符列下落，再把选中的字符格停住拼成单词。"
+          ],
+          [
+            "glitch-effect",
+            "故障效果把已完成的画面撕开、错位；这支片子里的雨由字符生成，停止更换的字符格拼成单词。"
+          ]
+        ]
+      }
+    }
+  },
+  "published": "2026-12-07",
+  "updated": "2026-12-07",
+  "related": [
+    "dot-matrix-animation",
+    "dither-effect",
+    "tv-static-effect",
+    "pixel-transition",
+    "3d-ribbon-text-animation",
+    "aurora-background",
+    "branching-growth",
+    "earth-zoom-effect"
+  ],
+  "en": {
+    "keyword": "Matrix Rain Effect",
+    "demand": {
+      "source": "dataforseo",
+      "note": "US monthly search volume 720 for \"matrix rain\", 390 for \"matrix effect\" and 320 for \"matrix code rain\" (DataForSEO keyword overview)",
+      "checked": "2026-12-03"
+    },
+    "title": "Matrix Rain Effect: Example and Code Recipe",
+    "description": "Green glyph columns fall on black, lock into a word, then become a Secrets panel that decrypts. Make it with Claude Code or Codex.",
+    "lede": "Green glyph columns of three sizes fall on black. They slow, and bright cells in the middle lock in to spell CIPHERLINE. The rain falls away, the word becomes a Secrets panel whose values decrypt character by character, and the Cipherline lockup follows.",
+    "name": "Matrix Rain Effect",
+    "ownName": "Glyph Rain",
+    "body": [
+      {
+        "h2": "How to make a Matrix Rain Effect with Claude Code or Codex",
+        "body": "The look comes from the falling code in 1999 science-fiction films; this film uses its own stroke-drawn glyphs and an invented brand. Draw everything on one canvas from timeline time. Use three layers on fixed grids: far 16px cells at 150–250px/s with brightness 0.42, mid 24px cells at 330–520px/s with 0.78, and near 36px cells at 560–820px/s with 1.0. Each column has a near-white head glyph (#eafff1) and a trail of 10–30 glyphs whose alpha falls as (1 − d/(n+1))^1.6. Compute each column from a warped global clock, so any frame can be rendered on its own, and change glyphs from an integer hash: heads every 3 frames, trail glyphs every 8–25 frames.\n\nForm the word from the rain. From 3.0 to 4.1s the columns slow to 0.32x and the cells of a 5x7 letter grid for CIPHERLINE (22px cells, 154px tall) flicker for 0.4s each, then lock in #78ffa6 with a 0.13s near-white flash. Put a black backing behind each lit cell and a dark ellipse behind the word so it reads over the rain. From 5.0s no new columns start, and an edge sweeps down the frame from 5.05 to 6.4s to erase the rain. The word's cells fall at 5.3–5.85s while a 1160x640px Secrets panel fades in at 5.45s, and its four rows decrypt character by character in 30px monospace from 5.75s to 6.65s.\n\nPress the copy button to send this recipe to Claude Code or Codex, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the glyph sprites, the rain and the panel. Clear the panel by 8.3s, pop the hexagon mark in at 8.32s, decrypt the word Cipherline letter by letter until 8.67s, fade in the tagline Secrets, kept. by 8.72s, and hold completely still to 11.0s. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
+      }
+    ],
+    "alt": "Rows of green glyphs fall on black while bright cells in the middle spell the word CIPHERLINE.",
+    "faq": [
+      [
+        "What is a matrix rain effect in a product film?",
+        "It is a field of green glyph columns falling down a black screen, each with a bright head and a fading trail. In a product film the rain usually opens the shot, then selected cells stop falling and spell a word, so the rain turns into a title or a brand name."
+      ],
+      [
+        "How do you make code rain that renders the same on every frame?",
+        "Compute each column from a global clock and a seeded hash of its layer, column, row and frame block, with no random calls. Then any frame can be drawn on its own. Pre-render the glyphs into sprite sheets, and cap the glyph count by using three layers with cells of 16, 24 and 36px so a 1920x1080 canvas stays fast."
+      ],
+      [
+        "Is it free to use?",
+        "Yes. Motionboard is free and MIT licensed, so you can use and modify the recipes and the films they produce in personal and commercial projects. The licence asks only that copies of the recipe files keep the copyright notice."
+      ]
+    ]
+  },
+  "zh": {
+    "keyword": "代码雨效果",
+    "demand": {
+      "source": "autocomplete",
+      "note": "Google autocomplete for \"代码雨\": 代码雨; and for \"黑客帝国代码雨\": 黑客帝国 代码雨",
+      "checked": "2026-12-07"
+    },
+    "title": "代码雨效果：示例与代码配方",
+    "description": "黑底上绿色字符列下落，停成一个单词，再变成逐字符解密的密钥面板。用 Claude Code 或 Codex 按免费配方做出这个代码雨效果。",
+    "lede": "黑底上三种大小的绿色字符列在下落，接着减速，中间一批发亮的字符格停住，拼出 CIPHERLINE。雨落尽，单词变成一块 Secrets 面板，里面的值逐字符解密，最后是 Cipherline 字标。",
+    "name": "代码雨效果",
+    "ownName": "字符雨",
+    "body": [
+      {
+        "h2": "用 Claude Code 或 Codex 做代码雨效果",
+        "body": "这种样式来自 1999 年科幻电影里下落的代码；这支片子用自己的笔画字形和虚构品牌。所有内容画在一块 Canvas 上，由时间线时间算出。用三层固定网格：远层 16px 格，150–250px/s，亮度 0.42；中层 24px 格，330–520px/s，亮度 0.78；近层 36px 格，560–820px/s，亮度 1.0。每列有一个近白色的头部字符（#eafff1）和 10–30 个字符的拖尾，透明度按 (1 − d/(n+1))^1.6 衰减。每一列都由变速全局时钟算出，所以任何一帧都能单独渲染；字符由整数哈希更换：头部每 3 帧，拖尾每 8–25 帧。\n\n让单词从雨里长出来。3.0–4.1s 列减速到 0.32 倍，CIPHERLINE 的 5x7 字母点阵（22px 格，高 154px）里的格子各自乱闪 0.4s，然后用 #78ffa6 锁定，并闪 0.13s 近白色。每个亮起的格子下放黑色衬底，单词后面放一块暗色椭圆，让它在雨上读得清。5.0s 起不再生成新列，5.05–6.4s 一条边从上向下扫过画面，把雨抹掉。单词的字符格 5.3–5.85s 落下，同时 1160x640px 的 Secrets 面板 5.45s 开始淡入，面板里的四行用 30px 等宽字体，5.75–6.65s 逐字符解密。\n\n点击复制按钮，把配方发给 Claude Code 或 Codex，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会做出字符精灵图、雨和面板。8.3s 前清走面板，8.32s 弹出六边形标志，Cipherline 逐字母解密到 8.67s，标语 Secrets, kept. 在 8.72s 前淡入，然后完全保持不动到 11.0s。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
+      }
+    ],
+    "alt": "黑底上绿色字符列在下落，中间发亮的字符格拼出单词 CIPHERLINE。",
+    "faq": [
+      [
+        "产品片里的代码雨效果是什么？",
+        "它是黑色屏幕上一片下落的绿色字符列，每列有一个明亮的头部字符和逐渐变暗的拖尾。产品片里通常用它开场，然后一部分字符格停止下落、拼出一个单词，雨就变成了标题或品牌名。"
+      ],
+      [
+        "怎样让代码雨在每一帧都渲染一致？",
+        "每一列的状态由全局时钟和按层、列、行、帧段取得的种子哈希算出，不调用随机数，这样任何一帧都能单独画出。把字符预先渲染成精灵图，并用 16、24、36px 三层格子控制字符数量，1920x1080 的画布也能保持流畅。"
+      ],
+      [
+        "可以免费使用吗？",
+        "可以。Motionboard 免费，使用 MIT 许可证，你可以在个人和商业项目里使用、修改配方和它生成的视频。许可证只要求复制配方文件时保留版权声明。"
+      ]
+    ]
+  }
+}

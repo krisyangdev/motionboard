@@ -125,10 +125,10 @@
     "focus-hop",
     "zoom-to-cursor",
     "control-driven-change",
+    "arrow-animation",
     "bar-chart-animation",
     "chat-animation",
-    "confetti-success-animation",
-    "dashboard-animation"
+    "confetti-success-animation"
   ],
   "en": {
     "keyword": "Card Flip Animation",

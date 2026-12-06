@@ -137,10 +137,10 @@
     "pile-up-and-clear",
     "card-flip-animation",
     "wireframe-re-layout",
+    "arrow-animation",
     "bar-chart-animation",
     "chat-animation",
-    "confetti-success-animation",
-    "dashboard-animation"
+    "confetti-success-animation"
   ],
   "en": {
     "keyword": "Control-Driven Change",

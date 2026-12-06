@@ -11,6 +11,8 @@
 //     the repo-root source/)
 //   skills/motionboard/recipes/<slug>.md and index.md (source files as site URLs with curl commands, committed)
 //   the recipe tables in README.md and README_CN.md between the recipes:start and recipes:end markers
+//   plugins/motionboard/skills/motionboard and LICENSE (committed copies of skills/motionboard and the root
+//     LICENSE: the Claude Code plugin folder, which must hold everything it uses; never edit them by hand)
 // Two variants of the same recipe text, switched by `skill` in recipeMd(): web and skill.
 import { readFileSync, writeFileSync, mkdirSync, rmSync, readdirSync, statSync, existsSync, cpSync } from 'node:fs'
 import { join, dirname } from 'node:path'
@@ -427,5 +429,11 @@ for (const b of showcase.en.blocks.filter((b) => b.t === 'showcase')) {
   }
 }
 writeFileSync(join(GEN_DIR, 'videos.json'), JSON.stringify(videos))
+
+// Claude Code plugin folder: a copy of the skill and the licence, kept in step on every run
+const PLUGIN_DIR = join(ROOT, 'plugins', SITE.id)
+rmSync(join(PLUGIN_DIR, 'skills'), { recursive: true, force: true })
+cpSync(join(ROOT, SKILL_DIR), join(PLUGIN_DIR, SKILL_DIR), { recursive: true })
+cpSync(join(ROOT, 'LICENSE'), join(PLUGIN_DIR, 'LICENSE'))
 
 console.log(`recipes: read ${recipes.length} items from ${RECIPES_DIR}, wrote ${built.length} recipes x 2 variants (public/r, ${SKILL_DIR}/recipes), index.md, README tables and gen/ (index, search, ${pages.length} hub and guide pages, ${videos.length} showcase videos) for ${SITE_URL}`)

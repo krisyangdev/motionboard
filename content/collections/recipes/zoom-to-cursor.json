@@ -137,10 +137,10 @@
     "multiplayer-cursor-animation",
     "card-flip-animation",
     "focus-hop",
+    "arrow-animation",
     "bar-chart-animation",
     "chat-animation",
-    "confetti-success-animation",
-    "control-driven-change"
+    "confetti-success-animation"
   ],
   "en": {
     "keyword": "Zoom-to-Cursor Effect",

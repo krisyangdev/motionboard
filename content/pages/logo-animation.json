@@ -2,13 +2,13 @@
   "id": "logo-animation",
   "kind": "hub",
   "path": "/logo-animation/",
-  "updated": "2026-12-06",
+  "updated": "2026-12-07",
   "en": {
     "title": "Logo Animation in HTML and Code: Launch Film Examples",
-    "description": "22 logo animation recipes from launch films, built in HTML and GSAP: particle, glitch, signature and glow logos. Copy one into Claude Code or Codex.",
+    "description": "23 logo animation recipes from launch films, built in HTML and GSAP: particle, glitch, signature, CRT and glow logos. Copy one into Claude Code or Codex.",
     "h1": "Logo animation examples from launch films",
-    "short": "22 logo reveals, end cards and title shots from real launch films. Open one and copy it to your agent.",
-    "lede": "A logo animation is the part of a launch film where a mark or wordmark appears, usually at the end. In code it is an HTML or SVG logo animated with a GSAP timeline. These 22 recipes cover logo reveals, a glow logo, a logo outro, a logo carousel, an app icon, a QR code end card, a coming soon card, a ribbon logo intro, an aurora background, a shooting star, a title sequence, rolling credits and a glitch logo. Each film runs 10 to 11 seconds at 1920x1080, is built in code with HyperFrames and is shown next to the original clip, with the timing and easing written out so you can reuse them for your own logo.",
+    "short": "23 logo reveals, end cards and title shots from real launch films. Open one and copy it to your agent.",
+    "lede": "A logo animation is the part of a launch film where a mark or wordmark appears, usually at the end. In code it is an HTML or SVG logo animated with a GSAP timeline. These 23 recipes cover logo reveals, a glow logo, a logo outro, a logo carousel, an app icon, a QR code end card, a coming soon card, a ribbon logo intro, an aurora background, a shooting star, a title sequence, rolling credits and a glitch logo. Each film runs 10 to 11 seconds at 1920x1080, is built in code with HyperFrames and is shown next to the original clip, with the timing and easing written out so you can reuse them for your own logo.",
     "blocks": [
       {
         "t": "films",
@@ -34,7 +34,8 @@
           "signature-animation",
           "particle-logo-animation",
           "button-click-animation",
-          "glitch-effect"
+          "glitch-effect",
+          "crt-effect"
         ]
       },
       {
@@ -58,8 +59,12 @@
         "text": "In After Effects, a logo animation is keyframed on shape layers or an imported SVG. In HTML, the logo is an SVG or text element, and a GSAP timeline animates its paths, scale, blur and colour. HyperFrames renders the page to MP4, and the same timeline can run on a website. The recipes write out the timing and easing, so you can reuse them with your own logo."
       },
       {
+        "t": "p",
+        "text": "[CRT Effect](/recipes/crt-effect/) ends on a lockup lit on dark glass. The terminal picture collapses to a line at 5.6 s and to a dot at 5.85 s, the way a tube screen switches off, and the mark and wordmark light up from 7.1 s under scanlines."
+      },
+      {
         "t": "h2",
-        "text": "The 22 logo animation recipes"
+        "text": "The 23 logo animation recipes"
       },
       {
         "t": "ul",
@@ -114,10 +119,10 @@
   },
   "zh": {
     "title": "Logo 动画：用 HTML 和代码做的示例",
-    "description": "22 个来自发布片的 Logo 动画配方，用 HTML 和 GSAP 做出：粒子、故障、签名、发光 Logo 等，可复制给 Claude Code 或 Codex。",
+    "description": "23 个来自发布片的 Logo 动画配方，用 HTML 和 GSAP 做出：粒子、故障、签名、CRT、发光 Logo 等，可复制给 Claude Code 或 Codex。",
     "h1": "发布片里的 Logo 动画示例",
-    "short": "22 个发布片 Logo 动画和片头片尾。点开一个，复制给你的 agent。",
-    "lede": "Logo 动画指发布片里符号或字标出场的那一段，通常放在片尾。用代码做，它是一个由 GSAP 时间线驱动的 HTML 或 SVG Logo。这 22 个配方覆盖 Logo 揭示、发光 Logo、Logo 片尾、Logo 轮播、应用图标、二维码片尾卡、敬请期待卡片、彩带 Logo 片头、极光背景、流星动画、片头字幕、片尾滚动字幕和故障 Logo，每个都是用 HyperFrames 写代码做出的 10 到 11 秒 1920x1080 短片，旁边附上原片，并写明时间和缓动参数，方便你套用到自己的 logo 上。",
+    "short": "23 个发布片 Logo 动画和片头片尾。点开一个，复制给你的 agent。",
+    "lede": "Logo 动画指发布片里符号或字标出场的那一段，通常放在片尾。用代码做，它是一个由 GSAP 时间线驱动的 HTML 或 SVG Logo。这 23 个配方覆盖 Logo 揭示、发光 Logo、Logo 片尾、Logo 轮播、应用图标、二维码片尾卡、敬请期待卡片、彩带 Logo 片头、极光背景、流星动画、片头字幕、片尾滚动字幕和故障 Logo，每个都是用 HyperFrames 写代码做出的 10 到 11 秒 1920x1080 短片，旁边附上原片，并写明时间和缓动参数，方便你套用到自己的 logo 上。",
     "blocks": [
       {
         "t": "films",
@@ -143,7 +148,8 @@
           "signature-animation",
           "particle-logo-animation",
           "button-click-animation",
-          "glitch-effect"
+          "glitch-effect",
+          "crt-effect"
         ]
       },
       {
@@ -167,8 +173,12 @@
         "text": "在 After Effects 里，Logo 动画用形状图层或导入的 SVG 做关键帧。用 HTML 做，Logo 是一个 SVG 或文字元素，由 GSAP 时间线驱动它的路径、缩放、模糊和颜色。HyperFrames 把页面渲染成 MP4，同一条时间线也能放进网站。配方写明了时间和缓动参数，可以套用到你自己的 logo 上。"
       },
       {
+        "t": "p",
+        "text": "[CRT 效果](/recipes/crt-effect/)以暗玻璃上亮起的字标收尾。终端画面在 5.6 秒收成一条线，5.85 秒收成一个点，和显像管关机一样，随后 Logo 和字标从 7.1 秒起在扫描线下亮起。"
+      },
+      {
         "t": "h2",
-        "text": "22 个 Logo 动画配方"
+        "text": "23 个 Logo 动画配方"
       },
       {
         "t": "ul",

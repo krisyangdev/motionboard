@@ -131,10 +131,10 @@
     "control-driven-change",
     "multiplayer-cursor-animation",
     "pile-up-and-clear",
+    "arrow-animation",
     "bar-chart-animation",
     "chat-animation",
-    "confetti-success-animation",
-    "dashboard-animation"
+    "confetti-success-animation"
   ],
   "en": {
     "keyword": "Focus Hop",

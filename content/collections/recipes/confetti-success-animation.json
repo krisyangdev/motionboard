@@ -137,10 +137,10 @@
     "infinite-zoom",
     "wireframe-re-layout",
     "light-beam-effect",
+    "arrow-animation",
     "bar-chart-animation",
     "card-flip-animation",
-    "chat-animation",
-    "control-driven-change"
+    "chat-animation"
   ],
   "en": {
     "keyword": "Confetti Success Animation",

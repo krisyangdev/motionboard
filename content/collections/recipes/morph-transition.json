@@ -137,10 +137,10 @@
     "wipe-flash-transition",
     "iris-transition",
     "glass-droplet-split",
+    "arrow-animation",
     "bar-chart-animation",
     "card-flip-animation",
-    "chat-animation",
-    "confetti-success-animation"
+    "chat-animation"
   ],
   "en": {
     "keyword": "Morph Transition",

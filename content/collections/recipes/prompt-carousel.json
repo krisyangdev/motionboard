@@ -125,10 +125,10 @@
     "text-object-interleave",
     "logo-wordmark-reveal",
     "text-behind-object-effect",
+    "arrow-animation",
     "bar-chart-animation",
     "card-flip-animation",
-    "chat-animation",
-    "confetti-success-animation"
+    "chat-animation"
   ],
   "en": {
     "keyword": "Prompt Carousel",

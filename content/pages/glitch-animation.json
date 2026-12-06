@@ -2,13 +2,13 @@
   "id": "glitch-animation",
   "kind": "hub",
   "path": "/glitch-animation/",
-  "updated": "2026-12-06",
+  "updated": "2026-12-07",
   "en": {
     "title": "Glitch Animation and Digital Glitch Effects Made with Code",
-    "description": "7 glitch animation recipes from launch films: glitch effect, datamosh, chromatic aberration, pixel transition, TV static, dither and dot matrix.",
+    "description": "8 glitch animation recipes from launch films: glitch effect, datamosh, matrix rain, chromatic aberration, pixel transition, TV static, dither and dot matrix.",
     "h1": "Glitch animation and digital glitch effects",
-    "short": "7 glitch and digital-noise recipes from real launch films. Open one and copy it to your agent.",
-    "lede": "A glitch animation breaks a clean picture on purpose: slices of the frame slide sideways, colour channels split, blocks of pixels freeze or stream, and noise fills the screen. People search for it by name every month: glitch effect about 6,600 times in the US, datamosh 4,400, glitch logo 1,000 and glitch animation 720. These 7 recipes show each variant as it appears in a launch film. Every film is built in code with HyperFrames and GSAP and is shown next to the original clip, with frame timing for every burst.",
+    "short": "8 glitch and digital-noise recipes from real launch films. Open one and copy it to your agent.",
+    "lede": "A glitch animation breaks a clean picture on purpose: slices of the frame slide sideways, colour channels split, blocks of pixels freeze or stream, and noise fills the screen. People search for it by name every month: glitch effect about 6,600 times in the US, datamosh 4,400, glitch logo 1,000 and glitch animation 720. These 8 recipes show each variant as it appears in a launch film. Every film is built in code with HyperFrames and GSAP and is shown next to the original clip, with frame timing for every burst.",
     "blocks": [
       {
         "t": "films",
@@ -19,7 +19,8 @@
           "pixel-transition",
           "tv-static-effect",
           "dither-effect",
-          "dot-matrix-animation"
+          "dot-matrix-animation",
+          "matrix-rain-effect"
         ]
       },
       {
@@ -71,8 +72,12 @@
         "text": "Keep the break short and end on a clean frame. In these films the glitch bursts last 2 to 6 frames, and the lockup or headline that follows holds still."
       },
       {
+        "t": "p",
+        "text": "[Matrix Rain Effect](/recipes/matrix-rain-effect/) is the calm end of the family. Green glyph columns fall on black, slow between 3.0 and 4.1 s, and the bright cells in the middle lock in to spell the product name before the rain is wiped away."
+      },
+      {
         "t": "h2",
-        "text": "The 7 glitch animation recipes"
+        "text": "The 8 glitch animation recipes"
       },
       {
         "t": "ul",
@@ -127,10 +132,10 @@
   },
   "zh": {
     "title": "故障动画与数字故障效果示例",
-    "description": "7 个来自发布片的故障动画配方：故障效果、Datamosh、色散文字、像素转场、电视雪花屏、半色调和点阵动画。每个都是用 HyperFrames 写代码做出的短片。",
+    "description": "8 个来自发布片的故障动画配方：故障效果、Datamosh、代码雨、色散文字、像素转场、电视雪花屏、半色调和点阵动画。每个都是用 HyperFrames 写代码做出的短片。",
     "h1": "故障动画与数字故障效果",
-    "short": "7 个发布片里的故障与数字噪点效果。点开一个，复制给你的 agent。",
-    "lede": "故障动画是有意把干净的画面弄坏：画面条带左右滑动，颜色通道分离，像素块冻结或流动，噪点铺满屏幕。每个月都有人按名字搜它：美国每月约 6,600 次搜索故障效果（glitch effect），4,400 次搜索 datamosh，1,000 次搜索 glitch logo，720 次搜索 glitch animation。这 7 个配方展示了每种做法在发布片里的样子。每个都是用 HyperFrames 和 GSAP 写代码做出的短片，旁边附上原片，并标出每一次爆发的帧时间。",
+    "short": "8 个发布片里的故障与数字噪点效果。点开一个，复制给你的 agent。",
+    "lede": "故障动画是有意把干净的画面弄坏：画面条带左右滑动，颜色通道分离，像素块冻结或流动，噪点铺满屏幕。每个月都有人按名字搜它：美国每月约 6,600 次搜索故障效果（glitch effect），4,400 次搜索 datamosh，1,000 次搜索 glitch logo，720 次搜索 glitch animation。这 8 个配方展示了每种做法在发布片里的样子。每个都是用 HyperFrames 和 GSAP 写代码做出的短片，旁边附上原片，并标出每一次爆发的帧时间。",
     "blocks": [
       {
         "t": "films",
@@ -141,7 +146,8 @@
           "pixel-transition",
           "tv-static-effect",
           "dither-effect",
-          "dot-matrix-animation"
+          "dot-matrix-animation",
+          "matrix-rain-effect"
         ]
       },
       {
@@ -193,8 +199,12 @@
         "text": "破坏要短，并在干净的一帧上收尾。这些片子里，故障爆发持续 2 到 6 帧，随后出现的字标或标题保持静止。"
       },
       {
+        "t": "p",
+        "text": "[代码雨效果](/recipes/matrix-rain-effect/)是这一类里最安静的一种。绿色字符列在黑底上下落，在 3.0 到 4.1 秒之间减速，中间发亮的字符格停住拼出产品名，随后字符雨被抹掉。"
+      },
+      {
         "t": "h2",
-        "text": "7 个故障动画配方"
+        "text": "8 个故障动画配方"
       },
       {
         "t": "ul",

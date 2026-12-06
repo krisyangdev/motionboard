@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --paper: #eceef1;
+        --ink: #15161c;
+        --text: #3b3d46;
+        --mute: #8b8e99;
+        --rule: #e8e9ee;
+        --indigo: #4f52e0;
+        --marker: #ff5a1f;
+        --font-ui: "Inter", sans-serif;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--paper); }
+      #root {
+        position: relative; width: 1920px; height: 1080px; overflow: hidden;
+        background: var(--paper); color: var(--ink); font-family: var(--font-ui);
+        -webkit-font-smoothing: antialiased; font-feature-settings: "ss01", "cv11";
+      }
+      .full { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+      svg { display: block; overflow: visible; }
+
+      /* ---------- paper, grain, vignette ---------- */
+      #bg {
+        background:
+          radial-gradient(ellipse 80% 70% at 50% 45%, rgba(255,255,255,0.55), rgba(255,255,255,0) 70%),
+          var(--paper);
+      }
+      #grain {
+        opacity: 0.08; mix-blend-mode: multiply; pointer-events: none;
+        background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='360' height='360'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' seed='7'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+      }
+      #vig {
+        pointer-events: none;
+        background: radial-gradient(ellipse 75% 75% at 50% 50%, rgba(0,0,0,0) 62%, rgba(40,44,56,0.10) 100%);
+      }
+
+      /* ---------- stage: window + ink ---------- */
+      #stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+      #win {
+        position: absolute; left: 240px; top: 150px; width: 1440px; height: 840px;
+        background: #ffffff; border-radius: 22px; overflow: hidden; opacity: 0;
+        box-shadow: 0 0 0 1px rgba(30,34,50,0.06), 0 46px 100px rgba(30,34,50,0.18), 0 10px 26px rgba(30,34,50,0.08);
+      }
+      #ink { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; pointer-events: none; }
+
+      /* sidebar */
+      #side {
+        position: absolute; left: 0; top: 0; width: 300px; height: 840px;
+        background: #f6f7f9; border-right: 1px solid #e6e8ee;
+      }
+      #brand {
+        position: absolute; left: 24px; top: 0; height: 72px; display: flex; align-items: center; gap: 14px;
+        font-size: 28px; font-weight: 700; letter-spacing: -0.03em; color: var(--ink);
+      }
+      .bmark { width: 34px; height: 34px; border-radius: 10px; background: #17171c; position: relative; flex: none; }
+      .bmark i { position: absolute; left: 9px; top: 7px; width: 3px; height: 20px; background: var(--marker); border-radius: 2px; }
+      #docs { position: absolute; left: 8px; top: 96px; width: 284px; }
+      #bot { position: absolute; left: 8px; top: 704px; width: 284px; }
+      .dl {
+        height: 48px; margin-bottom: 4px; border-radius: 10px; display: flex; align-items: center; gap: 12px;
+        padding: 0 12px; font-size: 28px; font-weight: 500; letter-spacing: -0.02em; color: #4a4c57; white-space: nowrap;
+      }
+      .dl.on { background: #e8eaf2; color: var(--ink); font-weight: 600; }
+      .dl svg { width: 24px; height: 24px; flex: none; }
+
+      /* top bar */
+      #top { position: absolute; left: 300px; top: 0; width: 1140px; height: 72px; background: #ffffff; border-bottom: 1px solid var(--rule); }
+      #crumb {
+        position: absolute; left: 340px; top: 0; height: 72px; display: flex; align-items: center; gap: 14px;
+        font-size: 28px; font-weight: 500; letter-spacing: -0.02em; color: var(--mute); white-space: nowrap;
+      }
+      #crumb b { color: var(--ink); font-weight: 600; }
+      .btn {
+        position: absolute; top: 10px; height: 52px; display: flex; align-items: center; justify-content: center; gap: 10px;
+        font-size: 28px; font-weight: 600; letter-spacing: -0.015em; white-space: nowrap; border-radius: 14px;
+      }
+      .btn svg { flex: none; }
+      #bAsk { left: 926px; width: 230px; background: #ffffff; border: 2px solid #d8dbe4; color: #23252f; }
+      #bCom { left: 1188px; width: 100px; background: #eef0ff; color: var(--indigo); font-weight: 700; }
+      #bShare { left: 1304px; width: 112px; background: var(--indigo); color: #ffffff; }
+      .hlt {
+        position: absolute; left: -4px; top: -4px; right: -4px; bottom: -4px; border-radius: 18px;
+        background: rgba(255,90,31,0.16); box-shadow: 0 0 0 3px rgba(255,90,31,0.5); opacity: 0;
+      }
+
+      /* document */
+      #title {
+        position: absolute; left: 360px; top: 100px; font-size: 56px; line-height: 64px; font-weight: 700;
+        letter-spacing: -0.035em; color: var(--ink); white-space: nowrap;
+      }
+      #meta { position: absolute; left: 360px; top: 208px; font-size: 28px; line-height: 40px; font-weight: 500; color: var(--mute); letter-spacing: -0.01em; white-space: nowrap; }
+      .para { position: absolute; left: 360px; font-size: 28px; line-height: 42px; font-weight: 400; color: var(--text); letter-spacing: -0.012em; }
+      .ln { display: block; white-space: nowrap; }
+      #p1 { top: 260px; }
+      #p2 { top: 398px; }
+      #h2 { position: absolute; left: 360px; top: 514px; font-size: 30px; line-height: 40px; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); }
+      #list { position: absolute; left: 360px; top: 562px; width: 560px; }
+      .it { height: 58px; display: flex; align-items: center; gap: 22px; font-size: 28px; font-weight: 500; letter-spacing: -0.015em; color: var(--text); white-space: nowrap; }
+      .cb { width: 30px; height: 30px; border-radius: 8px; border: 3px solid #c5c8d2; background: #fff; flex: none; display: flex; align-items: center; justify-content: center; }
+      .cb.on { background: var(--indigo); border-color: var(--indigo); }
+      .cb svg { width: 18px; height: 18px; }
+      .it.done span { color: #7b8190; text-decoration: line-through; text-decoration-thickness: 2px; text-decoration-color: #7b8190; }
+
+      /* ---------- lockup ---------- */
+      #lock { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+      #lockrow {
+        position: absolute; left: 0; top: 715px; width: 1920px; height: 140px;
+        display: flex; align-items: center; justify-content: center; gap: 34px;
+      }
+      #mkbox { width: 128px; height: 128px; flex: none; opacity: 0; }
+      #mkbox svg { width: 128px; height: 128px; }
+      #wm { position: relative; font-size: 130px; line-height: 1; font-weight: 700; letter-spacing: -0.045em; white-space: nowrap; display: flex; color: var(--ink); }
+      .wl { display: inline-block; opacity: 0; }
+      #tag {
+        position: absolute; left: 0; top: 880px; width: 1920px; text-align: center;
+        font-size: 44px; line-height: 1.3; font-weight: 500; letter-spacing: -0.015em; color: #5d5d66;
+        opacity: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="11" data-width="1920" data-height="1080">
+
+      <div id="bg" class="clip full" data-start="0" data-duration="11" data-track-index="0" data-layout-ignore></div>
+
+      <!-- shot: Margin window with hand-drawn annotations -->
+      <div id="scene" class="clip full" data-start="0" data-duration="11" data-track-index="1" data-layout-allow-overlap>
+        <div id="stage">
+          <div id="win">
+            <div id="side">
+              <div id="brand"><span class="bmark"><i></i></span><span>Margin</span></div>
+              <div id="docs">
+                <div class="dl on"><svg viewBox="0 0 24 24" fill="none" stroke="#4f52e0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M6 3 H14 L19 8 V20 a1 1 0 0 1 -1 1 H6 a1 1 0 0 1 -1 -1 V4 a1 1 0 0 1 1 -1 Z"/><path d="M14 3 V8 H19"/></svg><span>Q3 launch plan</span></div>
+                <div class="dl"><svg viewBox="0 0 24 24" fill="none" stroke="#8b8e99" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M6 3 H14 L19 8 V20 a1 1 0 0 1 -1 1 H6 a1 1 0 0 1 -1 -1 V4 a1 1 0 0 1 1 -1 Z"/><path d="M14 3 V8 H19"/></svg><span>Roadmap</span></div>
+                <div class="dl"><svg viewBox="0 0 24 24" fill="none" stroke="#8b8e99" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M6 3 H14 L19 8 V20 a1 1 0 0 1 -1 1 H6 a1 1 0 0 1 -1 -1 V4 a1 1 0 0 1 1 -1 Z"/><path d="M14 3 V8 H19"/></svg><span>Brand kit</span></div>
+                <div class="dl"><svg viewBox="0 0 24 24" fill="none" stroke="#8b8e99" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M6 3 H14 L19 8 V20 a1 1 0 0 1 -1 1 H6 a1 1 0 0 1 -1 -1 V4 a1 1 0 0 1 1 -1 Z"/><path d="M14 3 V8 H19"/></svg><span>Hiring plan</span></div>
+                <div class="dl"><svg viewBox="0 0 24 24" fill="none" stroke="#8b8e99" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M6 3 H14 L19 8 V20 a1 1 0 0 1 -1 1 H6 a1 1 0 0 1 -1 -1 V4 a1 1 0 0 1 1 -1 Z"/><path d="M14 3 V8 H19"/></svg><span>Team notes</span></div>
+                <div class="dl"><svg viewBox="0 0 24 24" fill="none" stroke="#8b8e99" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M6 3 H14 L19 8 V20 a1 1 0 0 1 -1 1 H6 a1 1 0 0 1 -1 -1 V4 a1 1 0 0 1 1 -1 Z"/><path d="M14 3 V8 H19"/></svg><span>Pricing</span></div>
+              </div>
+              <div id="bot">
+                <div class="dl"><svg viewBox="0 0 24 24" fill="none" stroke="#8b8e99" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 7 H20 M9 7 V4 H15 V7 M6 7 L7 20 H17 L18 7"/></svg><span>Trash</span></div>
+                <div class="dl"><svg viewBox="0 0 24 24" fill="none" stroke="#8b8e99" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 3 V6 M12 18 V21 M3 12 H6 M18 12 H21 M5.6 5.6 L7.7 7.7 M16.3 16.3 L18.4 18.4 M5.6 18.4 L7.7 16.3 M16.3 7.7 L18.4 5.6"/></svg><span>Settings</span></div>
+              </div>
+            </div>
+
+            <div id="top"></div>
+            <div id="crumb"><span>Docs</span><span>/</span><b>Q3 launch plan</b></div>
+
+            <div class="btn" id="bAsk">
+              <svg width="28" height="28" viewBox="0 0 24 24"><path d="M11 2 C11.8 8 14 10.2 20 11 C14 11.8 11.8 14 11 20 C10.2 14 8 11.8 2 11 C8 10.2 10.2 8 11 2 Z" fill="#4f52e0"/><path d="M19 15 C19.3 17.2 20 17.8 22 18 C20 18.2 19.3 18.8 19 21 C18.7 18.8 18 18.2 16 18 C18 17.8 18.7 17.2 19 15 Z" fill="#4f52e0"/></svg>
+              <span>Ask Margin</span>
+              <i class="hlt" id="hAsk"></i>
+            </div>
+            <div class="btn" id="bCom">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#4f52e0" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 5 H20 a2 2 0 0 1 2 2 V15 a2 2 0 0 1 -2 2 H12 L7 21 V17 H4 a2 2 0 0 1 -2 -2 V7 a2 2 0 0 1 2 -2 Z"/></svg>
+              <span>12</span>
+              <i class="hlt" id="hCom"></i>
+            </div>
+            <div class="btn" id="bShare">
+              <span>Share</span>
+              <i class="hlt" id="hShare"></i>
+            </div>
+
+            <div id="title">Q3 launch plan</div>
+            <div id="meta">Dana Wu &nbsp;·&nbsp; Edited 2 hours ago</div>
+            <div class="para" id="p1">
+              <span class="ln">Goal: ship the new onboarding to</span>
+              <span class="ln">every team by Sept 30 and cut</span>
+              <span class="ln">time to first doc under 2 minutes.</span>
+            </div>
+            <div class="para" id="p2">
+              <span class="ln">Each milestone has one owner.</span>
+              <span class="ln">Blocked work goes to Friday review.</span>
+            </div>
+            <div id="h2">Launch checklist</div>
+            <div id="list">
+              <div class="it done"><span class="cb on"><svg viewBox="0 0 24 24"><path d="M5 12.5 L10 17 L19 7" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Finalize pricing page copy</span></div>
+              <div class="it done"><span class="cb on"><svg viewBox="0 0 24 24"><path d="M5 12.5 L10 17 L19 7" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Record onboarding walkthrough</span></div>
+              <div class="it"><span class="cb"></span><span>Review launch email with legal</span></div>
+              <div class="it"><span class="cb"></span><span>Brief support on new features</span></div>
+            </div>
+          </div>
+
+          <svg id="ink" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <filter id="rough" filterUnits="userSpaceOnUse" x="0" y="0" width="1920" height="1080">
+                <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="11" result="n" />
+                <feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G" />
+              </filter>
+            </defs>
+            <g id="inkg" filter="url(#rough)"></g>
+          </svg>
+        </div>
+      </div>
+
+      <!-- lockup -->
+      <div id="lockc" class="clip full" data-start="7.2" data-duration="3.8" data-track-index="2" data-layout-allow-overlap>
+        <div id="lock">
+          <div id="lockrow">
+            <div id="mkbox">
+              <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <rect x="0" y="0" width="100" height="100" rx="27" fill="#17171c" />
+                <path id="mline" d="M 27 17 L 27 83" fill="none" stroke="#ff5a1f" stroke-width="5" stroke-linecap="round" pathLength="1" stroke-dasharray="1 2" stroke-dashoffset="1" />
+                <path id="mm" d="M 41 70 L 41 31 L 58 53 L 75 31 L 75 70" fill="none" stroke="#fff" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1 2" stroke-dashoffset="1" />
+              </svg>
+            </div>
+            <div id="wm"><span class="wl">M</span><span class="wl">a</span><span class="wl">r</span><span class="wl">g</span><span class="wl">i</span><span class="wl">n</span></div>
+          </div>
+          <div id="tag">Docs your team actually reads.</div>
+        </div>
+      </div>
+
+      <div id="grain" class="clip full" data-start="0" data-duration="11" data-track-index="3" data-layout-ignore></div>
+      <div id="vig" class="clip full" data-start="0" data-duration="11" data-track-index="4" data-layout-ignore></div>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+
+      /* ================= seeded PRNG + path helpers (build time only) ================= */
+      function mulberry32(a) {
+        return function () {
+          a |= 0; a = (a + 0x6d2b79f5) | 0;
+          let t = Math.imul(a ^ (a >>> 15), 1 | a);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+      const rnd = mulberry32(7121207);
+      const NS = "http://www.w3.org/2000/svg";
+      const f = (p) => p[0].toFixed(1) + " " + p[1].toFixed(1);
+      const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+      function parse(d) {
+        return d.match(/[MLC][^MLC]*/g).map((s) => {
+          const n = s.slice(1).trim().split(/[\s,]+/).map(Number);
+          const p = [];
+          for (let i = 0; i < n.length; i += 2) p.push([n[i], n[i + 1]]);
+          return { c: s[0], p };
+        });
+      }
+      function emit(segs) { return segs.map((s) => s.c + " " + s.p.map(f).join(" ")).join(" "); }
+      function xf(segs, fn) { return segs.map((s) => ({ c: s.c, p: s.p.map(fn) })); }
+      function plen(segs) {
+        let L = 0, cur = null;
+        segs.forEach((s) => {
+          if (s.c === "M") cur = s.p[0];
+          else if (s.c === "L") { L += dist(cur, s.p[0]); cur = s.p[0]; }
+          else {
+            const a = s.p[0], b = s.p[1], c = s.p[2];
+            L += (2 * dist(cur, c) + dist(cur, a) + dist(a, b) + dist(b, c)) / 3;
+            cur = c;
+          }
+        });
+        return L;
+      }
+      // open Catmull-Rom through points -> cubic path
+      function cr(pts) {
+        let d = "M " + f(pts[0]);
+        for (let i = 0; i < pts.length - 1; i++) {
+          const p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2;
+          const c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6];
+          const c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
+          d += " C " + f(c1) + " " + f(c2) + " " + f(p2);
+        }
+        return d;
+      }
+
+      /* ================= ink: paths hidden until they start drawing ================= */
+      const INK = document.getElementById("inkg");
+      const COL = "#ff5a1f";
+      function mk(d, w) {
+        const p = document.createElementNS(NS, "path");
+        p.setAttribute("d", d);
+        p.setAttribute("fill", "none");
+        p.setAttribute("stroke", COL);
+        p.setAttribute("stroke-width", w);
+        p.setAttribute("stroke-linecap", "round");
+        p.setAttribute("stroke-linejoin", "round");
+        p.setAttribute("pathLength", "1");
+        p.setAttribute("stroke-dasharray", "1 2");
+        p.setAttribute("stroke-dashoffset", "1");
+        p.style.opacity = "0";
+        INK.appendChild(p);
+        return { el: p, len: plen(parse(d)) };
+      }
+
+      // stroke font: baseline y=0, x-height -40, ascender -66, descender +22
+      const GL = {
+        a: { adv: 34, s: ["M 25 -31 C 19 -42 4 -40 2 -22 C 0 -6 12 3 25 -9", "M 26 -40 C 26 -24 26 -10 28 0 C 29 3 32 2 34 -1"] },
+        s: { adv: 28, s: ["M 23 -33 C 17 -44 3 -41 4 -30 C 5 -19 23 -23 23 -10 C 23 3 7 4 1 -6"] },
+        k: { adv: 32, s: ["M 4 -66 C 4 -44 4 -20 4 0", "M 26 -40 C 19 -30 11 -23 4 -17 C 12 -14 20 -6 28 0"] },
+        n: { adv: 32, s: ["M 4 -40 C 4 -26 4 -12 4 0 C 4 -12 4 -22 5 -28 C 9 -40 27 -42 27 -26 C 27 -14 27 -6 28 0"] },
+        y: { adv: 32, s: ["M 3 -40 C 3 -20 6 -2 18 -4 C 26 -5 28 -22 28 -40 C 28 -12 26 12 14 22 C 9 26 3 25 1 21"] },
+        t: { adv: 24, s: ["M 10 -62 C 10 -38 8 -14 10 -4 C 12 3 18 3 23 -2", "M 0 -39 C 8 -42 16 -42 23 -40"] },
+        h: { adv: 32, s: ["M 4 -66 C 4 -44 4 -20 4 0 C 4 -12 4 -22 5 -28 C 9 -40 27 -42 27 -26 C 27 -14 27 -6 28 0"] },
+        i: { adv: 14, s: ["M 4 -40 C 4 -26 4 -12 5 -1", "M 3 -60 C 4 -59 4 -58 5 -56"] },
+        g: { adv: 34, s: ["M 25 -31 C 19 -42 4 -40 2 -22 C 0 -6 12 3 25 -9", "M 26 -40 C 26 -18 26 6 20 17 C 14 26 4 25 1 18"] },
+        "1": { adv: 24, s: ["M 3 -46 C 8 -51 12 -58 15 -62 C 15 -40 15 -16 15 0"] },
+        "2": { adv: 32, s: ["M 3 -46 C 6 -64 27 -62 26 -46 C 25 -34 8 -18 2 -2 C 10 0 20 0 29 -2"] },
+        r: { adv: 26, s: ["M 4 -40 C 4 -26 4 -12 4 0 C 4 -12 4 -22 5 -28 C 7 -37 16 -43 25 -39"] },
+        e: { adv: 32, s: ["M 3 -22 C 12 -22 24 -22 26 -28 C 27 -40 8 -44 3 -28 C -1 -14 3 2 16 2 C 22 2 27 -2 29 -6"] },
+        p: { adv: 32, s: ["M 4 -40 C 4 -14 4 10 4 24 C 4 10 4 -10 5 -26 C 10 -40 27 -40 28 -22 C 29 -4 13 4 5 -8"] },
+        l: { adv: 16, s: ["M 4 -66 C 4 -40 4 -16 6 -3 C 7 2 11 1 14 -3"] },
+        o: { adv: 32, s: ["M 16 -41 C 3 -41 0 -22 3 -10 C 6 2 22 3 27 -9 C 31 -23 26 -41 14 -40 C 12 -40 11 -40 10 -39"] },
+        c: { adv: 28, s: ["M 24 -31 C 18 -42 4 -41 2 -22 C 0 -4 14 4 25 -6"] },
+      };
+
+      // a word as an ordered list of stroke paths (each its own path element)
+      function word(text, x0, base, tilt) {
+        const out = [];
+        let x = x0;
+        for (const ch of text) {
+          if (ch === " ") { x += 22; continue; }
+          const g = GL[ch];
+          const sc = 0.96 + rnd() * 0.08;
+          const rot = (rnd() - 0.5) * 0.08;
+          const dy = (rnd() - 0.5) * 3.5;
+          const ox = x, c = Math.cos(rot), s = Math.sin(rot);
+          g.s.forEach((d) => {
+            const segs = xf(parse(d), (q) => {
+              const px = q[0] * sc, py = q[1] * sc;
+              const X = ox + px * c - py * s;
+              const Y = base + dy + px * s + py * c - (X - x0) * tilt;
+              return [X, Y];
+            });
+            out.push(mk(emit(segs), 7.5));
+          });
+          x += (g.adv + 4) * sc + (rnd() - 0.5) * 2;
+        }
+        return out;
+      }
+
+      // loose oval with overshooting ends (clockwise on screen)
+      function oval(cx, cy, rx, ry, a0, a1, r0, r1, tilt) {
+        const pts = [], N = 24;
+        for (let i = 0; i <= N; i++) {
+          const u = i / N;
+          const a = ((a0 + (a1 - a0) * u) * Math.PI) / 180;
+          const k = r0 + (r1 - r0) * u + 0.018 * Math.sin(3 * a + 1.3) + (rnd() - 0.5) * 0.02;
+          const x = rx * k * Math.cos(a), y = ry * k * Math.sin(a);
+          const c = Math.cos(tilt), s = Math.sin(tilt);
+          pts.push([cx + x * c - y * s, cy + x * s + y * c]);
+        }
+        return cr(pts);
+      }
+
+      // arrowhead: two short strokes meeting at the tip
+      function head(tip, dir, len, ang) {
+        const L = Math.hypot(dir[0], dir[1]);
+        const bx = -dir[0] / L, by = -dir[1] / L;
+        return [ang, -ang].map((a) => {
+          const c = Math.cos(a), s = Math.sin(a);
+          const p0 = [tip[0] + len * (bx * c - by * s), tip[1] + len * (bx * s + by * c)];
+          const j = () => (rnd() - 0.5) * 3;
+          const c1 = [p0[0] + (tip[0] - p0[0]) * 0.33 + j(), p0[1] + (tip[1] - p0[1]) * 0.33 + j()];
+          const c2 = [p0[0] + (tip[0] - p0[0]) * 0.66 + j(), p0[1] + (tip[1] - p0[1]) * 0.66 + j()];
+          return mk("M " + f(p0) + " C " + f(c1) + " " + f(c2) + " " + f(tip), 8);
+        });
+      }
+
+      /* ---------- annotation geometry (stage coordinates, window at 240,150) ---------- */
+      // 1: oval around "Ask Margin", note above the window, curved arrow into the oval
+      const ovalP = mk(oval(1281, 186, 136, 42, -165, 230, 0.95, 1.06, -0.04), 9);
+      const askNote = word("ask anything", 690, 112, 0.02);
+      const askShaft = mk("M 1106 86 C 1124 62 1150 52 1172 56 C 1196 60 1210 92 1214 134", 8);
+      const askHead = head([1214, 134], [4, 42], 36, 0.5);
+
+      // 2: note, long S-curve arrow to the comment badge
+      const comNote = word("12 replies", 1200, 630, 0.02);
+      const comShaft = mk("M 1346 540 C 1230 430 1590 340 1478 232", 8);
+      const comHead = head([1478, 232], [-112, -108], 36, 0.5);
+
+      // 3: double underline under the title, note and sharp arrow to Share
+      const ul1 = mk("M 590 324 C 700 316 850 326 998 314", 9);
+      const ul2 = mk("M 618 338 C 740 332 880 340 960 331", 8);
+      const shareNote = word("one click", 1396, 500, 0.02);
+      const shareShaft = mk("M 1596 418 C 1602 360 1597 296 1604 230", 8);
+      const shareHead = head([1604, 230], [7, -66], 40, 0.38);
+
+      // draw a list of strokes one after another inside [t0, t1], constant pen speed
+      function seq(items, t0, t1, ease) {
+        const n = items.length;
+        const L = items.reduce((a, b) => a + b.len, 0);
+        const over = 0.008, gap = 0.006;
+        const ink = t1 - t0 - n * over - (n - 1) * gap;
+        const v = L / ink;
+        let t = t0;
+        items.forEach((it) => {
+          const dur = it.len / v + over;
+          tl.set(it.el, { opacity: 1 }, t);
+          tl.to(it.el, { attr: { "stroke-dashoffset": 0 }, duration: dur, ease: ease }, t);
+          t += dur + gap;
+        });
+      }
+      // the target reacts when the arrowhead lands
+      function react(btn, hl, t) {
+        tl.to(btn, { scale: 1.04, duration: 0.12, ease: "power2.out" }, t);
+        tl.to(btn, { scale: 1, duration: 0.3, ease: "power2.inOut" }, t + 0.12);
+        tl.to(hl, { opacity: 1, duration: 0.25, ease: "power2.out" }, t);
+      }
+
+      /* ================= baselines ================= */
+      tl.set("#win", { scale: 0.97, y: 24, transformOrigin: "50% 50%" }, 0);
+      tl.set("#stage", { scale: 1, y: 0, transformOrigin: "960px 540px" }, 0);
+      tl.set("#mkbox", { scale: 0.7, transformOrigin: "50% 50%" }, 0);
+      tl.set(".wl", { y: 60 }, 0);
+      tl.set("#tag", { y: 18 }, 0);
+
+      /* ================= window in ================= */
+      tl.to("#win", { opacity: 1, scale: 1, y: 0, duration: 0.8, ease: "expo.out" }, 0.05);
+
+      /* ================= annotation 1: Ask Margin ================= */
+      seq([ovalP], 0.7, 1.3, "power2.inOut");
+      seq(askNote, 1.35, 2.3, "power1.inOut");
+      seq([askShaft], 2.32, 2.6, "power2.inOut");
+      seq(askHead, 2.6, 2.72, "power1.out");
+      react("#bAsk", "#hAsk", 2.72);
+
+      /* ================= annotation 2: comment badge ================= */
+      seq(comNote, 2.85, 3.5, "power1.inOut");
+      seq([comShaft], 3.52, 4.15, "power2.inOut");
+      seq(comHead, 4.15, 4.27, "power1.out");
+      react("#bCom", "#hCom", 4.27);
+
+      /* ================= annotation 3: title + Share ================= */
+      seq([ul1], 4.45, 4.7, "power2.inOut");
+      seq([ul2], 4.72, 4.92, "power2.inOut");
+      seq(shareNote, 5.0, 5.6, "power1.inOut");
+      seq([shareShaft], 5.62, 5.85, "power2.inOut");
+      seq(shareHead, 5.85, 5.97, "power1.out");
+      react("#bShare", "#hShare", 5.97);
+
+      /* ================= window and ink scale up and away ================= */
+      tl.to("#stage", { scale: 0.62, y: -155, duration: 1.0, ease: "power3.inOut" }, 6.4);
+
+      /* ================= lockup (below the window, settled by 8.4) ================= */
+      tl.to("#mkbox", { scale: 1, opacity: 1, duration: 0.8, ease: "expo.out" }, 7.35);
+      tl.to("#mline", { attr: { "stroke-dashoffset": 0 }, duration: 0.35, ease: "power2.out" }, 7.5);
+      tl.to("#mm", { attr: { "stroke-dashoffset": 0 }, duration: 0.5, ease: "power2.inOut" }, 7.6);
+      tl.to(".wl", { y: 0, opacity: 1, duration: 0.6, ease: "expo.out", stagger: 0.05 }, 7.4);
+      tl.to("#tag", { y: 0, opacity: 1, duration: 0.45, ease: "power3.out" }, 7.9);
+
+      tl.set({}, {}, 11);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

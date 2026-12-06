@@ -117,11 +117,11 @@
     "dither-effect",
     "rolling-credits",
     "ken-burns-effect",
-    "light-leak-transition",
+    "crt-effect",
     "3d-ribbon-text-animation",
     "aurora-background",
     "branching-growth",
-    "gradient-text-animation"
+    "earth-zoom-effect"
   ],
   "en": {
     "keyword": "Star Wars Text Crawl",

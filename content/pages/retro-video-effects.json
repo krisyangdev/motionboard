@@ -2,13 +2,13 @@
   "id": "retro-video-effects",
   "kind": "hub",
   "path": "/retro-video-effects/",
-  "updated": "2026-12-06",
+  "updated": "2026-12-07",
   "en": {
     "title": "Retro Video Effects: VHS, Film Grain, TV Static and More",
-    "description": "8 retro video effect recipes from launch films: VHS, film grain, TV static, light leak, Ken Burns, dither, Star Wars crawl and rolling credits.",
+    "description": "10 retro video effect recipes from launch films: VHS, CRT, film grain, TV static, fisheye, light leak, Ken Burns, dither, text crawl and rolling credits.",
     "h1": "Retro video effects from launch films",
-    "short": "8 retro video effects from real launch films. Open one and copy it to your agent.",
-    "lede": "Retro video effects make a clean digital picture look like it came from tape, film or a broadcast tube. People search for them by name: tv static about 18,100 times a month in the US, film grain 4,400, vhs filter 2,900 and vhs effect 2,400. These 8 recipes cover VHS, film grain, TV static, light leak, the Ken Burns pan, halftone dither, the Star Wars text crawl and rolling credits. Each film is built in code with HyperFrames and GSAP and is shown next to the original clip, with exact frame timing.",
+    "short": "10 retro video effects from real launch films. Open one and copy it to your agent.",
+    "lede": "Retro video effects make a clean digital picture look like it came from tape, film or a broadcast tube. People search for them by name: tv static about 18,100 times a month in the US, film grain 4,400, vhs filter 2,900 and vhs effect 2,400. These 10 recipes cover VHS, film grain, TV static, light leak, the Ken Burns pan, halftone dither, the Star Wars text crawl and rolling credits. Each film is built in code with HyperFrames and GSAP and is shown next to the original clip, with exact frame timing.",
     "blocks": [
       {
         "t": "films",
@@ -20,7 +20,9 @@
           "ken-burns-effect",
           "dither-effect",
           "star-wars-text-crawl",
-          "rolling-credits"
+          "rolling-credits",
+          "crt-effect",
+          "fisheye-effect"
         ]
       },
       {
@@ -72,8 +74,12 @@
         "text": "Whatever the effect, the films end the same way: the defects decay and the lockup holds still. In VHS Effect the tape artefacts decay between 6.4 and 7.8 s, and the lockup holds from 7.8 s to the end. For the glitch side of the same family, see [glitch animation](/glitch-animation/); for cuts between scenes, see [transition effects](/transitions/)."
       },
       {
+        "t": "p",
+        "text": "Two more recipes copy older hardware. [CRT Effect](/recipes/crt-effect/) opens a tube screen from a bright line, runs an amber terminal under scanlines on a 4 px period, then collapses the picture to a line and a dot, the way a tube TV switched off. [Fisheye Effect](/recipes/fisheye-effect/) uses the barrel-distorted look of 1990s skate videos: the lens snaps on at 1.2 s and bends the bricks and the ledge as the camera follows a shoe."
+      },
+      {
         "t": "h2",
-        "text": "The 8 retro video effect recipes"
+        "text": "The 10 retro video effect recipes"
       },
       {
         "t": "ul",
@@ -129,10 +135,10 @@
   },
   "zh": {
     "title": "复古视频效果：VHS、胶片颗粒、电视雪花屏",
-    "description": "8 个来自发布片的复古视频效果配方：VHS、胶片颗粒、电视雪花屏、漏光、Ken Burns、半色调、星战字幕滚动和片尾字幕，都是用 HyperFrames 写代码做出的短片。",
+    "description": "10 个来自发布片的复古视频效果配方：VHS、CRT、胶片颗粒、电视雪花屏、鱼眼、漏光、Ken Burns、半色调、星战字幕滚动和片尾字幕，都是用 HyperFrames 写代码做出的短片。",
     "h1": "发布片里的复古视频效果",
-    "short": "8 个发布片里的复古视频效果。点开一个，复制给你的 agent。",
-    "lede": "复古视频效果让干净的数字画面看起来像来自录像带、胶片或显像管电视。每个月都有人按名字搜它们：美国每月约 18,100 次搜索电视雪花屏（tv static），4,400 次搜索胶片颗粒（film grain），2,900 次搜索 vhs filter，2,400 次搜索 vhs effect。这 8 个配方覆盖 VHS、胶片颗粒、电视雪花屏、漏光、Ken Burns 推拉摇移、半色调、星战式字幕滚动和片尾字幕。每个都是用 HyperFrames 和 GSAP 写代码做出的短片，旁边附上原片，并标出精确的帧时间。",
+    "short": "10 个发布片里的复古视频效果。点开一个，复制给你的 agent。",
+    "lede": "复古视频效果让干净的数字画面看起来像来自录像带、胶片或显像管电视。每个月都有人按名字搜它们：美国每月约 18,100 次搜索电视雪花屏（tv static），4,400 次搜索胶片颗粒（film grain），2,900 次搜索 vhs filter，2,400 次搜索 vhs effect。这 10 个配方覆盖 VHS、胶片颗粒、电视雪花屏、漏光、Ken Burns 推拉摇移、半色调、星战式字幕滚动和片尾字幕。每个都是用 HyperFrames 和 GSAP 写代码做出的短片，旁边附上原片，并标出精确的帧时间。",
     "blocks": [
       {
         "t": "films",
@@ -144,7 +150,9 @@
           "ken-burns-effect",
           "dither-effect",
           "star-wars-text-crawl",
-          "rolling-credits"
+          "rolling-credits",
+          "crt-effect",
+          "fisheye-effect"
         ]
       },
       {
@@ -196,8 +204,12 @@
         "text": "不管用哪种效果，这些片子的结尾都一样：瑕疵衰减，字标停住。VHS 效果里，录像带的瑕疵在 6.4 到 7.8 秒之间衰减，字标从 7.8 秒停到结尾。同一类里偏故障的做法见[故障动画](/glitch-animation/)，场景之间的切换见[转场效果](/transitions/)。"
       },
       {
+        "t": "p",
+        "text": "另外两个配方模仿老设备。[CRT 效果](/recipes/crt-effect/)从一条亮线打开显像管画面，在 4 像素间隔的扫描线下运行琥珀色终端，然后把画面收成一条线和一个点，和老电视关机一样。[鱼眼效果](/recipes/fisheye-effect/)用的是 1990 年代滑板录像的桶形畸变：镜头在 1.2 秒打开，跟拍一只鞋时，砖墙和台阶都被弯曲。"
+      },
+      {
         "t": "h2",
-        "text": "8 个复古视频效果配方"
+        "text": "10 个复古视频效果配方"
       },
       {
         "t": "ul",

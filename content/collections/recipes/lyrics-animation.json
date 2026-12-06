@@ -125,10 +125,10 @@
     "gradient-text-animation",
     "count-up-animation",
     "shimmer-text-effect",
+    "arrow-animation",
     "bar-chart-animation",
     "card-flip-animation",
-    "chat-animation",
-    "confetti-success-animation"
+    "chat-animation"
   ],
   "en": {
     "keyword": "Lyrics Animation",

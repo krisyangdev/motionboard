@@ -1,0 +1,531 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      :root { --font-ui: "Inter", sans-serif; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: #010503; }
+      #root {
+        position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #010503;
+        font-family: var(--font-ui); -webkit-font-smoothing: antialiased;
+      }
+      .full { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+      #cv { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; display: block; }
+
+      /* canvas text faces: the same families and weights the canvas draws, so the fonts get bundled */
+      #faces { position: absolute; left: 0; top: 0; width: 1920px; opacity: 0; pointer-events: none; }
+      #faces span { display: block; font-size: 20px; line-height: 1.2; white-space: nowrap; }
+      #faces .w4 { font-family: "Inter", sans-serif; font-weight: 400; }
+      #faces .w5 { font-family: "Inter", sans-serif; font-weight: 500; }
+      #faces .w7 { font-family: "Inter", sans-serif; font-weight: 700; }
+      #faces .m7 { font-family: "JetBrains Mono", "Menlo", "DejaVu Sans Mono", "Liberation Mono", monospace; font-weight: 700; }
+      #faces .m4 { font-family: "JetBrains Mono", "Menlo", "DejaVu Sans Mono", "Liberation Mono", monospace; font-weight: 400; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="11" data-width="1920" data-height="1080">
+      <div id="stage" class="clip full" data-start="0" data-duration="11" data-track-index="0" data-layout-allow-overlap data-layout-ignore>
+        <div id="faces" aria-hidden="true">
+          <span class="w4">Secrets, kept. Cipherline</span>
+          <span class="w5">production</span>
+          <span class="w7">Secrets Cipherline CIPHERLINE0123456789</span>
+          <span class="m7">0123456789ZKXTWYMQ</span>
+          <span class="m4">STRIPE_KEY DB_PASSWORD OPENAI_TOKEN DEPLOY_KEY key_live_7Hq2Vn9XdE4m Rz4$kP9!wTq2#Lv8 tok_Tn5Wd8Yb3Kc6Hj2P dk_Qm4Zr8Vx2Ls7Bn5F</span>
+        </div>
+        <canvas id="cv" width="1920" height="1080"></canvas>
+      </div>
+    </div>
+
+    <script>
+      /* ============================================================
+         Cipherline: falling code
+         One canvas, everything drawn from timeline time.
+         Glyph sprites are pre-rendered into atlases (stroke-drawn
+         katakana-like glyphs, digits, capitals, some mirrored). Rain
+         columns are analytic: head position = column speed times a
+         global warped clock tau(t), so any frame can be drawn on seek.
+         Glyph changes come from an integer hash of (layer, column, row,
+         frame block). No Math.random, no wall clock.
+         ============================================================ */
+      const FPS = 30;
+      const DUR = 11;
+      const W = 1920, H = 1080, TAU2 = Math.PI * 2;
+      const ACC = "#38ff7a";
+      const MONO = '"JetBrains Mono", "Menlo", "DejaVu Sans Mono", "Liberation Mono", monospace';
+
+      function mb(a) {
+        return function () {
+          a |= 0; a = (a + 0x6d2b79f5) | 0;
+          let t = Math.imul(a ^ (a >>> 15), 1 | a);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+      const seeded = (k) => mb((Math.imul(k | 0, 2654435761) >>> 0) ^ 0x9e3779b9);
+      function hh(a, b, c) {
+        let x = (Math.imul(a | 0, 374761393) + Math.imul(b | 0, 668265263) + Math.imul(c | 0, 1274126177)) | 0;
+        x = Math.imul(x ^ (x >>> 13), 1274126177);
+        x = x ^ (x >>> 16);
+        x = Math.imul(x, 0x45d9f3b);
+        x = x ^ (x >>> 15);
+        return (x >>> 0) / 4294967296;
+      }
+      const cl = (x, a, b) => Math.min(b === undefined ? 1 : b, Math.max(a === undefined ? 0 : a, x));
+      const sstep = (a, b, t) => { const u = cl((t - a) / (b - a)); return u * u * (3 - 2 * u); };
+      const eo3 = (u) => 1 - Math.pow(1 - u, 3);
+
+      const cv = document.getElementById("cv"), ctx = cv.getContext("2d");
+      const mkc = (w, h) => { const c = document.createElement("canvas"); c.width = w; c.height = h; return c; };
+      const bl1 = mkc(480, 270), b1 = bl1.getContext("2d");
+      const bl2 = mkc(240, 135), b2 = bl2.getContext("2d");
+      b1.imageSmoothingQuality = "high"; b2.imageSmoothingQuality = "high";
+      ctx.imageSmoothingQuality = "high";
+
+      /* ---------- glyph set ---------- */
+      /* katakana-like glyphs as polylines in a 8 x 12 box */
+      const KATA = [
+        [[[0.5,2],[7.5,2],[7.5,5],[3,11]],[[3.5,5.5],[7.5,5.5]]],
+        [[[6.5,1],[1.5,6.5]],[[4.5,5],[4.5,11.5]]],
+        [[[4,0.5],[4,2.5]],[[1,3],[7,3],[7,6],[3.5,11]],[[1,3],[1,5.5]]],
+        [[[1.5,2.5],[6.5,2.5]],[[4,2.5],[4,9.5]],[[0.5,9.5],[7.5,9.5]]],
+        [[[0.5,4],[7.5,4]],[[4.5,0.5],[4.5,10.5],[3.5,11.5]],[[4.5,5],[1,10]]],
+        [[[0.5,3.5],[7,3.5],[6.5,10],[5,11]],[[3.5,0.5],[3,6],[1.5,10.5]]],
+        [[[1,3.5],[7,2.5]],[[1,6.5],[7,5.5]],[[4,0.5],[4.5,11.5]]],
+        [[[4.5,0.5],[1.5,6]],[[3.5,3],[7.5,3],[6,8.5],[1.5,11.5]]],
+        [[[1,2.5],[7,2.5],[7,9.5]],[[1,9.5],[7,9.5]]],
+        [[[0.5,4],[7.5,4]],[[2.5,1],[2.5,6]],[[5.5,1],[5.5,6]],[[4,6.5],[3.5,9],[1.5,11]]],
+        [[[1,2.5],[2.5,4]],[[0.5,6],[2.5,7.5]],[[2,11],[4,10],[7.5,3]]],
+        [[[0.5,2.5],[7,2.5],[4.5,6]],[[3,6.5],[7.5,11.5]],[[3.5,6],[1.5,11]]],
+        [[[0.5,5],[7.5,4]],[[3,1],[3,9],[5,10],[7.5,9]],[[6.5,1.5],[6.5,7]]],
+        [[[2,2],[3.5,4.5]],[[7,1.5],[5,6],[2,11]]],
+        [[[4.5,0.5],[1.5,6]],[[3.5,3],[7.5,3],[6,8.5],[1.5,11.5]],[[3.5,6.5],[6,6.5]]],
+        [[[1.5,2],[2.5,4]],[[4,1.5],[5,4]],[[7.5,1.5],[6,7],[2,11]]],
+        [[[0.5,4.5],[7.5,4.5]],[[4.5,0.5],[4,6.5],[2,11]]],
+        [[[1.5,3.5],[6.5,3.5]],[[0.5,9.5],[7.5,9.5]]],
+        [[[1,2.5],[6,2.5],[3,6]],[[3.5,6],[7.5,11]],[[2.5,9],[6.5,5]]],
+        [[[4.5,0.5],[4.5,2.5]],[[1,3.5],[7.5,3.5]],[[4,3.5],[1,8]],[[2,6.5],[6.5,6.5],[6.5,11]]],
+        [[[3.5,2.5],[1,10.5]],[[5.5,2.5],[7,9.5],[7.5,10.5]]],
+        [[[1.5,1],[1.5,10]],[[1.5,5],[7,3]],[[1.5,10],[7.5,10]]],
+        [[[0.5,2.5],[7,2.5],[6.5,6],[2.5,11]]],
+        [[[0.5,4],[7.5,4]],[[4,0.5],[4,11.5]],[[2,6.5],[1,10]],[[6,6.5],[7,10]]],
+        [[[0.5,2.5],[7,2.5],[3.5,6.5]],[[3,6.5],[7,10.5]]],
+        [[[1.5,2.5],[6.5,2]],[[1.5,6],[6.5,5.5]],[[0.5,10],[7.5,9.5]]],
+        [[[4.5,1],[1.5,9.5]],[[1,9.5],[7.5,9.5]],[[5,6],[7,9]]],
+        [[[6.5,1.5],[1.5,11.5]],[[2,4.5],[6.5,10.5]]],
+        [[[1.5,2.5],[6.5,2.5]],[[1.5,6],[6.5,6]],[[4,0.5],[4,9],[6,10.5]]],
+        [[[0.5,5],[6.5,3],[5,6.5]],[[3.5,0.5],[3,11]]],
+        [[[1.5,3],[6,3],[6,9]],[[0.5,9.5],[7.5,9.5]]],
+        [[[1,2.5],[7,2.5],[7,10.5],[1,10.5]],[[1,6.5],[7,6.5]]],
+        [[[1.5,2],[6.5,2]],[[0.5,5.5],[7,5.5],[6,10],[2.5,11.5]]],
+        [[[2,1.5],[2,8]],[[6,1],[6,8],[4.5,11]]],
+        [[[2.5,2],[2.5,8],[1,10.5]],[[5.5,1.5],[5.5,9],[7.5,10]]],
+        [[[1.5,1],[1.5,10.5]],[[1.5,6],[7.5,10.5]]],
+        [[[1,2],[7,2],[7,10.5],[1,10.5],[1,2]]],
+        [[[1,2.5],[1,5.5]],[[1,2.5],[7,2.5],[7,6],[3.5,11]]],
+      ];
+      const NK = KATA.length;
+      const CHARS = "0123456789ZKXTWYMQ";
+      const NGL = NK + CHARS.length;
+
+      function drawGlyph(c, gi, size, kind) {
+        const col = kind === "head" ? "#eafff1" : kind === "word" ? "#78ffa6" : ACC;
+        const glow = kind === "head" ? size * 0.7 : kind === "word" ? size * 0.5 : 0;
+        c.strokeStyle = col; c.fillStyle = col; c.lineCap = "round"; c.lineJoin = "round";
+        const passes = glow ? 2 : 1;
+        for (let p = 0; p < passes; p++) {
+          c.shadowColor = ACC;
+          c.shadowBlur = glow && p === 0 ? glow : 0;
+          if (gi < NK) {
+            const k = size * 0.075, lw = Math.max(1.5, size * 0.09);
+            c.save();
+            c.scale(k, k); c.translate(-4, -6); c.lineWidth = lw / k;
+            for (const poly of KATA[gi]) {
+              c.beginPath();
+              c.moveTo(poly[0][0], poly[0][1]);
+              for (let i = 1; i < poly.length; i++) c.lineTo(poly[i][0], poly[i][1]);
+              c.stroke();
+            }
+            c.restore();
+          } else {
+            c.font = "700 " + size * 0.82 + "px " + MONO;
+            c.textAlign = "center"; c.textBaseline = "middle";
+            c.fillText(CHARS[gi - NK], 0, size * 0.03);
+          }
+        }
+        c.shadowBlur = 0;
+      }
+      function buildAtlas(size, kind) {
+        const cp = Math.ceil(size * 1.8);
+        const cvs = mkc(cp * NGL * 2, cp), c = cvs.getContext("2d");
+        for (let gi = 0; gi < NGL * 2; gi++) {
+          c.save();
+          c.translate(gi * cp + cp / 2, cp / 2);
+          if (gi >= NGL) c.scale(-1, 1);
+          drawGlyph(c, gi % NGL, size, kind);
+          c.restore();
+        }
+        return { cv: cvs, cp, pad: (cp - size) / 2 };
+      }
+      const LAY = [
+        { sz: 16, p: 0.72, v0: 150, v1: 250, n0: 12, n1: 30, bright: 0.42, headA: 0.6 },
+        { sz: 24, p: 0.76, v0: 330, v1: 520, n0: 10, n1: 26, bright: 0.78, headA: 0.9 },
+        { sz: 36, p: 0.6, v0: 560, v1: 820, n0: 10, n1: 22, bright: 1.0, headA: 1.0 },
+      ];
+      const CELL = 22; /* word cell */
+      let ATL = [], ATW = {}, ADV = 18;
+      function buildAll() {
+        ATL = LAY.map((L) => ({ body: buildAtlas(L.sz, "body"), head: buildAtlas(L.sz, "head") }));
+        ATW = { body: buildAtlas(CELL, "body"), head: buildAtlas(CELL, "head"), word: buildAtlas(CELL, "word") };
+        ctx.font = "400 30px " + MONO;
+        const m = ctx.measureText("M").width;
+        ADV = m > 8 ? m : 18;
+      }
+      function spr(A, gid, x, y, a) {
+        ctx.globalAlpha = a;
+        ctx.drawImage(A.cv, gid * A.cp, 0, A.cp, A.cp, Math.round(x - A.pad), Math.round(y - A.pad), A.cp, A.cp);
+      }
+
+      /* ---------- global warped clock ---------- */
+      function mfac(t) {
+        if (t < 3.0) return 1;
+        if (t < 4.1) return 1 - 0.68 * sstep(3.0, 4.1, t);
+        if (t < 5.0) return 0.32;
+        return 0.32 + 2.08 * sstep(5.0, 5.9, t);
+      }
+      const TSTEP = 240;
+      const TTAB = new Float64Array(Math.ceil(DUR * TSTEP) + 3);
+      for (let i = 1; i < TTAB.length; i++) TTAB[i] = TTAB[i - 1] + 0.5 * (mfac((i - 1) / TSTEP) + mfac(i / TSTEP)) / TSTEP;
+      function tauAt(t) {
+        const x = Math.max(0, t) * TSTEP, i = Math.min(Math.floor(x), TTAB.length - 2);
+        return TTAB[i] + (TTAB[i + 1] - TTAB[i]) * (x - i);
+      }
+      const TAU5 = tauAt(5.0);
+
+      /* ---------- columns ---------- */
+      const COLS = LAY.map((L, li) => {
+        const cell = L.sz, n = Math.floor(W / cell), ox = (W - n * cell) / 2, out = [];
+        for (let c = 0; c < n; c++) {
+          const r = seeded(li * 1000 + c + 17);
+          if (r() >= L.p) continue;
+          const v = L.v0 + r() * (L.v1 - L.v0);
+          let delay = 0, off = 0;
+          if (r() < 0.35) { off = r() * 500; } else { delay = r() * 1.2; }
+          const gap = r() * 450;
+          const span = H + (L.n1 + 2) * cell + gap;
+          const u5 = v * (TAU5 - delay) + off;
+          out.push({ c, x: ox + c * cell, v, delay, off, span, k5: u5 < 0 ? -1 : Math.floor(u5 / span) });
+        }
+        return out;
+      });
+
+      function gidOf(li, col, row, fr, head) {
+        const period = head ? 3 : 8 + Math.floor(hh(li * 811 + col, row, 21) * 18);
+        const ph = head ? 0 : Math.floor(hh(li * 811 + col, row, 22) * period);
+        const blk = Math.floor((fr + ph) / period);
+        const k = li * 5003 + col * 131 + row;
+        return Math.floor(hh(k, blk, 23) * NGL) + (hh(k, blk, 24) < 0.3 ? NGL : 0);
+      }
+
+      function drawRain(t, fr) {
+        const tau = tauAt(t);
+        const wipe = t > 5.0;
+        const q = cl((t - 5.05) / 1.35), yc = -250 + 1700 * q * q;
+        for (let li = 0; li < 3; li++) {
+          const L = LAY[li], cell = L.sz, A = ATL[li];
+          for (const C of COLS[li]) {
+            const u = C.v * (tau - C.delay) + C.off;
+            if (u < 0) continue;
+            const k = Math.floor(u / C.span);
+            if (wipe && k > C.k5) continue;
+            const local = u - k * C.span;
+            const n = L.n0 + Math.floor(hh(li * 1000 + C.c, k, 11) * (L.n1 - L.n0 + 1));
+            const hr = Math.floor(local / cell) - 1;
+            for (let d = 0; d <= n; d++) {
+              const row = hr - d, y = row * cell;
+              if (y < -cell || y > H) continue;
+              let a;
+              if (d === 0) a = L.headA;
+              else {
+                a = Math.pow(1 - d / (n + 1), 1.6) * L.bright * (0.65 + 0.35 * hh(li * 17 + C.c, row, 31));
+                if (d === 1) a = Math.min(1, a * 1.25);
+              }
+              if (wipe) a *= cl((y - yc) / 160);
+              if (a < 0.03) continue;
+              spr(d === 0 ? A.head : A.body, gidOf(li, C.c, row, fr, d === 0), C.x, y, a);
+            }
+          }
+        }
+        ctx.globalAlpha = 1;
+      }
+
+      /* ---------- word ---------- */
+      const FONT57 = {
+        C: [".XXX.", "X...X", "X....", "X....", "X....", "X...X", ".XXX."],
+        I: ["XXXXX", "..X..", "..X..", "..X..", "..X..", "..X..", "XXXXX"],
+        P: ["XXXX.", "X...X", "X...X", "XXXX.", "X....", "X....", "X...."],
+        H: ["X...X", "X...X", "X...X", "XXXXX", "X...X", "X...X", "X...X"],
+        E: ["XXXXX", "X....", "X....", "XXXX.", "X....", "X....", "XXXXX"],
+        R: ["XXXX.", "X...X", "X...X", "XXXX.", "X.X..", "X..X.", "X...X"],
+        L: ["X....", "X....", "X....", "X....", "X....", "X....", "XXXXX"],
+        N: ["X...X", "XX..X", "X.X.X", "X..XX", "X...X", "X...X", "X...X"],
+      };
+      const WORD = "CIPHERLINE";
+      const WCELLS = [];
+      {
+        const wTot = WORD.length * 6 * CELL - CELL, x0 = Math.round((W - wTot) / 2), y0 = Math.round((H - 7 * CELL) / 2);
+        let idx = 0;
+        for (let li = 0; li < WORD.length; li++) {
+          const bm = FONT57[WORD[li]];
+          for (let r = 0; r < 7; r++) for (let c = 0; c < 5; c++) {
+            if (bm[r][c] !== "X") continue;
+            const x = x0 + (li * 6 + c) * CELL, y = y0 + r * CELL;
+            const rr = seeded(900 + idx);
+            const xn = (x - x0) / wTot;
+            const tl = 3.0 + 1.1 * (0.6 * xn + 0.4 * rr());
+            WCELLS.push({ i: idx, x, y, tl, tf: tl - 0.4, td: 5.3 + 0.55 * rr(), gid: Math.floor(rr() * NGL) });
+            idx++;
+          }
+        }
+      }
+
+      function drawWord(t, fr) {
+        const da = 0.78 * sstep(3.0, 3.8, t) * (1 - sstep(5.3, 5.7, t));
+        if (da > 0) {
+          ctx.save();
+          ctx.translate(960, 540); ctx.scale(1, 0.2);
+          const g = ctx.createRadialGradient(0, 0, 0, 0, 0, 900);
+          g.addColorStop(0, "rgba(0,0,0," + da.toFixed(3) + ")");
+          g.addColorStop(0.62, "rgba(0,0,0," + da.toFixed(3) + ")");
+          g.addColorStop(1, "rgba(0,0,0,0)");
+          ctx.fillStyle = g; ctx.fillRect(-900, -900, 1800, 1800);
+          ctx.restore();
+        }
+        for (const c of WCELLS) {
+          if (t < c.tf) continue;
+          let a = 1, y = c.y;
+          if (t >= c.td) {
+            const dt = t - c.td;
+            y += 1800 * dt * dt;
+            a = 1 - cl(dt / 0.5);
+            if (a <= 0) continue;
+          }
+          ctx.globalAlpha = 0.85 * a;
+          ctx.fillStyle = "#000";
+          ctx.fillRect(c.x - 1, y - 1, CELL + 2, CELL + 2);
+          if (t < c.tl) {
+            const gid = Math.floor(hh(c.i, Math.floor(fr / 2), 7) * NGL * 2);
+            spr(ATW.body, gid, c.x, y, a * (0.5 + 0.5 * hh(c.i, fr, 8)));
+          } else {
+            spr(t - c.tl < 0.13 ? ATW.head : ATW.word, c.gid, c.x, y, a);
+          }
+        }
+        ctx.globalAlpha = 1;
+      }
+
+      /* ---------- shared drawing ---------- */
+      function rrect(c, x, y, w, h, r) {
+        c.beginPath();
+        c.moveTo(x + r, y);
+        c.arcTo(x + w, y, x + w, y + h, r);
+        c.arcTo(x + w, y + h, x, y + h, r);
+        c.arcTo(x, y + h, x, y, r);
+        c.arcTo(x, y, x + w, y, r);
+        c.closePath();
+      }
+      function txt(s, x, y, wt, size, color, align, ls, fam) {
+        ctx.font = wt + " " + size + "px " + (fam || "Inter, sans-serif");
+        ctx.fillStyle = color;
+        ctx.textAlign = align || "left";
+        ctx.textBaseline = "alphabetic";
+        ctx.letterSpacing = ls || "0px";
+        ctx.fillText(s, x, y);
+        ctx.letterSpacing = "0px";
+      }
+      /* Cipherline mark: a hexagon with a keyhole cut out */
+      function drawMark(cx, cy, R, hole, glow) {
+        ctx.save();
+        const g = ctx.createLinearGradient(cx - R, cy - R, cx + R, cy + R);
+        g.addColorStop(0, "#7dffae");
+        g.addColorStop(1, "#1fcf5e");
+        ctx.fillStyle = g;
+        if (glow) { ctx.shadowColor = "rgba(56,255,122,0.55)"; ctx.shadowBlur = glow; }
+        ctx.beginPath();
+        for (let k = 0; k < 6; k++) {
+          const ang = -Math.PI / 2 + (k * Math.PI) / 3;
+          const x = cx + R * Math.cos(ang), y = cy + R * Math.sin(ang);
+          if (k === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.closePath(); ctx.fill();
+        ctx.shadowBlur = 0;
+        ctx.fillStyle = hole;
+        ctx.beginPath(); ctx.arc(cx, cy - 0.14 * R, 0.25 * R, 0, TAU2); ctx.fill();
+        ctx.beginPath();
+        ctx.moveTo(cx - 0.1 * R, cy + 0.04 * R); ctx.lineTo(cx + 0.1 * R, cy + 0.04 * R);
+        ctx.lineTo(cx + 0.19 * R, cy + 0.52 * R); ctx.lineTo(cx - 0.19 * R, cy + 0.52 * R);
+        ctx.closePath(); ctx.fill();
+        ctx.restore();
+      }
+
+      /* ---------- panel ---------- */
+      const ROWS = [
+        ["STRIPE_KEY", "key_live_7Hq2Vn9XdE4m"],
+        ["DB_PASSWORD", "Rz4$kP9!wTq2#Lv8"],
+        ["OPENAI_TOKEN", "tok_Tn5Wd8Yb3Kc6Hj2P"],
+        ["DEPLOY_KEY", "dk_Qm4Zr8Vx2Ls7Bn5F"],
+      ];
+      const SCR = "ABCDEF0123456789#$%&*?@";
+      const PX = 380, PY = 220, PW = 1160, PH = 640;
+      function drawPanel(t, fr) {
+        const clr = sstep(8.08, 8.3, t);
+        const pa = sstep(5.45, 5.95, t) * (1 - clr);
+        if (pa <= 0) return;
+        ctx.save();
+        ctx.globalAlpha = pa;
+        const sc = 0.96 + 0.04 * sstep(5.45, 6.0, t) - 0.03 * clr;
+        ctx.translate(960, 540); ctx.scale(sc, sc); ctx.translate(-960, -540);
+
+        const cg = ctx.createLinearGradient(0, PY, 0, PY + PH);
+        cg.addColorStop(0, "#08140d");
+        cg.addColorStop(1, "#040a06");
+        rrect(ctx, PX, PY, PW, PH, 22);
+        ctx.shadowColor = "rgba(56,255,122,0.32)"; ctx.shadowBlur = 50;
+        ctx.fillStyle = cg; ctx.fill();
+        ctx.shadowBlur = 0;
+        ctx.lineWidth = 2; ctx.strokeStyle = "rgba(56,255,122,0.4)"; ctx.stroke();
+
+        drawMark(PX + 82, PY + 74, 28, "#08140d", 0);
+        txt("Secrets", PX + 132, PY + 90, 700, 44, "#eafff1");
+        rrect(ctx, PX + PW - 300, PY + 42, 244, 58, 29);
+        ctx.lineWidth = 2; ctx.strokeStyle = "rgba(56,255,122,0.5)"; ctx.stroke();
+        txt("production", PX + PW - 178, PY + 81, 500, 28, "#7dffa9", "center");
+        ctx.fillStyle = "rgba(56,255,122,0.2)"; ctx.fillRect(PX + 40, PY + 132, PW - 80, 2);
+
+        const vx = PX + 56 + ADV * 14;
+        for (let i = 0; i < ROWS.length; i++) {
+          const base = PY + 220 + i * 104, name = ROWS[i][0], val = ROWS[i][1];
+          const ts = 5.75 + 0.12 * i, end = ts + 0.16 + 0.02 * val.length;
+          if (t >= ts && t < end + 0.5) {
+            ctx.fillStyle = "rgba(56,255,122,0.07)";
+            rrect(ctx, PX + 30, base - 52, PW - 60, 78, 14); ctx.fill();
+          }
+          txt(name, PX + 56, base, 400, 30, "#86c79c", "left", "0px", MONO);
+          ctx.font = "700 30px " + MONO; ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+          for (let j = 0; j < val.length; j++) {
+            const x = vx + j * ADV, st = ts + 0.16 + 0.02 * j;
+            if (t < ts) {
+              ctx.fillStyle = "#2c7a4a";
+              ctx.beginPath(); ctx.arc(x + ADV / 2, base - 10, 5.5, 0, TAU2); ctx.fill();
+            } else if (t < st) {
+              ctx.fillStyle = ACC;
+              ctx.fillText(SCR[Math.floor(hh(i * 64 + j, fr, 5) * SCR.length)], x, base);
+            } else {
+              ctx.fillStyle = t - st < 0.1 ? "#ffffff" : "#c8ffdc";
+              ctx.fillText(val[j], x, base);
+            }
+          }
+          if (t >= end + 0.05) {
+            const pp = eo3(cl((t - end - 0.05) / 0.18)), cx = PX + PW - 92, cy = base - 11;
+            ctx.save();
+            ctx.translate(cx, cy); ctx.scale(0.6 + 0.4 * pp, 0.6 + 0.4 * pp);
+            ctx.beginPath(); ctx.arc(0, 0, 22, 0, TAU2);
+            ctx.fillStyle = "rgba(56,255,122,0.18)"; ctx.fill();
+            ctx.lineWidth = 4; ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.strokeStyle = ACC;
+            ctx.beginPath(); ctx.moveTo(-9, 1); ctx.lineTo(-3, 8); ctx.lineTo(10, -8); ctx.stroke();
+            ctx.restore();
+          }
+        }
+        ctx.restore();
+        ctx.globalAlpha = 1;
+      }
+
+      /* ---------- lockup ---------- */
+      const LW = "Cipherline", LSET = "CIPHERLN0123456789#%&";
+      function drawLockup(t, fr) {
+        const R = 70, gapX = 34, base = 556;
+        ctx.font = "700 140px Inter, sans-serif";
+        ctx.letterSpacing = "-3px";
+        const fullW = ctx.measureText(LW).width;
+        const total = 2 * R + gapX + fullW, left = 960 - total / 2;
+
+        const ma = eo3(cl((t - 8.32) / 0.3));
+        if (ma > 0) {
+          ctx.save();
+          ctx.globalAlpha = ma;
+          const s = 0.7 + 0.3 * ma;
+          ctx.translate(left + R, 512); ctx.scale(s, s); ctx.translate(-(left + R), -512);
+          drawMark(left + R, 512, R, "#010503", 40);
+          ctx.restore();
+        }
+        const wx = left + 2 * R + gapX;
+        for (let i = 0; i < LW.length; i++) {
+          if (t < 8.33) break;
+          ctx.font = "700 140px Inter, sans-serif";
+          ctx.letterSpacing = "-3px";
+          const pre = ctx.measureText(LW.slice(0, i)).width;
+          const sl = ctx.measureText(LW.slice(0, i + 1)).width - pre;
+          const ts = 8.4 + 0.03 * i;
+          ctx.textBaseline = "alphabetic";
+          if (t < ts) {
+            ctx.fillStyle = ACC; ctx.textAlign = "center";
+            ctx.fillText(LSET[Math.floor(hh(i, fr, 41) * LSET.length)], wx + pre + sl / 2, base);
+          } else {
+            ctx.fillStyle = i < 6 ? "#f2fff7" : ACC; ctx.textAlign = "left";
+            ctx.fillText(LW[i], wx + pre, base);
+          }
+        }
+        ctx.letterSpacing = "0px";
+        const ta = sstep(8.48, 8.72, t);
+        if (ta > 0) {
+          ctx.globalAlpha = ta;
+          txt("Secrets, kept.", 960, 668, 400, 44, "#9bc7ab", "center", "1px");
+          ctx.globalAlpha = 1;
+        }
+      }
+
+      /* ---------- frame ---------- */
+      function render(t) {
+        const fr = Math.floor(t * FPS + 1e-4);
+        ctx.globalAlpha = 1;
+        ctx.globalCompositeOperation = "source-over";
+        ctx.fillStyle = "#010503"; ctx.fillRect(0, 0, W, H);
+        const hz = ctx.createRadialGradient(960, 540, 0, 960, 540, 900);
+        hz.addColorStop(0, "rgba(22,96,50,0.09)");
+        hz.addColorStop(1, "rgba(22,96,50,0)");
+        ctx.fillStyle = hz; ctx.fillRect(0, 0, W, H);
+
+        if (t < 6.45) drawRain(t, fr);
+        if (t < 6.4) drawWord(t, fr);
+        if (t >= 5.4 && t < 8.35) drawPanel(t, fr);
+        if (t >= 8.3) drawLockup(t, fr);
+
+        /* bloom: two blurred downscaled copies added back */
+        b1.clearRect(0, 0, 480, 270); b1.drawImage(cv, 0, 0, 480, 270);
+        b2.clearRect(0, 0, 240, 135); b2.drawImage(cv, 0, 0, 240, 135);
+        ctx.save();
+        ctx.globalCompositeOperation = "lighter";
+        ctx.globalAlpha = 0.4; ctx.drawImage(bl1, 0, 0, W, H);
+        ctx.globalAlpha = 0.32; ctx.drawImage(bl2, 0, 0, W, H);
+        ctx.restore();
+
+        const vg = ctx.createRadialGradient(960, 540, 560, 960, 540, 1250);
+        vg.addColorStop(0, "rgba(0,0,0,0)");
+        vg.addColorStop(1, "rgba(0,0,0,0.55)");
+        ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
+      }
+
+      /* ---------- timeline ---------- */
+      buildAll();
+      render(0);
+      const tl = gsap.timeline({ paused: true });
+      tl.to({ v: 0 }, { v: 1, duration: DUR, ease: "none", onUpdate: () => render(tl.time()) }, 0);
+      tl.set({}, {}, DUR);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { buildAll(); render(tl.time()); });
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

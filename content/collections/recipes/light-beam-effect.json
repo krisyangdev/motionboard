@@ -131,10 +131,10 @@
     "scrolling-text-animation",
     "confetti-success-animation",
     "chat-animation",
+    "arrow-animation",
     "bar-chart-animation",
     "card-flip-animation",
-    "control-driven-change",
-    "dashboard-animation"
+    "control-driven-change"
   ],
   "en": {
     "keyword": "Light Beam Effect",

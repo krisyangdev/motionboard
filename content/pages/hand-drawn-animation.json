@@ -2,13 +2,13 @@
   "id": "hand-drawn-animation",
   "kind": "hub",
   "path": "/hand-drawn-animation/",
-  "updated": "2026-12-06",
+  "updated": "2026-12-07",
   "en": {
     "title": "Hand Drawn Animation: Line Boil, Whiteboard and Sketch",
-    "description": "8 hand drawn animation recipes from launch films: line boil, whiteboard, flipbook, signature, underline, line drawing, stop motion and branching growth.",
+    "description": "10 hand drawn animation recipes from launch films: line boil, whiteboard, paper cutout, arrows, flipbook, signature, underline, stop motion and more.",
     "h1": "Hand drawn animation from launch films",
-    "short": "8 hand-drawn and sketch animations from real launch films. Open one and copy it to your agent.",
-    "lede": "Hand drawn animation shows a picture being drawn, or moves it at a low frame rate so it looks traced by hand. People search for it by name: hand drawn animation about 1,600 times a month in the US, sketch video 1,000 and whiteboard animation 720. [Line Boil Effect](/recipes/line-boil-effect/), the shimmer of outlines redrawn every few frames, is where most people start. These 8 recipes also cover whiteboard, flipbook, signature, underline, line drawing, stop motion and branching growth, each built in code with HyperFrames and GSAP and shown next to the original clip.",
+    "short": "10 hand-drawn and sketch animations from real launch films. Open one and copy it to your agent.",
+    "lede": "Hand drawn animation shows a picture being drawn, or moves it at a low frame rate so it looks traced by hand. People search for it by name: hand drawn animation about 1,600 times a month in the US, sketch video 1,000 and whiteboard animation 720. [Line Boil Effect](/recipes/line-boil-effect/), the shimmer of outlines redrawn every few frames, is where most people start. These 10 recipes also cover whiteboard, flipbook, signature, underline, line drawing, stop motion and branching growth, each built in code with HyperFrames and GSAP and shown next to the original clip.",
     "blocks": [
       {
         "t": "films",
@@ -20,7 +20,9 @@
           "underline-animation",
           "line-drawing-logo-animation",
           "stop-motion-effect",
-          "branching-growth"
+          "branching-growth",
+          "arrow-animation",
+          "paper-cutout-animation"
         ]
       },
       {
@@ -72,8 +74,12 @@
         "text": "Hand-drawn pieces also work as the story of a problem getting solved. Line Boil Effect shows a chaotic inbox, splits it, drafts a reply and reaches inbox zero before the wordmark at 8.8 s. For motion on screens, see [UI animation](/ui-animation/); for the opening and closing shot, see [logo animation](/logo-animation/)."
       },
       {
+        "t": "p",
+        "text": "Two more recipes are drawn or cut by hand. [Arrow Animation](/recipes/arrow-animation/) draws marker ovals, arrows and a double underline onto an app window, and each arrowhead lands 0.12 s after its shaft. [Paper Cutout Animation](/recipes/paper-cutout-animation/) builds the scene from paper pieces: documents land in a pile, a jagged tear runs through it, the halves pull apart, and the letters of the logo drop in one by one."
+      },
+      {
         "t": "h2",
-        "text": "The 8 hand drawn animation recipes"
+        "text": "The 10 hand drawn animation recipes"
       },
       {
         "t": "ul",
@@ -129,10 +135,10 @@
   },
   "zh": {
     "title": "手绘动画：线条抖动、白板动画与手绘风格示例",
-    "description": "8 个来自发布片的手绘动画配方：线条抖动、白板动画、翻页、手写签名、下划线、线条绘制、定格动画和分叉生长，都是用代码做出的短片。",
+    "description": "10 个来自发布片的手绘动画配方：线条抖动、白板动画、剪纸、手绘箭头、翻页、手写签名、下划线、线条绘制、定格动画和分叉生长，都是用代码做出的短片。",
     "h1": "发布片里的手绘动画",
-    "short": "8 个发布片里的手绘动画。点开一个，复制给你的 agent。",
-    "lede": "手绘动画要么让画面一笔一笔画出来，要么用很低的帧率移动它，让它看起来像手描的。每个月都有人按名字搜它：美国每月约 1,600 次搜索 hand drawn animation，1,000 次搜索 sketch video，720 次搜索白板动画（whiteboard animation）。[线条抖动效果](/recipes/line-boil-effect/)是每隔几帧重描一次轮廓带来的抖动，很多人从这里开始。这 8 个配方还覆盖白板动画、翻页、手写签名、下划线、线条绘制、定格动画和分叉生长。每个都是用 HyperFrames 和 GSAP 写代码做出的短片，旁边附上原片。",
+    "short": "10 个发布片里的手绘动画。点开一个，复制给你的 agent。",
+    "lede": "手绘动画要么让画面一笔一笔画出来，要么用很低的帧率移动它，让它看起来像手描的。每个月都有人按名字搜它：美国每月约 1,600 次搜索 hand drawn animation，1,000 次搜索 sketch video，720 次搜索白板动画（whiteboard animation）。[线条抖动效果](/recipes/line-boil-effect/)是每隔几帧重描一次轮廓带来的抖动，很多人从这里开始。这 10 个配方还覆盖白板动画、翻页、手写签名、下划线、线条绘制、定格动画和分叉生长。每个都是用 HyperFrames 和 GSAP 写代码做出的短片，旁边附上原片。",
     "blocks": [
       {
         "t": "films",
@@ -144,7 +150,9 @@
           "underline-animation",
           "line-drawing-logo-animation",
           "stop-motion-effect",
-          "branching-growth"
+          "branching-growth",
+          "arrow-animation",
+          "paper-cutout-animation"
         ]
       },
       {
@@ -196,8 +204,12 @@
         "text": "手绘片段也适合讲一个问题被解决的故事。线条抖动效果先画出一团混乱的收件箱，再把它拆开，写出回复，到达收件箱清零，最后在 8.8 秒出现字标。屏幕上的动效见 [UI 动画](/ui-animation/)，开场和收尾镜头见 [Logo 动画](/logo-animation/)。"
       },
       {
+        "t": "p",
+        "text": "另外两个配方是手画或手剪的。[箭头动画](/recipes/arrow-animation/)在 App 窗口上画马克笔椭圆、箭头和双下划线，每个箭尖在箭杆画完 0.12 秒后落下。[剪纸动画](/recipes/paper-cutout-animation/)用纸片搭出画面：文件落成一堆，一条锯齿撕裂线穿过纸堆，两半拉开，Logo 的字母一个一个落下。"
+      },
+      {
         "t": "h2",
-        "text": "8 个手绘动画配方"
+        "text": "10 个手绘动画配方"
       },
       {
         "t": "ul",

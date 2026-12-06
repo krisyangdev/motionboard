@@ -125,10 +125,10 @@
     "workflow-animation",
     "siri-animation",
     "dashboard-animation",
+    "arrow-animation",
     "bar-chart-animation",
     "card-flip-animation",
-    "chat-animation",
-    "confetti-success-animation"
+    "chat-animation"
   ],
   "en": {
     "keyword": "Keystroke Visualizer",

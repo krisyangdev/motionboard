@@ -125,10 +125,10 @@
     "coming-soon-animation",
     "lyrics-animation",
     "split-text-effect",
+    "arrow-animation",
     "bar-chart-animation",
     "card-flip-animation",
-    "chat-animation",
-    "confetti-success-animation"
+    "chat-animation"
   ],
   "en": {
     "keyword": "Shimmer Text Effect",

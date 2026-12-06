@@ -130,11 +130,11 @@
     "selection-box-animation",
     "whiteboard-animation",
     "rotating-text-animation",
-    "split-text-effect",
+    "matrix-rain-effect",
     "3d-ribbon-text-animation",
     "aurora-background",
     "branching-growth",
-    "gradient-text-animation"
+    "earth-zoom-effect"
   ],
   "en": {
     "keyword": "Lower Third Animation",

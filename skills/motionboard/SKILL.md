@@ -1,12 +1,12 @@
 ---
 name: motionboard
 license: MIT
-description: Make product launch videos, promo videos and motion graphics in code with HyperFrames (HTML + GSAP rendered to MP4), from 110 shot recipes taken from Apple, Linear, Figma and other launch films. Use when the user asks to make a launch video, product video, promo or app trailer, including from just a product URL or repo in one command; asks for a specific effect such as a match cut, logo reveal, kinetic typography, typing animation, morph or wipe transition, liquid glass, line boil, lower third, glitch or datamosh, VHS, film grain or TV static, Ken Burns, stop motion or claymation, speed lines, whiteboard or hand-drawn animation, chromatic aberration, a product light reveal or 3D tilted UI; wants Apple-style or Linear-style motion as a video or as a hero animation on a website; or asks whether Claude Code or Codex can make videos. Also applies to requests in Chinese such as 做宣传片, 产品发布视频, 做个转场, Logo 动画, 故障效果, VHS 复古效果, 手绘动画, 复刻某个镜头.
+description: Make product launch videos, promo videos and motion graphics in code with HyperFrames (HTML + GSAP rendered to MP4), from 120 shot recipes taken from Apple, Linear, Figma and other launch films. Use when the user asks to make a launch video, product video, promo or app trailer, including from just a product URL or repo in one command; asks for a specific effect such as a match cut, logo reveal, kinetic typography, typing animation, morph or wipe transition, liquid glass, line boil, lower third, glitch or datamosh, VHS, film grain or TV static, Ken Burns, stop motion or claymation, speed lines, whiteboard or hand-drawn animation, chromatic aberration, a product light reveal or 3D tilted UI; wants Apple-style or Linear-style motion as a video or as a hero animation on a website; or asks whether Claude Code or Codex can make videos. Also applies to requests in Chinese such as 做宣传片, 产品发布视频, 做个转场, Logo 动画, 故障效果, VHS 复古效果, 手绘动画, 复刻某个镜头.
 ---
 
 # Motionboard
 
-Motionboard is shot language broken down from real Apple, Linear, Figma and Google launch films. Each shot is recreated in code as a ~10s HyperFrames film (HTML + GSAP rendered to video). This skill holds 110 recipes; each recipe points to its runnable source project, which you download when you use it. You make one shot, plan and build a whole launch film, or turn a product URL or repo into a launch film in one command.
+Motionboard is shot language broken down from real Apple, Linear, Figma and Google launch films. Each shot is recreated in code as a ~10s HyperFrames film (HTML + GSAP rendered to video). This skill holds 120 recipes; each recipe points to its runnable source project, which you download when you use it. You make one shot, plan and build a whole launch film, or turn a product URL or repo into a launch film in one command.
 
 Reply in the user's language. The files here are in English.
 

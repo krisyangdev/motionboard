@@ -1,0 +1,854 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --ink: #f5f7ff;
+        --mute: #b4bed6;
+        --acc: #ff6a1a;
+        --font-ui: "Inter", -apple-system, "Helvetica Neue", sans-serif;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: #02030a; }
+      #root {
+        position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #02030a;
+        font-family: var(--font-ui); color: var(--ink); -webkit-font-smoothing: antialiased;
+      }
+      .full { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+      svg { display: block; flex: none; }
+
+      #map { z-index: 0; }
+      #map canvas { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; display: block; }
+      #dim { z-index: 1; background: #0a1124; opacity: 0; }
+      #ui { z-index: 2; }
+      #lockup { z-index: 3; }
+      #vig { z-index: 4; background: radial-gradient(ellipse at 50% 50%, rgba(2, 4, 14, 0) 64%, rgba(2, 4, 14, 0.26) 100%); }
+
+      .ring {
+        position: absolute; left: 880px; top: 460px; width: 160px; height: 160px; border-radius: 50%;
+        border: 6px solid #ff6a1a; opacity: 0;
+      }
+      #pin { position: absolute; left: 900px; top: 394px; width: 120px; height: 150px; opacity: 0; }
+      #pinS { width: 120px; height: 150px; }
+
+      #card {
+        position: absolute; left: 620px; top: 790px; width: 680px; height: 150px; border-radius: 32px; background: #ffffff;
+        box-shadow: 0 20px 52px rgba(8, 16, 40, 0.4); opacity: 0; display: flex; align-items: center; gap: 28px; padding: 0 34px;
+      }
+      #cardH { font-size: 36px; line-height: 44px; font-weight: 700; color: #101828; letter-spacing: -0.01em; white-space: nowrap; }
+
+      #lkRow { position: absolute; left: 0; top: 384px; width: 1920px; height: 170px; display: flex; align-items: center; justify-content: center; gap: 34px; }
+      #lkMark { width: 150px; height: 150px; opacity: 0; }
+      #lkWm { font-size: 140px; line-height: 150px; font-weight: 700; letter-spacing: -0.035em; color: #ffffff; white-space: nowrap; opacity: 0; }
+      #lkTag { position: absolute; left: 0; top: 588px; width: 1920px; text-align: center; font-size: 44px; line-height: 56px; font-weight: 500; color: var(--mute); opacity: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="11" data-width="1920" data-height="1080">
+      <div id="map" class="clip full" data-start="0" data-duration="11" data-track-index="0" data-layout-allow-overlap data-layout-ignore>
+        <canvas id="cv" width="1920" height="1080"></canvas>
+      </div>
+
+      <div id="dim" class="clip full" data-start="0" data-duration="11" data-track-index="1" data-layout-allow-overlap data-layout-ignore></div>
+
+      <div id="ui" class="clip full" data-start="0" data-duration="11" data-track-index="2" data-layout-allow-overlap data-layout-ignore>
+        <div id="ringA" class="ring"></div>
+        <div id="ringB" class="ring"></div>
+        <div id="pin">
+          <div id="pinS">
+            <svg width="120" height="150" viewBox="0 0 120 150">
+              <defs>
+                <linearGradient id="pg1" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#ff9a4d" />
+                  <stop offset="1" stop-color="#ff5a0a" />
+                </linearGradient>
+              </defs>
+              <path d="M60 146 C60 146 10 92 10 58 A50 50 0 1 1 110 58 C110 92 60 146 60 146 Z" fill="url(#pg1)" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" />
+              <circle cx="60" cy="58" r="23" fill="#ffffff" />
+              <path d="M47 62 L60 50 L73 62 M51 60 V73 H69 V60" fill="none" stroke="#ff6a1a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+        </div>
+        <div id="card">
+          <svg width="92" height="92" viewBox="0 0 92 92">
+            <defs><clipPath id="avc"><circle cx="46" cy="46" r="46" /></clipPath></defs>
+            <g clip-path="url(#avc)">
+              <rect width="92" height="92" fill="#ffe6d3" />
+              <path d="M8 92 C10 72 28 66 46 66 C64 66 82 72 84 92 Z" fill="#2a3347" />
+              <circle cx="46" cy="52" r="15" fill="#f1b690" />
+              <path d="M27 50 C27 28 65 28 65 50 L65 53 L27 53 Z" fill="#ff6a1a" />
+              <rect x="30" y="46" width="32" height="8" rx="4" fill="#1d2433" />
+            </g>
+            <circle cx="46" cy="46" r="44.5" fill="none" stroke="#ff6a1a" stroke-width="3" />
+          </svg>
+          <div>
+            <div id="cardH">Arriving in 9 min</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="lockup" class="clip full" data-start="0" data-duration="11" data-track-index="3" data-layout-allow-overlap data-layout-ignore>
+        <div id="lkRow">
+          <div id="lkMark">
+            <svg width="150" height="150" viewBox="0 0 150 150">
+              <defs>
+                <linearGradient id="mkg" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#ff9a4d" />
+                  <stop offset="1" stop-color="#ff5a0a" />
+                </linearGradient>
+              </defs>
+              <rect width="150" height="150" rx="38" fill="url(#mkg)" />
+              <path d="M34 80 L75 44 L116 80" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M48 72 V112 H102 V72" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="75" cy="92" r="9" fill="#ffe8b0" />
+            </svg>
+          </div>
+          <div id="lkWm">Porchlight</div>
+        </div>
+        <div id="lkTag">From anywhere to your door.</div>
+      </div>
+
+      <div id="vig" class="clip full" data-start="0" data-duration="11" data-track-index="4" data-layout-allow-overlap data-layout-ignore></div>
+    </div>
+
+    <script>
+      /* ---------- helpers ---------- */
+      const PI = Math.PI, TAU = Math.PI * 2;
+      const cl = (x, a, b) => Math.min(b === undefined ? 1 : b, Math.max(a === undefined ? 0 : a, x));
+      const sstep = (a, b, t) => { const u = cl((t - a) / (b - a)); return u * u * (3 - 2 * u); };
+      const mix = (a, b, t) => a + (b - a) * t;
+      function mb(a) {
+        return function () {
+          a |= 0; a = (a + 0x6d2b79f5) | 0;
+          let t = Math.imul(a ^ (a >>> 15), 1 | a);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+      function h3(x, y, z, s) {
+        let h = (Math.imul(x, 374761393) + Math.imul(y, 668265263) + Math.imul(z, 1274126177) + Math.imul(s, 2246822519)) | 0;
+        h = Math.imul(h ^ (h >>> 13), 1274126177);
+        h ^= h >>> 16;
+        return (h >>> 0) / 4294967296;
+      }
+      function n3(x, y, z, s) {
+        const xi = Math.floor(x), yi = Math.floor(y), zi = Math.floor(z);
+        const fx = x - xi, fy = y - yi, fz = z - zi;
+        const u = fx * fx * (3 - 2 * fx), v = fy * fy * (3 - 2 * fy), w = fz * fz * (3 - 2 * fz);
+        const a = h3(xi, yi, zi, s), b = h3(xi + 1, yi, zi, s), c = h3(xi, yi + 1, zi, s), d = h3(xi + 1, yi + 1, zi, s);
+        const e = h3(xi, yi, zi + 1, s), f = h3(xi + 1, yi, zi + 1, s), g = h3(xi, yi + 1, zi + 1, s), hh = h3(xi + 1, yi + 1, zi + 1, s);
+        const x1 = a + (b - a) * u, x2 = c + (d - c) * u, x3 = e + (f - e) * u, x4 = g + (hh - g) * u;
+        const y1 = x1 + (x2 - x1) * v, y2 = x3 + (x4 - x3) * v;
+        return y1 + (y2 - y1) * w;
+      }
+      function fbm3(x, y, z, s, oct) {
+        let a = 0.5, f = 1, sum = 0, norm = 0;
+        for (let i = 0; i < oct; i++) { sum += a * n3(x * f, y * f, z * f, s + i * 7); norm += a; a *= 0.5; f *= 2.03; }
+        return sum / norm;
+      }
+
+      /* ---------- constants ---------- */
+      const W = 1920, H = 1080, CX = 960, CY = 540;
+      /* zoom ratio from level n to level n+1; the target point stays at the centre of every level (level 1: on the globe) */
+      const LP = [0, Math.log(9), Math.log(9 * 12), Math.log(9 * 12 * 10), Math.log(9 * 12 * 10 * 4)];
+      const LNTOT = LP[4];
+      const ZT0 = 0.8, ZT1 = 6.4, TFREEZE = 8.0;
+      const DUR = 11;
+
+      function camU(t) { const x = cl((t - ZT0) / (ZT1 - ZT0)); return x < 0.5 ? 2 * x * x : 1 - 2 * (1 - x) * (1 - x); }
+
+      /* ================= level 1: the globe ================= */
+      const GR = 380, GK = 430 / GR, GS = 2 * Math.ceil(GR * 1.16) + 2;
+      const LAND_TH = 0.54;
+      const GLAT = 0.45, GLON = 0.9, GTILT = 0.32, A_END = 0.34 - GLON;
+      const TW = 1024, TXH = 512;
+      const TE = new Float32Array(TW * TXH), TM = new Float32Array(TW * TXH), TC = new Float32Array(TW * TXH);
+      (function () {
+        for (let j = 0; j < TXH; j++) {
+          const lat = PI / 2 - ((j + 0.5) / TXH) * PI, cla = Math.cos(lat), sla = Math.sin(lat);
+          for (let i = 0; i < TW; i++) {
+            const lon = ((i + 0.5) / TW) * TAU - PI, x = cla * Math.sin(lon), z = cla * Math.cos(lon), idx = j * TW + i;
+            let e = fbm3(x * 1.15 + 3.1, sla * 1.15 + 1.7, z * 1.15 + 5.3, 11, 5);
+            let dl = lon - GLON;
+            if (dl > PI) dl -= TAU;
+            if (dl < -PI) dl += TAU;
+            const dn = lat - GLAT, de = dl * Math.cos(GLAT), w = Math.exp(-(dn * dn + de * de) / 0.09);
+            e = e * (1 - w) + (LAND_TH + 1.6 * dn) * w;
+            TE[idx] = e;
+            TM[idx] = cl(fbm3(x * 1.8 + 9.2, sla * 1.8 + 4.4, z * 1.8 + 1.3, 41, 3) + 0.2 * Math.exp(-Math.pow((Math.abs(lat) - 0.5) / 0.3, 2)) - 0.2 * w - 0.05);
+            TC[idx] = fbm3(x * 2.6 + 7.7, sla * 3.4 + 2.2, z * 2.6 + 8.8, 77, 4) + 0.06 * Math.cos(lat * 6);
+          }
+        }
+      })();
+
+      const gC = document.createElement("canvas");
+      gC.width = GS; gC.height = GS;
+      const gx = gC.getContext("2d");
+      const gImg = gx.createImageData(GS, GS);
+      const gD = gImg.data;
+      const LX = -0.46, LY = 0.34, LZ = 0.82;
+      const HL = Math.sqrt(LX * LX + LY * LY + (LZ + 1) * (LZ + 1)), HX = LX / HL, HY = LY / HL, HZ = (LZ + 1) / HL;
+      const cc3 = [0, 0, 0];
+      function oceanC(e) {
+        const dd = Math.pow(cl((LAND_TH - e) / 0.14), 0.6);
+        cc3[0] = mix(54, 6, dd); cc3[1] = mix(152, 36, dd); cc3[2] = mix(198, 90, dd);
+      }
+      function landC(e, m, lat) {
+        const h = cl((e - LAND_TH) / 0.22), dry = cl((m - 0.42) / 0.24);
+        let r = mix(88, 52, h), g = mix(148, 108, h), b = mix(72, 58, h);
+        r = mix(r, 188, dry); g = mix(g, 160, dry); b = mix(b, 100, dry);
+        const hi = sstep(0.6, 1, h);
+        r = mix(r, 134, hi); g = mix(g, 120, hi); b = mix(b, 94, hi);
+        const ice = sstep(1.1, 1.28, Math.abs(lat));
+        r = mix(r, 238, ice); g = mix(g, 243, ice); b = mix(b, 248, ice);
+        cc3[0] = r; cc3[1] = g; cc3[2] = b;
+      }
+      function spin(t) { const x = cl(t / 2.2); return A_END - 0.5 * (1 - x) * (1 - x); }
+      /* screen position (unit globe radius, y up) of the target point for spin angle a */
+      function projTarget(a) {
+        const x0 = Math.cos(GLAT) * Math.sin(GLON), y0 = Math.sin(GLAT), z0 = Math.cos(GLAT) * Math.cos(GLON);
+        const x1 = x0 * Math.cos(a) + z0 * Math.sin(a), z1 = -x0 * Math.sin(a) + z0 * Math.cos(a);
+        const y2 = y0 * Math.cos(GTILT) - z1 * Math.sin(GTILT);
+        return [x1, y2];
+      }
+      function renderGlobe(a, cs) {
+        const ca = Math.cos(a), sa = Math.sin(a), ct = Math.cos(GTILT), st = Math.sin(GTILT), c0 = GS / 2, inv = 1 / GR;
+        const csT = (cs / TAU) * TW;
+        for (let j = 0; j < GS; j++) {
+          const ny = (c0 - (j + 0.5)) * inv;
+          for (let i = 0; i < GS; i++) {
+            const nx = (i + 0.5 - c0) * inv, r2 = nx * nx + ny * ny, o = (j * GS + i) * 4;
+            if (r2 > 1.3456) { gD[o + 3] = 0; continue; }
+            const r = Math.sqrt(r2);
+            if (r >= 1) {
+              const lit = cl(0.5 + 0.9 * ((nx * LX + ny * LY) / r)), al = 0.9 * Math.exp(-(r - 1) * 24) * (0.18 + 0.82 * lit);
+              gD[o] = 110; gD[o + 1] = 175; gD[o + 2] = 255; gD[o + 3] = al * 255;
+              continue;
+            }
+            const nz = Math.sqrt(1 - r2);
+            const yp = ny * ct + nz * st, zp = -ny * st + nz * ct;
+            const x = nx * ca - zp * sa, z = nx * sa + zp * ca;
+            const lat = Math.asin(cl(yp, -1, 1)), lon = Math.atan2(x, z);
+            const fx = ((lon + PI) / TAU) * TW - 0.5, fy = ((PI / 2 - lat) / PI) * TXH - 0.5;
+            let i0 = Math.floor(fx);
+            const tx = fx - i0;
+            i0 = ((i0 % TW) + TW) % TW;
+            const i1 = (i0 + 1) % TW;
+            const j0 = Math.floor(fy), ty = fy - j0;
+            const jA = cl(j0, 0, TXH - 1), jB = cl(j0 + 1, 0, TXH - 1);
+            const a00 = jA * TW + i0, a10 = jA * TW + i1, a01 = jB * TW + i0, a11 = jB * TW + i1;
+            const w00 = (1 - tx) * (1 - ty), w10 = tx * (1 - ty), w01 = (1 - tx) * ty, w11 = tx * ty;
+            const e = TE[a00] * w00 + TE[a10] * w10 + TE[a01] * w01 + TE[a11] * w11;
+            const m = TM[a00] * w00 + TM[a10] * w10 + TM[a01] * w01 + TM[a11] * w11;
+            const fc = fx - csT;
+            let ci0 = Math.floor(fc);
+            const tcx = fc - ci0;
+            ci0 = ((ci0 % TW) + TW) % TW;
+            const ci1 = (ci0 + 1) % TW;
+            const cd = (TC[jA * TW + ci0] * (1 - tcx) + TC[jA * TW + ci1] * tcx) * (1 - ty) + (TC[jB * TW + ci0] * (1 - tcx) + TC[jB * TW + ci1] * tcx) * ty;
+            const lam = nx * LX + ny * LY + nz * LZ, day = sstep(-0.12, 0.3, lam), lp = lam > 0 ? lam : 0;
+            let R, G, B, ocean = 0;
+            if (e < LAND_TH - 0.006) { oceanC(e); R = cc3[0]; G = cc3[1]; B = cc3[2]; ocean = 1; }
+            else if (e > LAND_TH + 0.006) { landC(e, m, lat); R = cc3[0]; G = cc3[1]; B = cc3[2]; }
+            else {
+              oceanC(e);
+              const orr = cc3[0], og = cc3[1], ob = cc3[2];
+              landC(e, m, lat);
+              const lw = sstep(LAND_TH - 0.006, LAND_TH + 0.006, e);
+              R = mix(orr, cc3[0], lw); G = mix(og, cc3[1], lw); B = mix(ob, cc3[2], lw); ocean = 1 - lw;
+            }
+            const fac = 0.13 + 0.87 * day * (0.55 + 0.45 * lp);
+            R = R * fac * 0.92; G = G * fac * 0.97; B = B * fac * 1.1 + 5;
+            if (ocean > 0) {
+              const sp = Math.pow(Math.max(0, nx * HX + ny * HY + nz * HZ), 70) * 0.3 * day * ocean;
+              R += sp * 255; G += sp * 255; B += sp * 255;
+            }
+            const rim = Math.pow(1 - nz, 3) * 0.8 * (0.25 + 0.75 * day);
+            R += rim * 60; G += rim * 110; B += rim * 190;
+            const cov = sstep(0.56, 0.74, cd) * 0.9;
+            if (cov > 0.001) {
+              const dc = 0.2 + 0.8 * sstep(-0.2, 0.35, lam);
+              R = mix(R, 250 * dc, cov); G = mix(G, 252 * dc, cov); B = mix(B, 255 * dc, cov);
+            }
+            gD[o] = R; gD[o + 1] = G; gD[o + 2] = B; gD[o + 3] = 255 * cl((1 - r) * GR);
+          }
+        }
+        gx.putImageData(gImg, 0, 0);
+      }
+
+      const STARS = [];
+      (function () { const r = mb(33); for (let i = 0; i < 320; i++) STARS.push([r() * W, r() * H, 0.6 + r() * 1.5, 0.25 + r() * 0.75]); })();
+      function drawSpace(c, lnZ, Ax, Ay) {
+        c.fillStyle = "#02030a";
+        c.fillRect(0, 0, W, H);
+        const k = Math.exp(0.45 * lnZ);
+        c.fillStyle = "#ffffff";
+        for (let i = 0; i < STARS.length; i++) {
+          const s = STARS[i], x = Ax + (s[0] - CX) * k, y = Ay + (s[1] - CY) * k;
+          if (x < 0 || x > W || y < 0 || y > H) continue;
+          c.globalAlpha = s[3];
+          c.fillRect(x, y, s[2], s[2]);
+        }
+        c.globalAlpha = 1;
+      }
+      function drawL1(c, Ax, Ay, s1, tp, a, tt, lnZ) {
+        drawSpace(c, lnZ, Ax, Ay);
+        renderGlobe(a, 0.05 * tt);
+        c.save();
+        c.translate(Ax, Ay);
+        c.scale(s1 * GK, s1 * GK);
+        c.imageSmoothingEnabled = true;
+        c.imageSmoothingQuality = "high";
+        c.drawImage(gC, -(GS / 2 + tp[0] * GR), -(GS / 2 - tp[1] * GR));
+        c.restore();
+      }
+
+      /* ================= shared geometry (coast, river, park) ================= */
+      function crSample(pts, step) {
+        const out = [], n = pts.length;
+        for (let i = 0; i < n - 1; i++) {
+          const p0 = pts[Math.max(0, i - 1)], p1 = pts[i], p2 = pts[i + 1], p3 = pts[Math.min(n - 1, i + 2)];
+          const len = Math.hypot(p2[0] - p1[0], p2[1] - p1[1]), m = Math.max(2, Math.ceil(len / step));
+          for (let k = 0; k < m; k++) {
+            const t = k / m, t2 = t * t, t3 = t2 * t;
+            const x = 0.5 * (2 * p1[0] + (-p0[0] + p2[0]) * t + (2 * p0[0] - 5 * p1[0] + 4 * p2[0] - p3[0]) * t2 + (-p0[0] + 3 * p1[0] - 3 * p2[0] + p3[0]) * t3);
+            const y = 0.5 * (2 * p1[1] + (-p0[1] + p2[1]) * t + (2 * p0[1] - 5 * p1[1] + 4 * p2[1] - p3[1]) * t2 + (-p0[1] + 3 * p1[1] - 3 * p2[1] + p3[1]) * t3);
+            const w = p1[2] === undefined ? 0 : mix(p1[2], p2[2], t);
+            out.push([x, y, w]);
+          }
+        }
+        const L = pts[n - 1];
+        out.push([L[0], L[1], L[2] === undefined ? 0 : L[2]]);
+        return out;
+      }
+      const toL2 = (p) => [CX + (p[0] - CX) / 12, CY + (p[1] - CY) / 12];
+      /* level 3 coordinates (city map); level 2 uses the same curves scaled by 1/12 around the target */
+      const SHORE3 = [[-1200, 640], [-700, 700], [-250, 742], [150, 790], [480, 818], [760, 830], [1050, 826], [1250, 838], [1500, 880], [1800, 860], [2200, 900], [3000, 960]];
+      const FL = [[-1400, 515], [-700, 520], [-300, 525], [100, 530], [450, 540], [650, 552]];
+      const FR = [[1300, 590], [1500, 610], [1800, 625], [2300, 650], [2800, 670], [3600, 690]];
+      const COAST2 = FL.concat(SHORE3.map(toL2), FR);
+      const SH2 = crSample(COAST2, 6);
+      const SH3 = crSample(SHORE3, 16);
+      const US2 = [[2200, 10, 2], [1950, 90, 2.4], [1700, 190, 3], [1500, 290, 3.5], [1330, 370, 4], [1210, 432, 4.5]];
+      const RIV3 = [[3000, -400, 58], [2500, -120, 62], [2100, 110, 68], [1850, 250, 74], [1720, 390, 80], [1600, 500, 88], [1470, 620, 96], [1370, 730, 106], [1300, 800, 118], [1285, 880, 150]];
+      const RIV2 = US2.concat(RIV3.map((p) => { const q = toL2(p); return [q[0], q[1], p[2] / 12]; }));
+      const RV3 = crSample(RIV3, 14);
+      const RV2 = crSample(RIV2, 5);
+      const PK = { x0: 1174, y0: 287, x1: 1334, y1: 399 };
+      function shoreY(x) {
+        const n = SH3.length;
+        if (x <= SH3[0][0]) return SH3[0][1];
+        if (x >= SH3[n - 1][0]) return SH3[n - 1][1];
+        let lo = 0, hi = n - 1;
+        while (hi - lo > 1) { const m = (lo + hi) >> 1; if (SH3[m][0] <= x) lo = m; else hi = m; }
+        const a = SH3[lo], b = SH3[hi];
+        return mix(a[1], b[1], (x - a[0]) / (b[0] - a[0] || 1));
+      }
+      function nearRiver(x, y, pad) {
+        for (let i = 0; i < RV3.length; i++) { const s = RV3[i]; if (Math.hypot(x - s[0], y - s[1]) < s[2] / 2 + pad) return true; }
+        return false;
+      }
+      const inPark = (x, y, pad) => x > PK.x0 - pad && x < PK.x1 + pad && y > PK.y0 - pad && y < PK.y1 + pad;
+
+      /* ================= the neighbourhood world (units of level 4) ================= */
+      const X0 = 540, Y0 = 370, PX = 840, PY = 600, SW = 80;
+      const BLOCKC = "#cfe2b8", LAWN = "#c9dfb2", CASE = "#e0dbcb", ROAD = "#fbfaf6", ACASE = "#e3c677", AROAD = "#fde8a6", BLDG = "#d6cfbd";
+      const ROOFS = [["#d27555", "#b95f43"], ["#9aa1ab", "#828a96"], ["#b4a898", "#9c9080"], ["#7f8c9a", "#69768a"], ["#c98d62", "#b0764f"], ["#cfc8ba", "#b5ae9f"], ["#8d6e63", "#76594f"]];
+      function genHouses(k, j, bx0, by0) {
+        const rnd = mb(((k + 60) * 131 + (j + 60) * 7919 + 17) | 0), hs = [];
+        for (let row = 0; row < 2; row++) {
+          for (let l = 0; l < 5; l++) {
+            const lx = bx0 + 152 * l, ly = by0 + 260 * row, lw = 152, lh = 260;
+            let w = 84 + rnd() * 26, hh = 56 + rnd() * 20, cx = lx + lw / 2 + (rnd() - 0.5) * 12, cy = ly + lh / 2 + (rnd() - 0.5) * 14;
+            let rf = ROOFS[Math.floor(rnd() * ROOFS.length)], pool = rnd() < 0.2, solar = false, lamp = false, trees = [];
+            for (let q = 0; q < 4 && trees.length < 2; q++) {
+              const tx = lx + 20 + rnd() * (lw - 40), ty = ly + 22 + rnd() * (lh - 44), tr = 15 + rnd() * 10;
+              if (tx > cx - w / 2 - tr - 8 && tx < cx + w / 2 + tr + 8 && ty > cy - hh / 2 - tr - 8 && ty < cy + hh / 2 + tr + 8) continue;
+              trees.push([tx, ty, tr]);
+            }
+            if (k === 0 && j === 0 && row === 0 && l === 2) {
+              w = 116; hh = 80; cx = 960; cy = 540; rf = ["#e2754d", "#c45a39"]; pool = false; solar = true; lamp = true;
+              trees = [[1004, 624, 24], [897, 458, 17], [1026, 452, 15]];
+            }
+            hs.push({ x: cx, y: cy, w: w, h: hh, c: rf, row: row, lx: lx, ly: ly, lw: lw, lh: lh, dx: cx - w / 2 + 8, px: cx + 2, pool: pool, trees: trees, solar: solar, lamp: lamp });
+          }
+        }
+        return hs;
+      }
+      const BLOCKS = [];
+      (function () {
+        const to3 = (x, y) => [CX + (x - CX) / 10, CY + (y - CY) / 10];
+        for (let k = -12; k <= 12; k++) {
+          for (let j = -10; j <= 10; j++) {
+            const bx0 = X0 + PX * k + SW / 2, bx1 = X0 + PX * (k + 1) - SW / 2, by0 = Y0 + PY * j + SW / 2, by1 = Y0 + PY * (j + 1) - SW / 2;
+            const pts = [[bx0, by0], [bx1, by0], [bx0, by1], [bx1, by1], [(bx0 + bx1) / 2, (by0 + by1) / 2]];
+            let ok = true;
+            for (let q = 0; q < pts.length; q++) {
+              const p = to3(pts[q][0], pts[q][1]);
+              if (inPark(p[0], p[1], 8) || p[1] > shoreY(p[0]) - 10 || nearRiver(p[0], p[1], 8)) { ok = false; break; }
+            }
+            if (!ok) continue;
+            BLOCKS.push({ x0: bx0, x1: bx1, y0: by0, y1: by1, houses: genHouses(k, j, bx0, by0) });
+          }
+        }
+      })();
+
+      function drawHouse(c, h, det) {
+        const w = h.w, hh = h.h, x = h.x - w / 2, y = h.y - hh / 2, top = h.row === 0;
+        c.strokeStyle = "rgba(76,128,66,0.4)"; c.lineWidth = 2;
+        c.strokeRect(h.lx + 3, h.ly + 3, h.lw - 6, h.lh - 6);
+        if (det >= 2) {
+          c.fillStyle = "rgba(255,255,255,0.08)";
+          for (let yy = h.ly + 4; yy < h.ly + h.lh - 8; yy += 24) c.fillRect(h.lx + 4, yy, h.lw - 8, 12);
+        }
+        c.fillStyle = "#e6e1d3";
+        if (top) c.fillRect(h.dx, h.ly + 3, 34, y - h.ly + 1);
+        else c.fillRect(h.dx, y + hh - 4, 34, h.ly + h.lh - y - hh + 1);
+        if (h.pool) {
+          const py = top ? y + hh + 16 : y - 40;
+          c.fillStyle = "#d9eef5"; c.fillRect(h.x - 25, py - 3, 50, 30);
+          c.fillStyle = "#7fcde6"; c.fillRect(h.x - 22, py, 44, 24);
+        }
+        c.fillStyle = "rgba(30,52,24,0.22)"; c.fillRect(x + 7, y + 9, w, hh);
+        const pyy = top ? y - 9 : y + hh;
+        c.fillStyle = "rgba(30,52,24,0.2)"; c.fillRect(h.px + 5, pyy + 6, 28, 9);
+        c.fillStyle = "#ddd6c8"; c.fillRect(h.px, pyy, 28, 9);
+        c.fillStyle = h.c[0]; c.fillRect(x, y, w, hh / 2);
+        c.fillStyle = h.c[1]; c.fillRect(x, y + hh / 2, w, hh / 2);
+        c.strokeStyle = "rgba(0,0,0,0.22)"; c.lineWidth = 1.5; c.strokeRect(x, y, w, hh);
+        c.beginPath(); c.moveTo(x, h.y); c.lineTo(x + w, h.y); c.stroke();
+        if (h.solar) {
+          for (let i = 0; i < 4; i++) {
+            c.fillStyle = "#2f4b78"; c.fillRect(x + 14 + i * 24, h.y + 7, 20, 26);
+            c.strokeStyle = "#5b7db3"; c.lineWidth = 1; c.strokeRect(x + 14 + i * 24, h.y + 7, 20, 26);
+          }
+        }
+        if (det >= 2) {
+          c.strokeStyle = "rgba(0,0,0,0.13)"; c.lineWidth = 0.7; c.beginPath();
+          for (let yy = y + 8; yy < y + hh; yy += 8) { c.moveTo(x, yy); c.lineTo(x + w, yy); }
+          c.stroke();
+          c.fillStyle = "#5b4038"; c.fillRect(x + w - 26, y + 6, 13, 13);
+          c.fillStyle = "#7a5a4e"; c.fillRect(x + w - 26, y + 6, 13, 3);
+          const fy = top ? y - 20 : y + hh + 12, cols = ["#e86a8a", "#f2c14e", "#f08a4b"];
+          let ci = 0;
+          for (let bx = h.dx + 46; bx < x + w - 6; bx += 14) { c.fillStyle = cols[ci % 3]; ci++; c.beginPath(); c.arc(bx, fy, 4.5, 0, TAU); c.fill(); }
+          c.fillStyle = "#4f8f48";
+          c.beginPath(); c.arc(x + 4, top ? y - 4 : y + hh + 4, 8, 0, TAU); c.fill();
+          c.beginPath(); c.arc(x + w - 4, top ? y - 4 : y + hh + 4, 8, 0, TAU); c.fill();
+        }
+        if (h.lamp) {
+          const lx = h.px + 14, ly = pyy + 4, g = c.createRadialGradient(lx, ly, 0, lx, ly, 24);
+          g.addColorStop(0, "rgba(255,226,140,0.8)"); g.addColorStop(1, "rgba(255,200,80,0)");
+          c.fillStyle = g; c.beginPath(); c.arc(lx, ly, 24, 0, TAU); c.fill();
+          c.fillStyle = "#fff4c8"; c.beginPath(); c.arc(lx, ly, 2.8, 0, TAU); c.fill();
+        }
+        for (let i = 0; i < h.trees.length; i++) {
+          const t = h.trees[i];
+          c.fillStyle = "rgba(20,50,20,0.2)"; c.beginPath(); c.arc(t[0] + 5, t[1] + 7, t[2], 0, TAU); c.fill();
+          c.fillStyle = "#5f9f55"; c.beginPath(); c.arc(t[0], t[1], t[2], 0, TAU); c.fill();
+          c.fillStyle = "rgba(150,210,120,0.6)"; c.beginPath(); c.arc(t[0] - t[2] * 0.28, t[1] - t[2] * 0.3, t[2] * 0.55, 0, TAU); c.fill();
+          if (det >= 2) {
+            c.fillStyle = "rgba(60,120,50,0.5)";
+            for (let q = 0; q < 5; q++) { const an = q * 1.2566 + 0.4; c.beginPath(); c.arc(t[0] + Math.cos(an) * t[2] * 0.62, t[1] + Math.sin(an) * t[2] * 0.62, t[2] * 0.3, 0, TAU); c.fill(); }
+          }
+        }
+      }
+
+      function drawVehicles(c, tt) {
+        const cars = [[1900 - tt * 210, 985, 0, "#e9ecf1"], [-400 + tt * 250, 356, 0, "#5878c8"], [527, -300 + tt * 180, 1, "#3a4150"], [1393, 1500 - tt * 200, 1, "#d9534f"]];
+        for (let i = 0; i < cars.length; i++) {
+          const v = cars[i];
+          c.fillStyle = "rgba(0,0,0,0.16)";
+          if (v[2]) c.fillRect(v[0] - 9, v[1] - 17, 22, 44); else c.fillRect(v[0] - 17, v[1] - 9, 44, 22);
+          c.fillStyle = v[3];
+          if (v[2]) c.fillRect(v[0] - 11, v[1] - 22, 22, 44); else c.fillRect(v[0] - 22, v[1] - 11, 44, 22);
+          c.fillStyle = "rgba(30,40,60,0.55)";
+          if (v[2]) c.fillRect(v[0] - 8, v[1] - 8, 16, 12); else c.fillRect(v[0] - 8, v[1] - 8, 12, 16);
+        }
+      }
+
+      function drawWorld(c, style, det, R, tt) {
+        const x0 = R[0] - 160, y0 = R[1] - 160, x1 = R[2] + 160, y1 = R[3] + 160;
+        const k0 = Math.floor((x0 - X0) / PX) - 1, k1 = Math.ceil((x1 - X0) / PX) + 1, j0 = Math.floor((y0 - Y0) / PY) - 1, j1 = Math.ceil((y1 - Y0) / PY) + 1;
+        const avV = (k) => k !== 0 && ((k % 7) + 7) % 7 === 0, avH = (j) => j !== 0 && ((j % 4) + 4) % 4 === 0;
+        c.lineCap = "butt";
+        c.strokeStyle = CASE; c.lineWidth = SW; c.beginPath();
+        for (let k = k0; k <= k1; k++) { if (avV(k)) continue; const x = X0 + PX * k; c.moveTo(x, y0); c.lineTo(x, y1); }
+        for (let j = j0; j <= j1; j++) { if (avH(j)) continue; const y = Y0 + PY * j; c.moveTo(x0, y); c.lineTo(x1, y); }
+        c.stroke();
+        c.strokeStyle = ACASE; c.lineWidth = 130; c.beginPath();
+        for (let k = k0; k <= k1; k++) { if (!avV(k)) continue; const x = X0 + PX * k; c.moveTo(x, y0); c.lineTo(x, y1); }
+        for (let j = j0; j <= j1; j++) { if (!avH(j)) continue; const y = Y0 + PY * j; c.moveTo(x0, y); c.lineTo(x1, y); }
+        c.stroke();
+        c.strokeStyle = ROAD; c.lineWidth = SW - 28; c.beginPath();
+        for (let k = k0; k <= k1; k++) { if (avV(k)) continue; const x = X0 + PX * k; c.moveTo(x, y0); c.lineTo(x, y1); }
+        for (let j = j0; j <= j1; j++) { if (avH(j)) continue; const y = Y0 + PY * j; c.moveTo(x0, y); c.lineTo(x1, y); }
+        c.stroke();
+        c.strokeStyle = AROAD; c.lineWidth = 102; c.beginPath();
+        for (let k = k0; k <= k1; k++) { if (!avV(k)) continue; const x = X0 + PX * k; c.moveTo(x, y0); c.lineTo(x, y1); }
+        for (let j = j0; j <= j1; j++) { if (!avH(j)) continue; const y = Y0 + PY * j; c.moveTo(x0, y); c.lineTo(x1, y); }
+        c.stroke();
+        if (det >= 1) {
+          c.setLineDash([30, 30]); c.lineWidth = 3.5; c.strokeStyle = "#e6e0c6"; c.beginPath();
+          for (let k = k0; k <= k1; k++) { if (avV(k)) continue; const x = X0 + PX * k; c.moveTo(x, y0); c.lineTo(x, y1); }
+          for (let j = j0; j <= j1; j++) { if (avH(j)) continue; const y = Y0 + PY * j; c.moveTo(x0, y); c.lineTo(x1, y); }
+          c.stroke();
+          c.setLineDash([]);
+        }
+        if (style === 0) {
+          c.fillStyle = BLDG; c.beginPath();
+          for (let b = 0; b < BLOCKS.length; b++) {
+            const B = BLOCKS[b];
+            if (B.x1 < x0 || B.x0 > x1 || B.y1 < y0 || B.y0 > y1) continue;
+            for (let i = 0; i < B.houses.length; i++) { const h = B.houses[i]; c.rect(h.x - h.w / 2, h.y - h.h / 2, h.w, h.h); }
+          }
+          c.fill();
+        } else {
+          for (let b = 0; b < BLOCKS.length; b++) {
+            const B = BLOCKS[b];
+            if (B.x1 < x0 || B.x0 > x1 || B.y1 < y0 || B.y0 > y1) continue;
+            for (let i = 0; i < B.houses.length; i++) {
+              const h = B.houses[i];
+              if (h.x + 90 < x0 || h.x - 90 > x1 || h.y + 140 < y0 || h.y - 140 > y1) continue;
+              drawHouse(c, h, det);
+            }
+          }
+          drawVehicles(c, tt);
+        }
+        /* delivery scooter on the street above the target block */
+        const sx = 300 + (tt - 3.0) * 320, sy = 384;
+        if (style === 0) {
+          c.fillStyle = "#ff6a1a"; c.strokeStyle = "#ffffff"; c.lineWidth = 10;
+          c.beginPath(); c.arc(sx, sy, 24, 0, TAU); c.stroke(); c.fill();
+        } else {
+          c.fillStyle = "rgba(0,0,0,0.2)"; c.beginPath(); c.arc(sx + 3, sy + 5, 14, 0, TAU); c.fill();
+          c.fillStyle = "#ff6a1a"; c.strokeStyle = "#ffffff"; c.lineWidth = 4;
+          c.beginPath(); c.arc(sx, sy, 13, 0, TAU); c.stroke(); c.fill();
+          c.fillStyle = "#ffffff"; c.beginPath(); c.arc(sx, sy, 4, 0, TAU); c.fill();
+        }
+      }
+
+      /* ================= levels 2 to 5 ================= */
+      const NC = document.createElement("canvas");
+      NC.width = 480; NC.height = 270;
+      (function () {
+        const g = NC.getContext("2d"), im = g.createImageData(480, 270), d = im.data;
+        for (let j = 0; j < 270; j++) {
+          for (let i = 0; i < 480; i++) {
+            const q = fbm3(i * 0.03 + 11.3, j * 0.03 + 4.7, 0.5, 5, 4), o = (j * 480 + i) * 4;
+            if (q < 0.5) { d[o] = 36; d[o + 1] = 92; d[o + 2] = 52; d[o + 3] = cl((0.5 - q) * 3.2) * 200; }
+            else { d[o] = 196; d[o + 1] = 176; d[o + 2] = 118; d[o + 3] = cl((q - 0.5) * 3.4) * 200; }
+          }
+        }
+        g.putImageData(im, 0, 0);
+      })();
+
+      function pathPts(c, S) {
+        c.beginPath();
+        c.moveTo(S[0][0], S[0][1]);
+        for (let i = 1; i < S.length; i++) c.lineTo(S[i][0], S[i][1]);
+      }
+      function strokeVar(c, S, col, ws, add) {
+        c.strokeStyle = col; c.lineCap = "round";
+        for (let i = 1; i < S.length; i++) {
+          c.lineWidth = S[i][2] * ws + add;
+          c.beginPath(); c.moveTo(S[i - 1][0], S[i - 1][1]); c.lineTo(S[i][0], S[i][1]); c.stroke();
+        }
+      }
+      function label(c, txt, x, y, size, wt, col, rot, ital, halo) {
+        c.save();
+        c.translate(x, y);
+        if (rot) c.rotate(rot);
+        c.font = (ital ? "italic " : "") + wt + " " + size + "px Inter, sans-serif";
+        c.textAlign = "center"; c.textBaseline = "middle"; c.lineJoin = "round"; c.lineWidth = 7;
+        c.strokeStyle = halo; c.strokeText(txt, 0, 0);
+        c.fillStyle = col; c.fillText(txt, 0, 0);
+        c.restore();
+      }
+      function rrect(c, x, y, w, h, r) {
+        c.beginPath(); c.moveTo(x + r, y);
+        c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r);
+        c.closePath();
+      }
+      const WATER = "#86c0e2";
+
+      function landPath2(c) {
+        pathPts(c, SH2);
+        c.lineTo(SH2[SH2.length - 1][0], -800);
+        c.lineTo(SH2[0][0], -800);
+        c.closePath();
+      }
+      function mixHex(a, b, t) {
+        const f = (h) => [parseInt(h.substr(1, 2), 16), parseInt(h.substr(3, 2), 16), parseInt(h.substr(5, 2), 16)];
+        const p = f(a), q = f(b);
+        return "rgb(" + Math.round(mix(p[0], q[0], t)) + "," + Math.round(mix(p[1], q[1], t)) + "," + Math.round(mix(p[2], q[2], t)) + ")";
+      }
+      /* PM: 0 = the globe's own colours at hand-off, 1 = the lighter map palette */
+      let PM = 0;
+      function drawL2(c) {
+        c.fillStyle = mixHex("#1e65a3", "#2f7fb3", PM); c.fillRect(-3000, -3000, W + 6000, H + 6000);
+        c.lineJoin = "round"; c.lineCap = "round";
+        const bands = [[170, "#216eac", "#3d8fc2"], [110, "#2578b8", "#5aa6d2"], [60, "#2b81c4", "#7bb9de"], [50, "#2b81c4", WATER]];
+        for (let i = 0; i < bands.length; i++) { c.strokeStyle = mixHex(bands[i][1], bands[i][2], PM); c.lineWidth = bands[i][0]; pathPts(c, SH2); c.stroke(); }
+        landPath2(c); c.fillStyle = mixHex("#477e4c", "#6aa357", PM); c.fill();
+        c.save();
+        landPath2(c); c.clip();
+        c.imageSmoothingEnabled = true;
+        c.globalAlpha = 0.6 * PM;
+        for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) c.drawImage(NC, i * W, j * H, W, H);
+        /* the urban area around the target */
+        c.globalAlpha = PM;
+        const rb = mb(71);
+        c.beginPath();
+        for (let i = 0; i < 28; i++) {
+          const a = (i / 28) * TAU, k = 0.86 + 0.24 * rb(), x = CX + Math.cos(a) * 230 * k, y = CY + 5 + Math.sin(a) * 140 * k;
+          if (i === 0) c.moveTo(x, y); else c.lineTo(x, y);
+        }
+        c.closePath();
+        c.fillStyle = "#d3e1bd"; c.fill();
+        c.strokeStyle = "#b9c9a0"; c.lineWidth = 2; c.stroke();
+        c.save();
+        c.clip();
+        c.strokeStyle = "rgba(255,255,255,0.35)"; c.lineWidth = 1; c.beginPath();
+        for (let x = 700; x < 1230; x += 14) { c.moveTo(x, 380); c.lineTo(x, 700); }
+        for (let y = 380; y < 700; y += 10) { c.moveTo(700, y); c.lineTo(1230, y); }
+        c.stroke();
+        c.restore();
+        c.restore();
+        c.globalAlpha = PM;
+        strokeVar(c, RV2, "#6aaad0", 1, 2.5);
+        strokeVar(c, RV2, WATER, 1, 0);
+        c.strokeStyle = "rgba(255,255,255,0.45)"; c.lineWidth = 1.5; pathPts(c, SH2); c.stroke();
+        const cities = [[420, 300], [700, 395], [1410, 470], [1710, 250], [1560, 540], [260, 440]];
+        for (let i = 0; i < cities.length; i++) {
+          c.fillStyle = "#f7f3e6"; c.strokeStyle = "#44505a"; c.lineWidth = 3;
+          c.beginPath(); c.arc(cities[i][0], cities[i][1], 8, 0, TAU); c.fill(); c.stroke();
+        }
+        label(c, "Port Aldern", 960, 392, 32, 700, "#2f3b2f", 0, false, "rgba(255,255,255,0.85)");
+        label(c, "Aldern Bay", 700, 800, 38, 500, "rgba(255,255,255,0.8)", 0, true, "rgba(30,90,140,0.35)");
+        c.globalAlpha = 1;
+      }
+
+      function drawL3(c, tt) {
+        c.fillStyle = BLOCKC; c.fillRect(0, 0, W, H);
+        c.save();
+        c.translate(CX, CY); c.scale(0.1, 0.1); c.translate(-CX, -CY);
+        drawWorld(c, 0, 0, isect(VIEW, CX - 9600, CY - 5400, CX + 9600, CY + 5400), tt);
+        c.restore();
+        /* park */
+        rrect(c, PK.x0, PK.y0, PK.x1 - PK.x0, PK.y1 - PK.y0, 14);
+        c.fillStyle = "#bfe2ad"; c.fill(); c.strokeStyle = "#a5cf92"; c.lineWidth = 3; c.stroke();
+        const pr = mb(9);
+        c.fillStyle = "#98c984";
+        for (let i = 0; i < 26; i++) { c.beginPath(); c.arc(PK.x0 + 10 + pr() * 140, PK.y0 + 10 + pr() * 92, 4 + pr() * 3, 0, TAU); c.fill(); }
+        c.fillStyle = WATER; c.beginPath(); c.ellipse(1254, 333, 38, 20, 0, 0, TAU); c.fill();
+        c.strokeStyle = "#6aaad0"; c.lineWidth = 2; c.stroke();
+        /* sea, river, shore */
+        pathPts(c, SH3);
+        c.lineTo(3200, 1800); c.lineTo(-1400, 1800); c.closePath();
+        c.fillStyle = WATER; c.fill();
+        c.strokeStyle = "#6aaad0"; c.lineWidth = 3; pathPts(c, SH3); c.stroke();
+        c.fillStyle = "#efeadc";
+        for (let i = 0; i < 3; i++) { const px = 520 + i * 90; c.fillRect(px - 4, shoreY(px) - 6, 8, 54); }
+        strokeVar(c, RV3, "#6aaad0", 1, 6);
+        strokeVar(c, RV3, WATER, 1, 0);
+        c.lineCap = "butt";
+        c.strokeStyle = ACASE; c.lineWidth = 13; c.beginPath(); c.moveTo(1506, 535); c.lineTo(1506, 655); c.stroke();
+        c.strokeStyle = AROAD; c.lineWidth = 10; c.beginPath(); c.moveTo(1506, 535); c.lineTo(1506, 655); c.stroke();
+        label(c, "Harbor St", 700, 763, 28, 600, "#4a4f57", 0, false, "rgba(255,252,240,0.95)");
+        label(c, "Mill Ave", 330, 470, 28, 600, "#4a4f57", -PI / 2, false, "rgba(255,252,240,0.95)");
+        label(c, "Mill Park", 1254, 377, 28, 600, "#3c6b3a", 0, false, "rgba(205,236,190,0.95)");
+        label(c, "Aldern River", 1722, 388, 28, 600, "#2f6f98", -0.78, true, "rgba(134,192,226,0.95)");
+      }
+
+      function drawL4(c, tt) {
+        c.fillStyle = LAWN; c.fillRect(0, 0, W, H);
+        drawWorld(c, 1, 1, isect(VIEW, 0, 0, W, H), tt);
+      }
+      function drawL5(c, tt) {
+        c.save();
+        c.translate(CX, CY); c.scale(4, 4); c.translate(-CX, -CY);
+        c.fillStyle = LAWN; c.fillRect(0, 0, W, H);
+        drawWorld(c, 1, 2, isect(VIEW, 720, 405, 1200, 675), tt);
+        c.restore();
+      }
+      function isect(R, x0, y0, x1, y1) { return [Math.max(R[0], x0), Math.max(R[1], y0), Math.min(R[2], x1), Math.min(R[3], y1)]; }
+
+      /* ================= clouds that fly past the camera ================= */
+      const WISPS = [];
+      (function () {
+        const r = mb(5);
+        for (let i = 0; i < 6; i++) {
+          const puffs = [];
+          for (let k = 0; k < 7; k++) puffs.push([(r() - 0.5) * 2.2, (r() - 0.5) * 0.8, 0.45 + r() * 0.6]);
+          WISPS.push({ ang: (i / 6) * TAU + r() * 0.8, r0: 110 + r() * 120, a: 0.5 + r() * 0.55, len: 1.6 + r() * 0.5, size: 90 + r() * 70, puffs: puffs });
+        }
+      })();
+      function drawWisps(c, Ax, Ay, lnZ) {
+        for (let i = 0; i < WISPS.length; i++) {
+          const w = WISPS[i], q = (lnZ - w.a) / w.len;
+          if (q <= 0 || q >= 1) continue;
+          const al = Math.pow(Math.sin(PI * q), 1.3) * 0.85, g = Math.exp(1.3 * (lnZ - w.a)), sz = w.size * Math.exp(1.5 * (lnZ - w.a));
+          const px = Ax + Math.cos(w.ang) * w.r0 * g, py = Ay + Math.sin(w.ang) * w.r0 * g * 0.8;
+          for (let k = 0; k < w.puffs.length; k++) {
+            const p = w.puffs[k], rr = sz * p[2], cx = px + p[0] * sz * 0.9, cy = py + p[1] * sz * 0.9;
+            c.save();
+            c.translate(cx, cy); c.scale(1, 0.5);
+            const gr = c.createRadialGradient(0, 0, 0, 0, 0, rr);
+            gr.addColorStop(0, "rgba(255,255,255," + (0.55 * al).toFixed(3) + ")");
+            gr.addColorStop(0.55, "rgba(250,252,255," + (0.28 * al).toFixed(3) + ")");
+            gr.addColorStop(1, "rgba(250,252,255,0)");
+            c.fillStyle = gr;
+            c.fillRect(-rr, -rr, rr * 2, rr * 2);
+            c.restore();
+          }
+        }
+      }
+      function drawDot(c, x, y, al) {
+        if (al <= 0.001) return;
+        const g = c.createRadialGradient(x, y, 0, x, y, 28);
+        g.addColorStop(0, "rgba(255,226,140," + (0.8 * al).toFixed(3) + ")");
+        g.addColorStop(1, "rgba(255,200,80,0)");
+        c.fillStyle = g; c.beginPath(); c.arc(x, y, 28, 0, TAU); c.fill();
+        c.fillStyle = "rgba(255,252,232," + al.toFixed(3) + ")"; c.beginPath(); c.arc(x, y, 4.5, 0, TAU); c.fill();
+        c.strokeStyle = "rgba(255,150,30," + (0.95 * al).toFixed(3) + ")"; c.lineWidth = 2.5; c.beginPath(); c.arc(x, y, 8, 0, TAU); c.stroke();
+      }
+
+      /* ================= camera and compositing ================= */
+      const cv = document.getElementById("cv"), ctx = cv.getContext("2d");
+      const tmpC = document.createElement("canvas");
+      tmpC.width = W; tmpC.height = H;
+      const tx = tmpC.getContext("2d");
+      let VIEW = [0, 0, W, H];
+
+      function paintLevel(c, n, Ax, Ay, s, tt) {
+        c.save();
+        c.translate(Ax, Ay); c.scale(s, s); c.translate(-CX, -CY);
+        if (n !== 1) { c.beginPath(); c.rect(0, 0, W, H); c.clip(); }
+        if (n === 1) drawL2(c); else if (n === 2) drawL3(c, tt); else if (n === 3) drawL4(c, tt); else drawL5(c, tt);
+        c.restore();
+      }
+      function feather(c, Ax, Ay, s, fw) {
+        if (fw < 0.5) return;
+        const L = Ax - CX * s, Rr = Ax + CX * s, Tp = Ay - CY * s, Bt = Ay + CY * s;
+        c.save();
+        c.setTransform(1, 0, 0, 1, 0, 0);
+        c.globalCompositeOperation = "destination-out";
+        const stops = (g) => { g.addColorStop(0, "rgba(0,0,0,1)"); g.addColorStop(0.5, "rgba(0,0,0,0.35)"); g.addColorStop(1, "rgba(0,0,0,0)"); return g; };
+        c.fillStyle = stops(c.createLinearGradient(L, 0, L + fw, 0)); c.fillRect(L - 4, Tp - 4, fw + 4, Bt - Tp + 8);
+        c.fillStyle = stops(c.createLinearGradient(Rr, 0, Rr - fw, 0)); c.fillRect(Rr - fw, Tp - 4, fw + 4, Bt - Tp + 8);
+        c.fillStyle = stops(c.createLinearGradient(0, Tp, 0, Tp + fw)); c.fillRect(L - 4, Tp - 4, Rr - L + 8, fw + 4);
+        c.fillStyle = stops(c.createLinearGradient(0, Bt, 0, Bt - fw)); c.fillRect(L - 4, Bt - fw, Rr - L + 8, fw + 4);
+        c.restore();
+      }
+
+      /* round, wide-feathered reveal for the globe-to-region hand-off */
+      function radialMask(c, Ax, Ay, s) {
+        const k = 1 - sstep(0.55, 0.95, s);
+        if (k < 0.002) return;
+        const ro = 700 * s;
+        c.save();
+        c.setTransform(1, 0, 0, 1, 0, 0);
+        c.globalCompositeOperation = "destination-out";
+        const g = c.createRadialGradient(Ax, Ay, 0, Ax, Ay, ro);
+        g.addColorStop(0, "rgba(0,0,0,0)");
+        g.addColorStop(0.3, "rgba(0,0,0,0)");
+        g.addColorStop(0.65, "rgba(0,0,0," + (0.55 * k).toFixed(3) + ")");
+        g.addColorStop(1, "rgba(0,0,0," + k.toFixed(3) + ")");
+        c.fillStyle = g;
+        c.fillRect(0, 0, W, H);
+        c.restore();
+      }
+
+      function draw(t) {
+        const tt = Math.min(t, TFREEZE);
+        PM = sstep(2.0, 3.0, tt);
+        const lnZ = camU(tt) * LNTOT;
+        const s = [];
+        for (let n = 0; n < 5; n++) s.push(Math.exp(lnZ - LP[n]));
+        const a = spin(tt), tp = projTarget(a);
+        const t1x = CX + GR * GK * tp[0], t1y = CY - GR * GK * tp[1];
+        const wc = sstep(0, 1, cl(lnZ / 1.6));
+        const Ax = mix(t1x, CX, wc), Ay = mix(t1y, CY, wc);
+        VIEW = [CX + (0 - Ax) / s[3], CY + (0 - Ay) / s[3], CX + (W - Ax) / s[3], CY + (H - Ay) / s[3]];
+
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.globalAlpha = 1;
+        ctx.globalCompositeOperation = "source-over";
+        let base = 0;
+        for (let n = 1; n < 5; n++) if (s[n] >= 0.9999) base = n;
+        if (base === 0) drawL1(ctx, Ax, Ay, s[0], tp, a, tt, lnZ);
+        else paintLevel(ctx, base, Ax, Ay, s[base], tt);
+
+        for (let m = base + 1; m < 5; m++) {
+          const am = sstep(0.2, 0.34, s[m]);
+          if (am <= 0.001) continue;
+          tx.setTransform(1, 0, 0, 1, 0, 0);
+          tx.globalAlpha = 1;
+          tx.globalCompositeOperation = "source-over";
+          tx.clearRect(0, 0, W, H);
+          paintLevel(tx, m, Ax, Ay, s[m], tt);
+          if (m === 1) radialMask(tx, Ax, Ay, s[m]);
+          else feather(tx, Ax, Ay, s[m], 0.07 * W * s[m] * cl((1 - s[m]) / 0.2));
+          ctx.globalAlpha = am;
+          ctx.drawImage(tmpC, 0, 0);
+          ctx.globalAlpha = 1;
+        }
+
+        drawWisps(ctx, Ax, Ay, lnZ);
+        drawDot(ctx, Ax, Ay, 1 - sstep(6.2, 6.5, tt));
+      }
+
+      /* ---------- baselines (hidden states live in CSS) ---------- */
+      gsap.set("#pin", { y: -520 });
+      gsap.set("#pinS", { transformOrigin: "60px 146px" });
+      gsap.set(".ring", { scale: 0.3 });
+      gsap.set("#card", { y: 90 });
+      gsap.set("#lkMark", { scale: 0.6 });
+      gsap.set("#lkWm", { y: 24 });
+      gsap.set("#lkTag", { y: 14 });
+      draw(0);
+
+      /* ---------- timeline ---------- */
+      const tl = gsap.timeline({ paused: true });
+      tl.to({ v: 0 }, { v: 1, duration: DUR, ease: "none", onUpdate: () => draw(tl.time()) }, 0);
+
+      /* the pin drops on the roof, with a squash and two bounces */
+      tl.to("#pin", { opacity: 1, duration: 0.1, ease: "none" }, 6.3);
+      tl.to("#pin", { y: 0, duration: 0.35, ease: "power2.in" }, 6.3);
+      tl.to("#pinS", { scaleX: 1.12, scaleY: 0.84, duration: 0.07, ease: "power2.out" }, 6.65);
+      tl.to("#pinS", { scaleX: 1, scaleY: 1, duration: 0.28, ease: "power2.out" }, 6.72);
+      tl.to("#pin", { y: -34, duration: 0.14, ease: "power2.out" }, 6.65);
+      tl.to("#pin", { y: 0, duration: 0.2, ease: "power2.in" }, 6.79);
+      tl.to("#pin", { y: -9, duration: 0.08, ease: "power2.out" }, 6.99);
+      tl.to("#pin", { y: 0, duration: 0.1, ease: "power2.in" }, 7.07);
+
+      /* pulse rings */
+      tl.set("#ringA", { scale: 0.3, opacity: 0.9 }, 6.65);
+      tl.to("#ringA", { scale: 3.4, opacity: 0, duration: 1.1, ease: "power2.out" }, 6.65);
+      tl.set("#ringB", { scale: 0.3, opacity: 0.9 }, 7.15);
+      tl.to("#ringB", { scale: 3.4, opacity: 0, duration: 0.9, ease: "power2.out" }, 7.15);
+
+      /* courier card */
+      tl.to("#card", { y: 0, opacity: 1, duration: 0.5, ease: "expo.out" }, 6.5);
+
+      /* card and pin clear, the map dims */
+      tl.to("#card", { y: 30, opacity: 0, duration: 0.25, ease: "power2.in" }, 8.0);
+      tl.to("#pin", { opacity: 0, duration: 0.25, ease: "power2.in" }, 8.0);
+      tl.to("#dim", { opacity: 0.9, duration: 0.5, ease: "power2.inOut" }, 8.0);
+
+      /* lockup, settled by 8.75 s */
+      tl.to("#lkMark", { scale: 1, opacity: 1, duration: 0.5, ease: "expo.out" }, 8.25);
+      tl.to("#lkWm", { y: 0, opacity: 1, duration: 0.45, ease: "expo.out" }, 8.3);
+      tl.to("#lkTag", { y: 0, opacity: 1, duration: 0.35, ease: "power2.out" }, 8.4);
+
+      tl.set({}, {}, DUR);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

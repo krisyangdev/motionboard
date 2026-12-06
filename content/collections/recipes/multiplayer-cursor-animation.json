@@ -137,10 +137,10 @@
     "card-flip-animation",
     "3d-tilted-ui-depth-of-field",
     "focus-hop",
+    "arrow-animation",
     "bar-chart-animation",
     "chat-animation",
-    "confetti-success-animation",
-    "control-driven-change"
+    "confetti-success-animation"
   ],
   "en": {
     "keyword": "Multiplayer Cursor Animation",
