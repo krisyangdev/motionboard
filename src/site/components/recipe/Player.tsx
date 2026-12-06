@@ -84,7 +84,8 @@ export function Film({ src, start, mobileSrc, poster, posterSmall, name, alt, tr
       >
         {/* keyed so a new source remounts the video and autoplays */}
         {/* The poster is an image in the markup (not the video's poster attribute) so it downloads with the page, at
-            960px on phones; the video paints over it once it has a frame. */}
+            960px on phones; the video paints over it once it has a frame. Only the recipe film's poster is the LCP
+            image; the original clip's poster loads lazily so it does not compete with it on pages that show an original. */}
         <img
           src={poster}
           srcSet={posterSmall ? `${posterSmall} 960w, ${poster} 1920w` : undefined}
@@ -93,8 +94,7 @@ export function Film({ src, start, mobileSrc, poster, posterSmall, name, alt, tr
           aria-hidden={alt ? undefined : true}
           width={1920}
           height={1080}
-          fetchPriority="high"
-          elementtiming="poster"
+          {...(slug ? { fetchPriority: 'high' as const, elementtiming: 'poster' } : { loading: 'lazy' as const })}
           decoding="async"
           className="absolute inset-0 size-full object-cover"
         />
