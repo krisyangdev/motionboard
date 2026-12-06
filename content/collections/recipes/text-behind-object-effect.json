@@ -124,7 +124,17 @@
     }
   },
   "published": "2026-10-30",
-  "updated": "2026-11-26",
+  "updated": "2026-12-06",
+  "related": [
+    "text-object-interleave",
+    "3d-ribbon-text-animation",
+    "prompt-carousel",
+    "scrolling-text-animation",
+    "aurora-background",
+    "branching-growth",
+    "gradient-text-animation",
+    "iris-transition"
+  ],
   "en": {
     "keyword": "Text Behind Object Effect",
     "demand": {

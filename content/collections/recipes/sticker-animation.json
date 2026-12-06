@@ -118,7 +118,17 @@
     }
   },
   "published": "2026-12-01",
-  "updated": "2026-12-01",
+  "updated": "2026-12-06",
+  "related": [
+    "dither-effect",
+    "bar-chart-animation",
+    "phone-mockup-animation",
+    "before-and-after-slider",
+    "app-icon-animation",
+    "blur-text-animation",
+    "button-click-animation",
+    "checkmark-animation"
+  ],
   "en": {
     "keyword": "Sticker Animation",
     "demand": {

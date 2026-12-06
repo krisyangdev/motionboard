@@ -118,7 +118,17 @@
     }
   },
   "published": "2026-12-02",
-  "updated": "2026-12-02",
+  "updated": "2026-12-06",
+  "related": [
+    "glow-logo-animation",
+    "logo-outro",
+    "app-icon-animation",
+    "qr-code-animation",
+    "datamosh-effect",
+    "domino-wave",
+    "flipbook-animation",
+    "glass-droplet-split"
+  ],
   "en": {
     "keyword": "Logo Carousel",
     "demand": {

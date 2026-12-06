@@ -2,7 +2,7 @@
 
 Motionboard shot name: Dot-Matrix Glyph
 
-A graphic is quantized onto a circular dot-matrix display, and every frame of its rotation or change snaps to the dot grid.
+A dot matrix animation draws motion on a grid of dots that are either lit or dark. Here a graphic is quantized onto a circular LED-style display, and every frame of its rotation snaps to the dot grid.
 
 - Position in a launch film: Features
 - Slug: dot-matrix-animation

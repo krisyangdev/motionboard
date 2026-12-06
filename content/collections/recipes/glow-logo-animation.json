@@ -118,7 +118,17 @@
     }
   },
   "published": "2026-12-02",
-  "updated": "2026-12-02",
+  "updated": "2026-12-06",
+  "related": [
+    "app-icon-animation",
+    "logo-carousel",
+    "shooting-star-animation",
+    "logo-outro",
+    "blur-text-animation",
+    "button-click-animation",
+    "checkmark-animation",
+    "chromatic-aberration-text-effect"
+  ],
   "en": {
     "keyword": "Glow Logo Animation",
     "demand": {

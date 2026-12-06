@@ -124,7 +124,17 @@
     }
   },
   "published": "2026-10-30",
-  "updated": "2026-11-26",
+  "updated": "2026-12-06",
+  "related": [
+    "dither-effect",
+    "tv-static-effect",
+    "pixel-transition",
+    "chromatic-aberration-text-effect",
+    "bar-chart-animation",
+    "card-flip-animation",
+    "chat-animation",
+    "confetti-success-animation"
+  ],
   "en": {
     "keyword": "Dot Matrix Animation",
     "demand": {
@@ -132,15 +142,19 @@
       "note": "US monthly search volume 110 for \"dot matrix animation\" (DataForSEO keyword overview)",
       "checked": "2026-11-15"
     },
-    "title": "Dot Matrix Animation: LED Display Recipe",
-    "description": "A graphic is quantized onto a 481-dot circular display, and each rotation frame snaps to the grid. Make it with Claude Code or Codex from the free recipe.",
-    "lede": "A graphic is quantized onto a circular dot-matrix display, and every frame of its rotation or change snaps to the dot grid.",
+    "title": "Dot Matrix Animation: LED Matrix Display Recipe",
+    "description": "A dot matrix animation lights a grid of LED-style dots on and off. This recipe maps a graphic onto a 481-dot round display. Use Claude Code or Codex.",
+    "lede": "A dot matrix animation draws motion on a grid of dots that are either lit or dark. Here a graphic is quantized onto a circular LED-style display, and every frame of its rotation snaps to the dot grid.",
     "name": "Dot Matrix Animation",
     "ownName": "Dot-Matrix Glyph",
     "body": [
       {
         "h2": "How to make a Dot Matrix Animation with Claude Code or Codex",
         "body": "Build a 25 x 25 grid cropped to a circle of radius 12.3 cells (481 dots), with dot diameter at 60% of the pitch. On every frame, rotate a vector glyph (arrow, hourglass, bell with badge, letter M) by the current angle and test whether each cell's rotated position falls inside the shape. Lit dots are white, unlit dots #1a1713, and dots switch with a hard cut, with no glow and no trail.\n\nEach rotation covers 120 degrees with cubic-bezier(0.16,1,0.3,1) and gets longer shot by shot: 0.8, 1.15, 1.6 and 2.0 s. Alternate them with crown close-ups at zoom 4.2, 4.8 and 3.3 with depth of field. Eight hard-cut shots fill 11 s under a 20 degree perspective camera. On the end card the dots spell the name letter by letter every 0.1 s from 8.8 s.\n\nPress the copy button on the recipe page and paste it into Claude Code or Codex, or run npx skills add krisyangdev/motionboard. The agent renders an MP4 with HyperFrames, or ports the GSAP timeline to your site with your own glyphs."
+      },
+      {
+        "h2": "How do you make a dot matrix or LED matrix animation?",
+        "body": "Real LED matrix panels, such as 8 x 8 or 32 x 32 boards driven by an Arduino or a Raspberry Pi, play an animation as a list of frames, and each frame says which LEDs are on. In After Effects the closest look comes from a grid of dot shapes made with the Repeater, with each dot's opacity linked to the footage brightness.\n\nThis recipe computes the frame itself: it tests every dot's position against the rotated glyph and lights the dots inside, so each frame is a clean on and off pattern. A square grid gives the classic panel look; this film crops the grid to a circle of 481 dots, like a speaker grille."
       }
     ],
     "alt": "A round speaker grille whose dot matrix of white lights forms a shape, next to the text \"120 Hz.\"",
@@ -152,6 +166,10 @@
       [
         "Can I build a dot matrix display in the browser?",
         "Yes. Draw the grid with canvas or SVG circles and, for each dot, test whether it lies inside the shape at the current angle. The test runs per frame, so the same code renders to MP4 or runs live on a page."
+      ],
+      [
+        "Can I run this on a real LED matrix?",
+        "The per-dot test produces an on or off value for every dot, which is the frame data an LED panel needs. The recipe itself renders video or runs on a web page, so sending the frames to hardware takes extra code and a grid that matches your panel's wiring."
       ],
       [
         "Is the Dot Matrix Animation recipe free to use?",
@@ -166,15 +184,19 @@
       "note": "Google autocomplete for \"点阵动画\": 点阵动画",
       "checked": "2026-11-28"
     },
-    "title": "点阵动画：圆形点阵屏示例与配方",
-    "description": "图形被量化到 481 个点组成的圆形点阵屏上，旋转的每一帧都对齐到点阵。用免费配方，让 Claude Code 或 Codex 做出这段点阵动画。",
-    "lede": "图形被量化到圆形点阵屏上，旋转或变化时每一帧都对齐到点阵。",
+    "title": "点阵动画：LED 圆形点阵屏示例与配方",
+    "description": "点阵动画让一排排 LED 风格的点亮起、熄灭。图形被量化到 481 个点的圆形点阵屏上并旋转。让 Claude Code 或 Codex 按免费配方做出这段点阵动画。",
+    "lede": "点阵动画在由亮点和暗点组成的网格上表现运动。这里图形被量化到 LED 风格的圆形点阵屏上，旋转的每一帧都对齐到点阵。",
     "name": "点阵动画",
     "ownName": "点阵量化",
     "body": [
       {
         "h2": "用 Claude Code 或 Codex 做点阵动画",
         "body": "做一个 25 x 25 的网格，裁成半径 12.3 格的圆（481 个点），点的直径是间距的 60%。每一帧把矢量图形（箭头、沙漏、带角标的铃铛、字母 M）按当前角度旋转，再判断每个格子旋转后的位置是否落在图形内。亮点为白色，暗点 #1a1713，点的开关是硬切，没有辉光和拖尾。\n\n每次旋转 120°，缓动 cubic-bezier(0.16,1,0.3,1)，时长逐镜头加长：0.8、1.15、1.6、2.0 秒，中间穿插表冠特写（缩放 4.2、4.8、3.3，带景深）。11 秒里有 8 个硬切镜头，用 20° 视场的透视相机。结尾画面从 8.8 秒起，每 0.1 秒用点阵拼出一个字母。\n\n在配方页点复制按钮，粘贴给 Claude Code 或 Codex，也可以运行 npx skills add krisyangdev/motionboard 安装技能。智能体会用 HyperFrames 渲染 MP4，或者把 GSAP 时间线移植到你的网站，图形换成你自己的。"
+      },
+      {
+        "h2": "怎样做点阵或 LED 点阵动画？",
+        "body": "真实的 LED 点阵屏，比如由 Arduino 或树莓派驱动的 8 x 8、32 x 32 面板，把动画存成一串帧，每一帧说明哪些 LED 亮。在 After Effects 里，最接近的做法是用 Repeater 做一个圆点网格，让每个点的不透明度跟随素材亮度。\n\n这份配方自己算出每一帧：把每个点的位置和旋转后的图形做判断，落在里面的点就亮，所以每一帧都是干净的亮灭图案。方形网格是经典点阵屏的样子；这支片子把网格裁成 481 个点的圆，像一块音箱面板。"
       }
     ],
     "alt": "圆形音箱面板上的白色点阵灯拼出图形，旁边写着 120 Hz。",
@@ -186,6 +208,10 @@
       [
         "能在浏览器里做点阵屏吗？",
         "可以。用 canvas 或 SVG 圆点画出网格，对每个点判断它在当前角度下是否落在图形内。判断逐帧运行，同一份代码既能渲染成 MP4，也能在网页里实时运行。"
+      ],
+      [
+        "能在真实的 LED 点阵屏上运行吗？",
+        "逐点判断会给每个点一个亮或灭的值，这正是 LED 面板需要的帧数据。配方本身渲染视频或在网页里运行，要把帧送到硬件上，还需要额外的代码，以及和你的面板接线一致的网格。"
       ],
       [
         "点阵动画配方可以免费使用吗？",

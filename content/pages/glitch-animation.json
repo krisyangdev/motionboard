@@ -1,0 +1,250 @@
+{
+  "id": "glitch-animation",
+  "kind": "hub",
+  "path": "/glitch-animation/",
+  "updated": "2026-12-06",
+  "en": {
+    "title": "Glitch Animation and Digital Glitch Effects Made with Code",
+    "description": "7 glitch animation recipes from launch films: glitch effect, datamosh, chromatic aberration, pixel transition, TV static, dither and dot matrix.",
+    "h1": "Glitch animation and digital glitch effects",
+    "short": "7 glitch and digital-noise recipes from real launch films. Open one and copy it to your agent.",
+    "lede": "A glitch animation breaks a clean picture on purpose: slices of the frame slide sideways, colour channels split, blocks of pixels freeze or stream, and noise fills the screen. People search for it by name every month: glitch effect about 6,600 times in the US, datamosh 4,400, glitch logo 1,000 and glitch animation 720. These 7 recipes show each variant as it appears in a launch film. Every film is built in code with HyperFrames and GSAP and is shown next to the original clip, with frame timing for every burst.",
+    "blocks": [
+      {
+        "t": "films",
+        "slugs": [
+          "glitch-effect",
+          "datamosh-effect",
+          "chromatic-aberration-text-effect",
+          "pixel-transition",
+          "tv-static-effect",
+          "dither-effect",
+          "dot-matrix-animation"
+        ]
+      },
+      {
+        "t": "h2",
+        "text": "What a glitch animation is"
+      },
+      {
+        "t": "p",
+        "text": "A glitch animation makes a picture look like the signal failed, then restores it. The common forms are different problems in the same family. Displacement glitches slide horizontal slices of the frame sideways. Chromatic aberration splits red, green and blue so a letter shows coloured ghosts. Datamosh lets the pixels of one scene smear along the motion of another. Pixelation and dithering reduce the picture to coarse blocks or dots. TV static replaces it with noise."
+      },
+      {
+        "t": "p",
+        "text": "In a launch film the glitch usually marks a change of state. [Glitch Effect](/recipes/glitch-effect/) breaks a threat monitor into black and then glitches the Vanta lockup in, so the brand appears as the thing that fixes the failure. [Datamosh Effect](/recipes/datamosh-effect/) melts an editor window into streaks and hard-cuts to a clean scene at 5.4 s."
+      },
+      {
+        "t": "h2",
+        "text": "How glitch effects are made in editors"
+      },
+      {
+        "t": "p",
+        "text": "In After Effects, a displacement glitch is built from Offset, Turbulent Displace or a displacement map on slices of the layer, and an RGB split is built by separating the colour channels and offsetting them with an additive blend. Premiere Pro handles simple cases with Offset and Wave Warp on a duplicated layer, and most editors reach for glitch overlay packs. CapCut has glitch and RGB effects in its effects library that apply in one tap."
+      },
+      {
+        "t": "p",
+        "text": "Datamosh is harder. The original technique removes the keyframes from a compressed video file so the motion data of one clip moves the pixels of another, and it needs special tools or plugins. All of these methods work on a finished clip, so changing the timing or the colours means rebuilding the effect by hand."
+      },
+      {
+        "t": "h2",
+        "text": "How glitch effects are made in code"
+      },
+      {
+        "t": "p",
+        "text": "HyperFrames renders HTML to video frame by frame, and GSAP drives a timeline that can be sought to any frame. A glitch fits this well because each glitch frame is a function of the frame number. In Glitch Effect there is no easing between glitch frames: bands and blocks jump in hard steps and hold for 2 to 3 frames. In Chromatic Aberration Text Effect each distortion state holds 2 frames and the stretch decays through 4.4x, 3.7x, 2.9x and 1.8x."
+      },
+      {
+        "t": "p",
+        "text": "Datamosh Effect shows how far this goes. The smear is a step-by-step simulation: a 480x270 buffer of 8x8 blocks is drawn to the 1920x1080 canvas at 4x, and each block moves with the orb's velocity for 66 steps at 30 fps. Because the result depends only on the numbers, a render repeats exactly, and changing a timing or a colour means editing one value."
+      },
+      {
+        "t": "h2",
+        "text": "When a launch film uses a glitch"
+      },
+      {
+        "t": "p",
+        "text": "Glitches suit products about security, data, video, AI and developer tools, where a controlled break says the product deals with a broken thing. They also work as a scene swap. Pixel Transition flips square blocks from the top left to the bottom right between 3.4 and 4.67 s, and TV Static Effect changes channel into full-screen snow at 3.0 s before it rolls into the next screen. Dither Effect and Dot Matrix Animation use the same idea in a quieter form: the image is quantized to a few colours or to a grid of dots."
+      },
+      {
+        "t": "p",
+        "text": "Keep the break short and end on a clean frame. In these films the glitch bursts last 2 to 6 frames, and the lockup or headline that follows holds still."
+      },
+      {
+        "t": "h2",
+        "text": "The 7 glitch animation recipes"
+      },
+      {
+        "t": "ul",
+        "items": [
+          "[Glitch Effect](/recipes/glitch-effect/): A Vanta threat monitor breaks up in four bursts of 2 to 6 frames with sliding slices, cyan, magenta and white blocks and one black frame at 3.73 s; the Vanta lockup then glitches in over 4.9 to 6.83 s and holds clean.",
+          "[Datamosh Effect](/recipes/datamosh-effect/): A Spool editor drops to 480x270 blocks and a large orb sweeps across; the pixels stream along its path for 66 steps at 30 fps until a hard cut to a clean teal scene at 5.4 s.",
+          "[Chromatic Aberration Text Effect](/recipes/chromatic-aberration-text-effect/): Letters of a wordmark stretch horizontally with RGB ghosting in stepped states of 2 frames each, the stretch decaying from 4.4x to 1.8x before the line snaps clean.",
+          "[Pixel Transition](/recipes/pixel-transition/): Square blocks flip from the top left to the bottom right between 3.4 and 4.67 s, each flip lasting 0.34 s, and a dark stats-card scene becomes a saturated blue headline scene.",
+          "[TV Static Effect](/recipes/tv-static-effect/): An old CRT changes channel to full-screen snow at 3.0 s, the camera pushes from 1.06x to 2.9x in 0.9 s until the case leaves the frame, and the picture rolls once for 0.6 s into a Relay call.",
+          "[Dither Effect](/recipes/dither-effect/): Two image cards dissolve into halftone dots in four colours, with the cell size stepping 3, 6, 10 and 16 px at 2.45, 2.8, 3.1 and 3.4 s, and a second prompt resolves them back to full colour.",
+          "[Dot Matrix Animation](/recipes/dot-matrix-animation/): A graphic is quantized onto a circular dot display in eight hard-cut shots; each rotation covers 120 degrees, and the dots turn on and off with a hard cut, no glow and no trail."
+        ]
+      },
+      {
+        "t": "h2",
+        "text": "How to make these with Claude Code or Codex"
+      },
+      {
+        "t": "p",
+        "text": "Install the Motionboard skill in Claude Code or Codex. Then paste the copy prompt from a recipe page, or ask the skill for a recipe by name and give it your product, logo and brand colors."
+      },
+      {
+        "t": "cmd",
+        "text": "npx skills add krisyangdev/motionboard"
+      },
+      {
+        "t": "p",
+        "text": "The agent recreates the shot for your own product and renders an MP4 with HyperFrames, or GSAP motion that runs on your website. The [product launch video guide](/guides/product-launch-video-with-claude-code/) covers the full workflow. For related styles, see [retro video effects](/retro-video-effects/), [transition effects](/transitions/) and [text animation](/text-animation/)."
+      },
+      {
+        "t": "faq",
+        "items": [
+          [
+            "What is a glitch animation?",
+            "A glitch animation breaks a clean picture on purpose with sliding slices, split colour channels, blocks, dropped frames or noise, then restores it. In the Glitch Effect recipe, four bursts hit a threat monitor, one frame drops to black at 3.73 s, and the lockup settles clean at 6.83 s."
+          ],
+          [
+            "How long should a glitch last?",
+            "Short. In Glitch Effect the bursts last 2 to 6 frames (0.07 to 0.2 s at 30 fps), with a hold of 2 or 3 frames between them. In Chromatic Aberration Text Effect each distortion state holds 2 frames (66 ms) before the line returns clean."
+          ],
+          [
+            "What is datamosh?",
+            "Datamosh makes the pixels of one clip move with the motion of another, so the image melts and smears. The original technique removes keyframes from compressed video. The Datamosh Effect recipe simulates it in code: a 480x270 buffer of 8x8 blocks follows an orb for 66 steps at 30 fps, then a hard cut lands on a clean scene at 5.4 s."
+          ],
+          [
+            "How do I make a glitch logo?",
+            "Glitch the lockup in and let it settle clean. In Glitch Effect the lockup glitches in over 4.9 to 6.83 s, the band shift falls as (1 − progress)^1.3, and the clean lockup holds until the end. Copy the recipe and give your agent your logo."
+          ]
+        ]
+      }
+    ]
+  },
+  "zh": {
+    "title": "故障动画与数字故障效果示例",
+    "description": "7 个来自发布片的故障动画配方：故障效果、Datamosh、色散文字、像素转场、电视雪花屏、半色调和点阵动画。每个都是用 HyperFrames 写代码做出的短片。",
+    "h1": "故障动画与数字故障效果",
+    "short": "7 个发布片里的故障与数字噪点效果。点开一个，复制给你的 agent。",
+    "lede": "故障动画是有意把干净的画面弄坏：画面条带左右滑动，颜色通道分离，像素块冻结或流动，噪点铺满屏幕。每个月都有人按名字搜它：美国每月约 6,600 次搜索故障效果（glitch effect），4,400 次搜索 datamosh，1,000 次搜索 glitch logo，720 次搜索 glitch animation。这 7 个配方展示了每种做法在发布片里的样子。每个都是用 HyperFrames 和 GSAP 写代码做出的短片，旁边附上原片，并标出每一次爆发的帧时间。",
+    "blocks": [
+      {
+        "t": "films",
+        "slugs": [
+          "glitch-effect",
+          "datamosh-effect",
+          "chromatic-aberration-text-effect",
+          "pixel-transition",
+          "tv-static-effect",
+          "dither-effect",
+          "dot-matrix-animation"
+        ]
+      },
+      {
+        "t": "h2",
+        "text": "什么是故障动画"
+      },
+      {
+        "t": "p",
+        "text": "故障动画让画面看起来像信号出了问题，然后再恢复。常见的几种做法属于同一类问题。位移故障让画面的横向条带左右滑动。色散把红、绿、蓝分开，字母出现彩色重影。Datamosh 让一个场景的像素沿着另一个场景的运动轨迹涂抹开。像素化和半色调把画面降成粗块或网点。电视雪花屏用噪点替换画面。"
+      },
+      {
+        "t": "p",
+        "text": "在发布片里，故障通常标记状态的改变。[故障效果](/recipes/glitch-effect/)把威胁监控面板崩成黑屏，再让 Vanta 字标以故障方式闪入，品牌就成了修复这次故障的角色。[Datamosh 效果](/recipes/datamosh-effect/)把编辑器窗口融化成拖影，并在 5.4 秒硬切到干净的场景。"
+      },
+      {
+        "t": "h2",
+        "text": "在剪辑软件里怎么做故障效果"
+      },
+      {
+        "t": "p",
+        "text": "在 After Effects 里，位移故障用 Offset、Turbulent Displace 或置换图作用在图层的切片上，RGB 分离则把颜色通道拆开，再用叠加混合模式错开位置。Premiere Pro 里简单的情况可以在复制的图层上用 Offset 和 Wave Warp，多数人会直接用故障素材包叠加。CapCut 的特效库里有故障和 RGB 特效，一键即可套用。"
+      },
+      {
+        "t": "p",
+        "text": "Datamosh 更难。原始做法是从压缩视频文件里删掉关键帧，让一个片段的运动数据带动另一个片段的像素，需要专门的工具或插件。这些方法都作用在已经做好的片段上，想改时间或颜色，就得手动重做一遍。"
+      },
+      {
+        "t": "h2",
+        "text": "用代码怎么做故障效果"
+      },
+      {
+        "t": "p",
+        "text": "HyperFrames 把 HTML 逐帧渲染成视频，GSAP 驱动的时间线可以跳到任意一帧。故障很适合这种方式，因为每一帧故障画面都是帧号的函数。故障效果配方里，故障帧之间没有缓动：条带和色块按硬步长跳变，各停留 2 到 3 帧。色散文字效果配方里，每个扭曲状态停留 2 帧，拉伸倍数依次衰减为 4.4x、3.7x、2.9x 和 1.8x。"
+      },
+      {
+        "t": "p",
+        "text": "Datamosh 效果配方把这个思路用到了最深。涂抹是逐步模拟出来的：480x270 的缓冲区由 8x8 的方块组成，以 4 倍大小画到 1920x1080 的画布上，每个方块在 66 步里（30 帧每秒）随光球的速度移动。结果只取决于这些数字，所以每次渲染完全一致，要改时间或颜色，只需改一个值。"
+      },
+      {
+        "t": "h2",
+        "text": "发布片什么时候用故障效果"
+      },
+      {
+        "t": "p",
+        "text": "故障适合安全、数据、视频、AI 和开发者工具这类产品，可控的破坏说明产品处理的就是出问题的东西。它也可以用来换场。像素转场让方块在 3.4 到 4.67 秒之间从左上到右下依次翻转，电视雪花屏效果在 3.0 秒换台进入全屏雪花，再翻滚到下一个画面。半色调效果和点阵动画用同样的思路，但更安静：画面被量化成几种颜色，或者一格格的点。"
+      },
+      {
+        "t": "p",
+        "text": "破坏要短，并在干净的一帧上收尾。这些片子里，故障爆发持续 2 到 6 帧，随后出现的字标或标题保持静止。"
+      },
+      {
+        "t": "h2",
+        "text": "7 个故障动画配方"
+      },
+      {
+        "t": "ul",
+        "items": [
+          "[故障效果](/recipes/glitch-effect/)：Vanta 威胁监控面板分四次爆发崩坏，每次 2 到 6 帧，有滑动的条带、青、品红和白色色块，以及 3.73 秒的一帧全黑；随后 Vanta 字标在 4.9 到 6.83 秒内以故障方式闪入并干净落定。",
+          "[Datamosh 效果](/recipes/datamosh-effect/)：Spool 编辑器画面降成 480x270 的色块，一颗大光球扫过；像素沿它的路线流动 66 步（30 帧每秒），直到 5.4 秒硬切到干净的青绿色画面。",
+          "[色散文字效果](/recipes/chromatic-aberration-text-effect/)：字标的部分字母被横向拉长并带 RGB 重影，每个扭曲状态停留 2 帧，拉伸倍数从 4.4x 衰减到 1.8x，最后回正。",
+          "[像素转场](/recipes/pixel-transition/)：方块在 3.4 到 4.67 秒之间从左上到右下依次翻转，每个翻转 0.34 秒，深色统计卡片场景变成饱和的蓝色标题场景。",
+          "[电视雪花屏效果](/recipes/tv-static-effect/)：老电视在 3.0 秒换台变成全屏雪花，镜头用 0.9 秒从 1.06 倍推到 2.9 倍，直到机壳离开画面，画面再翻滚 0.6 秒，落到 Relay 通话界面。",
+          "[半色调效果](/recipes/dither-effect/)：两张图片卡片溶解成四种颜色的半色调网点，格子大小在 2.45、2.8、3.1 和 3.4 秒依次变为 3、6、10 和 16 像素，第二条提示词再把它们还原成全彩。",
+          "[点阵动画](/recipes/dot-matrix-animation/)：图形被量化到圆形点阵屏上，共八个硬切镜头；每次旋转 120 度，点的亮灭都是硬切，没有光晕和拖尾。"
+        ]
+      },
+      {
+        "t": "h2",
+        "text": "用 Claude Code 或 Codex 做出这些效果"
+      },
+      {
+        "t": "p",
+        "text": "在 Claude Code 或 Codex 里安装 Motionboard skill。之后可以粘贴配方页上的复制提示词，也可以直接按名字向 skill 要一个配方，并提供你的产品、logo 和品牌色。"
+      },
+      {
+        "t": "cmd",
+        "text": "npx skills add krisyangdev/motionboard"
+      },
+      {
+        "t": "p",
+        "text": "Agent 会按你的产品重新做出这个镜头，输出用 HyperFrames 渲染的 MP4，或者可以直接放进网站的 GSAP 动效。完整流程见[产品发布视频指南](/guides/product-launch-video-with-claude-code/)。相关风格见[复古视频效果](/retro-video-effects/)、[转场效果](/transitions/)和[文字动画](/text-animation/)。"
+      },
+      {
+        "t": "faq",
+        "items": [
+          [
+            "什么是故障动画（glitch animation）？",
+            "故障动画有意用滑动的条带、分离的颜色通道、色块、丢帧或噪点弄坏干净的画面，然后再恢复。故障效果配方里，四次爆发冲击一张威胁监控面板，3.73 秒有一帧掉成全黑，字标在 6.83 秒干净落定。"
+          ],
+          [
+            "故障应该持续多久？",
+            "很短。故障效果配方里，爆发持续 2 到 6 帧（30 帧每秒下是 0.07 到 0.2 秒），中间停留 2 或 3 帧。色散文字效果配方里，每个扭曲状态停留 2 帧（66 毫秒），之后字标回正。"
+          ],
+          [
+            "什么是 datamosh？",
+            "Datamosh 让一个片段的像素跟着另一个片段的运动移动，画面像融化一样被涂抹开。原始做法是从压缩视频里删掉关键帧。Datamosh 效果配方用代码模拟它：480x270 缓冲区里的 8x8 方块跟着光球走 66 步（30 帧每秒），5.4 秒硬切到干净的画面。"
+          ],
+          [
+            "怎么做 glitch logo？",
+            "让字标以故障方式闪入，再干净落定。故障效果配方里，字标在 4.9 到 6.83 秒内闪入，条带位移按 (1 − 进度)^1.3 衰减，干净的字标一直停到结尾。复制这个配方，把你的 logo 交给 agent 就行。"
+          ]
+        ]
+      }
+    ]
+  }
+}

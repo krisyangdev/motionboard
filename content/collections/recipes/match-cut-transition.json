@@ -130,7 +130,17 @@
     }
   },
   "published": "2026-10-30",
-  "updated": "2026-11-26",
+  "updated": "2026-12-06",
+  "related": [
+    "morph-transition",
+    "wipe-flash-transition",
+    "iris-transition",
+    "glass-droplet-split",
+    "datamosh-effect",
+    "domino-wave",
+    "flipbook-animation",
+    "infinite-zoom"
+  ],
   "en": {
     "keyword": "Match Cut Transition",
     "demand": {
@@ -140,7 +150,7 @@
     },
     "title": "Match Cut Transition: Example and Code Recipe",
     "description": "Six app scenes cut on one fixed anchor while an orange avatar stays at the same spot. Make it with Claude Code or Codex from the free recipe.",
-    "lede": "One object is replaced by another at the same anchor point, so the viewer's gaze never moves.",
+    "lede": "A match cut transition swaps one shot for another that puts a matching object at the same point on screen, so the viewer's gaze never moves.",
     "name": "Match Cut Transition",
     "ownName": "Match Cut",
     "body": [
@@ -174,7 +184,7 @@
     },
     "title": "匹配剪辑转场：示例与制作配方",
     "description": "六个应用场景围绕同一个锚点硬切，橙色头像始终停在原位。用免费配方，让 Claude Code 或 Codex 做出这段匹配剪辑转场。",
-    "lede": "在同一个锚点把一个东西换成另一个，视线位置不动。",
+    "lede": "匹配剪辑转场把一个镜头换成另一个镜头，两个镜头在画面同一位置放一个匹配的物体，观众的视线不动。",
     "name": "匹配剪辑转场",
     "ownName": "同位替换",
     "body": [

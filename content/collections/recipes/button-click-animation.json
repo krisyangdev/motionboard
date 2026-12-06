@@ -119,6 +119,16 @@
   },
   "published": "2026-12-03",
   "updated": "2026-12-06",
+  "related": [
+    "particle-logo-animation",
+    "glitch-effect",
+    "signature-animation",
+    "coming-soon-animation",
+    "app-icon-animation",
+    "blur-text-animation",
+    "checkmark-animation",
+    "chromatic-aberration-text-effect"
+  ],
   "en": {
     "keyword": "Button Click Animation",
     "demand": {

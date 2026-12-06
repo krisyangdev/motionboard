@@ -1,6 +1,6 @@
 # Dock Arrival
 
-A magnified Dock opens a gap, a new icon grows into it with one small spark, and a cursor click opens the window.
+An animated Dock shows a new app arriving: a magnified macOS-style Dock opens a gap, the icon grows into it with one small spark, and a cursor click opens the window.
 
 - Position in a launch film: Product reveal
 - Slug: dock-arrival

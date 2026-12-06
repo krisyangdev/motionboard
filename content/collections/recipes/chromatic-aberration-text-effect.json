@@ -110,7 +110,17 @@
     }
   },
   "published": "2026-10-30",
-  "updated": "2026-11-26",
+  "updated": "2026-12-06",
+  "related": [
+    "datamosh-effect",
+    "pixel-transition",
+    "glitch-effect",
+    "tv-static-effect",
+    "app-icon-animation",
+    "blur-text-animation",
+    "button-click-animation",
+    "checkmark-animation"
+  ],
   "en": {
     "keyword": "Chromatic Aberration Text Effect",
     "demand": {
@@ -118,15 +128,19 @@
       "note": "Google autocomplete for \"Chromatic Aberration Text Effect\": chromatic aberration text effect; chromatic aberration text effect photoshop; chromatic aberration text after effects; what is chromatic aberration effect",
       "checked": "2026-11-28"
     },
-    "title": "Chromatic Aberration Text Effect: Recipe",
-    "description": "Letters of a wordmark stretch up to 4.4x with RGB ghosting, distort in steps, then snap back clean. Make it with Claude Code or Codex from the free recipe.",
-    "lede": "Some letters of a wordmark stretch horizontally with RGB ghosting, distort in steps, then snap back clean.",
+    "title": "Chromatic Aberration Text Effect: CSS and Motion Recipe",
+    "description": "Chromatic aberration text splits letters into red, green and blue ghosts. A wordmark stretches up to 4.4x, then snaps back. Build it with Claude Code or Codex.",
+    "lede": "Chromatic aberration text offsets the red, green and blue channels of letters so each edge shows colored ghosts. Here some letters of a wordmark stretch, distort in steps, then snap back clean.",
     "name": "Chromatic Aberration Text Effect",
     "ownName": "Chromatic Stretch",
     "body": [
       {
         "h2": "How to make a Chromatic Aberration Text Effect with Claude Code or Codex",
         "body": "Distort the wordmark (Inter 500, 214 px, letter-spacing -0.034em) in steps with no tween. Each state holds 2 frames (66 ms), then ghost strength drops to 0.3 for 1 frame and the line returns clean. The stretch decays across the steps: 4.4x, 3.7x, 2.9x, 1.8x.\n\nPick one segment of 2 to 8 characters, stretch it horizontally, scale it 1.1 to 1.55x vertically, arc the baseline up to 28 px and squeeze the rest of the line to 0.6 to 0.96x. Warp the R, G and B channels separately and offset each by 2.2% of the font size (about 4.7 px), with a 12 px horizontal blur on R and B.\n\nSettled frames are pure black on #f4f4f6, so color shows only on distorted frames. Press the copy button on the recipe page and paste it into Claude Code or Codex, or run npx skills add krisyangdev/motionboard. The agent renders an MP4 with HyperFrames, or ports the GSAP timeline to your site."
+      },
+      {
+        "h2": "How do you make chromatic aberration text in CSS or After Effects?",
+        "body": "In CSS the quick version is a text-shadow with a red offset on one side and a cyan offset on the other, a few pixels each. In After Effects, split the text into red, green and blue copies with Shift Channels, set them to Add, and offset each copy by a few pixels. Both leave the letters undistorted.\n\nThis recipe warps each channel on its own, so the horizontal stretch and the color split come from one distortion. It applies the effect to a single font, Inter 500, but any font works because the offset acts on the rendered pixels."
       }
     ],
     "alt": "Two lines of text on a white screen smeared into red, green and blue streaks as they slide in.",
@@ -138,6 +152,10 @@
       [
         "Can I make a chromatic aberration text effect in CSS?",
         "A basic version layers three copies of the text in red, green and blue, offsets them a few pixels and combines them with mix-blend-mode. The recipe goes further and warps each channel separately, so the stretch and the color split come from one distortion."
+      ],
+      [
+        "Is there a chromatic aberration font?",
+        "The effect is applied to text with an offset of the color channels, and any font can carry it. This film uses Inter 500 at 214 px with a letter-spacing of -0.034em, and the color shows only on the distorted frames."
       ],
       [
         "Is the Chromatic Aberration Text Effect recipe free to use?",
@@ -153,14 +171,18 @@
       "checked": "2026-11-28"
     },
     "title": "色散文字效果：RGB 重影示例与配方",
-    "description": "字标的局部字母横向拉长最多 4.4 倍并分出 RGB 重影，阶跃式扭曲后回正。用免费配方，让 Claude Code 或 Codex 做出这个色散文字效果。",
-    "lede": "字标局部字母被横向拉长并分出 RGB 重影，阶跃式扭曲后回正。",
+    "description": "色散文字把字母分成红、绿、蓝三层重影。字标局部字母横向拉长最多 4.4 倍，阶跃式扭曲后回正。让 Claude Code 或 Codex 按免费配方做出来。",
+    "lede": "色散文字让字母的红、绿、蓝通道错开，每条边缘都带彩色重影。这里字标的局部字母被拉长，阶跃式扭曲后回正。",
     "name": "色散文字效果",
     "ownName": "色散拉伸",
     "body": [
       {
         "h2": "用 Claude Code 或 Codex 做色散文字效果",
         "body": "字标（Inter 500，214px，字距 -0.034em）按阶跃方式扭曲，状态之间没有补间。每个状态保持 2 帧（66 毫秒），然后重影强度降到 0.3 保持 1 帧，再回到干净状态。拉伸量逐步衰减：4.4 倍、3.7 倍、2.9 倍、1.8 倍。\n\n每次选一段 2 到 8 个字符，横向拉长，纵向放大 1.1 到 1.55 倍，基线最多弧起 28px，其余部分压缩到 0.6 到 0.96 倍。R、G、B 三个通道分别变形，各自偏移字号的 2.2%（约 4.7px），R 和 B 再加 12px 的横向模糊。\n\n稳定帧是 #f4f4f6 底上的纯黑字，颜色只在扭曲的几帧出现。在配方页点复制按钮，粘贴给 Claude Code 或 Codex，也可以运行 npx skills add krisyangdev/motionboard 安装技能。智能体会用 HyperFrames 渲染 MP4，或者把 GSAP 时间线移植到你的网站。"
+      },
+      {
+        "h2": "怎样用 CSS 或 After Effects 做色散文字？",
+        "body": "CSS 里的快速做法，是用 text-shadow，一侧加红色偏移，另一侧加青色偏移，各偏几个像素。在 After Effects 里，用 Shift Channels 把文字拆成红、绿、蓝三份，混合模式设为 Add，再把每一份偏移几个像素。这两种做法里字母本身都不变形。\n\n这份配方让每个通道各自变形，横向拉伸和色彩分离来自同一次扭曲。它用的是 Inter 500 这一种字体，但任何字体都可以，因为偏移作用在渲染出的像素上。"
       }
     ],
     "alt": "白色画面上两行文字滑入时拉出红、绿、蓝的彩色拖影。",
@@ -172,6 +194,10 @@
       [
         "能用 CSS 做色散文字效果吗？",
         "基础版本是叠三份文字，分别设为红、绿、蓝，错开几个像素，再用 mix-blend-mode 混合。配方更进一步，三个通道分别变形，拉伸和色彩分离来自同一次扭曲。"
+      ],
+      [
+        "有色散字体吗？",
+        "色散是对文字的颜色通道做偏移得到的，任何字体都能用。这支片子用 Inter 500，214px，字距 -0.034em，颜色只在扭曲的几帧里出现。"
       ],
       [
         "色散文字配方可以免费使用吗？",

@@ -118,7 +118,17 @@
     }
   },
   "published": "2026-10-30",
-  "updated": "2026-11-26",
+  "updated": "2026-12-06",
+  "related": [
+    "text-behind-object-effect",
+    "scrolling-text-animation",
+    "text-object-interleave",
+    "one-word-per-cut",
+    "aurora-background",
+    "branching-growth",
+    "gradient-text-animation",
+    "iris-transition"
+  ],
   "en": {
     "keyword": "3D Ribbon Text Animation",
     "demand": {
@@ -128,7 +138,7 @@
     },
     "title": "3D Ribbon Text Animation: Example and Code Recipe",
     "description": "A title folds into zig-zag 3D ribbons, multiplies, then arrow bands sweep past and wipe to the product UI. Make it with Claude Code or Codex.",
-    "lede": "A two-line title folds between its words into zig-zag 3D ribbons and multiplies into a field of rows, wide arrow bands sweep past the camera, the last band fills the frame and wipes to the product UI, and the film ends on the product wordmark.",
+    "lede": "A 3D ribbon text animation folds a two-line title into zig-zag ribbons that multiply into a field of rows. Wide arrow bands then sweep past the camera, and the last band wipes to the product UI.",
     "name": "3D Ribbon Text Animation",
     "ownName": "Folded Ribbon Text",
     "body": [
@@ -162,7 +172,7 @@
     },
     "title": "3D 折带文字动画：示例与代码配方",
     "description": "标题折成锯齿状 3D 折带并增殖，随后带箭头的宽色带扫过，擦出产品界面。用 Claude Code 或 Codex 按免费配方做出这个 3D 文字动画。",
-    "lede": "两行标题在词与词之间折成锯齿状的 3D 折带，再复制成一整片，随后带箭头的宽色带从镜头旁扫过，最后一条色带铺满画面，擦出产品界面，界面里先拖 Rotate Y 手柄、再拖 Distance 滑块，最后停在 Planar 字标上。",
+    "lede": "3D 折带文字动画把两行标题折成锯齿状的 3D 折带，再复制成一整片。随后带箭头的宽色带从镜头旁扫过，最后一条色带擦出产品界面。",
     "name": "3D 折带文字动画",
     "ownName": "折带文字",
     "body": [

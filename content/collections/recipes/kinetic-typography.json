@@ -130,7 +130,17 @@
     }
   },
   "published": "2026-10-30",
-  "updated": "2026-11-26",
+  "updated": "2026-12-06",
+  "related": [
+    "typing-animation",
+    "word-by-word-text-highlight",
+    "logo-wordmark-reveal",
+    "chromatic-aberration-text-effect",
+    "bar-chart-animation",
+    "card-flip-animation",
+    "chat-animation",
+    "confetti-success-animation"
+  ],
   "en": {
     "keyword": "Kinetic Typography",
     "demand": {
@@ -138,15 +148,19 @@
       "note": "US monthly search volume 1600 for \"kinetic typography\" (DataForSEO keyword overview)",
       "checked": "2026-11-15"
     },
-    "title": "Kinetic Typography: Example and Code Recipe",
-    "description": "Spec sentences split into words on uneven baselines appear by hard cut over a 3D product. Make it with Claude Code or Codex from the free recipe.",
-    "lede": "A spec line is split into words placed far apart on uneven baselines, with a connector word stepping up letter by letter.",
+    "title": "Kinetic Typography: Examples in Film and Code Recipe",
+    "description": "Kinetic typography is text animated so its motion and timing carry meaning, from film titles to product launches. Make this example with Claude Code or Codex.",
+    "lede": "Kinetic typography is animated text where movement, timing and placement carry meaning. Here a spec line is split into words on uneven baselines, with a connector word stepping up letter by letter.",
     "name": "Kinetic Typography",
     "ownName": "Scattered Spec Type",
     "body": [
       {
         "h2": "How to make a Kinetic Typography with Claude Code or Codex",
         "body": "Run four sentences of 2.05 s each, starting at 0.1, 2.15, 4.2 and 6.25 s. Words appear with tl.set hard cuts 0.12 to 0.42 s apart, each placed by its left edge on its own baseline. The sentence holds for about 1.0 to 1.3 s and then hard-cuts to the next.\n\nMake connector words ('with', 'from', 'per', 'just') appear letter by letter as a staircase, stepping x by 24 to 26 px and y by -28 to -30 px per letter. Mix Inter 66 px, Playfair Display italic 74 px on key words, and numerals at 128 px weight 300. Behind the text a 3D lens model (fov 20 degrees) reframes for each sentence.\n\nPress the copy button on the recipe page and paste it into Claude Code or Codex, or run npx skills add krisyangdev/motionboard. The agent renders an MP4 with HyperFrames, or ports the GSAP timeline to your site with your own product specs."
+      },
+      {
+        "h2": "Where is kinetic typography used, and how is it made?",
+        "body": "Kinetic typography has a long history in film title sequences; Saul Bass's titles for North by Northwest (1959) and Psycho (1960) are the examples most often cited. Today it appears in lyric videos, ads, explainers and product launch films, where the words sync with a camera move or a beat.\n\nIn After Effects it is built with text layers, animators and keyframes, word by word. In code, each word is an element placed by its left edge and switched on at a set time. This recipe uses hard cuts with no tweens for the entrances, and the same timeline renders to MP4 or runs on your site."
       }
     ],
     "alt": "The words \"Up to 18 hours\" scattered across the left side, next to a large camera lens with glowing reflections.",
@@ -158,6 +172,10 @@
       [
         "How do I time kinetic typography to a product shot?",
         "Put every text change, camera reframe and background change on the same frame. In this film that is 0.1, 2.15, 4.2, 6.25 and 8.3 s, so each sentence swap lands together with a new framing of the 3D lens."
+      ],
+      [
+        "How is kinetic typography made in After Effects?",
+        "Put each word on its own text layer or text animator, keyframe position, scale and opacity, and time the entrances to the voice-over or music. Presets and expressions speed this up, but each sentence still needs its own timing. A code recipe like this one fixes every time and position in a spec, so an agent can rebuild it with new text."
       ],
       [
         "Is the Kinetic Typography recipe free to use?",
@@ -173,14 +191,18 @@
       "checked": "2026-11-28"
     },
     "title": "动态文字排版：示例与制作配方",
-    "description": "参数句拆成单词，落在拉开的位置和错落的基线上，叠在 3D 产品之上硬切出现。用免费配方，让 Claude Code 或 Codex 做出这段动态排版。",
-    "lede": "参数句拆成单词落在拉开的位置，连接词字母阶梯错开，正斜体混排。",
+    "description": "动态文字排版让文字的运动、时间和位置承载含义，从电影片头到产品发布都在用。让 Claude Code 或 Codex 按免费配方做出这个示例。",
+    "lede": "动态文字排版是让运动、时间和位置承载含义的文字动画。这里参数句拆成单词落在错落的基线上，连接词按字母阶梯错开。",
     "name": "动态文字排版",
     "ownName": "散排参数",
     "body": [
       {
         "h2": "用 Claude Code 或 Codex 做动态文字排版",
         "body": "做四句话，每句 2.05 秒，起点分别是 0.1、2.15、4.2、6.25 秒。单词用 tl.set 硬切出现，间隔 0.12 到 0.42 秒，每个词按左边缘放在自己的基线上。一句话停留约 1.0 到 1.3 秒，再硬切到下一句。\n\n连接词（with、from、per、just）逐字母出现，排成阶梯，每个字母 x 方向前进 24 到 26px，y 方向上移 28 到 30px。字体混用 Inter 66px，关键词用 Playfair Display 斜体 74px，数字用 128px 字重 300。文字后面的 3D 镜头模型（视场角 20°）每句重新取景。\n\n在配方页点复制按钮，粘贴给 Claude Code 或 Codex，也可以运行 npx skills add krisyangdev/motionboard 安装技能。智能体会用 HyperFrames 渲染 MP4，或者把 GSAP 时间线移植到你的网站，参数换成你自己的产品。"
+      },
+      {
+        "h2": "动态文字排版用在哪里，怎么做？",
+        "body": "动态文字排版在电影片头里有很长的历史，索尔·巴斯（Saul Bass）为《西北偏北》（1959）和《惊魂记》（1960）做的片头是最常被提到的例子。现在它出现在歌词视频、广告、讲解片和产品发布片里，文字和镜头运动或节拍同步。\n\n在 After Effects 里，用文字图层、文字动画器和关键帧，逐词制作。用代码做时，每个词是一个元素，按左边缘定位，在设定的时间点打开。这份配方的入场用硬切，没有补间，同一条时间线可以渲染成 MP4，也能在你的网站上运行。"
       }
     ],
     "alt": "Up to 18 hours 几个词散落在左侧，右边是一只反着光的大相机镜头。",
@@ -192,6 +214,10 @@
       [
         "动态文字怎样和产品画面对齐？",
         "让每次文字切换、镜头重新取景和背景变化落在同一帧。这支片子里是 0.1、2.15、4.2、6.25 和 8.3 秒，每次换句的同时，3D 镜头也换一个新的取景。"
+      ],
+      [
+        "怎样在 After Effects 里做动态文字排版？",
+        "把每个词放在自己的文字图层或文字动画器上，给位置、缩放和不透明度打关键帧，让入场对齐旁白或音乐。预设和表达式可以加快速度，但每句话仍要单独调时间。像这样的代码配方把每个时间和位置都写进规格，agent 就能换上新的文字重做。"
       ],
       [
         "动态文字排版配方可以免费使用吗？",

@@ -1,6 +1,6 @@
 # Branching Growth
 
-A single dot branches layer by layer into a network, slow at first and then faster, or splits in doubling beats until it fills the frame.
+A branching growth animation starts from one dot that splits into branches, layer by layer, until a network fills the frame. A second form doubles the item count on every beat.
 
 - Position in a launch film: Opening
 - Slug: branching-growth

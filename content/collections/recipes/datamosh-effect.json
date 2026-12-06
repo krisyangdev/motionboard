@@ -112,6 +112,16 @@
   },
   "published": "2026-12-06",
   "updated": "2026-12-06",
+  "related": [
+    "glitch-effect",
+    "chromatic-aberration-text-effect",
+    "pixel-transition",
+    "tv-static-effect",
+    "domino-wave",
+    "flipbook-animation",
+    "glass-droplet-split",
+    "infinite-zoom"
+  ],
   "en": {
     "keyword": "Datamosh Effect",
     "demand": {

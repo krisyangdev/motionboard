@@ -130,7 +130,17 @@
     }
   },
   "published": "2026-10-30",
-  "updated": "2026-11-26",
+  "updated": "2026-12-06",
+  "related": [
+    "zoom-to-cursor",
+    "card-flip-animation",
+    "3d-tilted-ui-depth-of-field",
+    "focus-hop",
+    "bar-chart-animation",
+    "chat-animation",
+    "confetti-success-animation",
+    "control-driven-change"
+  ],
   "en": {
     "keyword": "Multiplayer Cursor Animation",
     "demand": {
@@ -139,14 +149,18 @@
       "checked": "2026-11-28"
     },
     "title": "Multiplayer Cursor Animation: Example and Code Recipe",
-    "description": "Two named cursors select slides, leave a comment and drag a slide to a new position in a shared deck. Make this with Claude Code or Codex.",
-    "lede": "Enlarged two-color named cursors move across a canvas, leave comments, and drag items to reorder.",
+    "description": "What a multiplayer cursor animation looks like: two named cursors select slides, comment and drag a slide in a shared deck. Build it with Claude Code or Codex.",
+    "lede": "A multiplayer cursor animation shows several named, colored cursors working on one shared canvas at once: one selects slides, another leaves a comment and drags a slide to a new place.",
     "name": "Multiplayer Cursor Animation",
     "ownName": "Multiplayer Cursors",
     "body": [
       {
         "h2": "How to make a Multiplayer Cursor Animation with Claude Code or Codex",
         "body": "Draw cursors at 46×56px (about 5% of frame height) with a white outline, a soft shadow and a name tag: Liam Ortiz in black #141414, Maya Chen in magenta #d81283. Avatars pop in between 0.35s and 1.8s on back.out(2.2). Maya’s comment bubble matches her color, types at 15 characters per second and changes from \"typing…\" to \"Just now\" on the Enter frame.\n\nPush in 1.4× over 0.4s on expo.out at 4.3s and counter-scale each cursor by 1/1.4 to keep its on-screen size. Drag slide 12 two columns left over 0.8s on power2.inOut with a 12px arc, shifting slides 11 and 10 one column right. Slide numbers and the left panel update together on the drop frame at 5.85s.\n\nPress the copy button to send this recipe to Claude Code or Codex, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the 33-slide deck and the two cursors. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
+      },
+      {
+        "h2": "What does a multiplayer cursor animation look like?",
+        "body": "The film opens on a white editor window with a grid of 33 pitch-deck slides scrolling slowly upward, while five avatars pop into the top bar. Liam's black cursor box-selects three slides. Maya's magenta cursor rests beside a green slide, and a magenta comment bubble types \"Can we lead with this?\".\n\nThe camera then pushes in, Maya drags slide 12 two columns to the left, and the slides in between shift to make room. At the end she clicks Present and the slide opens full screen. The cursors are enlarged so the name tags stay readable. The film is modeled on Figma Slides and Framer product videos."
       }
     ],
     "alt": "A slide deck editor with named cursors of several people and a comment on a green slide.",
@@ -158,6 +172,10 @@
       [
         "How big should the cursors be in a product film?",
         "In this film they are 46×56px, about 5% of frame height, so the name tags are readable. When the camera pushes in, they are counter-scaled to keep that on-screen size."
+      ],
+      [
+        "How do I animate multiplayer cursors in After Effects or in code?",
+        "In After Effects, build each cursor as a shape layer with a name tag in a rounded rectangle, then keyframe its position along a path with pauses. In code, one GSAP timeline moves each cursor element, and every path includes stops so the motion looks human. The same timeline renders to MP4 with HyperFrames or runs on your site."
       ],
       [
         "Is it free to use?",
@@ -173,14 +191,18 @@
       "checked": "2026-11-28"
     },
     "title": "多人协作光标动画：示例与代码配方",
-    "description": "两个带名字的光标在共享幻灯片里框选、评论并拖动幻灯片换位。用 Claude Code 或 Codex 按免费配方做出这个多人协作光标动画。",
-    "lede": "放大的双色带名字光标在画布上移动、评论、拖动重排。",
+    "description": "两个带名字的光标在共享幻灯片里框选、评论并拖动幻灯片换位。看看多人协作光标动画长什么样，用 Claude Code 或 Codex 做出同款。",
+    "lede": "多人协作光标动画让几个带名字的彩色光标同时在一块共享画布上操作：一个框选幻灯片，另一个留下评论并把幻灯片拖到新位置。",
     "name": "多人协作光标动画",
     "ownName": "多人光标",
     "body": [
       {
         "h2": "用 Claude Code 或 Codex 做多人协作光标动画",
         "body": "光标做成 46×56px（约占画面高度 5%），带白色描边、柔和阴影和名字标签：Liam Ortiz 用黑色 #141414，Maya Chen 用洋红 #d81283。头像在 0.35s 到 1.8s 之间用 back.out(2.2) 依次弹出。Maya 的评论气泡与她的颜色一致，每秒输入 15 个字符，在回车那一帧从「typing…」变成「Just now」。\n\n4.3s 用 expo.out 在 0.4s 内推近 1.4 倍，每个光标反向缩放 1/1.4，保持屏幕上的大小。把第 12 张幻灯片向左拖两列，用 0.8s、power2.inOut，路径带 12px 的弧线，第 11、10 张各向右移一列。5.85s 落下那一帧，幻灯片编号和左侧面板同时更新。\n\n点击复制按钮，把配方发给 Claude Code 或 Codex，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会做出 33 页的幻灯片和两个光标。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
+      },
+      {
+        "h2": "多人协作光标动画长什么样？",
+        "body": "片子开头是一个白色编辑器窗口，33 页路演幻灯片的缩略图网格慢慢上滚，顶部栏弹出五个头像。Liam 的黑色光标框选三张幻灯片；Maya 的品红光标停在一张绿色幻灯片旁，一个品红的评论气泡打出「Can we lead with this?」。\n\n随后镜头推近，Maya 把第 12 张幻灯片向左拖两列，中间的幻灯片依次让位。最后她点击 Present，该幻灯片全屏打开。光标被放大，名字标签才读得清。这支片子参考了 Figma Slides 和 Framer 的产品视频。"
       }
     ],
     "alt": "幻灯片编辑器里有几个人带名字的光标，绿色那页上有一条评论。",
@@ -192,6 +214,10 @@
       [
         "产品片里光标应该多大？",
         "这支片子里光标是 46×56px，约占画面高度 5%，名字标签可以读清。镜头推近时反向缩放，保持这个屏幕大小。"
+      ],
+      [
+        "怎样在 After Effects 或代码里做多人光标动画？",
+        "在 After Effects 里，把每个光标做成形状层，名字标签放在圆角矩形里，再沿路径给位置打关键帧并加入停顿。用代码做时，一条 GSAP 时间线移动每个光标元素，每条路径都带停顿，动作才像真人。同一条时间线可以用 HyperFrames 渲染成 MP4，也能在你的网站上运行。"
       ],
       [
         "可以免费使用吗？",

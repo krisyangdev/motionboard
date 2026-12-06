@@ -130,7 +130,17 @@
     }
   },
   "published": "2026-10-30",
-  "updated": "2026-11-28",
+  "updated": "2026-12-06",
+  "related": [
+    "match-cut-transition",
+    "wipe-flash-transition",
+    "iris-transition",
+    "glass-droplet-split",
+    "bar-chart-animation",
+    "card-flip-animation",
+    "chat-animation",
+    "confetti-success-animation"
+  ],
   "en": {
     "keyword": "Morph Transition",
     "demand": {

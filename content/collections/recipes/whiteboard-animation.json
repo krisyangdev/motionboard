@@ -119,6 +119,16 @@
   },
   "published": "2026-12-06",
   "updated": "2026-12-06",
+  "related": [
+    "line-boil-effect",
+    "flipbook-animation",
+    "signature-animation",
+    "underline-animation",
+    "bar-chart-animation",
+    "card-flip-animation",
+    "chat-animation",
+    "confetti-success-animation"
+  ],
   "en": {
     "keyword": "Whiteboard Animation",
     "demand": {

@@ -77,6 +77,16 @@ const GEN_DIR = join(ROOT, 'src/site/data/gen')
 rmSync(GEN_DIR, { recursive: true, force: true })
 mkdirSync(GEN_DIR, { recursive: true })
 const gen = (file, data) => writeFileSync(join(GEN_DIR, file), JSON.stringify(data))
+// Each recipe's hub for its breadcrumb: a style hub first (glitch, retro, hand-drawn), else the first topic hub that lists it.
+const HUB_FILES = readdirSync(join(ROOT, 'content/pages'))
+  .filter((f) => f.endsWith('.json'))
+  .map((f) => readJson(`content/pages/${f}`))
+  .filter((p) => p.kind === 'hub')
+const STYLE_HUBS = ['glitch-animation', 'retro-video-effects', 'hand-drawn-animation']
+const TOPIC_HUBS = ['text-animation', 'logo-animation', 'transitions', 'ui-animation', 'product-reveal']
+const hubSlugs = (id) => HUB_FILES.find((p) => p.id === id)?.en.blocks.find((b) => b.t === 'films')?.slugs ?? []
+const hubOf = (slug) => [...STYLE_HUBS, ...TOPIC_HUBS].find((id) => hubSlugs(id).includes(slug))
+
 gen(
   'index.json',
   recipes.map((t) => ({
@@ -92,6 +102,7 @@ gen(
     video: t.video,
     dur: t.dur,
     def: t.def,
+    hub: hubOf(t.slug),
   })),
 )
 // Search haystack per recipe: names, shot names and the phrases people use for the shot, both languages, lowercased.
@@ -347,6 +358,10 @@ const llms = [
   '## Agent skill',
   '',
   `Install the ${SITE.name} skill in Claude Code or Codex and the agent knows all ${order.length} recipes: \`${SKILL_INSTALL}\`. Or tell the agent: "Install this skill: ${REPO}". The skill plans and builds a whole launch film for the user's product, or a single shot. Source: ${REPO}`,
+  '',
+  '## Effect hubs',
+  '',
+  ...HUB_FILES.sort((a, b) => a.id.localeCompare(b.id)).map((p) => `- [${p.en.h1 || p.en.title}](${SITE_URL}${p.path}): ${p.en.description}`),
   '',
   '## Recipes',
   '',

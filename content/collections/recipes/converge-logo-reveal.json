@@ -128,7 +128,17 @@
     }
   },
   "published": "2026-10-30",
-  "updated": "2026-11-26",
+  "updated": "2026-12-06",
+  "related": [
+    "rotating-logo-reveal",
+    "chromatic-aberration-text-effect",
+    "logo-wordmark-reveal",
+    "outline-to-solid-reveal",
+    "app-icon-animation",
+    "blur-text-animation",
+    "button-click-animation",
+    "checkmark-animation"
+  ],
   "en": {
     "keyword": "Converging Logo Reveal",
     "demand": {

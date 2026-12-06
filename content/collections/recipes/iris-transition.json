@@ -116,7 +116,17 @@
     }
   },
   "published": "2026-10-30",
-  "updated": "2026-11-26",
+  "updated": "2026-12-06",
+  "related": [
+    "wipe-flash-transition",
+    "glass-droplet-split",
+    "morph-transition",
+    "domino-wave",
+    "3d-ribbon-text-animation",
+    "aurora-background",
+    "branching-growth",
+    "gradient-text-animation"
+  ],
   "en": {
     "keyword": "Iris Transition",
     "demand": {
@@ -124,9 +134,9 @@
       "note": "US monthly search volume 110 for \"iris transition\" (DataForSEO keyword overview)",
       "checked": "2026-11-15"
     },
-    "title": "Iris Transition: Circular Window Recipe",
-    "description": "A circular window cuts through 22 images in 3.5 s while its size jumps with the rhythm. Make it with Claude Code or Codex from the free recipe.",
-    "lede": "A fixed circular window cuts rapidly between images, or revisits the same image, while its size jumps with the rhythm.",
+    "title": "Iris Transition: Circle Wipe Animation Recipe",
+    "description": "An iris transition is a circular window that opens, closes or cuts between shots. This one cuts through 22 images in 3.5 s. Recipe for Claude Code or Codex.",
+    "lede": "An iris transition, also called an iris wipe or circle wipe, shows or ends a shot through a circular mask. In this version the circular window stays fixed, cuts rapidly between images and jumps in size with the rhythm.",
     "name": "Iris Transition",
     "ownName": "Iris Window Montage",
     "body": [
@@ -146,6 +156,10 @@
         "Yes. Animate clip-path: circle() from a radius of 0 to one that covers the frame, or the reverse, centered on the frame. In this recipe the window size is hard-set per image with no easing, which gives the jump-cut rhythm."
       ],
       [
+        "How do I make an iris transition in Premiere Pro or After Effects?",
+        "Premiere Pro has an Iris Round transition that grows or shrinks a circle between two clips. In After Effects, animate an elliptical mask on the top layer, or use the Iris Wipe effect. A fixed window with hard size jumps, as in this recipe, needs keyframes with no easing."
+      ],
+      [
         "Is the Iris Transition recipe free to use?",
         "Yes. Motionboard is free and MIT licensed, so you can use and modify the recipes and the films they produce in personal and commercial projects. The licence asks only that copies of the recipe files keep the copyright notice."
       ]
@@ -159,8 +173,8 @@
       "checked": "2026-11-28"
     },
     "title": "圆形光圈转场：圆窗快切示例与配方",
-    "description": "固定的圆形窗口在 3.5 秒内快切 22 张图像，窗口大小随节奏跳变。用免费配方，让 Claude Code 或 Codex 做出这段圆形光圈转场。",
-    "lede": "固定圆形取景窗，窗里快切图像或重看同一张图，圆窗大小随节奏跳变。",
+    "description": "圆形光圈转场也叫圆形划像：用一个圆窗引出或结束镜头。这个示例的圆窗在 3.5 秒内快切 22 张图，附 Claude Code 或 Codex 配方。",
+    "lede": "圆形光圈转场（也叫圆形划像）用圆形遮罩引出或结束一个镜头。这个版本里圆窗固定不动，在图像之间快切，大小随节奏跳变。",
     "name": "圆形光圈转场",
     "ownName": "圆窗蒙太奇",
     "body": [
@@ -178,6 +192,10 @@
       [
         "能用 CSS 做光圈转场吗？",
         "可以。以画面中心为圆心，用 clip-path: circle() 把半径从 0 动画到能盖住画面，或者反过来。这份配方里窗口大小逐张硬切设定，不加缓动，形成跳切的节奏。"
+      ],
+      [
+        "在 Premiere Pro 或 After Effects 里怎么做光圈转场？",
+        "Premiere Pro 有 Iris Round 转场，让圆在两个片段之间放大或缩小。在 After Effects 里，可以给上层做椭圆蒙版动画，或者用 Iris Wipe 效果。像这份配方那样固定窗口、大小硬切，需要不加缓动的关键帧。"
       ],
       [
         "光圈转场配方可以免费使用吗？",

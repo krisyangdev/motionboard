@@ -2,12 +2,12 @@
   "id": "claude-code-video-skills",
   "kind": "guide",
   "path": "/guides/claude-code-video-skills/",
-  "updated": "2026-11-16",
+  "updated": "2026-12-06",
   "en": {
-    "title": "Claude Code Video Skills: The 2026 List",
-    "description": "Agent skills that make video with Claude Code or Codex: HyperFrames, Remotion, Motionboard, brag and more, with install commands, licences and installs.",
+    "title": "Claude Code Video Skills: brag, HyperFrames and More (2026)",
+    "description": "Claude Code video skills compared: brag, HyperFrames, Remotion, Motionboard and more, with install commands, licences and installs. Most work in Codex too.",
     "h1": "Claude Code Video Skills: The 2026 List",
-    "lede": "Claude Code video skills are agent skills that write a video as code and render it to MP4. As of 16 November 2026 the main options are HeyGen's HyperFrames skills, Remotion's official skill, Motionboard, and three third-party sets (brag, motion-graphics-skills and motion-graphics), all installed with `npx skills add`.",
+    "lede": "Claude Code video skills are agent skills that write a video as code and render it to MP4. As of 16 November 2026 the main options are HeyGen's HyperFrames skills, Remotion's official skill, Motionboard, and three third-party sets (brag, motion-graphics-skills and motion-graphics), all installed with `npx skills add`. The `/brag` skill makes a promo video of your project in one command, and HyperFrames is the renderer behind brag and Motionboard.",
     "blocks": [
       {
         "t": "h2",
@@ -236,6 +236,14 @@
             "HeyGen's `product-launch-video` (539.5K installs), `brag` (24.4K), Motionboard (110 shot recipes) and `launch-video` in charlie947/motion-graphics-skills all target launch videos. The first two build a whole film from a product; Motionboard works from named shots."
           ],
           [
+            "What is the brag skill for Claude Code?",
+            "brag is an MIT-licensed skill from latent-spaces (21.6k GitHub stars). Its `/brag` command turns the project you just built into a short launch video with music, motion and share copy, and writes `brag.mp4` into a `brag-output/` folder. Install it with `npx skills add latent-spaces/brag`. It needs Node.js 22 or later and FFmpeg."
+          ],
+          [
+            "Is there a HyperFrames skill for Claude Code, and which one makes a promo video?",
+            "Yes. `npx skills add heygen-com/hyperframes` installs HeyGen's HyperFrames skills, led by `hyperframes` (1.5M installs). For a promo video, `product-launch-video` (539.5K) builds a launch video from a product with a storyboard and script, `brag` builds one from your repository, and Motionboard builds one from named shot recipes."
+          ],
+          [
             "Do these skills work in Codex?",
             "The Remotion docs name Codex as a supported agent, charlie947/motion-graphics-skills documents a Codex install path, and Barty-Bart's description names Codex. Motionboard installs into Claude Code and Codex with the same command. All of them install with `npx skills add`."
           ],
@@ -372,10 +380,10 @@
     ]
   },
   "zh": {
-    "title": "Claude Code 视频 Skills 清单（2026）",
-    "description": "Claude Code 视频 skills 清单：HyperFrames、Remotion、Motionboard、brag，含安装命令和许可证。",
+    "title": "Claude Code 视频 Skills：brag、HyperFrames 等（2026）",
+    "description": "Claude Code 视频 skills 清单：brag、HyperFrames、Remotion、Motionboard，含安装命令和许可证，多数也支持 Codex。",
     "h1": "Claude Code 视频 Skills 清单（2026）",
-    "lede": "Claude Code 视频 skill 是让 agent 把视频写成代码并渲染成 MP4 的技能包。截至 2026 年 11 月 16 日，主要选择有 HeyGen 的 HyperFrames skills、Remotion 官方 skill、Motionboard，以及三套第三方技能（brag、motion-graphics-skills、motion-graphics），都用 `npx skills add` 安装。",
+    "lede": "Claude Code 视频 skill 是让 agent 把视频写成代码并渲染成 MP4 的技能包。截至 2026 年 11 月 16 日，主要选择有 HeyGen 的 HyperFrames skills、Remotion 官方 skill、Motionboard，以及三套第三方技能（brag、motion-graphics-skills、motion-graphics），都用 `npx skills add` 安装。`/brag` skill 用一条命令把你的项目做成宣传视频，brag 和 Motionboard 都用 HyperFrames 渲染。",
     "blocks": [
       {
         "t": "h2",
@@ -602,6 +610,14 @@
           [
             "哪个 Claude Code skill 能做产品发布视频？",
             "HeyGen 的 `product-launch-video`（539.5K 次安装）、`brag`（24.4K）、Motionboard（110 个镜头配方）和 charlie947/motion-graphics-skills 里的 `launch-video` 都面向发布视频。前两个从产品出发做整支片子，Motionboard 从指定镜头出发。"
+          ],
+          [
+            "Claude Code 的 brag skill 是什么？",
+            "brag 是 latent-spaces 做的 MIT 许可 skill（21.6k 个 GitHub 星标）。它的 `/brag` 命令把刚做完的项目做成带音乐、动效和分享文案的短发布视频，并把 `brag.mp4` 写进 `brag-output/` 文件夹。用 `npx skills add latent-spaces/brag` 安装，需要 Node.js 22 或更高版本和 FFmpeg。"
+          ],
+          [
+            "Claude Code 有 HyperFrames skill 吗？哪个能做宣传视频？",
+            "有。`npx skills add heygen-com/hyperframes` 安装 HeyGen 的 HyperFrames skills，入口是 `hyperframes`（1.5M 次安装）。做宣传视频：`product-launch-video`（539.5K）按分镜和脚本从产品出发做发布视频，`brag` 从你的仓库出发，Motionboard 从指定的镜头配方出发。"
           ],
           [
             "这些 skill 能在 Codex 里用吗？",

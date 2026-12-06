@@ -2,7 +2,7 @@
 
 Motionboard shot name: Confirmation Burst
 
-On the frame of a tap, payment, or confirmation, lines, squares, and dots radiate from the contact point, or an icon pops with a bounce and an echo outline expands.
+A confetti success animation fires on the frame of a tap or payment: lines, squares and dots burst from the contact point, or a check icon pops with a bounce and an echo outline.
 
 - Position in a launch film: Features
 - Slug: confetti-success-animation

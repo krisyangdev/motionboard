@@ -130,7 +130,17 @@
     }
   },
   "published": "2026-10-30",
-  "updated": "2026-11-26",
+  "updated": "2026-12-06",
+  "related": [
+    "typing-animation",
+    "logo-wordmark-reveal",
+    "kinetic-typography",
+    "chromatic-aberration-text-effect",
+    "3d-ribbon-text-animation",
+    "aurora-background",
+    "branching-growth",
+    "gradient-text-animation"
+  ],
   "en": {
     "keyword": "Word-by-Word Text Highlight",
     "demand": {

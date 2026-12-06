@@ -130,7 +130,17 @@
     }
   },
   "published": "2026-10-30",
-  "updated": "2026-11-26",
+  "updated": "2026-12-06",
+  "related": [
+    "3d-tilted-ui-depth-of-field",
+    "multiplayer-cursor-animation",
+    "card-flip-animation",
+    "focus-hop",
+    "bar-chart-animation",
+    "chat-animation",
+    "confetti-success-animation",
+    "control-driven-change"
+  ],
   "en": {
     "keyword": "Zoom-to-Cursor Effect",
     "demand": {

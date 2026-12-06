@@ -118,7 +118,17 @@
     }
   },
   "published": "2026-10-30",
-  "updated": "2026-11-26",
+  "updated": "2026-12-06",
+  "related": [
+    "wireframe-re-layout",
+    "confetti-success-animation",
+    "pile-up-and-clear",
+    "infinite-zoom",
+    "3d-tilted-ui-depth-of-field",
+    "before-and-after-slider",
+    "count-up-animation",
+    "crash-zoom"
+  ],
   "en": {
     "keyword": "Dock Arrival",
     "demand": {
@@ -126,9 +136,9 @@
       "note": "Google autocomplete for \"Dock Arrival\": dock arrival; southampton dock arrivals; felixstowe dock arrivals; pembroke dock arrivals",
       "checked": "2026-11-28"
     },
-    "title": "Dock Arrival: macOS Dock Animation Recipe",
-    "description": "A new icon grows into a magnified macOS Dock with one small spark, and a click opens a window. Make it with Claude Code or Codex from the free recipe.",
-    "lede": "A magnified Dock opens a gap, a new icon grows into it with one small spark, and a cursor click opens the window.",
+    "title": "Animated Dock: macOS Dock Arrival Animation Recipe",
+    "description": "An animated macOS Dock: a new app icon grows into the magnified Dock with one small spark, and a click opens a window. Recipe for Claude Code or Codex.",
+    "lede": "An animated Dock shows a new app arriving: a magnified macOS-style Dock opens a gap, the icon grows into it with one small spark, and a cursor click opens the window.",
     "name": "Dock Arrival",
     "ownName": "Dock Arrival",
     "body": [
@@ -148,6 +158,10 @@
         "Yes. The Dock is a row of HTML elements whose width and scale are animated with GSAP, on a plate with backdrop-filter: blur(24px). In this recipe icons magnify 1.58x near the cursor, and the same timeline runs on a page or in a rendered video."
       ],
       [
+        "How does the macOS Dock magnification work?",
+        "macOS scales each icon by its distance to the pointer, largest under it and falling off for its neighbors. In this recipe icons magnify 1.58x near the cursor while the shot is zoomed to 3.0x."
+      ],
+      [
         "Is the Dock Arrival recipe free to use?",
         "Yes. Motionboard is free and MIT licensed, so you can use and modify the recipes and the films they produce in personal and commercial projects. The licence asks only that copies of the recipe files keep the copyright notice."
       ]
@@ -161,8 +175,8 @@
       "checked": "2026-11-28"
     },
     "title": "Dock 图标动画：示例与配方",
-    "description": "放大的 macOS Dock 撑开空位，新图标长进去并冒出一次小火花，点击后打开窗口。用免费配方，让 Claude Code 或 Codex 做出这段动画。",
-    "lede": "放大的 Dock 撑开空位长出新图标，冒一次小火花，光标点击后开窗。",
+    "description": "放大的 macOS Dock 撑开空位，新图标长进去并冒出一次小火花，点击后开窗。附示例视频和代码配方，可用 Claude Code 或 Codex 做出来。",
+    "lede": "Dock 动画展示一个新应用的到来：放大的 macOS 风格 Dock 撑开空位，新图标长进去并冒一次小火花，光标点击后开窗。",
     "name": "Dock 图标动画",
     "ownName": "Dock 登场",
     "body": [
@@ -180,6 +194,10 @@
       [
         "能在网站上做 Dock 动画吗？",
         "可以。Dock 是一排 HTML 元素，用 GSAP 动画控制宽度和缩放，底板用 backdrop-filter: blur(24px) 做磨砂。配方里光标附近的图标放大 1.58 倍，同一条时间线既能放在网页里，也能渲染成视频。"
+      ],
+      [
+        "macOS Dock 的放大效果是怎么工作的？",
+        "macOS 按每个图标到指针的距离缩放，指针下最大，相邻图标逐渐变小。这份配方里光标附近的图标放大 1.58 倍，镜头同时放大到 3.0 倍。"
       ],
       [
         "Dock 图标动画配方可以免费使用吗？",

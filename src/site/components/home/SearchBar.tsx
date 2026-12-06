@@ -5,7 +5,16 @@ import { useLocaleParam } from '@/core/locale'
 import { terms } from '@/site/data/terms'
 import { useStrings } from '@/site/lib/strings'
 
-export const HUBS = ['text-animation', 'logo-animation', 'transitions', 'ui-animation', 'product-reveal'] as const
+export const HUBS = [
+  'text-animation',
+  'logo-animation',
+  'transitions',
+  'ui-animation',
+  'product-reveal',
+  'glitch-animation',
+  'retro-video-effects',
+  'hand-drawn-animation',
+] as const
 
 // The search haystack (names, shot names and the phrases people use for the shot) is a separate chunk,
 // imported on first focus or input, so no page carries it.

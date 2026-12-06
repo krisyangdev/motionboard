@@ -2,7 +2,7 @@
 
 Motionboard shot name: Multiplayer Cursors
 
-Enlarged two-color named cursors move across a canvas, leave comments, and drag items to reorder.
+A multiplayer cursor animation shows several named, colored cursors working on one shared canvas at once: one selects slides, another leaves a comment and drags a slide to a new place.
 
 - Position in a launch film: Features
 - Slug: multiplayer-cursor-animation

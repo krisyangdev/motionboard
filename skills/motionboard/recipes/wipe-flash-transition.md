@@ -1,8 +1,8 @@
-# Wipe and Flash Transition
+# Foreground Wipe and Flash Transition
 
 Motionboard shot name: Foreground Wipe & Flash
 
-A defocused foreground object sweeps across and covers the frame to cut scenes, or a central glow blows out to white before the next scene.
+A foreground wipe transition covers the frame with a defocused object that sweeps across it, hiding the cut between two scenes. The flash version blows a central glow out to white before the next scene.
 
 - Position in a launch film: Transitions
 - Slug: wipe-flash-transition

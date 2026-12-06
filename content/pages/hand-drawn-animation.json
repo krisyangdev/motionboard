@@ -1,0 +1,254 @@
+{
+  "id": "hand-drawn-animation",
+  "kind": "hub",
+  "path": "/hand-drawn-animation/",
+  "updated": "2026-12-06",
+  "en": {
+    "title": "Hand Drawn Animation: Line Boil, Whiteboard and Sketch",
+    "description": "8 hand drawn animation recipes from launch films: line boil, whiteboard, flipbook, signature, underline, line drawing, stop motion and branching growth.",
+    "h1": "Hand drawn animation from launch films",
+    "short": "8 hand-drawn and sketch animations from real launch films. Open one and copy it to your agent.",
+    "lede": "Hand drawn animation shows a picture being drawn, or moves it at a low frame rate so it looks traced by hand. People search for it by name: hand drawn animation about 1,600 times a month in the US, sketch video 1,000 and whiteboard animation 720. [Line Boil Effect](/recipes/line-boil-effect/), the shimmer of outlines redrawn every few frames, is where most people start. These 8 recipes also cover whiteboard, flipbook, signature, underline, line drawing, stop motion and branching growth, each built in code with HyperFrames and GSAP and shown next to the original clip.",
+    "blocks": [
+      {
+        "t": "films",
+        "slugs": [
+          "line-boil-effect",
+          "whiteboard-animation",
+          "flipbook-animation",
+          "signature-animation",
+          "underline-animation",
+          "line-drawing-logo-animation",
+          "stop-motion-effect",
+          "branching-growth"
+        ]
+      },
+      {
+        "t": "h2",
+        "text": "What hand drawn animation is"
+      },
+      {
+        "t": "p",
+        "text": "Two things make an animation look hand made. The first is the drawing itself: a stroke grows along its path as if a pen were moving, as in a whiteboard sketch, a handwritten signature or an underline. The second is the frame rate: hand-drawn motion is usually held for 2 to 4 frames per drawing, so poses step in jumps, and each redrawn outline wobbles slightly. That wobble is line boil."
+      },
+      {
+        "t": "p",
+        "text": "[Line Boil Effect](/recipes/line-boil-effect/) is the cleanest example. Every state is a function of K = floor(t × 7.5), so a new trace appears every 4 frames (0.133 s) and nothing is tweened. The same idea runs through [Stop Motion Effect](/recipes/stop-motion-effect/), where all motion is quantized to 12 steps per second."
+      },
+      {
+        "t": "h2",
+        "text": "How hand drawn animation is made in editors"
+      },
+      {
+        "t": "p",
+        "text": "In After Effects, a drawn-on stroke is a shape layer with Trim Paths keyframed from 0 to 100%, and line boil comes from Roughen Edges or Turbulent Displace driven by a time expression that updates only every few frames. Frame-by-frame work in Photoshop or Procreate gives true hand-drawn frames, and every drawing is made by hand. Premiere Pro has no write-on effect, so editors animate a mask over a drawing or import a ready-made clip. CapCut is limited to templates and stickers for hand-drawn looks."
+      },
+      {
+        "t": "p",
+        "text": "Whiteboard animation tools such as VideoScribe use a library of drawings that are revealed along a path and a hand image that follows it. They are quick to start with, and the drawings come from the library, so a custom logo or UI needs extra work."
+      },
+      {
+        "t": "h2",
+        "text": "How hand drawn animation is made in code"
+      },
+      {
+        "t": "p",
+        "text": "In code, an SVG path is revealed by animating stroke-dashoffset from 1 to 0, and GSAP drives the timeline. Whiteboard Animation draws every stroke this way with power1.inOut, moves the pen between strokes with a lift of up to 70 px, and shrinks the finished diagram to 0.6 around (960, 462) at 6.55 to 7.2 s. Signature Animation writes the word hello in five segments between 0.4 and 3.75 s, each with its own ease so every segment moves from its first frame."
+      },
+      {
+        "t": "p",
+        "text": "The low frame rate is computed. Line Boil Effect redraws the whole canvas from a clean white background at each trace, and Stop Motion Effect uses floor(t × 12) / 12 for every pose. Branching Growth draws each line outward from its parent with 1 − (1 − p)^2.4 and pops the dot at 92% of the line. Since the strokes and the steps are parameters, your agent can draw your own logo, icons or UI in the same style."
+      },
+      {
+        "t": "h2",
+        "text": "When a launch film uses hand drawn animation"
+      },
+      {
+        "t": "p",
+        "text": "Use a drawn-on sketch to explain a process in three steps, as Whiteboard Animation does with a lightbulb, a checklist and a rocket. Use a signature or an underline for a personal tone: Underline Animation draws an orange stroke under the word new in 0.5 s and later sweeps two yellow marker bands behind checklist items. Use line drawing for a logo reveal, and stop motion for a physical product feel. Flipbook Animation turns 15 moodboard cards into a book that flips page by page."
+      },
+      {
+        "t": "p",
+        "text": "Hand-drawn pieces also work as the story of a problem getting solved. Line Boil Effect shows a chaotic inbox, splits it, drafts a reply and reaches inbox zero before the wordmark at 8.8 s. For motion on screens, see [UI animation](/ui-animation/); for the opening and closing shot, see [logo animation](/logo-animation/)."
+      },
+      {
+        "t": "h2",
+        "text": "The 8 hand drawn animation recipes"
+      },
+      {
+        "t": "ul",
+        "items": [
+          "[Line Boil Effect](/recipes/line-boil-effect/): Hand-drawn outlines change to a new trace every 4 frames (0.133 s) with no tweening, through a chaotic inbox, a split inbox, a draft reply and inbox zero, before the wordmark at 8.8 s.",
+          "[Whiteboard Animation](/recipes/whiteboard-animation/): A marker draws a lightbulb from 0.4 to 1.5 s, then a checklist, a rocket and a red circle at 6.0 to 6.3 s, and the diagram shrinks away at 6.55 s as the pen writes the Ferry mark.",
+          "[Flipbook Animation](/recipes/flipbook-animation/): The 15 cards on a moodboard collapse into a book, the 15 pages flip between 2.6 and 4.78 s faster and faster, and then burst into a 3D collage that drifts toward the camera.",
+          "[Signature Animation](/recipes/signature-animation/): A handwritten hello writes itself in white over a blurred room in five segments between 0.4 and 3.75 s, then moves up above the Wren lockup at 6.6 to 7.6 s.",
+          "[Underline Animation](/recipes/underline-animation/): An orange hand-drawn underline draws under the word new in 0.5 s (1.4 to 1.9 s), then yellow marker bands sweep behind two checklist items at 5.2 to 5.8 s and 5.95 to 6.67 s.",
+          "[Line Drawing Logo Animation](/recipes/line-drawing-logo-animation/): A low macro camera follows a plotter pen that draws a ring over 2.6 s and 10 letter skeletons from 3.0 s, a heavy pen fills them, and the film cuts to the flat logo at 5.8 s.",
+          "[Stop Motion Effect](/recipes/stop-motion-effect/): Five clay balls roll in and press into one coral speaker, with every pose held at 12 steps per second; the speaker hops at 5.25 and 6.15 s and the Pebble letters drop in from 7.35 s, one every 0.14 s.",
+          "[Branching Growth](/recipes/branching-growth/): A single dot branches through 7 layers between 0.45 and 3.2 s, then the dark scene splits in doubling beats of 1, 2, 4, 8, 16, 32 and 77 documents from 4.48 to 7.9 s."
+        ]
+      },
+      {
+        "t": "h2",
+        "text": "How to make these with Claude Code or Codex"
+      },
+      {
+        "t": "p",
+        "text": "Install the Motionboard skill in Claude Code or Codex. Then paste the copy prompt from a recipe page, or ask the skill for a recipe by name and give it your product, logo and brand colors."
+      },
+      {
+        "t": "cmd",
+        "text": "npx skills add krisyangdev/motionboard"
+      },
+      {
+        "t": "p",
+        "text": "The agent recreates the shot for your own product and renders an MP4 with HyperFrames, or GSAP motion that runs on your website. The [product launch video guide](/guides/product-launch-video-with-claude-code/) covers the full workflow."
+      },
+      {
+        "t": "faq",
+        "items": [
+          [
+            "What is line boil?",
+            "Line boil is the shimmer of hand-drawn outlines when each frame is traced a little differently. In the Line Boil Effect recipe a new trace appears every 4 frames (0.133 s) and positions jump with no tweening, so the drawing keeps a hand-made look while it moves."
+          ],
+          [
+            "How do I make a whiteboard animation?",
+            "Draw each stroke on with stroke-dashoffset, move a pen along the path, and keep the sketch short. In the Whiteboard Animation recipe the lightbulb takes 1.1 s to draw, the whole diagram is finished by 6.3 s, and the pen lifts up to 70 px between strokes."
+          ],
+          [
+            "How do I make hand drawn animation with code?",
+            "Reveal paths with stroke-dashoffset and compute the low frame rate from the time. Line Boil Effect derives every state from K = floor(t × 7.5), and Stop Motion Effect quantizes each pose to floor(t × 12) / 12. The agent builds both from a recipe in HyperFrames."
+          ],
+          [
+            "How long should a handwritten signature take to draw?",
+            "In the Signature Animation recipe the word hello takes 3.35 s, from 0.4 to 3.75 s, in five segments of 0.48 to 0.9 s each. A shorter underline, as in Underline Animation, takes 0.5 s."
+          ]
+        ]
+      }
+    ]
+  },
+  "zh": {
+    "title": "手绘动画：线条抖动、白板动画与手绘风格示例",
+    "description": "8 个来自发布片的手绘动画配方：线条抖动、白板动画、翻页、手写签名、下划线、线条绘制、定格动画和分叉生长，都是用代码做出的短片。",
+    "h1": "发布片里的手绘动画",
+    "short": "8 个发布片里的手绘动画。点开一个，复制给你的 agent。",
+    "lede": "手绘动画要么让画面一笔一笔画出来，要么用很低的帧率移动它，让它看起来像手描的。每个月都有人按名字搜它：美国每月约 1,600 次搜索 hand drawn animation，1,000 次搜索 sketch video，720 次搜索白板动画（whiteboard animation）。[线条抖动效果](/recipes/line-boil-effect/)是每隔几帧重描一次轮廓带来的抖动，很多人从这里开始。这 8 个配方还覆盖白板动画、翻页、手写签名、下划线、线条绘制、定格动画和分叉生长。每个都是用 HyperFrames 和 GSAP 写代码做出的短片，旁边附上原片。",
+    "blocks": [
+      {
+        "t": "films",
+        "slugs": [
+          "line-boil-effect",
+          "whiteboard-animation",
+          "flipbook-animation",
+          "signature-animation",
+          "underline-animation",
+          "line-drawing-logo-animation",
+          "stop-motion-effect",
+          "branching-growth"
+        ]
+      },
+      {
+        "t": "h2",
+        "text": "什么是手绘动画"
+      },
+      {
+        "t": "p",
+        "text": "让动画看起来像手做的有两个因素。一是绘制本身：笔画沿着路径长出来，像有一支笔在移动，白板草图、手写签名和下划线都是这样。二是帧率：手绘动作通常每张画停 2 到 4 帧，动作一格一格地跳，每次重描的轮廓还会轻微抖动。这种抖动就是线条抖动（line boil）。"
+      },
+      {
+        "t": "p",
+        "text": "[线条抖动效果](/recipes/line-boil-effect/)是最干净的例子。每个状态都是 K = floor(t × 7.5) 的函数，所以每 4 帧（0.133 秒）出现一版新描线，没有任何补间。[定格动画效果](/recipes/stop-motion-effect/)用的是同一个思路，所有动作都量化到每秒 12 步。"
+      },
+      {
+        "t": "h2",
+        "text": "在剪辑软件里怎么做手绘动画"
+      },
+      {
+        "t": "p",
+        "text": "在 After Effects 里，逐笔画出来的线条是一个形状图层，把 Trim Paths 从 0 打关键帧到 100%，线条抖动则用 Roughen Edges 或 Turbulent Displace，再配一个每隔几帧才更新一次的时间表达式。在 Photoshop 或 Procreate 里逐帧绘制能得到真正的手绘帧，但每一张都要手画。Premiere Pro 没有书写效果，剪辑师会在图画上做遮罩动画，或者导入现成的片段。CapCut 的手绘风格只能依靠模板和贴纸。"
+      },
+      {
+        "t": "p",
+        "text": "VideoScribe 这类白板动画工具使用一个图画库，让图画沿路径显现，再配一只跟着移动的手。它们上手很快，但图画来自库里，要做自己的 logo 或界面就得额外处理。"
+      },
+      {
+        "t": "h2",
+        "text": "用代码怎么做手绘动画"
+      },
+      {
+        "t": "p",
+        "text": "在代码里，SVG 路径靠把 stroke-dashoffset 从 1 动画到 0 来显现，时间线由 GSAP 驱动。白板动画配方的每一笔都这样画出来，缓动是 power1.inOut，笔在两笔之间抬起最多 70 像素，画好的图在 6.55 到 7.2 秒缩小到 0.6 倍，围绕 (960, 462) 缩放。手写签名动画配方把 hello 分成五段，在 0.4 到 3.75 秒内写完，每一段有自己的缓动，使每段从第一帧就在动。"
+      },
+      {
+        "t": "p",
+        "text": "低帧率也是算出来的。线条抖动效果配方每一版描线都从干净的白色背景重画整个画布，定格动画效果配方每个姿势都用 floor(t × 12) / 12。分叉生长配方每条线从它的父节点向外画出，用 1 − (1 − p)^2.4，线画到 92% 时弹出圆点。笔画和步长都是参数，所以 agent 可以用同样的风格画你自己的 logo、图标或界面。"
+      },
+      {
+        "t": "h2",
+        "text": "发布片什么时候用手绘动画"
+      },
+      {
+        "t": "p",
+        "text": "用逐笔画出的草图把一个流程分三步讲清楚，白板动画就是这样用灯泡、清单和火箭。用手写签名或下划线带出个人的语气：下划线动画在 0.5 秒里在 new 一词下画出橙色线条，之后黄色荧光笔色带扫过两条清单项。用线条绘制做 logo 出场，用定格动画做实物质感。翻页动画效果把 15 张情绪板卡片变成一本逐页翻动的书。"
+      },
+      {
+        "t": "p",
+        "text": "手绘片段也适合讲一个问题被解决的故事。线条抖动效果先画出一团混乱的收件箱，再把它拆开，写出回复，到达收件箱清零，最后在 8.8 秒出现字标。屏幕上的动效见 [UI 动画](/ui-animation/)，开场和收尾镜头见 [Logo 动画](/logo-animation/)。"
+      },
+      {
+        "t": "h2",
+        "text": "8 个手绘动画配方"
+      },
+      {
+        "t": "ul",
+        "items": [
+          "[线条抖动效果](/recipes/line-boil-effect/)：手绘线条每 4 帧（0.133 秒）换一版描线，没有补间，依次经过混乱的收件箱、拆分后的收件箱、写回复和收件箱清零，8.8 秒出现字标。",
+          "[白板动画](/recipes/whiteboard-animation/)：马克笔在 0.4 到 1.5 秒画出灯泡，接着画清单、火箭，并在 6.0 到 6.3 秒画出红圈，6.55 秒图缩到上方，笔写出 Ferry 的标志。",
+          "[翻页动画效果](/recipes/flipbook-animation/)：情绪板上的 15 张卡片收成一本书，15 页在 2.6 到 4.78 秒之间越翻越快，随后炸开成向镜头漂来的 3D 拼贴。",
+          "[手写签名动画](/recipes/signature-animation/)：手写的 hello 在虚化的房间画面上用白色写出，在 0.4 到 3.75 秒分五段完成，6.6 到 7.6 秒上移到 Wren 字标上方。",
+          "[下划线动画](/recipes/underline-animation/)：橙色手绘下划线在 0.5 秒里（1.4 到 1.9 秒）画在 new 一词下面，之后黄色荧光笔色带分别在 5.2 到 5.8 秒和 5.95 到 6.67 秒扫过两条清单项。",
+          "[线条绘制 logo 动画](/recipes/line-drawing-logo-animation/)：低角度微距镜头跟着绘图笔，2.6 秒里画出圆环，3.0 秒起画出 10 个字母的骨架，粗笔再把它们描实，5.8 秒硬切到正面标志。",
+          "[定格动画效果](/recipes/stop-motion-effect/)：五个黏土球滚入并压成一台珊瑚色音箱，所有姿势按每秒 12 步保持；音箱在 5.25 秒和 6.15 秒各跳一次，Pebble 的字母从 7.35 秒起每 0.14 秒落下一个。",
+          "[分叉生长动画](/recipes/branching-growth/)：一个点在 0.45 到 3.2 秒之间分叉 7 层，之后深色场景在 4.48 到 7.9 秒按 1、2、4、8、16、32 和 77 份文档的翻倍节奏分裂。"
+        ]
+      },
+      {
+        "t": "h2",
+        "text": "用 Claude Code 或 Codex 做出这些效果"
+      },
+      {
+        "t": "p",
+        "text": "在 Claude Code 或 Codex 里安装 Motionboard skill。之后可以粘贴配方页上的复制提示词，也可以直接按名字向 skill 要一个配方，并提供你的产品、logo 和品牌色。"
+      },
+      {
+        "t": "cmd",
+        "text": "npx skills add krisyangdev/motionboard"
+      },
+      {
+        "t": "p",
+        "text": "Agent 会按你的产品重新做出这个镜头，输出用 HyperFrames 渲染的 MP4，或者可以直接放进网站的 GSAP 动效。完整流程见[产品发布视频指南](/guides/product-launch-video-with-claude-code/)。"
+      },
+      {
+        "t": "faq",
+        "items": [
+          [
+            "什么是线条抖动（line boil）？",
+            "线条抖动指每一帧把轮廓描得略有不同，手绘线条因此产生的闪动。线条抖动效果配方里，每 4 帧（0.133 秒）出现一版新描线，位置直接跳变，没有补间，所以画面在动的同时保持手绘的质感。"
+          ],
+          [
+            "怎么做白板动画？",
+            "用 stroke-dashoffset 把每一笔画出来，让笔沿路径移动，并把草图控制得简短。白板动画配方里，灯泡用 1.1 秒画完，整张图在 6.3 秒完成，笔在两笔之间最多抬起 70 像素。"
+          ],
+          [
+            "怎么用代码做手绘动画？",
+            "用 stroke-dashoffset 显现路径，再根据时间算出低帧率。线条抖动效果的每个状态都由 K = floor(t × 7.5) 得出，定格动画效果把每个姿势量化为 floor(t × 12) / 12。Agent 会按配方在 HyperFrames 里做出这两种效果。"
+          ],
+          [
+            "手写签名应该画多久？",
+            "手写签名动画配方里，hello 一词用 3.35 秒（0.4 到 3.75 秒）分五段写完，每段 0.48 到 0.9 秒。更短的下划线，比如下划线动画配方，只用 0.5 秒。"
+          ]
+        ]
+      }
+    ]
+  }
+}

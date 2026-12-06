@@ -118,7 +118,17 @@
     }
   },
   "published": "2026-12-01",
-  "updated": "2026-12-01",
+  "updated": "2026-12-06",
+  "related": [
+    "lyrics-animation",
+    "shimmer-text-effect",
+    "underline-animation",
+    "coming-soon-animation",
+    "3d-ribbon-text-animation",
+    "aurora-background",
+    "branching-growth",
+    "iris-transition"
+  ],
   "en": {
     "keyword": "Gradient Text Animation",
     "demand": {

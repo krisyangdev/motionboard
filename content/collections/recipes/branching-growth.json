@@ -122,7 +122,17 @@
     }
   },
   "published": "2026-10-30",
-  "updated": "2026-11-26",
+  "updated": "2026-12-06",
+  "related": [
+    "stop-motion-effect",
+    "line-drawing-logo-animation",
+    "underline-animation",
+    "signature-animation",
+    "3d-ribbon-text-animation",
+    "aurora-background",
+    "gradient-text-animation",
+    "iris-transition"
+  ],
   "en": {
     "keyword": "Branching Growth",
     "demand": {
@@ -130,9 +140,9 @@
       "note": "Google autocomplete for \"Branching Growth\": branching growth; branching cyphastrea growth rate; branching marine growth crossword; branching apical growth",
       "checked": "2026-11-28"
     },
-    "title": "Branching Growth: Network Animation Recipe",
-    "description": "One dot branches layer by layer into a network, slow then fast, then doubles into 77 documents. Make it with Claude Code or Codex from the free recipe.",
-    "lede": "A single dot branches layer by layer into a network, slow at first and then faster, or splits in doubling beats until it fills the frame.",
+    "title": "Branching Growth Animation: Network Recipe",
+    "description": "A branching growth animation: one dot splits layer by layer into a network, then doubles into 77 documents. Code recipe for Claude Code or Codex.",
+    "lede": "A branching growth animation starts from one dot that splits into branches, layer by layer, until a network fills the frame. A second form doubles the item count on every beat.",
     "name": "Branching Growth",
     "ownName": "Branching Growth",
     "body": [
@@ -152,6 +162,10 @@
         "Shorten the time per layer as depth increases, here 0.5 s and then 0.333 s, and zoom the camera out at a constant rate by interpolating scale on a log scale. The network then speeds up while staying in frame."
       ],
       [
+        "How do you make a branching animation in code?",
+        "Generate the tree first: a root node, then give every node two or three children at a fixed angle with some random jitter, layer by layer. Animate each edge by drawing it outward from its parent and pop the child dot when the line arrives. Here that is one GSAP timeline rendered with HyperFrames."
+      ],
+      [
         "Is the Branching Growth recipe free to use?",
         "Yes. Motionboard is free and MIT licensed, so you can use and modify the recipes and the films they produce in personal and commercial projects. The licence asks only that copies of the recipe files keep the copyright notice."
       ]
@@ -165,8 +179,8 @@
       "checked": "2026-11-28"
     },
     "title": "分叉生长动画：网络扩张示例与配方",
-    "description": "一个点逐层分叉长成网络，前慢后快，再按翻倍节奏分裂出 77 份文档。用免费配方，让 Claude Code 或 Codex 做出这段分叉生长动画。",
-    "lede": "一个点逐层分叉长成网络，前慢后快；或一个点按翻倍节奏分裂铺满画面。",
+    "description": "一个点逐层分叉长成网络，再按翻倍节奏分裂出 77 份文档。附示例视频和代码配方，可用 Claude Code 或 Codex 做出来。",
+    "lede": "分叉生长动画从一个点开始逐层分叉，直到网络铺满画面；另一种形式是每一拍把数量翻倍。",
     "name": "分叉生长动画",
     "ownName": "分叉生长",
     "body": [
@@ -184,6 +198,10 @@
       [
         "怎样让生长看起来在加速？",
         "层数越深，每层用时越短，这里是 0.5 秒再到 0.333 秒，同时让镜头按对数插值缩放，匀速拉远。网络越长越快，又始终留在画面里。"
+      ],
+      [
+        "用代码怎么做分叉动画？",
+        "先生成这棵树：一个根节点，然后逐层给每个节点生成两到三个子节点，角度固定并加一点随机抖动。每条边从父节点向外画出，线到达时子节点弹出。这里是一条 GSAP 时间线，用 HyperFrames 渲染。"
       ],
       [
         "分叉生长动画配方可以免费使用吗？",

@@ -118,7 +118,17 @@
     }
   },
   "published": "2026-10-30",
-  "updated": "2026-11-26",
+  "updated": "2026-12-06",
+  "related": [
+    "pile-up-and-clear",
+    "dock-arrival",
+    "control-driven-change",
+    "confetti-success-animation",
+    "bar-chart-animation",
+    "card-flip-animation",
+    "chat-animation",
+    "dashboard-animation"
+  ],
   "en": {
     "keyword": "Wireframe Re-layout",
     "demand": {

@@ -2,7 +2,7 @@
 
 Motionboard shot name: Iris Window Montage
 
-A fixed circular window cuts rapidly between images, or revisits the same image, while its size jumps with the rhythm.
+An iris transition, also called an iris wipe or circle wipe, shows or ends a shot through a circular mask. In this version the circular window stays fixed, cuts rapidly between images and jumps in size with the rhythm.
 
 - Position in a launch film: Opening
 - Slug: iris-transition

@@ -55,6 +55,8 @@ export type Term = {
   dur: number
   /** one-line concept */
   def: Record<Locale, string>
+  /** hub page id for the breadcrumb (a style hub first, else a topic hub) */
+  hub?: string
 }
 
 /** A playable source: a YouTube range, or an external page (Arion lives on X). */

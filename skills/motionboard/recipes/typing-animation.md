@@ -2,7 +2,7 @@
 
 Motionboard shot name: Rhythmic Typing
 
-Monospace text is typed character by character with a cursor at uneven human speed, then deleted and retyped.
+A typing animation (typewriter effect) shows text one character at a time with a cursor at the end of the line. This one types at uneven human speed, backspaces over a typo, then deletes and retypes.
 
 - Position in a launch film: Opening
 - Slug: typing-animation

@@ -136,7 +136,17 @@
     }
   },
   "published": "2026-10-30",
-  "updated": "2026-11-26",
+  "updated": "2026-12-06",
+  "related": [
+    "zoom-to-cursor",
+    "multiplayer-cursor-animation",
+    "card-flip-animation",
+    "focus-hop",
+    "before-and-after-slider",
+    "count-up-animation",
+    "crash-zoom",
+    "device-push-in-focus"
+  ],
   "en": {
     "keyword": "3D Tilted UI with Depth of Field",
     "demand": {

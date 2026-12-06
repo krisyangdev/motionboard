@@ -118,7 +118,17 @@
     }
   },
   "published": "2026-12-02",
-  "updated": "2026-12-02",
+  "updated": "2026-12-06",
+  "related": [
+    "siri-animation",
+    "keystroke-visualizer",
+    "sound-wave-animation",
+    "workflow-animation",
+    "app-icon-animation",
+    "blur-text-animation",
+    "button-click-animation",
+    "chromatic-aberration-text-effect"
+  ],
   "en": {
     "keyword": "Checkmark Animation",
     "demand": {

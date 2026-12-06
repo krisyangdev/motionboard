@@ -118,7 +118,17 @@
     }
   },
   "published": "2026-10-30",
-  "updated": "2026-11-26",
+  "updated": "2026-12-06",
+  "related": [
+    "whiteboard-animation",
+    "signature-animation",
+    "line-boil-effect",
+    "underline-animation",
+    "datamosh-effect",
+    "domino-wave",
+    "glass-droplet-split",
+    "infinite-zoom"
+  ],
   "en": {
     "keyword": "Flipbook Animation",
     "demand": {

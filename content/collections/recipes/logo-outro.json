@@ -118,7 +118,17 @@
     }
   },
   "published": "2026-12-02",
-  "updated": "2026-12-02",
+  "updated": "2026-12-06",
+  "related": [
+    "logo-carousel",
+    "qr-code-animation",
+    "glow-logo-animation",
+    "coming-soon-animation",
+    "app-icon-animation",
+    "blur-text-animation",
+    "button-click-animation",
+    "checkmark-animation"
+  ],
   "en": {
     "keyword": "Logo Outro",
     "demand": {

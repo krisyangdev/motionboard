@@ -59,7 +59,7 @@ A smash cut puts the loudest image next to the quietest one with nothing in betw
 ## Often confused with
 
 - [One Word per Cut](./one-word-per-cut.md): One Word per Cut also uses hard cuts, but it swaps in a new product screen at every cut with the word fixed in the centre, at 0.5s per cut; a smash cut has one cut, from a very loud image to silent black, and the words type in after it.
-- [Wipe and Flash Transition](./wipe-flash-transition.md): Wipe and Flash hides the scene change behind a big out-of-focus object or a bloom that whites out the frame; a smash cut changes the scene in a single frame and the cut itself is the effect.
+- [Foreground Wipe and Flash Transition](./wipe-flash-transition.md): Wipe and Flash hides the scene change behind a big out-of-focus object or a bloom that whites out the frame; a smash cut changes the scene in a single frame and the cut itself is the effect.
 
 ## Source files
 

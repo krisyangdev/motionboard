@@ -124,7 +124,17 @@
     }
   },
   "published": "2026-12-01",
-  "updated": "2026-12-01",
+  "updated": "2026-12-06",
+  "related": [
+    "sticker-animation",
+    "before-and-after-slider",
+    "dither-effect",
+    "thermal-camera-effect",
+    "card-flip-animation",
+    "chat-animation",
+    "confetti-success-animation",
+    "control-driven-change"
+  ],
   "en": {
     "keyword": "Bar Chart Animation",
     "demand": {

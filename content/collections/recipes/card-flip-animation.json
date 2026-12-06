@@ -118,7 +118,17 @@
     }
   },
   "published": "2026-10-30",
-  "updated": "2026-11-26",
+  "updated": "2026-12-06",
+  "related": [
+    "multiplayer-cursor-animation",
+    "focus-hop",
+    "zoom-to-cursor",
+    "control-driven-change",
+    "bar-chart-animation",
+    "chat-animation",
+    "confetti-success-animation",
+    "dashboard-animation"
+  ],
   "en": {
     "keyword": "Card Flip Animation",
     "demand": {

@@ -124,7 +124,17 @@
     }
   },
   "published": "2026-12-02",
-  "updated": "2026-12-02",
+  "updated": "2026-12-06",
+  "related": [
+    "before-and-after-slider",
+    "product-turntable",
+    "bar-chart-animation",
+    "stop-motion-effect",
+    "3d-tilted-ui-depth-of-field",
+    "count-up-animation",
+    "crash-zoom",
+    "device-push-in-focus"
+  ],
   "en": {
     "keyword": "Thermal Camera Effect",
     "demand": {

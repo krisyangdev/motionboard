@@ -118,7 +118,17 @@
     }
   },
   "published": "2026-11-30",
-  "updated": "2026-11-30",
+  "updated": "2026-12-06",
+  "related": [
+    "underline-animation",
+    "gradient-text-animation",
+    "count-up-animation",
+    "shimmer-text-effect",
+    "bar-chart-animation",
+    "card-flip-animation",
+    "chat-animation",
+    "confetti-success-animation"
+  ],
   "en": {
     "keyword": "Lyrics Animation",
     "demand": {

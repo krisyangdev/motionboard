@@ -2,7 +2,7 @@
 
 Motionboard shot name: Scattered Spec Type
 
-A spec line is split into words placed far apart on uneven baselines, with a connector word stepping up letter by letter.
+Kinetic typography is animated text where movement, timing and placement carry meaning. Here a spec line is split into words on uneven baselines, with a connector word stepping up letter by letter.
 
 - Position in a launch film: Features
 - Slug: kinetic-typography

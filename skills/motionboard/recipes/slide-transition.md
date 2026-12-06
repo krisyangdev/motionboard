@@ -55,7 +55,7 @@ All scenes sit side by side on one wide rail and the rail moves, so the old scen
 ## Often confused with
 
 - [Whip Pan Transition](./whip-pan-transition.md): Whip Pan Transition smears the frame sideways with a motion blur while a different device swings in; in Slide Transition there is no blur, scenes sit on one rail and a flat coloured panel pushes the old scene out at the same speed.
-- [Wipe and Flash Transition](./wipe-flash-transition.md): Wipe and Flash covers the frame with a big object or a white glow and swaps the scene underneath; in Slide Transition nothing hides the cut, the old scene visibly travels out as the new panel travels in.
+- [Foreground Wipe and Flash Transition](./wipe-flash-transition.md): Wipe and Flash covers the frame with a big object or a white glow and swaps the scene underneath; in Slide Transition nothing hides the cut, the old scene visibly travels out as the new panel travels in.
 
 ## Source files
 

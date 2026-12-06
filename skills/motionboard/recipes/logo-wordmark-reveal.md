@@ -58,7 +58,7 @@ The mark and the name are bound into one action: the wordmark is pulled out from
 ## Often confused with
 
 - [Chromatic Aberration Text Effect](./chromatic-aberration-text-effect.md): Chromatic Stretch locally distorts the wordmark itself with RGB ghosting; Mark-to-Wordmark Unfold is about the order in which the mark and the wordmark appear.
-- [Wipe and Flash Transition](./wipe-flash-transition.md): Foreground Wipe & Flash is a transition between scenes; Mark-to-Wordmark Unfold is often followed by a white flash.
+- [Foreground Wipe and Flash Transition](./wipe-flash-transition.md): Foreground Wipe & Flash is a transition between scenes; Mark-to-Wordmark Unfold is often followed by a white flash.
 
 ## Source files
 

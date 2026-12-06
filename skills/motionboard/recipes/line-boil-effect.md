@@ -2,7 +2,7 @@
 
 Motionboard shot name: Line Boil
 
-Hand-drawn outlines swap to a slightly different trace every few frames, and motion steps at a low frame rate with no tweening.
+Line boil is the shimmer you see in hand-drawn animation when every frame is traced again, so outlines wobble even when the picture is still. This recipe produces it in code by redrawing every line with a small random offset every 4 frames.
 
 - Position in a launch film: Opening
 - Slug: line-boil-effect

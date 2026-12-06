@@ -118,7 +118,17 @@
     }
   },
   "published": "2026-12-03",
-  "updated": "2026-12-03",
+  "updated": "2026-12-06",
+  "related": [
+    "split-text-effect",
+    "selection-box-animation",
+    "coming-soon-animation",
+    "lower-third-animation",
+    "3d-ribbon-text-animation",
+    "aurora-background",
+    "branching-growth",
+    "gradient-text-animation"
+  ],
   "en": {
     "keyword": "Rotating Text Animation",
     "demand": {

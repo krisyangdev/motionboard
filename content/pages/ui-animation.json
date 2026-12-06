@@ -2,13 +2,13 @@
   "id": "ui-animation",
   "kind": "hub",
   "path": "/ui-animation/",
-  "updated": "2026-12-03",
+  "updated": "2026-12-06",
   "en": {
-    "title": "UI Animation and Motion Graphics Examples",
-    "description": "23 UI animation recipes from launch films: dashboard, workflow, keystroke visualizer, Siri glow, checkmark, zoom to cursor and more, built with HyperFrames.",
+    "title": "UI Animation Examples: UI Effects and Motion Graphics",
+    "description": "25 UI animation examples from software launch films: dashboard, keystroke visualizer, Siri glow, zoom to cursor. Copy a recipe into Claude Code or Codex.",
     "h1": "UI animation examples from launch films",
-    "short": "23 UI animations from real launch films. Open one and copy it to your agent.",
-    "lede": "UI animation shows an interface working: a cursor clicks, a card flips, a layout rearranges. These 23 recipes, including Siri-style glow, checkmark, skeleton loading, line graph, process and sound wave animations, are motion graphics examples from software launch films. Each film runs 10 to 11 seconds at 1920x1080, is built in code with HyperFrames and is shown next to the original clip, with frame timing for every push, click and state change.",
+    "short": "25 UI animations from real launch films. Open one and copy it to your agent.",
+    "lede": "UI animation, also called UI motion or UI effects, shows an interface working: a cursor clicks, a card flips, a layout rearranges. These 25 recipes, including Siri-style glow, checkmark, skeleton loading, line graph, process and sound wave animations, are motion graphics examples from software launch films. Each film runs 10 to 11 seconds at 1920x1080, is built in code with HyperFrames and is shown next to the original clip, with frame timing for every push, click and state change.",
     "blocks": [
       {
         "t": "films",
@@ -35,7 +35,9 @@
           "checkmark-animation",
           "keystroke-visualizer",
           "workflow-animation",
-          "dashboard-animation"
+          "dashboard-animation",
+          "liquid-glass-effect",
+          "map-pin-animation"
         ]
       },
       {
@@ -52,6 +54,10 @@
       },
       {
         "t": "p",
+        "text": "In Figma, After Effects or Rive, UI animation is keyframed or prototyped on a designed or recorded screen. In code, the interface is rebuilt in HTML and CSS, and a GSAP timeline moves the cursor, cards and highlights, so each state change lands on an exact frame. HyperFrames renders the page to MP4, and the same timeline can run on a website as GSAP motion."
+      },
+      {
+        "t": "p",
         "text": "Three more recipes put the interface under a moving camera or a moving line of text. Infinite Zoom Effect dives the camera through four nested UI screens and lands back on the first. Light Beam Effect has laptops throw trapezoid beams of light that each show an app screen. Scrolling Text Animation scrolls a long dictated line sideways faster and faster, then squeezes it into one short chat bubble."
       },
       {
@@ -60,7 +66,7 @@
       },
       {
         "t": "h2",
-        "text": "The 23 UI animation recipes"
+        "text": "The 25 UI animation recipes"
       },
       {
         "t": "ul",
@@ -111,17 +117,21 @@
           [
             "How do you keep attention on one element in a UI animation?",
             "The recipes combine camera and focus. 3D Tilted UI with Depth of Field blurs every row except the active one, Zoom to Cursor pushes in on the element being used, and Focus Hop moves a highlight with the cursor so the eye follows the change."
+          ],
+          [
+            "What are examples of UI animation?",
+            "A cursor click, a card flip, a skeleton loading state, a checkmark, a keystroke visualizer, a Siri-style glow, a zoom to the cursor and a window arriving and leaving are all UI animation. Each has a film and a code recipe on this page."
           ]
         ]
       }
     ]
   },
   "zh": {
-    "title": "UI 动画与动态图形示例",
-    "description": "23 个来自发布片的 UI 动画配方，包括仪表盘动画、工作流动画、按键显示、Siri 光效、对勾动画、推近到光标、卡片翻转、无限缩放、光束、聊天对话等，用 HyperFrames 写代码做出。",
+    "title": "UI 动画示例：界面动效与动态图形",
+    "description": "25 个来自软件发布片的 UI 动画示例：仪表盘、按键显示、Siri 光效、推近到光标等，附代码配方，可复制给 Claude Code 或 Codex。",
     "h1": "发布片里的 UI 动画示例",
-    "short": "23 个发布片 UI 动画。点开一个，复制给你的 agent。",
-    "lede": "UI 动画展示界面在运行：光标点击、卡片翻转、布局重排。这 23 个配方（含 Siri 光效、对勾、骨架屏、折线图、流程和声波动画）是软件发布片里的动态图形示例。每个都是用 HyperFrames 写代码做出的 10 到 11 秒 1920x1080 短片，旁边附上原片，并标出每次推近、点击和状态变化的帧时间。",
+    "short": "25 个发布片 UI 动画。点开一个，复制给你的 agent。",
+    "lede": "UI 动画（也叫 UI 动效）展示界面在运行：光标点击、卡片翻转、布局重排。这 25 个配方（含 Siri 光效、对勾、骨架屏、折线图、流程和声波动画）是软件发布片里的动态图形示例。每个都是用 HyperFrames 写代码做出的 10 到 11 秒 1920x1080 短片，旁边附上原片，并标出每次推近、点击和状态变化的帧时间。",
     "blocks": [
       {
         "t": "films",
@@ -148,7 +158,9 @@
           "checkmark-animation",
           "keystroke-visualizer",
           "workflow-animation",
-          "dashboard-animation"
+          "dashboard-animation",
+          "liquid-glass-effect",
+          "map-pin-animation"
         ]
       },
       {
@@ -165,6 +177,10 @@
       },
       {
         "t": "p",
+        "text": "在 Figma、After Effects 或 Rive 里，UI 动画是在设计稿或录屏上做关键帧或原型。用代码做，界面用 HTML 和 CSS 重建，由 GSAP 时间线移动光标、卡片和高亮，每次状态变化都落在精确的帧上。HyperFrames 把页面渲染成 MP4，同一条时间线也能作为 GSAP 动效放进网站。"
+      },
+      {
+        "t": "p",
         "text": "另有三个配方让界面处在运动的镜头或运动的文字之下。无限缩放效果让镜头依次穿入四层嵌套的界面画面，最后回到第一个画面。光束效果让笔记本投出梯形光束，每道光束里显示一个应用界面。滚动文字动画让一条很长的口述句子横向越滚越快，最后压缩成一个简短的聊天气泡。"
       },
       {
@@ -173,7 +189,7 @@
       },
       {
         "t": "h2",
-        "text": "23 个 UI 动画配方"
+        "text": "25 个 UI 动画配方"
       },
       {
         "t": "ul",
@@ -224,6 +240,10 @@
           [
             "UI 动画怎样让注意力停在一个元素上？",
             "这些配方把镜头和焦点结合使用。3D 倾斜界面景深把除当前行以外的行都虚化，推近到光标把镜头推到正在操作的元素上，焦点跳转让高亮随光标移动，视线会跟着变化走。"
+          ],
+          [
+            "UI 动画有哪些例子？",
+            "光标点击、卡片翻转、骨架屏加载、对勾、按键显示、Siri 光效、推近到光标，以及窗口入场和离场，都是 UI 动画。每个例子在本页都有短片和代码配方。"
           ]
         ]
       }

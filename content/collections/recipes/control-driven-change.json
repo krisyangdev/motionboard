@@ -130,7 +130,17 @@
     }
   },
   "published": "2026-10-30",
-  "updated": "2026-11-26",
+  "updated": "2026-12-06",
+  "related": [
+    "focus-hop",
+    "pile-up-and-clear",
+    "card-flip-animation",
+    "wireframe-re-layout",
+    "bar-chart-animation",
+    "chat-animation",
+    "confetti-success-animation",
+    "dashboard-animation"
+  ],
   "en": {
     "keyword": "Control-Driven Change",
     "demand": {

@@ -119,6 +119,16 @@
   },
   "published": "2026-12-03",
   "updated": "2026-12-06",
+  "related": [
+    "signature-animation",
+    "button-click-animation",
+    "coming-soon-animation",
+    "glitch-effect",
+    "app-icon-animation",
+    "blur-text-animation",
+    "checkmark-animation",
+    "chromatic-aberration-text-effect"
+  ],
   "en": {
     "keyword": "Particle Logo Animation",
     "demand": {

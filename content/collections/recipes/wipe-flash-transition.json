@@ -130,7 +130,17 @@
     }
   },
   "published": "2026-10-30",
-  "updated": "2026-11-28",
+  "updated": "2026-12-06",
+  "related": [
+    "morph-transition",
+    "iris-transition",
+    "match-cut-transition",
+    "glass-droplet-split",
+    "datamosh-effect",
+    "domino-wave",
+    "flipbook-animation",
+    "infinite-zoom"
+  ],
   "en": {
     "keyword": "Wipe and Flash Transition",
     "demand": {
@@ -138,10 +148,10 @@
       "note": "Google autocomplete for \"Wipe and Flash Transition\" returned no suggestions",
       "checked": "2026-11-28"
     },
-    "title": "Foreground Wipe and Flash Transition: Recipe and Code",
-    "description": "A defocused black ball sweeps across the frame to change scenes, and a central halo blows out to white. Make it with Claude Code or Codex from the recipe.",
-    "lede": "A defocused foreground object sweeps across and covers the frame to cut scenes, or a central glow blows out to white before the next scene.",
-    "name": "Wipe and Flash Transition",
+    "title": "Foreground Wipe and Flash Transition: Code Recipe",
+    "description": "A foreground wipe transition: a defocused black ball sweeps across the frame to change scenes, then a halo blows out to white. Recipe for Claude Code or Codex.",
+    "lede": "A foreground wipe transition covers the frame with a defocused object that sweeps across it, hiding the cut between two scenes. The flash version blows a central glow out to white before the next scene.",
+    "name": "Foreground Wipe and Flash Transition",
     "ownName": "Foreground Wipe & Flash",
     "body": [
       {
@@ -160,6 +170,10 @@
         "On a frame that is fully covered. In this recipe the swap lands on frame 78 and frame 222, when the ball is centered, and on frame 153, when the white is full, so the cut is hidden inside the transition object."
       ],
       [
+        "How do I make a foreground wipe in After Effects or Premiere Pro?",
+        "Keyframe a blurred dark layer, or a clip of a real object passing the lens, across the frame, and cut to the next clip on the frame where it covers the picture. In code the same move is one tween on a blurred element plus a scene swap on the covered frame, which is what this recipe does."
+      ],
+      [
         "Is the Wipe and Flash Transition recipe free to use?",
         "Yes. Motionboard is free and MIT licensed, so you can use and modify the recipes and the films they produce in personal and commercial projects. The licence asks only that copies of the recipe files keep the copyright notice."
       ]
@@ -173,8 +187,8 @@
       "checked": "2026-11-28"
     },
     "title": "遮挡闪白转场：示例与制作配方",
-    "description": "场景里虚焦的黑色大球横扫遮满画面来切场，或中心光晕吹白后换场。用免费配方，让 Claude Code 或 Codex 做出这段转场。",
-    "lede": "场景内虚焦大物体横扫遮满画面切场，或中心光晕吹白后切场。",
+    "description": "虚焦的前景黑球横扫画面来切场，或中心光晕吹白后换场。附示例视频和代码配方，可用 Claude Code 或 Codex 做出来。",
+    "lede": "前景遮挡转场用一个虚焦的前景物体横扫遮满画面，藏住两个场景之间的切换。闪白版本则让中心光晕吹白后再换场。",
     "name": "遮挡闪白转场",
     "ownName": "遮挡与闪白",
     "body": [
@@ -192,6 +206,10 @@
       [
         "换场景应该落在哪一帧？",
         "落在画面被完全盖住的那一帧。配方里换场景在第 78 帧和第 222 帧，此时球在中心，以及第 153 帧，此时白色最满，切换藏在转场物体里面。"
+      ],
+      [
+        "在 After Effects 或 Premiere Pro 里怎么做前景遮挡转场？",
+        "给一个模糊的深色图层，或者一段有物体掠过镜头的素材，打关键帧让它横扫画面，在它盖住画面的那一帧切到下一个片段。用代码时同样是对一个模糊元素做一段动画，并在被盖住的那一帧换场景，这份配方就是这样做的。"
       ],
       [
         "遮挡闪白转场配方可以免费使用吗？",

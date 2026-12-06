@@ -2,7 +2,7 @@
 
 Motionboard shot name: Folded Ribbon Text
 
-A two-line title folds between its words into zig-zag 3D ribbons and multiplies into a field of rows, wide arrow bands sweep past the camera, the last band fills the frame and wipes to the product UI, and the film ends on the product wordmark.
+A 3D ribbon text animation folds a two-line title into zig-zag ribbons that multiply into a field of rows. Wide arrow bands then sweep past the camera, and the last band wipes to the product UI.
 
 - Position in a launch film: Opening
 - Slug: 3d-ribbon-text-animation
@@ -54,7 +54,7 @@ The title is already rising on the first frame. Each word group gets its own pan
 
 ## Often confused with
 
-- [Wipe and Flash Transition](./wipe-flash-transition.md): Foreground Wipe & Flash hides the frame behind a foreground object and flashes to change scene; Folded Ribbon Text uses bands that carry feature copy as the transition and wipes straight to the product UI.
+- [Foreground Wipe and Flash Transition](./wipe-flash-transition.md): Foreground Wipe & Flash hides the frame behind a foreground object and flashes to change scene; Folded Ribbon Text uses bands that carry feature copy as the transition and wipes straight to the product UI.
 - [Kinetic Typography](./kinetic-typography.md): Scattered Spec Type places spec words around the lens; Folded Ribbon Text takes one title line, folds it into ribbons, multiplies it and sweeps bands over it.
 
 ## Source files

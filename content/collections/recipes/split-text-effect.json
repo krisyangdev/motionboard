@@ -119,6 +119,16 @@
   },
   "published": "2026-12-03",
   "updated": "2026-12-06",
+  "related": [
+    "coming-soon-animation",
+    "rotating-text-animation",
+    "shimmer-text-effect",
+    "selection-box-animation",
+    "datamosh-effect",
+    "domino-wave",
+    "flipbook-animation",
+    "glass-droplet-split"
+  ],
   "en": {
     "keyword": "Split Text Effect",
     "demand": {

@@ -1,0 +1,254 @@
+{
+  "id": "retro-video-effects",
+  "kind": "hub",
+  "path": "/retro-video-effects/",
+  "updated": "2026-12-06",
+  "en": {
+    "title": "Retro Video Effects: VHS, Film Grain, TV Static and More",
+    "description": "8 retro video effect recipes from launch films: VHS, film grain, TV static, light leak, Ken Burns, dither, Star Wars crawl and rolling credits.",
+    "h1": "Retro video effects from launch films",
+    "short": "8 retro video effects from real launch films. Open one and copy it to your agent.",
+    "lede": "Retro video effects make a clean digital picture look like it came from tape, film or a broadcast tube. People search for them by name: tv static about 18,100 times a month in the US, film grain 4,400, vhs filter 2,900 and vhs effect 2,400. These 8 recipes cover VHS, film grain, TV static, light leak, the Ken Burns pan, halftone dither, the Star Wars text crawl and rolling credits. Each film is built in code with HyperFrames and GSAP and is shown next to the original clip, with exact frame timing.",
+    "blocks": [
+      {
+        "t": "films",
+        "slugs": [
+          "vhs-effect",
+          "film-grain-effect",
+          "tv-static-effect",
+          "light-leak-transition",
+          "ken-burns-effect",
+          "dither-effect",
+          "star-wars-text-crawl",
+          "rolling-credits"
+        ]
+      },
+      {
+        "t": "h2",
+        "text": "What retro video effects are"
+      },
+      {
+        "t": "p",
+        "text": "A retro effect copies the flaws of an older medium. VHS tape adds noise, tracking bands, a vertical roll and a date stamp. Film adds grain, gate weave, flicker, dust and scratches, and a burn at the edge of the frame. A CRT adds static, a channel change and a rolling picture. Optical printing and photo reels add light leaks and slow pans across a still. Title cards from old cinema add a text crawl and a column of credits."
+      },
+      {
+        "t": "p",
+        "text": "In a launch film these effects give a new product a past to compare with. [VHS Effect](/recipes/vhs-effect/) sells a video diary app by rewinding a date stamp to January 1. [Film Grain Effect](/recipes/film-grain-effect/) turns a desert highway shot into old film before a burn whites out the frame and the lockup appears."
+      },
+      {
+        "t": "h2",
+        "text": "How retro effects are made in editors"
+      },
+      {
+        "t": "p",
+        "text": "In After Effects, grain comes from the Add Grain effect or a noise layer, VHS from displacement, Wave Warp and channel offsets, and a roll from keyframed position on a looped layer. Premiere Pro editors usually lay a grain, dust or light-leak clip over the timeline and set its blend mode to Screen or Overlay, which is also how most packs of overlays are used. CapCut has VHS, film and noise effects and filters in its effects library."
+      },
+      {
+        "t": "p",
+        "text": "These methods work on a finished clip, and the overlay files are fixed-length footage that has to be stretched or looped to fit. Changing the date stamp on a VHS frame, the title on a film leader or the headline in a text crawl means going back into the project."
+      },
+      {
+        "t": "h2",
+        "text": "How retro effects are made in code"
+      },
+      {
+        "t": "p",
+        "text": "HyperFrames renders HTML to video frame by frame, and the retro defects can be computed for every frame. In Film Grain Effect, grain, weave, flicker, dust and scratches have no easing: each is recomputed every frame from a seeded random generator keyed on Math.floor(t × 30). Gate weave moves the picture up to ±2 px in x and ±1.5 px in y, 60% smoothed noise and 40% per-frame random. The same seed gives the same grain on every render."
+      },
+      {
+        "t": "p",
+        "text": "VHS Effect keeps its tracking bands rising at constant speed and rolls the picture by 3.3 frame heights between 5.8 and 6.4 s. TV Static Effect redraws the snow every frame with no easing. Because the defects are code, the text under them stays editable: the date stamp, the title and the lockup are ordinary HTML that the agent replaces with your own."
+      },
+      {
+        "t": "h2",
+        "text": "When a launch film uses a retro effect"
+      },
+      {
+        "t": "p",
+        "text": "Use VHS for products about video, memory or playback, film grain for a brand film that wants warmth, and TV static for a change of channel or a call connecting. Light Leak Transition develops the next screen out of an overexposed frame and happens three times in 10.4 s. Ken Burns Effect gives still photos a slow push or pan, and Dither Effect turns an image into coarse dots and back. Star Wars Text Crawl and Rolling Credits suit an announcement or a release note."
+      },
+      {
+        "t": "p",
+        "text": "Whatever the effect, the films end the same way: the defects decay and the lockup holds still. In VHS Effect the tape artefacts decay between 6.4 and 7.8 s, and the lockup holds from 7.8 s to the end. For the glitch side of the same family, see [glitch animation](/glitch-animation/); for cuts between scenes, see [transition effects](/transitions/)."
+      },
+      {
+        "t": "h2",
+        "text": "The 8 retro video effect recipes"
+      },
+      {
+        "t": "ul",
+        "items": [
+          "[VHS Effect](/recipes/vhs-effect/): A blue VCR screen with PLAY rolls into a phone app under tape noise and tracking bands, the display flips to REW, and the picture rolls 3.3 frame heights between 5.8 and 6.4 s while the date stamp counts back to January 1.",
+          "[Film Grain Effect](/recipes/film-grain-effect/): A desert highway shot becomes old film with grain, gate weave of up to 2 px, flicker, dust and a wandering scratch, all recomputed every frame at 30 fps, until a burn whites out the frame at 6.3 s.",
+          "[TV Static Effect](/recipes/tv-static-effect/): An old CRT changes channel to full-screen snow at 3.0 s, the camera pushes from 1.06x to 2.9x in 0.9 s until the case leaves the frame, and the picture rolls once for 0.6 s into a Relay call.",
+          "[Light Leak Transition](/recipes/light-leak-transition/): An orange and magenta glow peaks near white on the cut frame and the next screen develops out of the overexposure, with cuts at 2.8, 5.7 and 8.3 s.",
+          "[Ken Burns Effect](/recipes/ken-burns-effect/): Three photos drift on linear pans and pushes, the first zooming from 1.00 to 1.16 over 3.0 s, cross-dissolving at 2.4 and 4.8 s, and the last photo docks into a phone trip card at 7.1 to 8.05 s.",
+          "[Dither Effect](/recipes/dither-effect/): Two image cards dissolve into halftone dots in four colours, with the cell size stepping 3, 6, 10 and 16 px at 2.45, 2.8, 3.1 and 3.4 s, and a second prompt brings back full colour.",
+          "[Star Wars Text Crawl](/recipes/star-wars-text-crawl/): A block of cream text recedes up a plane tilted 45 degrees at a constant 210 px/s over a starfield, starting at 2.7 s, and the Kestrel lockup arrives at 9.4 s.",
+          "[Rolling Credits](/recipes/rolling-credits/): A column of credits rises at about 308 px/s until 6.2 s, then the speed falls linearly to zero and the roll stops at 8.2 s with the Juniper lockup centred."
+        ]
+      },
+      {
+        "t": "h2",
+        "text": "How to make these with Claude Code or Codex"
+      },
+      {
+        "t": "p",
+        "text": "Install the Motionboard skill in Claude Code or Codex. Then paste the copy prompt from a recipe page, or ask the skill for a recipe by name and give it your product, logo and brand colors."
+      },
+      {
+        "t": "cmd",
+        "text": "npx skills add krisyangdev/motionboard"
+      },
+      {
+        "t": "p",
+        "text": "The agent recreates the shot for your own product and renders an MP4 with HyperFrames, or GSAP motion that runs on your website. The [product launch video guide](/guides/product-launch-video-with-claude-code/) covers the full workflow."
+      },
+      {
+        "t": "faq",
+        "items": [
+          [
+            "How do I make a VHS effect?",
+            "Put tape noise, tracking bands, a vertical roll and a date stamp over a locked frame. In the VHS Effect recipe the tracking bands run at 0 to 1.2, 1.9 to 3.4 and 4.0 to 5.5 s, a rewind roll runs 5.8 to 6.4 s, and the artefacts decay by 7.8 s so the lockup holds still."
+          ],
+          [
+            "What is film grain and how is it added in code?",
+            "Film grain is the speckled texture of the light-sensitive crystals in film stock. In the Film Grain Effect recipe it is redrawn every frame from a seeded random generator keyed on Math.floor(t × 30), with weave, flicker, dust and scratches added the same way, so every render is identical."
+          ],
+          [
+            "How do I make a TV static effect?",
+            "Redraw random noise every frame with no easing, then cover the change of scene with it. In the TV Static Effect recipe the snow appears at 3.0 s, covers the frame from about 3.75 to 4.5 s, and a 0.6 s vertical roll lands on the next screen."
+          ],
+          [
+            "What is a light leak transition?",
+            "A light leak transition drifts a warm glow across the frame until the cut frame is nearly white, then develops the next shot out of the overexposure. In the Light Leak Transition recipe the flash rises over 0.46 s and falls over 0.95 s, and it happens at 2.8, 5.7 and 8.3 s."
+          ]
+        ]
+      }
+    ]
+  },
+  "zh": {
+    "title": "复古视频效果：VHS、胶片颗粒、电视雪花屏",
+    "description": "8 个来自发布片的复古视频效果配方：VHS、胶片颗粒、电视雪花屏、漏光、Ken Burns、半色调、星战字幕滚动和片尾字幕，都是用 HyperFrames 写代码做出的短片。",
+    "h1": "发布片里的复古视频效果",
+    "short": "8 个发布片里的复古视频效果。点开一个，复制给你的 agent。",
+    "lede": "复古视频效果让干净的数字画面看起来像来自录像带、胶片或显像管电视。每个月都有人按名字搜它们：美国每月约 18,100 次搜索电视雪花屏（tv static），4,400 次搜索胶片颗粒（film grain），2,900 次搜索 vhs filter，2,400 次搜索 vhs effect。这 8 个配方覆盖 VHS、胶片颗粒、电视雪花屏、漏光、Ken Burns 推拉摇移、半色调、星战式字幕滚动和片尾字幕。每个都是用 HyperFrames 和 GSAP 写代码做出的短片，旁边附上原片，并标出精确的帧时间。",
+    "blocks": [
+      {
+        "t": "films",
+        "slugs": [
+          "vhs-effect",
+          "film-grain-effect",
+          "tv-static-effect",
+          "light-leak-transition",
+          "ken-burns-effect",
+          "dither-effect",
+          "star-wars-text-crawl",
+          "rolling-credits"
+        ]
+      },
+      {
+        "t": "h2",
+        "text": "什么是复古视频效果"
+      },
+      {
+        "t": "p",
+        "text": "复古效果复制的是旧媒介的缺陷。VHS 录像带带来噪点、跟踪条、垂直翻滚和日期戳。胶片带来颗粒、片门抖动、闪烁、灰尘、划痕，以及画面边缘的烧灼。显像管电视带来雪花、换台和滚动的画面。光学印片和照片幻灯带来漏光和掠过静态照片的缓慢摇移。老电影的片头带来字幕滚动和一列片尾字幕。"
+      },
+      {
+        "t": "p",
+        "text": "在发布片里，这些效果给新产品一个可以对照的过去。[VHS 效果](/recipes/vhs-effect/)靠把日期戳倒数回 1 月 1 日来介绍一款视频日记 App。[胶片颗粒效果](/recipes/film-grain-effect/)把沙漠公路的画面做成老胶片，随后一块烧灼把画面烧成全白，字标出现。"
+      },
+      {
+        "t": "h2",
+        "text": "在剪辑软件里怎么做复古效果"
+      },
+      {
+        "t": "p",
+        "text": "在 After Effects 里，颗粒用 Add Grain 效果或噪点图层，VHS 用置换、Wave Warp 和通道偏移，翻滚则对循环图层的位置打关键帧。Premiere Pro 的剪辑师通常在时间线上叠一段颗粒、灰尘或漏光素材，并把混合模式设为滤色或叠加，大多数素材包也是这样用的。CapCut 的特效库和滤镜里有 VHS、胶片和噪点效果。"
+      },
+      {
+        "t": "p",
+        "text": "这些方法作用在已经做好的片段上，叠加用的素材文件是固定时长的视频，需要拉伸或循环才能对上。要改 VHS 画面上的日期戳、胶片片头上的标题或字幕滚动里的标题，就得回到项目里重做。"
+      },
+      {
+        "t": "h2",
+        "text": "用代码怎么做复古效果"
+      },
+      {
+        "t": "p",
+        "text": "HyperFrames 把 HTML 逐帧渲染成视频，复古的各种瑕疵可以逐帧计算。胶片颗粒效果配方里，颗粒、抖动、闪烁、灰尘和划痕都没有缓动：每一项都在每一帧里由以 Math.floor(t × 30) 为种子的随机数重新算出。片门抖动让画面在 x 方向最多移动 ±2 像素，在 y 方向最多移动 ±1.5 像素，其中 60% 是平滑噪声，40% 是每帧随机。同一个种子每次渲染得到同样的颗粒。"
+      },
+      {
+        "t": "p",
+        "text": "VHS 效果配方里，跟踪条以恒定速度上升，画面在 5.8 到 6.4 秒之间翻滚 3.3 个画面高度。电视雪花屏效果配方里，雪花每一帧重画，没有缓动。瑕疵由代码生成，所以它下面的文字仍然可以改：日期戳、标题和字标都是普通的 HTML，agent 会替换成你自己的内容。"
+      },
+      {
+        "t": "h2",
+        "text": "发布片什么时候用复古效果"
+      },
+      {
+        "t": "p",
+        "text": "VHS 适合讲视频、记忆或回放的产品，胶片颗粒适合想要温度的品牌片，电视雪花屏适合换台或通话接通的时刻。漏光转场让下一个界面从过曝的画面里显影出来，在 10.4 秒里出现三次。Ken Burns 效果给静态照片加缓慢的推拉或摇移，半色调效果把图片变成粗网点再还原。星战字幕滚动和片尾字幕适合发布公告或版本说明。"
+      },
+      {
+        "t": "p",
+        "text": "不管用哪种效果，这些片子的结尾都一样：瑕疵衰减，字标停住。VHS 效果里，录像带的瑕疵在 6.4 到 7.8 秒之间衰减，字标从 7.8 秒停到结尾。同一类里偏故障的做法见[故障动画](/glitch-animation/)，场景之间的切换见[转场效果](/transitions/)。"
+      },
+      {
+        "t": "h2",
+        "text": "8 个复古视频效果配方"
+      },
+      {
+        "t": "ul",
+        "items": [
+          "[VHS 效果](/recipes/vhs-effect/)：蓝色录像机屏幕上写着 PLAY，带着录像带噪点和跟踪条滚进一部手机里的 App，屏显变成 REW，画面在 5.8 到 6.4 秒之间翻滚 3.3 个画面高度，同时日期戳倒数回 1 月 1 日。",
+          "[胶片颗粒效果](/recipes/film-grain-effect/)：沙漠公路的画面被做成老胶片，有颗粒、最多 2 像素的片门抖动、闪烁、灰尘和一条游走的划痕，全部以 30 帧每秒逐帧重算，直到 6.3 秒一块烧灼把画面烧成全白。",
+          "[电视雪花屏效果](/recipes/tv-static-effect/)：老电视在 3.0 秒换台变成全屏雪花，镜头用 0.9 秒从 1.06 倍推到 2.9 倍，直到机壳离开画面，画面再翻滚 0.6 秒，落到 Relay 通话界面。",
+          "[漏光转场](/recipes/light-leak-transition/)：一团橙色和洋红的柔光在切点那一帧亮到近乎纯白，下一个界面从过曝里显影出来，切点在 2.8、5.7 和 8.3 秒。",
+          "[Ken Burns 效果](/recipes/ken-burns-effect/)：三张照片做线性的推拉摇移，第一张在 3.0 秒里从 1.00 倍推到 1.16 倍，在 2.4 和 4.8 秒叠化到下一张，最后一张照片在 7.1 到 8.05 秒缩进手机的行程卡片。",
+          "[半色调效果](/recipes/dither-effect/)：两张图片卡片溶解成四种颜色的半色调网点，格子大小在 2.45、2.8、3.1 和 3.4 秒依次变为 3、6、10 和 16 像素，第二条提示词再把全彩还原回来。",
+          "[星战片头字幕滚动](/recipes/star-wars-text-crawl/)：一块奶油色文字沿 45 度倾斜的平面在星空上以恒定的 210 像素每秒向远处退去，2.7 秒开始，Kestrel 字标在 9.4 秒出现。",
+          "[片尾字幕](/recipes/rolling-credits/)：一列字幕以约 308 像素每秒上升到 6.2 秒，之后速度线性降到零，在 8.2 秒停下，Juniper 字标居中。"
+        ]
+      },
+      {
+        "t": "h2",
+        "text": "用 Claude Code 或 Codex 做出这些效果"
+      },
+      {
+        "t": "p",
+        "text": "在 Claude Code 或 Codex 里安装 Motionboard skill。之后可以粘贴配方页上的复制提示词，也可以直接按名字向 skill 要一个配方，并提供你的产品、logo 和品牌色。"
+      },
+      {
+        "t": "cmd",
+        "text": "npx skills add krisyangdev/motionboard"
+      },
+      {
+        "t": "p",
+        "text": "Agent 会按你的产品重新做出这个镜头，输出用 HyperFrames 渲染的 MP4，或者可以直接放进网站的 GSAP 动效。完整流程见[产品发布视频指南](/guides/product-launch-video-with-claude-code/)。"
+      },
+      {
+        "t": "faq",
+        "items": [
+          [
+            "怎么做 VHS 效果？",
+            "在锁定的画面上叠加录像带噪点、跟踪条、垂直翻滚和日期戳。VHS 效果配方里，跟踪条出现在 0 到 1.2 秒、1.9 到 3.4 秒和 4.0 到 5.5 秒，倒带翻滚在 5.8 到 6.4 秒，瑕疵到 7.8 秒衰减完，字标停住。"
+          ],
+          [
+            "胶片颗粒是什么？用代码怎么加？",
+            "胶片颗粒是胶片里感光晶体形成的斑点质感。胶片颗粒效果配方里，它在每一帧由以 Math.floor(t × 30) 为种子的随机数重画，抖动、闪烁、灰尘和划痕也用同样的方法生成，所以每次渲染完全一致。"
+          ],
+          [
+            "怎么做电视雪花屏效果？",
+            "每一帧重画随机噪点，不加缓动，并用它盖住换场。电视雪花屏效果配方里，雪花在 3.0 秒出现，约 3.75 到 4.5 秒铺满画面，随后用 0.6 秒的垂直翻滚落到下一个界面。"
+          ],
+          [
+            "什么是漏光转场？",
+            "漏光转场让一团暖色光飘过画面，到切点那一帧亮到近乎纯白，再让下一个镜头从过曝里显影出来。漏光转场配方里，闪光用 0.46 秒升起、0.95 秒回落，出现在 2.8、5.7 和 8.3 秒。"
+          ]
+        ]
+      }
+    ]
+  }
+}

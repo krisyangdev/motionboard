@@ -2,12 +2,12 @@
   "id": "product-launch-video-with-claude-code",
   "kind": "guide",
   "path": "/guides/product-launch-video-with-claude-code/",
-  "updated": "2026-11-16",
+  "updated": "2026-12-06",
   "en": {
-    "title": "How to Make a Product Launch Video with Claude Code",
-    "description": "Install the Motionboard skill, describe your product and render a launch film with Claude Code: the 6-shot, 15.8 s example, commands and a starter prompt.",
+    "title": "Make a Product Launch Video with Claude Code (GitHub Skill)",
+    "description": "Make a product launch video with Claude Code or Codex: install the free Motionboard skill from GitHub and render a 6-shot, 15.8 s film. Commands and prompt.",
     "h1": "How to Make a Product Launch Video with Claude Code",
-    "lede": "To make a product launch video with Claude Code, install the Motionboard skill, describe your product, and let the agent plan a 4 to 6 shot film from 110 recipes, build each shot in HyperFrames and render it to MP4. The example film below has 6 shots and runs 15.8 seconds.",
+    "lede": "To make a product launch video with Claude Code, install the Motionboard skill from GitHub (krisyangdev/motionboard, MIT), describe your product, and let the agent plan a 4 to 6 shot film from 110 recipes, build each shot in HyperFrames and render it to MP4. The example film below has 6 shots and runs 15.8 seconds.",
     "blocks": [
       {
         "t": "hero"
@@ -187,6 +187,14 @@
             "No video editor is needed to make or render the film. HyperFrames renders HTML and GSAP to MP4 with Node.js 22 or later and FFmpeg, and the skill joins the shots with an `ffmpeg` command. You can still import the MP4 into an editor to add music or captions."
           ],
           [
+            "Is there a GitHub repository for a Claude Code product launch video?",
+            "Yes. The Motionboard skill is on GitHub at krisyangdev/motionboard under the MIT licence, and `npx skills add krisyangdev/motionboard -g -y` installs it for Claude Code and Codex. HeyGen's `product-launch-video` skill in heygen-com/hyperframes and latent-spaces/brag are other GitHub options, compared in the Claude Code video skills guide."
+          ],
+          [
+            "Can Claude Code make a launch video from my repository?",
+            "Yes. The skill reads your repository for the product name, logo, brand colours, fonts and real screens, asks once for what is missing, and proposes a 4 to 6 shot plan before it builds anything. brag makes a launch video from your repository in one `/brag` command."
+          ],
+          [
             "Can I use it commercially?",
             "Yes. The Motionboard skill is MIT licensed, and its recipes and source files are free to use in your own work, including commercial launch films. HyperFrames is Apache-2.0. The skill ships its own recreations, and the recipe pages link to the original films on YouTube. Fonts, music, logos and footage you add keep their own licences."
           ]
@@ -220,10 +228,10 @@
     ]
   },
   "zh": {
-    "title": "用 Claude Code 制作产品发布视频",
-    "description": "安装 Motionboard skill，描述产品，用 Claude Code 渲染发布片：6 个镜头、15.8 秒的示例片、完整命令和可直接粘贴的提示词。",
+    "title": "用 Claude Code 制作产品发布视频（GitHub skill）",
+    "description": "用 Claude Code 或 Codex 制作产品发布视频：从 GitHub 安装免费的 Motionboard skill，渲染 6 镜头、15.8 秒发布片，附命令和提示词。",
     "h1": "用 Claude Code 制作产品发布视频",
-    "lede": "用 Claude Code 制作产品发布视频：安装 Motionboard skill，描述你的产品，让 agent 从 110 个配方里规划 4 到 6 个镜头，在 HyperFrames 里逐个搭建并渲染成 MP4。下面的示例片有 6 个镜头，时长 15.8 秒。",
+    "lede": "用 Claude Code 制作产品发布视频：从 GitHub 安装 Motionboard skill（krisyangdev/motionboard，MIT），描述你的产品，让 agent 从 110 个配方里规划 4 到 6 个镜头，在 HyperFrames 里逐个搭建并渲染成 MP4。下面的示例片有 6 个镜头，时长 15.8 秒。",
     "blocks": [
       {
         "t": "hero"
@@ -401,6 +409,14 @@
           [
             "需要 After Effects 吗？",
             "制作和渲染都不需要视频编辑软件。HyperFrames 用 Node.js 22 或更高版本和 FFmpeg 把 HTML 与 GSAP 渲染成 MP4，skill 用 `ffmpeg` 命令拼接镜头。你仍然可以把 MP4 导入剪辑软件添加音乐或字幕。"
+          ],
+          [
+            "Claude Code 做产品发布视频有 GitHub 仓库吗？",
+            "有。Motionboard skill 在 GitHub 的 krisyangdev/motionboard，使用 MIT 许可证，`npx skills add krisyangdev/motionboard -g -y` 可以把它安装到 Claude Code 和 Codex。HeyGen 在 heygen-com/hyperframes 里的 `product-launch-video` skill 和 latent-spaces/brag 是另外两个 GitHub 选项，对比见 Claude Code 视频 skills 清单。"
+          ],
+          [
+            "Claude Code 能从我的仓库做发布视频吗？",
+            "能。skill 会从你的仓库读取产品名、logo、品牌色、字体和真实界面，缺什么只问一次，在动手前先给出 4 到 6 个镜头的方案。brag 用一条 `/brag` 命令就能从你的仓库做出发布视频。"
           ],
           [
             "可以商用吗？",

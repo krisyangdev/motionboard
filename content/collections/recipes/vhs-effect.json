@@ -112,6 +112,16 @@
   },
   "published": "2026-12-06",
   "updated": "2026-12-06",
+  "related": [
+    "film-grain-effect",
+    "tv-static-effect",
+    "light-leak-transition",
+    "ken-burns-effect",
+    "3d-ribbon-text-animation",
+    "aurora-background",
+    "branching-growth",
+    "gradient-text-animation"
+  ],
   "en": {
     "keyword": "VHS Effect",
     "demand": {

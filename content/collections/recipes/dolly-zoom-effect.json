@@ -111,7 +111,17 @@
     }
   },
   "published": "2026-10-30",
-  "updated": "2026-11-26",
+  "updated": "2026-12-06",
+  "related": [
+    "fluted-glass-effect",
+    "light-beam-effect",
+    "outline-to-solid-reveal",
+    "lens-flare-effect",
+    "3d-tilted-ui-depth-of-field",
+    "before-and-after-slider",
+    "count-up-animation",
+    "crash-zoom"
+  ],
   "en": {
     "keyword": "Dolly Zoom Effect",
     "demand": {

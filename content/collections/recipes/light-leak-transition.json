@@ -111,7 +111,17 @@
     }
   },
   "published": "2026-10-30",
-  "updated": "2026-11-26",
+  "updated": "2026-12-06",
+  "related": [
+    "tv-static-effect",
+    "ken-burns-effect",
+    "film-grain-effect",
+    "dither-effect",
+    "datamosh-effect",
+    "domino-wave",
+    "flipbook-animation",
+    "glass-droplet-split"
+  ],
   "en": {
     "keyword": "Light Leak Transition",
     "demand": {

@@ -118,7 +118,17 @@
     }
   },
   "published": "2026-12-02",
-  "updated": "2026-12-02",
+  "updated": "2026-12-06",
+  "related": [
+    "logo-outro",
+    "coming-soon-animation",
+    "logo-carousel",
+    "signature-animation",
+    "app-icon-animation",
+    "blur-text-animation",
+    "button-click-animation",
+    "checkmark-animation"
+  ],
   "en": {
     "keyword": "QR Code Animation",
     "demand": {

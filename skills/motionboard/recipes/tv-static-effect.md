@@ -68,7 +68,7 @@ Three things change on the same frame at 3.0s: the old picture is replaced by sn
 ## Often confused with
 
 - [Smash Cut](./smash-cut.md): Smash Cut hard-cuts in one frame from a loud crowd scene to a black frame; TV Static Effect changes channel through snow that fills the screen while the camera pushes into it, then a flash and a vertical roll land the next picture.
-- [Wipe and Flash Transition](./wipe-flash-transition.md): Wipe and Flash Transition covers the frame with a foreground object or a blow-out to white; here the cover is full-screen snow that starts inside a television, and the flash only marks the moment the picture locks in.
+- [Foreground Wipe and Flash Transition](./wipe-flash-transition.md): Wipe and Flash Transition covers the frame with a foreground object or a blow-out to white; here the cover is full-screen snow that starts inside a television, and the flash only marks the moment the picture locks in.
 
 ## Source files
 

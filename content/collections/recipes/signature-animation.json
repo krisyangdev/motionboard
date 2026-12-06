@@ -119,6 +119,16 @@
   },
   "published": "2026-12-03",
   "updated": "2026-12-06",
+  "related": [
+    "flipbook-animation",
+    "underline-animation",
+    "whiteboard-animation",
+    "line-drawing-logo-animation",
+    "3d-ribbon-text-animation",
+    "aurora-background",
+    "branching-growth",
+    "gradient-text-animation"
+  ],
   "en": {
     "keyword": "Signature Animation",
     "demand": {

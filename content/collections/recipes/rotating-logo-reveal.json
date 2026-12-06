@@ -122,7 +122,17 @@
     }
   },
   "published": "2026-10-30",
-  "updated": "2026-11-26",
+  "updated": "2026-12-06",
+  "related": [
+    "logo-wordmark-reveal",
+    "converge-logo-reveal",
+    "chromatic-aberration-text-effect",
+    "outline-to-solid-reveal",
+    "app-icon-animation",
+    "blur-text-animation",
+    "button-click-animation",
+    "checkmark-animation"
+  ],
   "en": {
     "keyword": "Rotating Logo Reveal",
     "demand": {
@@ -131,8 +141,8 @@
       "checked": "2026-11-28"
     },
     "title": "Rotating Logo Reveal: Example and Code Recipe",
-    "description": "A cube spins on a long ease-out and stops at the isometric angle where its silhouette forms the logo. Make this logo reveal with Claude Code or Codex.",
-    "lede": "An object spins with a long ease-out and stops at the exact angle that forms the logo silhouette or the hero view of the product.",
+    "description": "A rotating logo reveal: a cube spins on a long ease-out and stops at the isometric angle where its silhouette forms the logo. Recipe for Claude Code or Codex.",
+    "lede": "A rotating logo reveal spins a 3D object with a long ease-out and stops it at the exact angle where its silhouette forms the logo, or the hero view of the product.",
     "name": "Rotating Logo Reveal",
     "ownName": "Rotate to Lockup",
     "body": [
@@ -152,6 +162,10 @@
         "In this film the spin takes 2.5s and the stop is held for 2.3s, and the second shot lands the lockup in 0.9s. The last 0.8s of the rotation is a slow approach, which gives the stop a visible landing."
       ],
       [
+        "How do I make a rotating logo animation in After Effects?",
+        "Rotate a 3D layer or an extruded shape and apply an ease-out to the rotation keyframes so it slows into the logo pose. In code it is one eased rotation tween on a 3D object whose last pose is the logo angle."
+      ],
+      [
         "Is it free to use?",
         "Yes. Motionboard is free and MIT licensed, so you can use and modify the recipes and the films they produce in personal and commercial projects. The licence asks only that copies of the recipe files keep the copyright notice."
       ]
@@ -165,8 +179,8 @@
       "checked": "2026-11-28"
     },
     "title": "旋转 Logo 揭示动画：示例与代码配方",
-    "description": "立方体用长缓出旋转，停在轮廓正好是 logo 的等轴角度。用 Claude Code 或 Codex 按免费配方做出这个旋转 Logo 揭示动画。",
-    "lede": "物体在缓出旋转中停下，停止那一帧的角度正好是 logo 轮廓或产品的主视角。",
+    "description": "立方体用长缓出旋转，停在轮廓正好是 logo 的等轴角度。附示例视频和代码配方，可用 Claude Code 或 Codex 做出来。",
+    "lede": "旋转 Logo 揭示动画让 3D 物体用长缓出旋转，停在轮廓正好是 logo 的角度，或产品的主视角。",
     "name": "旋转 Logo 揭示动画",
     "ownName": "旋转落定",
     "body": [
@@ -184,6 +198,10 @@
       [
         "logo 揭示应该多长？",
         "这支片子里旋转用 2.5s，停下后保持 2.3s，第二个镜头里 lockup 在 0.9s 内落定。旋转的最后 0.8s 是缓慢逼近，让停下的一刻有明确的落点。"
+      ],
+      [
+        "在 After Effects 里怎么做旋转 logo 动画？",
+        "旋转一个 3D 图层或挤出的形状，给旋转关键帧加缓出，让它慢慢停进 logo 的姿态。用代码时，是对 3D 物体做一段带缓出的旋转动画，最后一个姿态就是 logo 的角度。"
       ],
       [
         "可以免费使用吗？",

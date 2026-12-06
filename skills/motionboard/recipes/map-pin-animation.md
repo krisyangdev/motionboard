@@ -2,7 +2,7 @@
 
 Motionboard shot name: Map Pin Drop
 
-A pin drops onto a map with a bounce and bursts into fragments, the map zooms out to the whole country, and a route line draws to the next city.
+A map pin drop animation shows a location pin falling onto a map with a bounce and a small burst at the landing point. Here the map then zooms out to the whole country and a route line draws to the next city.
 
 - Position in a launch film: Features
 - Slug: map-pin-animation

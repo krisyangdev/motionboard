@@ -124,7 +124,17 @@
     }
   },
   "published": "2026-12-01",
-  "updated": "2026-12-01",
+  "updated": "2026-12-06",
+  "related": [
+    "line-graph-animation",
+    "siri-animation",
+    "process-animation",
+    "checkmark-animation",
+    "bar-chart-animation",
+    "card-flip-animation",
+    "chat-animation",
+    "confetti-success-animation"
+  ],
   "en": {
     "keyword": "Sound Wave Animation",
     "demand": {

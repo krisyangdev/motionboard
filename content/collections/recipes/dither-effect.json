@@ -118,7 +118,17 @@
     }
   },
   "published": "2026-11-30",
-  "updated": "2026-11-30",
+  "updated": "2026-12-06",
+  "related": [
+    "tv-static-effect",
+    "dot-matrix-animation",
+    "pixel-transition",
+    "chromatic-aberration-text-effect",
+    "3d-tilted-ui-depth-of-field",
+    "before-and-after-slider",
+    "count-up-animation",
+    "crash-zoom"
+  ],
   "en": {
     "keyword": "Dither Effect",
     "demand": {

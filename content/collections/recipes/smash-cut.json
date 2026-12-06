@@ -118,7 +118,17 @@
     }
   },
   "published": "2026-10-30",
-  "updated": "2026-11-26",
+  "updated": "2026-12-06",
+  "related": [
+    "rack-focus",
+    "crash-zoom",
+    "light-leak-transition",
+    "whip-pan-transition",
+    "datamosh-effect",
+    "domino-wave",
+    "flipbook-animation",
+    "glass-droplet-split"
+  ],
   "en": {
     "keyword": "Smash Cut",
     "demand": {

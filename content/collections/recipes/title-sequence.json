@@ -111,7 +111,17 @@
     }
   },
   "published": "2026-11-30",
-  "updated": "2026-11-30",
+  "updated": "2026-12-06",
+  "related": [
+    "netflix-intro",
+    "rolling-credits",
+    "line-drawing-logo-animation",
+    "aurora-background",
+    "3d-ribbon-text-animation",
+    "branching-growth",
+    "gradient-text-animation",
+    "iris-transition"
+  ],
   "en": {
     "keyword": "Title Sequence",
     "demand": {

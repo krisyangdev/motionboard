@@ -124,7 +124,17 @@
     }
   },
   "published": "2026-10-30",
-  "updated": "2026-11-26",
+  "updated": "2026-12-06",
+  "related": [
+    "underline-animation",
+    "stop-motion-effect",
+    "signature-animation",
+    "branching-growth",
+    "app-icon-animation",
+    "blur-text-animation",
+    "button-click-animation",
+    "checkmark-animation"
+  ],
   "en": {
     "keyword": "Line Drawing Logo Animation",
     "demand": {

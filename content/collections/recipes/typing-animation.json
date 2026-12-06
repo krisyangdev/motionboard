@@ -136,7 +136,17 @@
     }
   },
   "published": "2026-10-30",
-  "updated": "2026-11-26",
+  "updated": "2026-12-06",
+  "related": [
+    "kinetic-typography",
+    "word-by-word-text-highlight",
+    "logo-wordmark-reveal",
+    "chromatic-aberration-text-effect",
+    "3d-ribbon-text-animation",
+    "aurora-background",
+    "branching-growth",
+    "gradient-text-animation"
+  ],
   "en": {
     "keyword": "Typing Animation (Typewriter Effect)",
     "demand": {
@@ -144,15 +154,19 @@
       "note": "US monthly search volume 480 for \"typing animation\" (DataForSEO keyword overview)",
       "checked": "2026-11-15"
     },
-    "title": "Typing Animation (Typewriter Effect): Recipe and Code",
-    "description": "Monospace text types at uneven human speed, fixes a typo with backspaces, then deletes and retypes. Make it with Claude Code or Codex from the free recipe.",
-    "lede": "Monospace text is typed character by character with a cursor at uneven human speed, then deleted and retyped.",
+    "title": "Typing Animation (Typewriter Effect): Human Timing in Code",
+    "description": "A typing animation shows text one character at a time with a cursor. This recipe adds uneven human timing and a typo fix by backspace. Use Claude Code or Codex.",
+    "lede": "A typing animation (typewriter effect) shows text one character at a time with a cursor at the end of the line. This one types at uneven human speed, backspaces over a typo, then deletes and retypes.",
     "name": "Typing Animation (Typewriter Effect)",
     "ownName": "Rhythmic Typing",
     "body": [
       {
         "h2": "How to make a Typing Animation (Typewriter Effect) with Claude Code or Codex",
         "body": "Anchor a left-aligned line at x 240 px in JetBrains Mono 56 px on #09090c, with a 33.6 x 66 px white block cursor at the end of the text. Each character is an opacity hard set (tl.set) on a fixed 33.6 px grid with no tweening. Gaps between characters run 0.04 to 0.11 s, with 0.3 to 0.5 s pauses between words.\n\nBuild in a typo: 'bakcoff' typed at 1.2 s, five backspaces at 0.04 s each from 2.1 s, then the retype. Deleting is much faster than typing: 32 characters in 0.69 s. The cursor stays solid on every keystroke and blinks 0.5 s on and 0.5 s off in idle gaps. At 9.43 s it turns green (#3ddc97) as the tagline appears.\n\nPress the copy button on the recipe page and paste it into Claude Code or Codex, or run npx skills add krisyangdev/motionboard. The agent renders an MP4 with HyperFrames, or ports the GSAP timeline to your site with your own command line, status text and wordmark."
+      },
+      {
+        "h2": "How do you make a typing animation in CSS or After Effects?",
+        "body": "In CSS the classic typewriter effect animates the width of a monospace line from 0 to the text length with steps(n), so it reveals one character per step, and a border-right caret blinks beside it. In After Effects the built-in Typewriter text preset (Animation Presets, Text, Animate In) reveals characters, and a text animator with a Range Selector set to Characters and Opacity at 0% does the same by hand. Both give an even rhythm.\n\nThis recipe sets each character with a hard opacity switch (tl.set) at its own time, which lets the gaps vary, the backspaces run at different speeds, and the cursor change state. The cursor color #3ddc97 is the mint green it turns at 9.43 s, and 'bakcoff' is the typo the film makes on purpose."
       }
     ],
     "alt": "A terminal prompt typing \"add backoff to webhook retries\" beside a faded column of feature names.",
@@ -179,14 +193,18 @@
       "checked": "2026-11-28"
     },
     "title": "打字机动画：示例与制作配方",
-    "description": "等宽字以不均匀的人手速度逐字打出，打错后退格修正，再删除重打。用免费配方，让 Claude Code 或 Codex 做出这段打字机动画。",
-    "lede": "等宽字加光标逐字打出，速度不均匀，可打出、停住、删除再重打。",
+    "description": "打字机动画让文字带着光标逐字出现。这份配方加入不均匀的真人节奏，打错后退格修正。让 Claude Code 或 Codex 做出这段打字机动画。",
+    "lede": "打字机动画让文字带着光标逐字出现。这一版按不均匀的人手速度打字，打错后退格修正，再删除重打。",
     "name": "打字机动画",
     "ownName": "节奏打字",
     "body": [
       {
         "h2": "用 Claude Code 或 Codex 做打字机动画",
         "body": "在 #09090c 的背景上，把一行左对齐文字锚定在 x 240px，用 JetBrains Mono 56px，末尾跟一个 33.6 x 66px 的白色方块光标。每个字符是一次 opacity 硬切（tl.set），落在 33.6px 的固定网格上，不做补间。字符间隔 0.04 到 0.11 秒，词与词之间停 0.3 到 0.5 秒。\n\n加入一次打错：1.2 秒打出 'bakcoff'，从 2.1 秒起每 0.04 秒退格一次，共五次，再重打。删除比打字快得多，32 个字符只用 0.69 秒。每次按键时光标实心，空闲间隙里 0.5 秒亮、0.5 秒灭，9.43 秒标语出现的同一帧光标变成绿色（#3ddc97）。\n\n在配方页点复制按钮，粘贴给 Claude Code 或 Codex，也可以运行 npx skills add krisyangdev/motionboard 安装技能。智能体会用 HyperFrames 渲染 MP4，或者把 GSAP 时间线移植到你的网站，换成你自己的命令行、状态文字和字标。"
+      },
+      {
+        "h2": "怎样用 CSS 或 After Effects 做打字机动画？",
+        "body": "CSS 里经典的打字机效果，是用 steps(n) 把等宽文字行的宽度从 0 动画到文字长度，每一步露出一个字符，旁边用 border-right 做闪烁的光标。After Effects 里可以用内置的 Typewriter 文字预设（动画预设、Text、Animate In），也可以用文字动画器，把范围选择器设为字符、不透明度设为 0%，手动做出同样的效果。这两种做法的节奏都很均匀。\n\n这份配方给每个字符在它自己的时间点做一次 opacity 硬切（tl.set），所以字符间隔可以变化，退格速度可以不同，光标也能切换状态。光标颜色 #3ddc97 是 9.43 秒时它变成的薄荷绿，'bakcoff' 是片子特意打错的词。"
       }
     ],
     "alt": "终端里正在输入 add backoff to webhook retries，旁边是一列淡出的功能名。",

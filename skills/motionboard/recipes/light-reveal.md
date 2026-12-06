@@ -1,6 +1,6 @@
 # Light Reveal
 
-The product emerges from pure black as exposure rises, with a barely perceptible push-in, and the closing shot runs the same move in reverse.
+A light reveal brings a subject out of darkness by raising the light on it, starting from a pure black frame. Here the product appears on exposure alone with a barely perceptible push-in, and the closing shot runs the same move in reverse.
 
 - Position in a launch film: Opening
 - Slug: light-reveal

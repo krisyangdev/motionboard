@@ -124,7 +124,17 @@
     }
   },
   "published": "2026-12-01",
-  "updated": "2026-12-01",
+  "updated": "2026-12-06",
+  "related": [
+    "skeleton-loading-animation",
+    "line-graph-animation",
+    "chat-animation",
+    "sound-wave-animation",
+    "datamosh-effect",
+    "domino-wave",
+    "flipbook-animation",
+    "glass-droplet-split"
+  ],
   "en": {
     "keyword": "Process Animation",
     "demand": {

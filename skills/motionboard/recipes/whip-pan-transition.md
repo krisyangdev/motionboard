@@ -54,7 +54,7 @@ A viewer reads a whip pan from three things on the same frames: the smear runs o
 ## Often confused with
 
 - [Match Cut Transition](./match-cut-transition.md): Match Cut Transition keeps one anchor in the same place while the scenes change around it with hard cuts; in Whip Pan Transition every change is a fast sideways move with motion blur and the subject itself leaves and arrives.
-- [Wipe and Flash Transition](./wipe-flash-transition.md): Wipe and Flash Transition covers the change with a sweeping ball and a white flash; in Whip Pan Transition the subject is the thing that swings, smeared along its path, and no extra object covers the cut.
+- [Foreground Wipe and Flash Transition](./wipe-flash-transition.md): Wipe and Flash Transition covers the change with a sweeping ball and a white flash; in Whip Pan Transition the subject is the thing that swings, smeared along its path, and no extra object covers the cut.
 
 ## Source files
 

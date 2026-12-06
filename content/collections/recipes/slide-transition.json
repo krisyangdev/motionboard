@@ -118,7 +118,17 @@
     }
   },
   "published": "2026-12-01",
-  "updated": "2026-12-01",
+  "updated": "2026-12-06",
+  "related": [
+    "whip-pan-transition",
+    "shooting-star-animation",
+    "crash-zoom",
+    "pixel-transition",
+    "datamosh-effect",
+    "domino-wave",
+    "flipbook-animation",
+    "glass-droplet-split"
+  ],
   "en": {
     "keyword": "Slide Transition",
     "demand": {

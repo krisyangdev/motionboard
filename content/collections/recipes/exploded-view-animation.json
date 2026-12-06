@@ -118,7 +118,17 @@
     }
   },
   "published": "2026-10-30",
-  "updated": "2026-11-26",
+  "updated": "2026-12-06",
+  "related": [
+    "rack-focus",
+    "phone-mockup-animation",
+    "count-up-animation",
+    "dither-effect",
+    "3d-tilted-ui-depth-of-field",
+    "before-and-after-slider",
+    "crash-zoom",
+    "device-push-in-focus"
+  ],
   "en": {
     "keyword": "Exploded View Animation",
     "demand": {

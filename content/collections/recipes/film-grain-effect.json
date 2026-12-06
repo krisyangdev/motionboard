@@ -112,6 +112,16 @@
   },
   "published": "2026-12-06",
   "updated": "2026-12-06",
+  "related": [
+    "vhs-effect",
+    "tv-static-effect",
+    "light-leak-transition",
+    "ken-burns-effect",
+    "app-icon-animation",
+    "blur-text-animation",
+    "button-click-animation",
+    "checkmark-animation"
+  ],
   "en": {
     "keyword": "Film Grain Effect",
     "demand": {

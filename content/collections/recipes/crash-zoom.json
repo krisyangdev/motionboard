@@ -118,7 +118,17 @@
     }
   },
   "published": "2026-11-30",
-  "updated": "2026-11-30",
+  "updated": "2026-12-06",
+  "related": [
+    "smash-cut",
+    "whip-pan-transition",
+    "rack-focus",
+    "slide-transition",
+    "3d-tilted-ui-depth-of-field",
+    "before-and-after-slider",
+    "count-up-animation",
+    "device-push-in-focus"
+  ],
   "en": {
     "keyword": "Crash Zoom",
     "demand": {

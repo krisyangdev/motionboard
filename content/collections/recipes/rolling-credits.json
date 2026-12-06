@@ -111,7 +111,17 @@
     }
   },
   "published": "2026-11-30",
-  "updated": "2026-11-30",
+  "updated": "2026-12-06",
+  "related": [
+    "star-wars-text-crawl",
+    "dither-effect",
+    "ken-burns-effect",
+    "light-leak-transition",
+    "app-icon-animation",
+    "blur-text-animation",
+    "button-click-animation",
+    "checkmark-animation"
+  ],
   "en": {
     "keyword": "Rolling Credits",
     "demand": {

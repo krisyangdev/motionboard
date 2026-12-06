@@ -2,7 +2,7 @@
 
 Motionboard shot name: Match Cut
 
-One object is replaced by another at the same anchor point, so the viewer's gaze never moves.
+A match cut transition swaps one shot for another that puts a matching object at the same point on screen, so the viewer's gaze never moves.
 
 - Position in a launch film: Transitions
 - Slug: match-cut-transition
@@ -56,7 +56,7 @@ The new subject appears exactly where the eye already is, so the viewer never ha
 
 ## Often confused with
 
-- [Wipe and Flash Transition](./wipe-flash-transition.md): Foreground Wipe & Flash uses a large object or white light to cover the frame before changing scenes; Match Cut keeps the anchor point still.
+- [Foreground Wipe and Flash Transition](./wipe-flash-transition.md): Foreground Wipe & Flash uses a large object or white light to cover the frame before changing scenes; Match Cut keeps the anchor point still.
 - [Liquid Glass Effect](./liquid-glass-effect.md): Glass Lens flips the background on the frame where the lens fills the screen; Match Cut keeps the composition position unchanged.
 
 ## Source files

@@ -111,7 +111,17 @@
     }
   },
   "published": "2026-10-30",
-  "updated": "2026-11-26",
+  "updated": "2026-12-06",
+  "related": [
+    "x-ray-effect",
+    "flipbook-animation",
+    "locked-layout-reskin",
+    "blur-text-animation",
+    "datamosh-effect",
+    "domino-wave",
+    "glass-droplet-split",
+    "light-leak-transition"
+  ],
   "en": {
     "keyword": "Infinite Zoom Effect",
     "demand": {

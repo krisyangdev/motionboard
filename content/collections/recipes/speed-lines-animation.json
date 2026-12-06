@@ -112,6 +112,16 @@
   },
   "published": "2026-12-06",
   "updated": "2026-12-06",
+  "related": [
+    "film-grain-effect",
+    "ken-burns-effect",
+    "tv-static-effect",
+    "vhs-effect",
+    "3d-tilted-ui-depth-of-field",
+    "before-and-after-slider",
+    "count-up-animation",
+    "crash-zoom"
+  ],
   "en": {
     "keyword": "Speed Lines Animation",
     "demand": {

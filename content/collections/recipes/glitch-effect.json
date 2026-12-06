@@ -112,6 +112,16 @@
   },
   "published": "2026-12-06",
   "updated": "2026-12-06",
+  "related": [
+    "datamosh-effect",
+    "chromatic-aberration-text-effect",
+    "pixel-transition",
+    "tv-static-effect",
+    "app-icon-animation",
+    "blur-text-animation",
+    "button-click-animation",
+    "checkmark-animation"
+  ],
   "en": {
     "keyword": "Glitch Effect",
     "demand": {

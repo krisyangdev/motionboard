@@ -112,6 +112,16 @@
   },
   "published": "2026-12-06",
   "updated": "2026-12-06",
+  "related": [
+    "light-leak-transition",
+    "dither-effect",
+    "tv-static-effect",
+    "star-wars-text-crawl",
+    "3d-tilted-ui-depth-of-field",
+    "before-and-after-slider",
+    "count-up-animation",
+    "crash-zoom"
+  ],
   "en": {
     "keyword": "Ken Burns Effect",
     "demand": {

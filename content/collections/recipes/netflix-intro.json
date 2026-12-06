@@ -119,7 +119,17 @@
     }
   },
   "published": "2026-11-30",
-  "updated": "2026-11-30",
+  "updated": "2026-12-06",
+  "related": [
+    "line-drawing-logo-animation",
+    "title-sequence",
+    "light-reveal",
+    "rolling-credits",
+    "3d-ribbon-text-animation",
+    "aurora-background",
+    "branching-growth",
+    "gradient-text-animation"
+  ],
   "en": {
     "keyword": "Netflix Intro",
     "demand": {

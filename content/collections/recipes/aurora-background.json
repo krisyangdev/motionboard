@@ -118,7 +118,17 @@
     }
   },
   "published": "2026-12-01",
-  "updated": "2026-12-01",
+  "updated": "2026-12-06",
+  "related": [
+    "rolling-credits",
+    "shooting-star-animation",
+    "title-sequence",
+    "app-icon-animation",
+    "3d-ribbon-text-animation",
+    "branching-growth",
+    "gradient-text-animation",
+    "iris-transition"
+  ],
   "en": {
     "keyword": "Aurora Background",
     "demand": {

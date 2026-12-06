@@ -119,6 +119,16 @@
   },
   "published": "2026-12-03",
   "updated": "2026-12-06",
+  "related": [
+    "rotating-text-animation",
+    "lower-third-animation",
+    "split-text-effect",
+    "whiteboard-animation",
+    "3d-ribbon-text-animation",
+    "aurora-background",
+    "branching-growth",
+    "gradient-text-animation"
+  ],
   "en": {
     "keyword": "Selection Box Animation",
     "demand": {

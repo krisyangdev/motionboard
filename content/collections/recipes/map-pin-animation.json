@@ -124,7 +124,17 @@
     }
   },
   "published": "2026-10-30",
-  "updated": "2026-11-26",
+  "updated": "2026-12-06",
+  "related": [
+    "liquid-glass-effect",
+    "dashboard-animation",
+    "workflow-animation",
+    "keystroke-visualizer",
+    "bar-chart-animation",
+    "card-flip-animation",
+    "chat-animation",
+    "confetti-success-animation"
+  ],
   "en": {
     "keyword": "Map Pin Drop Animation",
     "demand": {
@@ -132,9 +142,9 @@
       "note": "Google autocomplete for \"Map Pin Drop Animation\": map pin drop animation; map where i can drop multiple pins; what is a pin drop location",
       "checked": "2026-11-28"
     },
-    "title": "Map Pin Drop Animation: Recipe and Code",
-    "description": "A pin drops onto a map and bursts into fragments, the map zooms out and a route draws to the next city. Make it with Claude Code or Codex from the recipe.",
-    "lede": "A pin drops onto a map with a bounce and bursts into fragments, the map zooms out to the whole country, and a route line draws to the next city.",
+    "title": "Map Pin Drop Animation: Example and Code Recipe",
+    "description": "A map pin drop animation: a pin falls onto a map and bursts into fragments, the map zooms out and a route draws to the next city. For Claude Code or Codex.",
+    "lede": "A map pin drop animation shows a location pin falling onto a map with a bounce and a small burst at the landing point. Here the map then zooms out to the whole country and a route line draws to the next city.",
     "name": "Map Pin Drop Animation",
     "ownName": "Map Pin Drop",
     "body": [
@@ -154,6 +164,10 @@
         "Put the map, pins and labels in one container and scale that container for every camera move, so everything stays registered. Interpolating zoom on a log scale keeps pull-backs and push-ins at a constant perceived speed."
       ],
       [
+        "How do I make a pin drop animation in After Effects or code?",
+        "In After Effects, keyframe a pin layer's position from above the map and end on an overshoot or bounce ease, then scale the map layer for the camera moves and animate a Trim Paths line for the route. In code the drop is one GSAP tween with a back-style cubic-bezier, and the whole map scene is one container you scale."
+      ],
+      [
         "Is the Map Pin Drop Animation recipe free to use?",
         "Yes. Motionboard is free and MIT licensed, so you can use and modify the recipes and the films they produce in personal and commercial projects. The licence asks only that copies of the recipe files keep the copyright notice."
       ]
@@ -167,8 +181,8 @@
       "checked": "2026-11-28"
     },
     "title": "地图标记动画：示例与配方",
-    "description": "定位钉回弹落在地图上并爆出碎片，镜头拉远到全国，轨迹线划向下一座城市。用免费配方，让 Claude Code 或 Codex 做出这段地图标记动画。",
-    "lede": "定位钉回弹落下并爆出碎片，镜头拉远到全国，轨迹线划向下一座城市。",
+    "description": "定位钉回弹落在地图上并爆出碎片，镜头拉远到全国，轨迹线划向下一座城市。附示例视频和代码配方，可用 Claude Code 或 Codex 做出来。",
+    "lede": "地图标记动画里，定位钉回弹落在地图上，落点爆出一小团碎片。随后镜头拉远到全国，轨迹线划向下一座城市。",
     "name": "地图标记动画",
     "ownName": "地图落钉",
     "body": [
@@ -186,6 +200,10 @@
       [
         "怎样让标签和定位钉始终锁在地图上？",
         "把地图、钉和标签放进同一个容器，每次镜头运动都缩放这个容器，各元素就始终对位。缩放按对数插值，拉远和推近的体感速度才会恒定。"
+      ],
+      [
+        "在 After Effects 或代码里怎么做地图落钉动画？",
+        "在 After Effects 里，给定位钉图层打位置关键帧，从地图上方落下，用过冲或回弹缓动收尾；地图图层按镜头运动缩放，路线用修剪路径动画。用代码时，落下是一个带回弹式 cubic-bezier 的 GSAP 动画，整张地图场景放进一个容器统一缩放。"
       ],
       [
         "地图标记动画配方可以免费使用吗？",

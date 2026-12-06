@@ -125,6 +125,16 @@
   },
   "published": "2026-12-06",
   "updated": "2026-12-06",
+  "related": [
+    "selection-box-animation",
+    "whiteboard-animation",
+    "rotating-text-animation",
+    "split-text-effect",
+    "3d-ribbon-text-animation",
+    "aurora-background",
+    "branching-growth",
+    "gradient-text-animation"
+  ],
   "en": {
     "keyword": "Lower Third Animation",
     "demand": {

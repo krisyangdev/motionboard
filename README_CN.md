@@ -2,7 +2,7 @@
 
 # Motionboard
 
-用 Claude Code 或 Codex 做宣传片和动效：免费的 HyperFrames skill，110 个镜头配方（匹配剪辑转场、Logo 动画、动态文字排版、液态玻璃效果、打字机动画等），每个都拆自苹果、Linear、Figma 等公司的宣传片，用代码复刻。
+用 Claude Code 或 Codex 做宣传片和动效：免费的 HyperFrames skill，110 个镜头配方（匹配剪辑转场、Logo 动画、动态文字排版、液态玻璃效果、打字机动画等），每个都拆自苹果、Linear、Figma 等公司的宣传片，用代码复刻。风格类配方包括故障效果和 Datamosh、VHS、胶片颗粒和电视雪花屏、人名条、Ken Burns、黏土定格动画、速度线、白板动画和手绘动画。
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Claude Code skill](https://img.shields.io/badge/Claude%20Code-skill-d97757)](#安装)
@@ -66,15 +66,15 @@ ln -s ~/motionboard/skills/motionboard ~/.codex/skills/motionboard
 
 | 配方 | 镜头 |
 | --- | --- |
-| [暗场打光显影](https://motionboard.app/zh/recipes/light-reveal/) | 产品从全黑中靠提高曝光逐步显出，镜头只有极轻的推近，片尾同镜头反向熄灭。 |
+| [暗场打光显影](https://motionboard.app/zh/recipes/light-reveal/) | 暗场打光显影是从全黑画面开始，靠提高灯光把产品从黑暗中逐步显出。这里只靠曝光变化，镜头只有极轻的推近，片尾同镜头反向熄灭。 |
 | [作品墙展示动画](https://motionboard.app/zh/recipes/showcase-wall/) | 满屏作品卡片斜向匀速漂移并慢放大，结尾加速推近一张。 |
 | [逐词高亮动画](https://motionboard.app/zh/recipes/word-by-word-text-highlight/) | 黑场小字按顺序由灰变白，一次点亮一个词，字本身不位移。 |
-| [打字机动画](https://motionboard.app/zh/recipes/typing-animation/) | 等宽字加光标逐字打出，速度不均匀，可打出、停住、删除再重打。 |
-| [分叉生长动画](https://motionboard.app/zh/recipes/branching-growth/) | 一个点逐层分叉长成网络，前慢后快；或一个点按翻倍节奏分裂铺满画面。 |
-| [圆形光圈转场](https://motionboard.app/zh/recipes/iris-transition/) | 固定圆形取景窗，窗里快切图像或重看同一张图，圆窗大小随节奏跳变。 |
-| [线条抖动效果](https://motionboard.app/zh/recipes/line-boil-effect/) | 手绘线条每 2–3 帧换一版描线，动作按低帧率逐帧，没有补间。 |
+| [打字机动画](https://motionboard.app/zh/recipes/typing-animation/) | 打字机动画让文字带着光标逐字出现。这一版按不均匀的人手速度打字，打错后退格修正，再删除重打。 |
+| [分叉生长动画](https://motionboard.app/zh/recipes/branching-growth/) | 分叉生长动画从一个点开始逐层分叉，直到网络铺满画面；另一种形式是每一拍把数量翻倍。 |
+| [圆形光圈转场](https://motionboard.app/zh/recipes/iris-transition/) | 圆形光圈转场（也叫圆形划像）用圆形遮罩引出或结束一个镜头。这个版本里圆窗固定不动，在图像之间快切，大小随节奏跳变。 |
+| [线条抖动效果](https://motionboard.app/zh/recipes/line-boil-effect/) | 线条抖动是手绘动画里的一种闪动：每一帧都重新描一遍线，画面静止时轮廓也在轻轻晃。这份配方用代码做到这一点，每 4 帧给每条线加一点随机偏移，重画一版。 |
 | [文字在物体后面效果](https://motionboard.app/zh/recipes/text-behind-object-effect/) | 超大标题放在产品窗口后面，窗口盖住字的下沿；窗口稳稳不动，每介绍一个功能，标题词就从窗口后面沉下去、换成新词升起来，窗口里的内容在同一帧跟着变。 |
-| [3D 折带文字动画](https://motionboard.app/zh/recipes/3d-ribbon-text-animation/) | 两行标题在词与词之间折成锯齿状的 3D 折带，再复制成一整片，随后带箭头的宽色带从镜头旁扫过，最后一条色带铺满画面，擦出产品界面，界面里先拖 Rotate Y 手柄、再拖 Distance 滑块，最后停在 Planar 字标上。 |
+| [3D 折带文字动画](https://motionboard.app/zh/recipes/3d-ribbon-text-animation/) | 3D 折带文字动画把两行标题折成锯齿状的 3D 折带，再复制成一整片。随后带箭头的宽色带从镜头旁扫过，最后一条色带擦出产品界面。 |
 | [一词一切文字动画](https://motionboard.app/zh/recipes/one-word-per-cut/) | 一句话按一词一镜头拆开，词固定在画面正中，背后每次换一屏产品界面，随后接一组文件名字幕，整句落到米色卡片上，再出字标。 |
 | [镜头光晕效果](https://motionboard.app/zh/recipes/lens-flare-effect/) | 一只暗场里的智能手表，一道细长的蓝色横向光晕从画面左外扫到右外，沿光源与画面中心的连线反向排开一串带色散边的圆环和六边形鬼影；随后标题 Aster Series 2 升起，一道更小的光晕从右向左掠过，最后收成一个小字标。 |
 | [星战片头字幕滚动](https://motionboard.app/zh/recipes/star-wars-text-crawl/) | 黑场里一行冷蓝的开场句淡入淡出，接着一块带小标和标题的两端对齐文字沿倾斜平面在星空上向远处退去，字幕滚完后星星上升，出现 Kestrel 标识。 |
@@ -98,7 +98,7 @@ ln -s ~/motionboard/skills/motionboard ~/.codex/skills/motionboard
 | [文字穿插实物效果](https://motionboard.app/zh/recipes/text-object-interleave/) | 文字和实物在深度上互相穿插：文字出现在产品后面，设备插入句子中间，或文字穿过实物变成另一种文字。 |
 | [描边到实体显形动画](https://motionboard.app/zh/recipes/outline-to-solid-reveal/) | 先出线框或光线勾出的轮廓，再填成实心或材质。 |
 | [3D 倾斜界面景深效果](https://motionboard.app/zh/recipes/3d-tilted-ui-depth-of-field/) | UI 平面倾斜 10–15° 贴近拍摄，只有当前操作行在焦内，其余行虚化。 |
-| [Dock 图标动画](https://motionboard.app/zh/recipes/dock-arrival/) | 放大的 Dock 撑开空位长出新图标，冒一次小火花，光标点击后开窗。 |
+| [Dock 图标动画](https://motionboard.app/zh/recipes/dock-arrival/) | Dock 动画展示一个新应用的到来：放大的 macOS 风格 Dock 撑开空位，新图标长进去并冒一次小火花，光标点击后开窗。 |
 | [棱镜玻璃效果](https://motionboard.app/zh/recipes/fluted-glass-effect/) | 笔记本屏幕被切成 28 条竖向棱镜，亮线从下往上穿过玻璃，收成大字；镜头推进屏幕后，字被抽走，字标升起，玻璃变平，字标从模糊变清晰，只在屏幕左右各留 3 条淡线。 |
 | [希区柯克变焦效果](https://motionboard.app/zh/recipes/dolly-zoom-effect/) | 镜头后退的同时焦距拉长，手机在画面里保持原大小，背景的透视被压平，走廊收成一整面仪表盘墙。 |
 | [数字滚动动画](https://motionboard.app/zh/recipes/count-up-animation/) | 一个很大的数字一位一位向上滚，开头很快，最后慢慢落在目标数上，上面是小字大写的前缀，下面是一行说明；之后同一个手法出现在仪表盘主卡里，折线随数字同步画出，最后是带刻度条的稳定性数字。 |
@@ -126,15 +126,15 @@ ln -s ~/motionboard/skills/motionboard ~/.codex/skills/motionboard
 | [线框重排动画](https://motionboard.app/zh/recipes/wireframe-re-layout/) | 内容退成线框，线框 Flip 重排成新布局，各格依次填入新内容。 |
 | [卡片翻转动画](https://motionboard.app/zh/recipes/card-flip-animation/) | 预览卡绕 Y 轴翻转 180°，背面是代码。 |
 | [控件联动动画](https://motionboard.app/zh/recipes/control-driven-change/) | 控件（取色器、开关、调节盘）一到位，页面结果同帧变化，可分屏左控件右结果。 |
-| [多人协作光标动画](https://motionboard.app/zh/recipes/multiplayer-cursor-animation/) | 放大的双色带名字光标在画布上移动、评论、拖动重排。 |
+| [多人协作光标动画](https://motionboard.app/zh/recipes/multiplayer-cursor-animation/) | 多人协作光标动画让几个带名字的彩色光标同时在一块共享画布上操作：一个框选幻灯片，另一个留下评论并把幻灯片拖到新位置。 |
 | [焦点跳转动画](https://motionboard.app/zh/recipes/focus-hop/) | 高亮块或焦点框随光标一格一停跳动，焦点框可取框内图标的颜色。 |
 | [堆积清空动画](https://motionboard.app/zh/recipes/pile-up-and-clear/) | 任务、标签或事件逐个堆满画面，然后一次清空成一个结果状态。 |
 | [输入框提示词轮播](https://motionboard.app/zh/recipes/prompt-carousel/) | 标题下一条线加厚成胶囊再变输入框，框内逐条打提示词并上下滚动。 |
-| [动态文字排版](https://motionboard.app/zh/recipes/kinetic-typography/) | 参数句拆成单词落在拉开的位置，连接词字母阶梯错开，正斜体混排。 |
-| [液态玻璃效果](https://motionboard.app/zh/recipes/liquid-glass-effect/) | 透明玻璃圆、放大镜或控件在内容上移动，折射放大下方内容，边缘带色散。 |
-| [地图标记动画](https://motionboard.app/zh/recipes/map-pin-animation/) | 定位钉回弹落下并爆出碎片，镜头拉远到全国，轨迹线划向下一座城市。 |
-| [点阵动画](https://motionboard.app/zh/recipes/dot-matrix-animation/) | 图形被量化到圆形点阵屏上，旋转或变化时每一帧都对齐到点阵。 |
-| [撒花成功动画](https://motionboard.app/zh/recipes/confetti-success-animation/) | 点击或付款那一帧，接触点外扩线条、方块、圆点，或图标回弹弹出并扩散同形描边。 |
+| [动态文字排版](https://motionboard.app/zh/recipes/kinetic-typography/) | 动态文字排版是让运动、时间和位置承载含义的文字动画。这里参数句拆成单词落在错落的基线上，连接词按字母阶梯错开。 |
+| [液态玻璃效果](https://motionboard.app/zh/recipes/liquid-glass-effect/) | 液态玻璃是一种半透明的界面材质，折射并放大背后的内容，边缘明亮并带色散。这里玻璃透镜在手机界面上移动，折射放大下方的内容。 |
+| [地图标记动画](https://motionboard.app/zh/recipes/map-pin-animation/) | 地图标记动画里，定位钉回弹落在地图上，落点爆出一小团碎片。随后镜头拉远到全国，轨迹线划向下一座城市。 |
+| [点阵动画](https://motionboard.app/zh/recipes/dot-matrix-animation/) | 点阵动画在由亮点和暗点组成的网格上表现运动。这里图形被量化到 LED 风格的圆形点阵屏上，旋转的每一帧都对齐到点阵。 |
+| [撒花成功动画](https://motionboard.app/zh/recipes/confetti-success-animation/) | 撒花成功动画在点击或付款那一帧触发：线条、方块、圆点从接触点爆开，或确认图标回弹弹出并扩散同形描边。 |
 | [光束效果](https://motionboard.app/zh/recipes/light-beam-effect/) | 几台笔记本在黑场里各自向外投出一束梯形光，光束里是它的 App 界面，光束摆动、交接，最后收成一束宽光，参数文字沿右侧斜边展开，笔记本合上。 |
 | [滚动文字动画](https://motionboard.app/zh/recipes/scrolling-text-animation/) | 一整行口述文字从慢到快横向滚过画面，句尾的 m 被拖长并推近成巨大字形，整行随后压成一条竖线，展开成一个两行的短消息气泡，镜头拉远露出它所在的聊天窗口。 |
 | [聊天对话动画](https://motionboard.app/zh/recipes/chat-animation/) | 镜头贴近对话栏：输入框里逐字打出 Make an invoicing dashboard for my freelance studio，发送后气泡弹出，AI 显示 Thinking…，三张工具卡依次转圈并打钩，回复逐词流出，同时镜头拉远，右边的预览从空白变成发票仪表盘，最后是 Mosaic 字标。 |
@@ -154,9 +154,9 @@ ln -s ~/motionboard/skills/motionboard ~/.codex/skills/motionboard
 | --- | --- |
 | [固定版式换肤动画](https://motionboard.app/zh/recipes/locked-layout-reskin/) | 布局位置不变，每 6–10 帧硬切换一套配色和字体。 |
 | [玻璃水滴分离动画](https://motionboard.app/zh/recipes/glass-droplet-split/) | 玻璃片拉长成水滴，颈部收细断开，留下一颗圆珠；同类形式是色散玻璃环向中心收束。 |
-| [方块波浪翻转](https://motionboard.app/zh/recipes/domino-wave/) | 一排方块按相位差依次翻转 90°，镜头沿队列平移。 |
-| [匹配剪辑转场](https://motionboard.app/zh/recipes/match-cut-transition/) | 在同一个锚点把一个东西换成另一个，视线位置不动。 |
-| [遮挡闪白转场](https://motionboard.app/zh/recipes/wipe-flash-transition/) | 场景内虚焦大物体横扫遮满画面切场，或中心光晕吹白后切场。 |
+| [方块波浪翻转](https://motionboard.app/zh/recipes/domino-wave/) | 方块波浪翻转（多米诺波浪）让一排物体按固定延迟依次做同一个动作，动作像波浪一样沿队列传递。这里 36 个方块依次翻转 90°，镜头沿队列平移。 |
+| [匹配剪辑转场](https://motionboard.app/zh/recipes/match-cut-transition/) | 匹配剪辑转场把一个镜头换成另一个镜头，两个镜头在画面同一位置放一个匹配的物体，观众的视线不动。 |
+| [遮挡闪白转场](https://motionboard.app/zh/recipes/wipe-flash-transition/) | 前景遮挡转场用一个虚焦的前景物体横扫遮满画面，藏住两个场景之间的切换。闪白版本则让中心光晕吹白后再换场。 |
 | [无限缩放效果](https://motionboard.app/zh/recipes/infinite-zoom/) | 镜头钻进界面里的一张卡片，卡片里的预览铺满画面成为下一屏，连推四层后回到第一屏，首尾画面相同，可以循环播放。 |
 | [翻页动画效果](https://motionboard.app/zh/recipes/flipbook-animation/) | 点击按钮后，白板里的 15 张卡片收成一本书，逐页翻动并越翻越快，然后全部炸开成一幅朝镜头漂来的 3D 拼贴，最后落在字标上。 |
 | [波纹效果](https://motionboard.app/zh/recipes/ripple-effect/) | 标题停在一个发光的彩色环里，环轻轻起伏并向外放出几圈回波，接着环收缩，一圈圈同心环从中心向外展开，每个圈里露出下一个场景，最后落在产品上。 |
@@ -177,10 +177,10 @@ ln -s ~/motionboard/skills/motionboard ~/.codex/skills/motionboard
 
 | 配方 | 镜头 |
 | --- | --- |
-| [旋转 Logo 揭示动画](https://motionboard.app/zh/recipes/rotating-logo-reveal/) | 物体在缓出旋转中停下，停止那一帧的角度正好是 logo 轮廓或产品的主视角。 |
+| [旋转 Logo 揭示动画](https://motionboard.app/zh/recipes/rotating-logo-reveal/) | 旋转 Logo 揭示动画让 3D 物体用长缓出旋转，停在轮廓正好是 logo 的角度，或产品的主视角。 |
 | [元素汇聚 Logo 动画](https://motionboard.app/zh/recipes/converge-logo-reveal/) | 片尾把多个元素收拢、压缩成一个图标或 logo，位置始终在画面中心。 |
 | [Logo 字标展开动画](https://motionboard.app/zh/recipes/logo-wordmark-reveal/) | logo 符号居中，字标从符号背后或中心向两侧展开，可带乱码定格。 |
-| [色散文字效果](https://motionboard.app/zh/recipes/chromatic-aberration-text-effect/) | 字标局部字母被横向拉长并分出 RGB 重影，阶跃式扭曲后回正。 |
+| [色散文字效果](https://motionboard.app/zh/recipes/chromatic-aberration-text-effect/) | 色散文字让字母的红、绿、蓝通道错开，每条边缘都带彩色重影。这里字标的局部字母被拉长，阶跃式扭曲后回正。 |
 | [线条绘制 logo 动画](https://motionboard.app/zh/recipes/line-drawing-logo-animation/) | 低角度微距镜头在纸面上跟着绘图笔移动：先画圆环和经线，再画出每个字母的骨架，粗笔描实后硬切到正面标志，标志虚化，日期和网址逐字打出。 |
 | [模糊文字动画](https://motionboard.app/zh/recipes/blur-text-animation/) | 黑场上的大字逐词从重度模糊里变清楚，一行逐词虚化散去，下一行接着出现，背后虚化的写作应用界面随着「对焦」一句变清楚，最后标语变清楚，产品标志落在它下面。 |
 | [片尾字幕](https://motionboard.app/zh/recipes/rolling-credits/) | 黑底上一整列字幕向上升起：分组标题下带一小段薄荷绿横条，每组后面是在中缝两侧分开的职位和名字。字幕匀速滚动，随后减速停下，Release 3.0 一行、Juniper 符号和字标停在画面正中。 |

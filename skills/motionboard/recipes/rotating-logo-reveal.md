@@ -2,7 +2,7 @@
 
 Motionboard shot name: Rotate to Lockup
 
-An object spins with a long ease-out and stops at the exact angle that forms the logo silhouette or the hero view of the product.
+A rotating logo reveal spins a 3D object with a long ease-out and stops it at the exact angle where its silhouette forms the logo, or the hero view of the product.
 
 - Position in a launch film: Ending
 - Slug: rotating-logo-reveal

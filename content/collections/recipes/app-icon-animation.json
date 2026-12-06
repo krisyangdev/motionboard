@@ -118,7 +118,17 @@
     }
   },
   "published": "2026-12-02",
-  "updated": "2026-12-02",
+  "updated": "2026-12-06",
+  "related": [
+    "shooting-star-animation",
+    "glow-logo-animation",
+    "aurora-background",
+    "logo-carousel",
+    "blur-text-animation",
+    "button-click-animation",
+    "checkmark-animation",
+    "chromatic-aberration-text-effect"
+  ],
   "en": {
     "keyword": "App Icon Animation",
     "demand": {

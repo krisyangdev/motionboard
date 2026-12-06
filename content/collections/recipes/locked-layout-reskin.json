@@ -118,7 +118,17 @@
     }
   },
   "published": "2026-10-30",
-  "updated": "2026-11-26",
+  "updated": "2026-12-06",
+  "related": [
+    "domino-wave",
+    "x-ray-effect",
+    "glass-droplet-split",
+    "infinite-zoom",
+    "datamosh-effect",
+    "flipbook-animation",
+    "light-leak-transition",
+    "logo-carousel"
+  ],
   "en": {
     "keyword": "Locked-Layout Reskin",
     "demand": {

@@ -51,7 +51,7 @@ A light leak is the orange, amber and magenta glow that stray light prints on fi
 
 ## Often confused with
 
-- [Wipe and Flash Transition](./wipe-flash-transition.md): Foreground Wipe & Flash covers the frame with a large blurred object or a center white flash before the scene changes; the leak here is several organic blobs of different colors drifting from one side, with grain and an exposure lift, and the swap lands on the brightest frame.
+- [Foreground Wipe and Flash Transition](./wipe-flash-transition.md): Foreground Wipe & Flash covers the frame with a large blurred object or a center white flash before the scene changes; the leak here is several organic blobs of different colors drifting from one side, with grain and an exposure lift, and the swap lands on the brightest frame.
 - [Match Cut Transition](./match-cut-transition.md): Match Cut keeps the anchor position still and swaps one thing for another; a light leak needs no shared position between the two scenes, because the overexposure hides the cut and the scenes can be completely different.
 
 ## Source files

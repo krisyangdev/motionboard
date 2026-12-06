@@ -124,7 +124,17 @@
     }
   },
   "published": "2026-11-30",
-  "updated": "2026-11-30",
+  "updated": "2026-12-06",
+  "related": [
+    "exploded-view-animation",
+    "dither-effect",
+    "rack-focus",
+    "sticker-animation",
+    "bar-chart-animation",
+    "card-flip-animation",
+    "chat-animation",
+    "confetti-success-animation"
+  ],
   "en": {
     "keyword": "Phone Mockup Animation",
     "demand": {

@@ -118,7 +118,17 @@
     }
   },
   "published": "2026-12-02",
-  "updated": "2026-12-02",
+  "updated": "2026-12-06",
+  "related": [
+    "shimmer-text-effect",
+    "split-text-effect",
+    "gradient-text-animation",
+    "rotating-text-animation",
+    "app-icon-animation",
+    "blur-text-animation",
+    "button-click-animation",
+    "checkmark-animation"
+  ],
   "en": {
     "keyword": "Coming Soon Animation",
     "demand": {

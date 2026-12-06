@@ -55,7 +55,7 @@ The two scenes share nothing, so the eye can tell them apart on any frame: a sma
 ## Often confused with
 
 - [Dither Effect](./dither-effect.md): Dither Reveal turns two images into coarse dots and back, a look applied to one picture; Pixel Transition keeps both scenes sharp and cuts between them as square blocks flip along a diagonal.
-- [Wipe and Flash Transition](./wipe-flash-transition.md): Foreground Wipe & Flash covers the frame with a soft object or a glow and swaps scenes behind it; here hard-edged square blocks flip along a diagonal, so the front stays visible for the whole cut.
+- [Foreground Wipe and Flash Transition](./wipe-flash-transition.md): Foreground Wipe & Flash covers the frame with a soft object or a glow and swaps scenes behind it; here hard-edged square blocks flip along a diagonal, so the front stays visible for the whole cut.
 
 ## Source files
 

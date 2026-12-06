@@ -124,7 +124,17 @@
     }
   },
   "published": "2026-10-30",
-  "updated": "2026-11-26",
+  "updated": "2026-12-06",
+  "related": [
+    "control-driven-change",
+    "wireframe-re-layout",
+    "focus-hop",
+    "dock-arrival",
+    "bar-chart-animation",
+    "card-flip-animation",
+    "chat-animation",
+    "confetti-success-animation"
+  ],
   "en": {
     "keyword": "Pile-up and Clear",
     "demand": {

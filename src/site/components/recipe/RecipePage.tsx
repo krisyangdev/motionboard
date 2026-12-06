@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
-import { useLocale } from '@/core/locale'
+import { Link } from '@tanstack/react-router'
+import { useLocale, useLocaleParam } from '@/core/locale'
+import { PAGES } from '@/site/data/page-index'
 import { coreMessages } from '@/core/messages'
 import { CopyAction, LikeButton, SaveButton, WishLink } from '@/site/components/actions'
 import { TileGrid } from '@/site/components/TileGrid'
@@ -28,6 +30,8 @@ export function RecipePage({ term: t, item, related: more }: { term: Term; item:
   const root = useRef<HTMLDivElement>(null)
   const goTo = useGoToRecipe()
   const locale = useLocale()
+  const localeParam = useLocaleParam()
+  const hub = PAGES.find((p) => p.kind === 'hub' && p.id === t.hub)
   const s = useStrings()
   const { copies } = useStat(t.slug)
 
@@ -117,9 +121,20 @@ export function RecipePage({ term: t, item, related: more }: { term: Term; item:
           </div>
 
           <div className="flex min-w-0 flex-col gap-3 md:gap-4">
-            <span className="inline-flex self-start rounded-full bg-card px-3.5 py-1.5 font-semibold text-[15px] text-kicker shadow-soft">
-              {s.positions[t.pos]} · {s.recipe.filmLength(t.dur)}
-            </span>
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="inline-flex rounded-full bg-card px-3.5 py-1.5 font-semibold text-[15px] text-kicker shadow-soft">
+                {s.positions[t.pos]} · {s.recipe.filmLength(t.dur)}
+              </span>
+              {hub && (
+                <Link
+                  to="/{-$locale}/$hub/"
+                  params={{ locale: localeParam, hub: hub.id }}
+                  className="inline-flex min-h-9 items-center rounded-full bg-card px-3.5 py-1.5 font-semibold text-[15px] text-foreground shadow-soft transition-transform hover:-translate-y-px"
+                >
+                  {hub.label[locale]}
+                </Link>
+              )}
+            </div>
             <h1 className="m-0 text-balance text-[34px] leading-[1.04] md:text-[52px]" style={{ viewTransitionName: 'title' }}>
               {name}
             </h1>

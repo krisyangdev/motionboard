@@ -134,7 +134,17 @@
     }
   },
   "published": "2026-10-30",
-  "updated": "2026-11-26",
+  "updated": "2026-12-06",
+  "related": [
+    "device-push-in-focus",
+    "x-ray-effect",
+    "light-reveal",
+    "text-object-interleave",
+    "3d-tilted-ui-depth-of-field",
+    "before-and-after-slider",
+    "count-up-animation",
+    "crash-zoom"
+  ],
   "en": {
     "keyword": "Macro Pull-out Reveal",
     "demand": {

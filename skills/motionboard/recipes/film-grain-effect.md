@@ -54,7 +54,7 @@ Film looks old because no two frames match. Here every frame gets a new seeded g
 ## Often confused with
 
 - [Light Leak Transition](./light-leak-transition.md): Light Leak Transition washes a coloured glow across the cut between app screens; Film Grain Effect puts a full film texture (grain, weave, flicker, dust, scratch) over one photo and ends with a burn-out into a dark leader.
-- [Wipe and Flash Transition](./wipe-flash-transition.md): Foreground Wipe & Flash blows out to white with a clean glow or a passing object; here the white comes from a bubbling, layered burn that grows from the edge like film melting in a projector.
+- [Foreground Wipe and Flash Transition](./wipe-flash-transition.md): Foreground Wipe & Flash blows out to white with a clean glow or a passing object; here the white comes from a bubbling, layered burn that grows from the edge like film melting in a projector.
 
 ## Source files
 

@@ -116,7 +116,17 @@
     }
   },
   "published": "2026-10-30",
-  "updated": "2026-11-26",
+  "updated": "2026-12-06",
+  "related": [
+    "iris-transition",
+    "domino-wave",
+    "wipe-flash-transition",
+    "locked-layout-reskin",
+    "datamosh-effect",
+    "flipbook-animation",
+    "infinite-zoom",
+    "light-leak-transition"
+  ],
   "en": {
     "keyword": "Glass Droplet Split",
     "demand": {

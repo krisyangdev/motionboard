@@ -112,6 +112,16 @@
   },
   "published": "2026-12-06",
   "updated": "2026-12-06",
+  "related": [
+    "pixel-transition",
+    "dither-effect",
+    "chromatic-aberration-text-effect",
+    "dot-matrix-animation",
+    "datamosh-effect",
+    "domino-wave",
+    "flipbook-animation",
+    "glass-droplet-split"
+  ],
   "en": {
     "keyword": "TV Static Effect",
     "demand": {

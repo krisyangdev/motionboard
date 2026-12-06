@@ -2,7 +2,7 @@
 
 Motionboard shot name: Glass Lens
 
-A transparent glass disc, loupe, or control moves over content, magnifying and refracting what lies beneath, with dispersion at the edge.
+Liquid glass is a translucent interface material that bends and magnifies the content behind it, with a bright edge and color dispersion at the rim. Here glass lenses move over a phone screen and refract what is below.
 
 - Position in a launch film: Features
 - Slug: liquid-glass-effect

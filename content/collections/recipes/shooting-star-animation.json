@@ -124,7 +124,17 @@
     }
   },
   "published": "2026-12-01",
-  "updated": "2026-12-01",
+  "updated": "2026-12-06",
+  "related": [
+    "aurora-background",
+    "app-icon-animation",
+    "rolling-credits",
+    "glow-logo-animation",
+    "blur-text-animation",
+    "button-click-animation",
+    "checkmark-animation",
+    "chromatic-aberration-text-effect"
+  ],
   "en": {
     "keyword": "Shooting Star Animation",
     "demand": {

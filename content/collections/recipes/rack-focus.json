@@ -111,7 +111,17 @@
     }
   },
   "published": "2026-10-30",
-  "updated": "2026-11-26",
+  "updated": "2026-12-06",
+  "related": [
+    "light-leak-transition",
+    "smash-cut",
+    "ripple-effect",
+    "crash-zoom",
+    "3d-tilted-ui-depth-of-field",
+    "before-and-after-slider",
+    "count-up-animation",
+    "device-push-in-focus"
+  ],
   "en": {
     "keyword": "Rack Focus",
     "demand": {

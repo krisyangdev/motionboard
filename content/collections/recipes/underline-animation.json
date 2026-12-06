@@ -124,7 +124,17 @@
     }
   },
   "published": "2026-11-30",
-  "updated": "2026-11-30",
+  "updated": "2026-12-06",
+  "related": [
+    "signature-animation",
+    "line-drawing-logo-animation",
+    "flipbook-animation",
+    "stop-motion-effect",
+    "3d-tilted-ui-depth-of-field",
+    "before-and-after-slider",
+    "count-up-animation",
+    "crash-zoom"
+  ],
   "en": {
     "keyword": "Underline Animation",
     "demand": {

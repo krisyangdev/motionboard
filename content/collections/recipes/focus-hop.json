@@ -124,7 +124,17 @@
     }
   },
   "published": "2026-10-30",
-  "updated": "2026-11-26",
+  "updated": "2026-12-06",
+  "related": [
+    "card-flip-animation",
+    "control-driven-change",
+    "multiplayer-cursor-animation",
+    "pile-up-and-clear",
+    "bar-chart-animation",
+    "chat-animation",
+    "confetti-success-animation",
+    "dashboard-animation"
+  ],
   "en": {
     "keyword": "Focus Hop",
     "demand": {

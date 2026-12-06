@@ -111,7 +111,17 @@
     }
   },
   "published": "2026-12-01",
-  "updated": "2026-12-01",
+  "updated": "2026-12-06",
+  "related": [
+    "bar-chart-animation",
+    "thermal-camera-effect",
+    "sticker-animation",
+    "product-turntable",
+    "3d-tilted-ui-depth-of-field",
+    "count-up-animation",
+    "crash-zoom",
+    "device-push-in-focus"
+  ],
   "en": {
     "keyword": "Before and After Slider",
     "demand": {

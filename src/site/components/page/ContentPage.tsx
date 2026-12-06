@@ -50,7 +50,7 @@ function Crumbs({ current }: { current: string }) {
   )
 }
 
-// The five hubs as pills, the current one filled.
+// The hubs as pills, the current one filled.
 function HubChips({ current }: { current: string }) {
   const s = useStrings()
   const locale = useLocaleParam()

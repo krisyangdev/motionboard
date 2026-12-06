@@ -130,7 +130,17 @@
     }
   },
   "published": "2026-10-30",
-  "updated": "2026-11-26",
+  "updated": "2026-12-06",
+  "related": [
+    "dock-arrival",
+    "infinite-zoom",
+    "wireframe-re-layout",
+    "light-beam-effect",
+    "bar-chart-animation",
+    "card-flip-animation",
+    "chat-animation",
+    "control-driven-change"
+  ],
   "en": {
     "keyword": "Confetti Success Animation",
     "demand": {
@@ -140,7 +150,7 @@
     },
     "title": "Confetti Success Animation: Burst Recipe",
     "description": "Lines, squares and dots burst from a tap, and a check seal pops with an echo outline on payment. Make it with Claude Code or Codex from the free recipe.",
-    "lede": "On the frame of a tap, payment, or confirmation, lines, squares, and dots radiate from the contact point, or an icon pops with a bounce and an echo outline expands.",
+    "lede": "A confetti success animation fires on the frame of a tap or payment: lines, squares and dots burst from the contact point, or a check icon pops with a bounce and an echo outline.",
     "name": "Confetti Success Animation",
     "ownName": "Confirmation Burst",
     "body": [
@@ -174,7 +184,7 @@
     },
     "title": "撒花成功动画：点击与付款爆发配方",
     "description": "点击和付款的那一帧，线条、方块、圆点从接触点爆开，确认图标回弹弹出并扩散描边。用免费配方，让 Claude Code 或 Codex 做出来。",
-    "lede": "点击或付款那一帧，接触点外扩线条、方块、圆点，或图标回弹弹出并扩散同形描边。",
+    "lede": "撒花成功动画在点击或付款那一帧触发：线条、方块、圆点从接触点爆开，或确认图标回弹弹出并扩散同形描边。",
     "name": "撒花成功动画",
     "ownName": "确认爆发",
     "body": [

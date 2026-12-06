@@ -118,7 +118,17 @@
     }
   },
   "published": "2026-12-02",
-  "updated": "2026-12-02",
+  "updated": "2026-12-06",
+  "related": [
+    "thermal-camera-effect",
+    "stop-motion-effect",
+    "before-and-after-slider",
+    "showcase-wall",
+    "3d-tilted-ui-depth-of-field",
+    "count-up-animation",
+    "crash-zoom",
+    "device-push-in-focus"
+  ],
   "en": {
     "keyword": "Product Turntable",
     "demand": {

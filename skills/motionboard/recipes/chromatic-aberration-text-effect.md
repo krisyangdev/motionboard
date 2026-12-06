@@ -2,7 +2,7 @@
 
 Motionboard shot name: Chromatic Stretch
 
-Some letters of a wordmark stretch horizontally with RGB ghosting, distort in steps, then snap back clean.
+Chromatic aberration text offsets the red, green and blue channels of letters so each edge shows colored ghosts. Here some letters of a wordmark stretch, distort in steps, then snap back clean.
 
 - Position in a launch film: Ending
 - Slug: chromatic-aberration-text-effect
@@ -54,7 +54,7 @@ The background and the type are black and white, and only the few distorted fram
 ## Often confused with
 
 - [Logo Wordmark Reveal](./logo-wordmark-reveal.md): Mark-to-Wordmark Unfold changes the order in which the wordmark appears; Chromatic Stretch locally distorts a wordmark that is already visible.
-- [Wipe and Flash Transition](./wipe-flash-transition.md): Foreground Wipe & Flash is a scene transition; Chromatic Stretch happens on the wordmark itself.
+- [Foreground Wipe and Flash Transition](./wipe-flash-transition.md): Foreground Wipe & Flash is a scene transition; Chromatic Stretch happens on the wordmark itself.
 
 ## Source files
 

@@ -4,11 +4,11 @@
   "path": "/product-reveal/",
   "updated": "2026-12-06",
   "en": {
-    "title": "Product Reveal Animation and Launch Video Examples",
-    "description": "22 product reveal animation recipes from launch films: light reveal, product turntable, clay stop motion, x-ray, exploded view and more, built with HyperFrames.",
-    "h1": "Product reveal examples from launch films",
-    "short": "22 product reveals from real launch films. Open one and copy it to your agent.",
-    "lede": "A product reveal is the shot where a launch video first shows the product. These 22 recipes cover product turntables, thermal camera effects, phone mockups, stickers, bar charts, before and after sliders, dither and halftone reveals, light reveals, macro pull-outs, x-ray dissolves, accessory line-ups, fluted glass, dolly zoom, light beams, lens flare, count-up numbers, rack focus, exploded views and clay stop motion, taken from product launch videos. Each film runs 10 to 12 seconds at 1920x1080, is built in code with HyperFrames and is shown next to the original clip, with camera and timing numbers for every move.",
+    "title": "Product Reveal Animation Examples and Code Recipes",
+    "description": "23 product reveal animation recipes from launch films: light reveal, turntable, x-ray, exploded view and more. Copy one into Claude Code or Codex.",
+    "h1": "Product reveal animation examples from launch films",
+    "short": "23 product reveals from real launch films. Open one and copy it to your agent.",
+    "lede": "A product reveal animation is the shot where a launch video first shows the product, brought in with light, camera movement or object motion. These 23 recipes cover product turntables, thermal camera effects, phone mockups, stickers, bar charts, before and after sliders, dither and halftone reveals, light reveals, macro pull-outs, x-ray dissolves, accessory line-ups, fluted glass, dolly zoom, light beams, lens flare, count-up numbers, rack focus, exploded views and clay stop motion, taken from product launch videos. Each film runs 10 to 12 seconds at 1920x1080, is built in code with HyperFrames and is shown next to the original clip, with camera and timing numbers for every move.",
     "blocks": [
       {
         "t": "films",
@@ -34,7 +34,8 @@
           "before-and-after-slider",
           "thermal-camera-effect",
           "product-turntable",
-          "stop-motion-effect"
+          "stop-motion-effect",
+          "showcase-wall"
         ]
       },
       {
@@ -59,7 +60,19 @@
       },
       {
         "t": "h2",
-        "text": "The 22 product reveal recipes"
+        "text": "How a product reveal animation is made"
+      },
+      {
+        "t": "p",
+        "text": "In After Effects or Blender, a product reveal animation is built from a product render or 3D model, a keyframed camera, light layers and, for flare shots, a flare plugin. In code, the same shot is an HTML page with a GSAP timeline: the product is an image or a built device, a camera move is a scale and position change on a wrapper element (with 3D transforms for tilted or turning devices), and light is a gradient or mask that animates over the product. HyperFrames renders the page frame by frame to MP4. Every recipe lists these moves as numbers, such as the 1.2 s fade-up and 2.8 s hold in Light Reveal, so an agent can rebuild the timing for your product."
+      },
+      {
+        "t": "p",
+        "text": "The common types are light reveals, where the product fades up out of black; pull-back reveals, where the camera backs away to show the whole page or device; open-and-push-in reveals on a laptop; x-ray and exploded-view reveals that show the inside; outline-to-solid reveals that draw the product before filling it; and flare, focus-pull or count-up reveals that land on a title or a number. They open launch films and landing-page hero sections, and they work as short clips for social posts."
+      },
+      {
+        "t": "h2",
+        "text": "The 23 product reveal recipes"
       },
       {
         "t": "ul",
@@ -104,6 +117,14 @@
             "A product reveal animation is the shot that first shows a product in a launch video, using light, camera movement or object motion. These recipes reveal a phone with light, a device by pulling the camera back, and a laptop by opening it and pushing in on the keys."
           ],
           [
+            "How do you make a product reveal animation?",
+            "In After Effects, place the product on a dark layer, keyframe a slow push or camera move, animate a light or mask across it and hold the finished product for a beat before the wordmark. In code, the same steps are one GSAP timeline in a HyperFrames composition. Install the Motionboard skill, pick a recipe and give the agent your product images and brand colors."
+          ],
+          [
+            "What are examples of a product reveal animation?",
+            "Light Reveal fades a product up from black. Macro Pull-out Reveal pulls back from extreme close-ups to the whole page. Device Push-in Focus opens a laptop and pushes in on the keys. X-Ray Effect dissolves from a chip to the outer shell, and Exploded View Animation spreads a phone into seven layers. Each has a film and a copyable recipe."
+          ],
+          [
             "How long should a product reveal take?",
             "The reveal move itself is short, and the hold that follows is longer. Light Reveal fades up in 1.2 s and holds 2.8 s, Macro Pull-out Reveal pulls back in 1.2 s, and X-ray Effect pulls back in 1.2 s. Most of the film is the lead-in and the hold."
           ],
@@ -116,11 +137,11 @@
     ]
   },
   "zh": {
-    "title": "产品揭示动画与发布视频示例",
-    "description": "22 个来自发布片的产品揭示动画配方，包括光线揭示、产品 360 度旋转、黏土定格动画、热成像效果、微距拉出、X 光透视、棱镜玻璃、镜头光晕、爆炸图等，用 HyperFrames 写代码做出。",
-    "h1": "发布片里的产品揭示示例",
-    "short": "22 个发布片产品揭示。点开一个，复制给你的 agent。",
-    "lede": "产品揭示是发布视频第一次展示产品的镜头。这 22 个配方来自产品发布视频，覆盖产品 360 度旋转、热成像效果、手机样机、贴纸、柱状图、前后对比滑块、半色调显现、光线揭示、微距拉出、X 光叠化、配件排列、棱镜玻璃、希区柯克变焦、光束、镜头光晕、数字滚动、拉焦、爆炸图和黏土定格动画。每个都是用 HyperFrames 写代码做出的 10 到 12 秒 1920x1080 短片，旁边附上原片，并标出每个运镜和动作的时间数据。",
+    "title": "产品揭示动画：发布片示例与代码配方",
+    "description": "23 个产品揭示动画配方，来自真实发布片：光线揭示、产品旋转、X 光透视、爆炸图等，附原片对照，可复制给 Claude Code 或 Codex。",
+    "h1": "发布片里的产品揭示动画示例",
+    "short": "23 个发布片产品揭示。点开一个，复制给你的 agent。",
+    "lede": "产品揭示动画是发布视频第一次展示产品的镜头，用光线、运镜或物体运动把产品带出来。这 23 个配方来自产品发布视频，覆盖产品 360 度旋转、热成像效果、手机样机、贴纸、柱状图、前后对比滑块、半色调显现、光线揭示、微距拉出、X 光叠化、配件排列、棱镜玻璃、希区柯克变焦、光束、镜头光晕、数字滚动、拉焦、爆炸图和黏土定格动画。每个都是用 HyperFrames 写代码做出的 10 到 12 秒 1920x1080 短片，旁边附上原片，并标出每个运镜和动作的时间数据。",
     "blocks": [
       {
         "t": "films",
@@ -146,7 +167,8 @@
           "before-and-after-slider",
           "thermal-camera-effect",
           "product-turntable",
-          "stop-motion-effect"
+          "stop-motion-effect",
+          "showcase-wall"
         ]
       },
       {
@@ -171,7 +193,19 @@
       },
       {
         "t": "h2",
-        "text": "22 个产品揭示配方"
+        "text": "产品揭示动画怎么做"
+      },
+      {
+        "t": "p",
+        "text": "在 After Effects 或 Blender 里，产品揭示动画由产品渲染图或 3D 模型、关键帧摄像机、灯光图层组成，光晕镜头还会用到光晕插件。用代码做，同一个镜头是一个带 GSAP 时间线的 HTML 页面：产品是一张图片或搭出来的设备，运镜是外层容器的缩放和位移（倾斜或旋转的设备用 3D 变换），光线是在产品上移动的渐变或遮罩。HyperFrames 把页面逐帧渲染成 MP4。每个配方都把这些动作写成数字，比如光线揭示的 1.2 秒亮起和 2.8 秒停留，agent 可以照着为你的产品重建节奏。"
+      },
+      {
+        "t": "p",
+        "text": "常见类型有：产品从黑场亮起的光线揭示；镜头后退交代整页或整机的后拉揭示；在笔记本上开盖再推近的揭示；展示内部结构的 X 光和爆炸图揭示；先画轮廓再填实体的描边转实心揭示；以及落在标题或数字上的光晕、拉焦和数字滚动揭示。它们常用来开启发布片和网站首屏，也适合做成社交媒体上的短片。"
+      },
+      {
+        "t": "h2",
+        "text": "23 个产品揭示配方"
       },
       {
         "t": "ul",
@@ -214,6 +248,14 @@
           [
             "什么是产品揭示动画？",
             "产品揭示动画是发布视频里第一次展示产品的镜头，借助光线、运镜或物体运动完成。这些配方用光线揭示一部手机，用后拉镜头揭示一台设备，用开盖再推近键盘的方式揭示一台笔记本。"
+          ],
+          [
+            "怎样做产品揭示动画？",
+            "在 After Effects 里，把产品放在深色图层上，用关键帧做缓慢的推近或运镜，让一道光或遮罩扫过产品，成品停留一拍后再出字标。用代码做，这些步骤就是 HyperFrames 合成里的一条 GSAP 时间线。安装 Motionboard skill，选一个配方，把产品图片和品牌色交给 agent 即可。"
+          ],
+          [
+            "产品揭示动画有哪些例子？",
+            "光线揭示让产品从黑场亮起。微距拉出揭示从极近的镜头后拉到整页。设备推镜聚焦先开笔记本再推近键盘。X 光透视效果从芯片叠化到外壳，爆炸图动画把手机分成七层。每个都有短片和可复制的配方。"
           ],
           [
             "产品揭示应该多长？",

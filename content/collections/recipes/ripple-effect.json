@@ -109,7 +109,17 @@
     }
   },
   "published": "2026-10-30",
-  "updated": "2026-11-26",
+  "updated": "2026-12-06",
+  "related": [
+    "blur-text-animation",
+    "light-leak-transition",
+    "flipbook-animation",
+    "rack-focus",
+    "datamosh-effect",
+    "domino-wave",
+    "glass-droplet-split",
+    "infinite-zoom"
+  ],
   "en": {
     "keyword": "Ripple Effect",
     "demand": {

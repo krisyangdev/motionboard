@@ -124,7 +124,17 @@
     }
   },
   "published": "2026-11-30",
-  "updated": "2026-11-30",
+  "updated": "2026-12-06",
+  "related": [
+    "crash-zoom",
+    "slide-transition",
+    "smash-cut",
+    "shooting-star-animation",
+    "datamosh-effect",
+    "domino-wave",
+    "flipbook-animation",
+    "glass-droplet-split"
+  ],
   "en": {
     "keyword": "Whip Pan Transition",
     "demand": {

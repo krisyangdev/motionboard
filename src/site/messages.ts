@@ -32,6 +32,9 @@ const en = {
     transitions: 'Transitions',
     'ui-animation': 'UI',
     'product-reveal': 'Product reveal',
+    'glitch-animation': 'Glitch',
+    'retro-video-effects': 'Retro',
+    'hand-drawn-animation': 'Hand-drawn',
   },
   actions: {
     copy: 'Copy for Claude Code / Codex',
@@ -111,6 +114,9 @@ const zh: Strings = {
     transitions: '转场',
     'ui-animation': 'UI',
     'product-reveal': '产品揭示',
+    'glitch-animation': '故障',
+    'retro-video-effects': '复古',
+    'hand-drawn-animation': '手绘',
   },
   actions: {
     copy: '复制到 Claude Code / Codex',

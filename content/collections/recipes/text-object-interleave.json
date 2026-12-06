@@ -130,7 +130,17 @@
     }
   },
   "published": "2026-10-30",
-  "updated": "2026-11-26",
+  "updated": "2026-12-06",
+  "related": [
+    "prompt-carousel",
+    "text-behind-object-effect",
+    "chromatic-aberration-text-effect",
+    "3d-ribbon-text-animation",
+    "3d-tilted-ui-depth-of-field",
+    "before-and-after-slider",
+    "count-up-animation",
+    "crash-zoom"
+  ],
   "en": {
     "keyword": "Text–Object Interleave",
     "demand": {

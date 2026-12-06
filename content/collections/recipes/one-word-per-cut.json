@@ -124,7 +124,17 @@
     }
   },
   "published": "2026-10-30",
-  "updated": "2026-11-26",
+  "updated": "2026-12-06",
+  "related": [
+    "scrolling-text-animation",
+    "blur-text-animation",
+    "3d-ribbon-text-animation",
+    "star-wars-text-crawl",
+    "aurora-background",
+    "branching-growth",
+    "gradient-text-animation",
+    "iris-transition"
+  ],
   "en": {
     "keyword": "One Word per Cut",
     "demand": {
