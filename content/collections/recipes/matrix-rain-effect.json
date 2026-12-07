@@ -131,14 +131,14 @@
       "checked": "2026-12-03"
     },
     "title": "Matrix Rain Effect: Example and Code Recipe",
-    "description": "Green glyph columns fall on black, lock into a word, then become a Secrets panel that decrypts. Make it with Claude Code or Codex.",
+    "description": "Green glyph columns fall on black, lock into a word, then become a Secrets panel that decrypts. Make it with Claude Code, Codex or Cursor.",
     "lede": "Green glyph columns of three sizes fall on black. They slow, and bright cells in the middle lock in to spell CIPHERLINE. The rain falls away, the word becomes a Secrets panel whose values decrypt character by character, and the Cipherline lockup follows.",
     "name": "Matrix Rain Effect",
     "ownName": "Glyph Rain",
     "body": [
       {
-        "h2": "How to make a Matrix Rain Effect with Claude Code or Codex",
-        "body": "The look comes from the falling code in 1999 science-fiction films; this film uses its own stroke-drawn glyphs and an invented brand. Draw everything on one canvas from timeline time. Use three layers on fixed grids: far 16px cells at 150–250px/s with brightness 0.42, mid 24px cells at 330–520px/s with 0.78, and near 36px cells at 560–820px/s with 1.0. Each column has a near-white head glyph (#eafff1) and a trail of 10–30 glyphs whose alpha falls as (1 − d/(n+1))^1.6. Compute each column from a warped global clock, so any frame can be rendered on its own, and change glyphs from an integer hash: heads every 3 frames, trail glyphs every 8–25 frames.\n\nForm the word from the rain. From 3.0 to 4.1s the columns slow to 0.32x and the cells of a 5x7 letter grid for CIPHERLINE (22px cells, 154px tall) flicker for 0.4s each, then lock in #78ffa6 with a 0.13s near-white flash. Put a black backing behind each lit cell and a dark ellipse behind the word so it reads over the rain. From 5.0s no new columns start, and an edge sweeps down the frame from 5.05 to 6.4s to erase the rain. The word's cells fall at 5.3–5.85s while a 1160x640px Secrets panel fades in at 5.45s, and its four rows decrypt character by character in 30px monospace from 5.75s to 6.65s.\n\nPress the copy button to send this recipe to Claude Code or Codex, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the glyph sprites, the rain and the panel. Clear the panel by 8.3s, pop the hexagon mark in at 8.32s, decrypt the word Cipherline letter by letter until 8.67s, fade in the tagline Secrets, kept. by 8.72s, and hold completely still to 11.0s. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
+        "h2": "How to make a Matrix Rain Effect with an AI coding agent",
+        "body": "The look comes from the falling code in 1999 science-fiction films; this film uses its own stroke-drawn glyphs and an invented brand. Draw everything on one canvas from timeline time. Use three layers on fixed grids: far 16px cells at 150–250px/s with brightness 0.42, mid 24px cells at 330–520px/s with 0.78, and near 36px cells at 560–820px/s with 1.0. Each column has a near-white head glyph (#eafff1) and a trail of 10–30 glyphs whose alpha falls as (1 − d/(n+1))^1.6. Compute each column from a warped global clock, so any frame can be rendered on its own, and change glyphs from an integer hash: heads every 3 frames, trail glyphs every 8–25 frames.\n\nForm the word from the rain. From 3.0 to 4.1s the columns slow to 0.32x and the cells of a 5x7 letter grid for CIPHERLINE (22px cells, 154px tall) flicker for 0.4s each, then lock in #78ffa6 with a 0.13s near-white flash. Put a black backing behind each lit cell and a dark ellipse behind the word so it reads over the rain. From 5.0s no new columns start, and an edge sweeps down the frame from 5.05 to 6.4s to erase the rain. The word's cells fall at 5.3–5.85s while a 1160x640px Secrets panel fades in at 5.45s, and its four rows decrypt character by character in 30px monospace from 5.75s to 6.65s.\n\nPress the copy button to send this recipe to Claude Code, Codex, Cursor or any coding agent, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the glyph sprites, the rain and the panel. Clear the panel by 8.3s, pop the hexagon mark in at 8.32s, decrypt the word Cipherline letter by letter until 8.67s, fade in the tagline Secrets, kept. by 8.72s, and hold completely still to 11.0s. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
       }
     ],
     "alt": "Rows of green glyphs fall on black while bright cells in the middle spell the word CIPHERLINE.",
@@ -165,14 +165,14 @@
       "checked": "2026-12-07"
     },
     "title": "代码雨效果：示例与代码配方",
-    "description": "黑底上绿色字符列下落，停成一个单词，再变成逐字符解密的密钥面板。用 Claude Code 或 Codex 按免费配方做出这个代码雨效果。",
+    "description": "黑底上绿色字符列下落，停成一个单词，再变成逐字符解密的密钥面板。用 Claude Code、Codex 或 Cursor 按免费配方做出这个代码雨效果。",
     "lede": "黑底上三种大小的绿色字符列在下落，接着减速，中间一批发亮的字符格停住，拼出 CIPHERLINE。雨落尽，单词变成一块 Secrets 面板，里面的值逐字符解密，最后是 Cipherline 字标。",
     "name": "代码雨效果",
     "ownName": "字符雨",
     "body": [
       {
-        "h2": "用 Claude Code 或 Codex 做代码雨效果",
-        "body": "这种样式来自 1999 年科幻电影里下落的代码；这支片子用自己的笔画字形和虚构品牌。所有内容画在一块 Canvas 上，由时间线时间算出。用三层固定网格：远层 16px 格，150–250px/s，亮度 0.42；中层 24px 格，330–520px/s，亮度 0.78；近层 36px 格，560–820px/s，亮度 1.0。每列有一个近白色的头部字符（#eafff1）和 10–30 个字符的拖尾，透明度按 (1 − d/(n+1))^1.6 衰减。每一列都由变速全局时钟算出，所以任何一帧都能单独渲染；字符由整数哈希更换：头部每 3 帧，拖尾每 8–25 帧。\n\n让单词从雨里长出来。3.0–4.1s 列减速到 0.32 倍，CIPHERLINE 的 5x7 字母点阵（22px 格，高 154px）里的格子各自乱闪 0.4s，然后用 #78ffa6 锁定，并闪 0.13s 近白色。每个亮起的格子下放黑色衬底，单词后面放一块暗色椭圆，让它在雨上读得清。5.0s 起不再生成新列，5.05–6.4s 一条边从上向下扫过画面，把雨抹掉。单词的字符格 5.3–5.85s 落下，同时 1160x640px 的 Secrets 面板 5.45s 开始淡入，面板里的四行用 30px 等宽字体，5.75–6.65s 逐字符解密。\n\n点击复制按钮，把配方发给 Claude Code 或 Codex，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会做出字符精灵图、雨和面板。8.3s 前清走面板，8.32s 弹出六边形标志，Cipherline 逐字母解密到 8.67s，标语 Secrets, kept. 在 8.72s 前淡入，然后完全保持不动到 11.0s。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
+        "h2": "用 AI 编程 agent 做代码雨效果",
+        "body": "这种样式来自 1999 年科幻电影里下落的代码；这支片子用自己的笔画字形和虚构品牌。所有内容画在一块 Canvas 上，由时间线时间算出。用三层固定网格：远层 16px 格，150–250px/s，亮度 0.42；中层 24px 格，330–520px/s，亮度 0.78；近层 36px 格，560–820px/s，亮度 1.0。每列有一个近白色的头部字符（#eafff1）和 10–30 个字符的拖尾，透明度按 (1 − d/(n+1))^1.6 衰减。每一列都由变速全局时钟算出，所以任何一帧都能单独渲染；字符由整数哈希更换：头部每 3 帧，拖尾每 8–25 帧。\n\n让单词从雨里长出来。3.0–4.1s 列减速到 0.32 倍，CIPHERLINE 的 5x7 字母点阵（22px 格，高 154px）里的格子各自乱闪 0.4s，然后用 #78ffa6 锁定，并闪 0.13s 近白色。每个亮起的格子下放黑色衬底，单词后面放一块暗色椭圆，让它在雨上读得清。5.0s 起不再生成新列，5.05–6.4s 一条边从上向下扫过画面，把雨抹掉。单词的字符格 5.3–5.85s 落下，同时 1160x640px 的 Secrets 面板 5.45s 开始淡入，面板里的四行用 30px 等宽字体，5.75–6.65s 逐字符解密。\n\n点击复制按钮，把配方发给 Claude Code、Codex、Cursor 等编程 agent，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会做出字符精灵图、雨和面板。8.3s 前清走面板，8.32s 弹出六边形标志，Cipherline 逐字母解密到 8.67s，标语 Secrets, kept. 在 8.72s 前淡入，然后完全保持不动到 11.0s。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
       }
     ],
     "alt": "黑底上绿色字符列在下落，中间发亮的字符格拼出单词 CIPHERLINE。",

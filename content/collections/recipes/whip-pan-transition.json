@@ -144,14 +144,14 @@
       "checked": "2026-11-26"
     },
     "title": "Whip Pan Transition: Example and Code Recipe",
-    "description": "A laptop whips out of frame with heavy horizontal motion blur and the next device swings in and lands. Make it with Claude Code or Codex.",
+    "description": "A laptop whips out of frame with heavy horizontal motion blur and the next device swings in and lands. Make it with Claude Code, Codex or Cursor.",
     "lede": "A blush laptop sits on a white seamless with Hello Wren on its screen. It whips out to the left in a horizontal smear while an indigo laptop with a different screen swings in from the right and lands. A second whip brings in a closed graphite lid seen from above, and a third brings in the Wren lockup.",
     "name": "Whip Pan Transition",
     "ownName": "Whip Pan Transition",
     "body": [
       {
-        "h2": "How to make a Whip Pan Transition with Claude Code or Codex",
-        "body": "Treat each subject as a full-frame layer and make 7 copies of it: the main copy and 6 ghosts. A whip out slides all copies to x = −2800px with skewX −9° in 0.32s using power3.in, and each ghost starts 5.5ms after the one before, so the ghosts trail the leading edge. Ghost opacity is 0.55 − 0.07 × i. Add one horizontal-only SVG Gaussian blur on the group, stdDeviation 0.1 → 56px with power2.in, and remove the filter when the whip ends so the next hold is sharp. A whip in runs the same move backwards: from x = +2800px to −26px in 0.34s with power3.out, then a 0.3s sine.inOut settle to 0.\n\nPlay three whips in the same direction. Laptop A is sharp for the first 3.0s, whip 1 at 3.0s brings laptop B in at 3.2s, whip 2 at 5.3s brings a closed lid seen from above in at 5.5s, and whip 3 at 7.55s brings the lockup in at 7.75s. Start the arriving subject 0.2s after the leaving one so both are in motion with white between them, and keep each landed subject still for 1.7–3.0s. Make the screens bold, with 188–196px text, so the smear is readable in a single frame.\n\nPress the copy button to send this recipe to Claude Code or Codex, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the laptop in CSS, both wallpapers, the closed lid and the copy stack. Replace the laptop and the screens with your own product views, and put your mark in the lid emboss and the lockup. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
+        "h2": "How to make a Whip Pan Transition with an AI coding agent",
+        "body": "Treat each subject as a full-frame layer and make 7 copies of it: the main copy and 6 ghosts. A whip out slides all copies to x = −2800px with skewX −9° in 0.32s using power3.in, and each ghost starts 5.5ms after the one before, so the ghosts trail the leading edge. Ghost opacity is 0.55 − 0.07 × i. Add one horizontal-only SVG Gaussian blur on the group, stdDeviation 0.1 → 56px with power2.in, and remove the filter when the whip ends so the next hold is sharp. A whip in runs the same move backwards: from x = +2800px to −26px in 0.34s with power3.out, then a 0.3s sine.inOut settle to 0.\n\nPlay three whips in the same direction. Laptop A is sharp for the first 3.0s, whip 1 at 3.0s brings laptop B in at 3.2s, whip 2 at 5.3s brings a closed lid seen from above in at 5.5s, and whip 3 at 7.55s brings the lockup in at 7.75s. Start the arriving subject 0.2s after the leaving one so both are in motion with white between them, and keep each landed subject still for 1.7–3.0s. Make the screens bold, with 188–196px text, so the smear is readable in a single frame.\n\nPress the copy button to send this recipe to Claude Code, Codex, Cursor or any coding agent, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the laptop in CSS, both wallpapers, the closed lid and the copy stack. Replace the laptop and the screens with your own product views, and put your mark in the lid emboss and the lockup. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
       }
     ],
     "alt": "A blush laptop smeared by a heavy horizontal blur as it whips out to the left, with empty white space opening on the right.",
@@ -178,14 +178,14 @@
       "checked": "2026-11-30"
     },
     "title": "甩镜转场：示例与代码配方",
-    "description": "一台笔记本带着水平动态模糊甩出画面，下一台设备从另一侧甩进来并落定。用 Claude Code 或 Codex 按免费配方做出这个甩镜转场。",
+    "description": "一台笔记本带着水平动态模糊甩出画面，下一台设备从另一侧甩进来并落定。用 Claude Code、Codex 或 Cursor 按免费配方做出这个甩镜转场。",
     "lede": "白色无缝背景上，一台粉橘色笔记本的屏幕上写着 Hello Wren。它向左甩出，拖成一道水平的影子，屏幕不同的靛蓝色笔记本从右边甩进来并落定。第二次甩镜带来从上方看的合上的石墨色盖板，第三次带来 Wren 字标。",
     "name": "甩镜转场",
     "ownName": "甩镜转场",
     "body": [
       {
-        "h2": "用 Claude Code 或 Codex 做甩镜转场",
-        "body": "把每个主体当成一个满屏图层，复制成 7 份：一个主图和 6 个残影。出场甩镜用 power3.in 在 0.32s 内把所有副本滑到 x = −2800px、skewX −9°，每个残影比前一个晚 5.5ms 开始，所以残影拖在前沿后面，不透明度取 0.55 − 0.07 × i。整组再加一个只在水平方向的 SVG 高斯模糊，stdDeviation 用 power2.in 从 0.1 变到 56px，甩镜结束就移除滤镜，下一段保持才是清晰的。入场甩镜是同样的动作反过来：用 power3.out 在 0.34s 内从 x = +2800px 到 −26px，再用 0.3s 的 sine.inOut 回落到 0。\n\n三次甩镜保持同一个方向。笔记本 A 前 3.0s 清晰，3.0s 第 1 次甩镜，3.2s 笔记本 B 入场；5.3s 第 2 次甩镜，5.5s 从上方看的合上的盖板入场；7.55s 第 3 次甩镜，7.75s 字标入场。入场的主体比离场的晚 0.2s 开始，让两者同时在动、中间是白色，每个落定的主体静止 1.7–3.0s。屏幕内容要醒目，文字 188–196px，这样单帧里就能读出拖影。\n\n点击复制按钮，把配方发给 Claude Code 或 Codex，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会用 CSS 做出笔记本、两张壁纸、合上的盖板和副本叠层。把笔记本和屏幕换成你自己的产品画面，把你的标记放进盖板压印和字标里。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
+        "h2": "用 AI 编程 agent 做甩镜转场",
+        "body": "把每个主体当成一个满屏图层，复制成 7 份：一个主图和 6 个残影。出场甩镜用 power3.in 在 0.32s 内把所有副本滑到 x = −2800px、skewX −9°，每个残影比前一个晚 5.5ms 开始，所以残影拖在前沿后面，不透明度取 0.55 − 0.07 × i。整组再加一个只在水平方向的 SVG 高斯模糊，stdDeviation 用 power2.in 从 0.1 变到 56px，甩镜结束就移除滤镜，下一段保持才是清晰的。入场甩镜是同样的动作反过来：用 power3.out 在 0.34s 内从 x = +2800px 到 −26px，再用 0.3s 的 sine.inOut 回落到 0。\n\n三次甩镜保持同一个方向。笔记本 A 前 3.0s 清晰，3.0s 第 1 次甩镜，3.2s 笔记本 B 入场；5.3s 第 2 次甩镜，5.5s 从上方看的合上的盖板入场；7.55s 第 3 次甩镜，7.75s 字标入场。入场的主体比离场的晚 0.2s 开始，让两者同时在动、中间是白色，每个落定的主体静止 1.7–3.0s。屏幕内容要醒目，文字 188–196px，这样单帧里就能读出拖影。\n\n点击复制按钮，把配方发给 Claude Code、Codex、Cursor 等编程 agent，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会用 CSS 做出笔记本、两张壁纸、合上的盖板和副本叠层。把笔记本和屏幕换成你自己的产品画面，把你的标记放进盖板压印和字标里。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
       }
     ],
     "alt": "一台粉橘色笔记本带着很重的水平模糊向左甩出画面，右侧空出白色背景。",

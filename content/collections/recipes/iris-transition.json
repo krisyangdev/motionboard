@@ -136,14 +136,14 @@
       "checked": "2026-11-15"
     },
     "title": "Iris Transition: Circle Wipe Animation Recipe",
-    "description": "An iris transition is a circular window that opens, closes or cuts between shots. This one cuts through 22 images in 3.5 s. Recipe for Claude Code or Codex.",
+    "description": "An iris transition is a circular window that opens, closes or cuts between shots. This one cuts through 22 images in 3.5 s. Recipe for any coding agent.",
     "lede": "An iris transition, also called an iris wipe or circle wipe, shows or ends a shot through a circular mask. In this version the circular window stays fixed, cuts rapidly between images and jumps in size with the rhythm.",
     "name": "Iris Transition",
     "ownName": "Iris Window Montage",
     "body": [
       {
-        "h2": "How to make a Iris Transition with Claude Code or Codex",
-        "body": "Center a circular window with a 3 px #030303 edge, a 70 px soft shadow and an inset vignette on #0d0d0e. Hard-set its diameter per image between 52% and 110% of frame height (560 to 1188 px). Cut 22 images in 3.5 s: 6 frames each for images 1 to 3, 5 frames for 4 to 14 and 4 frames for 15 to 22. Size and image changes use no easing.\n\nInside the window each image starts at scale 0.6 to 1.0 with up to 8 degrees of rotation and 40 px of offset, then drifts to 1.02 to 1.05x over its 4 to 6 frames. The final window opens at 3.7 s with expo.out over 0.45 s and a push-in follows at 4.15 s. A scan window expands from 4.65 s, jumps at 5.7, 6.1 and 6.48 s, and closes to the mark at 8.38 s.\n\nPress the copy button on the recipe page and paste it into Claude Code or Codex, or run npx skills add krisyangdev/motionboard. The agent renders an MP4 with HyperFrames, or ports the GSAP timeline to your site with your own images."
+        "h2": "How to make a Iris Transition with an AI coding agent",
+        "body": "Center a circular window with a 3 px #030303 edge, a 70 px soft shadow and an inset vignette on #0d0d0e. Hard-set its diameter per image between 52% and 110% of frame height (560 to 1188 px). Cut 22 images in 3.5 s: 6 frames each for images 1 to 3, 5 frames for 4 to 14 and 4 frames for 15 to 22. Size and image changes use no easing.\n\nInside the window each image starts at scale 0.6 to 1.0 with up to 8 degrees of rotation and 40 px of offset, then drifts to 1.02 to 1.05x over its 4 to 6 frames. The final window opens at 3.7 s with expo.out over 0.45 s and a push-in follows at 4.15 s. A scan window expands from 4.65 s, jumps at 5.7, 6.1 and 6.48 s, and closes to the mark at 8.38 s.\n\nPress the copy button on the recipe page and paste it into Claude Code, Codex, Cursor or any coding agent, or run npx skills add krisyangdev/motionboard. The agent renders an MP4 with HyperFrames, or ports the GSAP timeline to your site with your own images."
       }
     ],
     "alt": "A round microscope view of cells on a black screen, labelled HeLa H2B-GFP, 24 h post-transfection.",
@@ -174,14 +174,14 @@
       "checked": "2026-11-28"
     },
     "title": "圆形光圈转场：圆窗快切示例与配方",
-    "description": "圆形光圈转场也叫圆形划像：用一个圆窗引出或结束镜头。这个示例的圆窗在 3.5 秒内快切 22 张图，附 Claude Code 或 Codex 配方。",
+    "description": "圆形光圈转场也叫圆形划像：用一个圆窗引出或结束镜头。这个示例的圆窗在 3.5 秒内快切 22 张图，附 Claude Code、Codex 或 Cursor 配方。",
     "lede": "圆形光圈转场（也叫圆形划像）用圆形遮罩引出或结束一个镜头。这个版本里圆窗固定不动，在图像之间快切，大小随节奏跳变。",
     "name": "圆形光圈转场",
     "ownName": "圆窗蒙太奇",
     "body": [
       {
-        "h2": "用 Claude Code 或 Codex 做圆形光圈转场",
-        "body": "在 #0d0d0e 背景上居中放一个圆形窗口，3px 的 #030303 边缘，70px 柔和阴影和内侧暗角。每张图的窗口直径硬切设定，在画面高度的 52% 到 110% 之间（560 到 1188px）。3.5 秒切 22 张图：第 1 到 3 张各 6 帧，第 4 到 14 张各 5 帧，第 15 到 22 张各 4 帧。大小和图像变化都不加缓动。\n\n窗口内每张图从 0.6 到 1.0 倍缩放起步，带最多 8° 旋转和 40px 偏移，在自己的 4 到 6 帧里漂移到 1.02 到 1.05 倍。最后一个窗口 3.7 秒用 expo.out 在 0.45 秒内打开，4.15 秒开始推近。扫描窗口从 4.65 秒展开，在 5.7、6.1、6.48 秒跳变，8.38 秒收拢成符号。\n\n在配方页点复制按钮，粘贴给 Claude Code 或 Codex，也可以运行 npx skills add krisyangdev/motionboard 安装技能。智能体会用 HyperFrames 渲染 MP4，或者把 GSAP 时间线移植到你的网站，图像换成你自己的。"
+        "h2": "用 AI 编程 agent 做圆形光圈转场",
+        "body": "在 #0d0d0e 背景上居中放一个圆形窗口，3px 的 #030303 边缘，70px 柔和阴影和内侧暗角。每张图的窗口直径硬切设定，在画面高度的 52% 到 110% 之间（560 到 1188px）。3.5 秒切 22 张图：第 1 到 3 张各 6 帧，第 4 到 14 张各 5 帧，第 15 到 22 张各 4 帧。大小和图像变化都不加缓动。\n\n窗口内每张图从 0.6 到 1.0 倍缩放起步，带最多 8° 旋转和 40px 偏移，在自己的 4 到 6 帧里漂移到 1.02 到 1.05 倍。最后一个窗口 3.7 秒用 expo.out 在 0.45 秒内打开，4.15 秒开始推近。扫描窗口从 4.65 秒展开，在 5.7、6.1、6.48 秒跳变，8.38 秒收拢成符号。\n\n在配方页点复制按钮，粘贴给 Claude Code、Codex、Cursor 等编程 agent，也可以运行 npx skills add krisyangdev/motionboard 安装技能。智能体会用 HyperFrames 渲染 MP4，或者把 GSAP 时间线移植到你的网站，图像换成你自己的。"
       }
     ],
     "alt": "黑色画面上的圆形显微镜视野里是一群细胞，标注 HeLa H2B-GFP。",

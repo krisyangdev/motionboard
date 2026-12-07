@@ -131,14 +131,14 @@
       "checked": "2026-12-03"
     },
     "title": "Fisheye Effect: Example and Code Recipe",
-    "description": "A fisheye lens on a skate shoe: barrel distortion bends the street, round black corners close in, then the lens flattens. Make it with Claude Code or Codex.",
+    "description": "A fisheye lens on a skate shoe: barrel distortion bends the street, round black corners close in, then the lens flattens. Make it with any coding agent.",
     "lede": "A white and red skate shoe sits on a street ledge under a painted GRINDLINE 01 sign. The fisheye snaps on, the shoe bulges toward the lens and the bricks, ledge and road lines bend as the camera follows it along the ledge. The lens whips back and flattens onto the shoe before the Grindline lockup.",
     "name": "Fisheye Effect",
     "ownName": "Fisheye Skate Pass",
     "body": [
       {
-        "h2": "How to make a Fisheye Effect with Claude Code or Codex",
-        "body": "Draw the scene once on a wide canvas (4000x1700px), move a camera over it, then bend each frame with a barrel remap. For each pixel of a 960x540 output, take dx and dy from the centre divided by half the width, compute r² = dx² + dy², and sample the 1920x1080 scene at the centre plus (dx, dy) × (1 + k·r²) / (1 + k). Write black where the sample falls outside the scene. k runs 0 → 0.72 over 1.2–2.0s with expo.out, so the centre grows 1.72× and the edges squeeze. Mask the frame with a circle that shrinks from 1110px to 880px radius as k rises, darken the rim by up to 55% and sample red and blue with k ±8%. Switch the remap off when k reaches 0 so flat frames stay sharp.\n\nMake it a tracking shot. The shoe (700x281px) slides 940px along the ledge from 2.0s to 5.4s: 0.5s ramp-up, about 355px/s, 1.0s ramp-down. The camera follows with a ±70px lead so the shoe stays in the middle third while the bricks, sign and stickers stream behind it. Roll -4° → +5° → -6°, add a handheld bob of about ±12px, and take up to 9 motion-blur samples of the background only; draw the shoe once on top so it stays solid. Add the caption at 2.3s in screen space so it stays flat. At 5.4s swing the camera 200px off the shoe and whip back, bring the roll to 0° and the zoom to 1.18x, relax k to 0 over 6.0–6.6s and hold the flat frame until 7.0s.\n\nPress the copy button to send this recipe to Claude Code or Codex, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the street, the shoe, the sign and the lens math. Fade the scene out 7.0–7.5s, pop the red mark at 7.55s, rise the word Grindline at 7.7s and fade in the tagline at 8.1s, settled by 8.65s. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
+        "h2": "How to make a Fisheye Effect with an AI coding agent",
+        "body": "Draw the scene once on a wide canvas (4000x1700px), move a camera over it, then bend each frame with a barrel remap. For each pixel of a 960x540 output, take dx and dy from the centre divided by half the width, compute r² = dx² + dy², and sample the 1920x1080 scene at the centre plus (dx, dy) × (1 + k·r²) / (1 + k). Write black where the sample falls outside the scene. k runs 0 → 0.72 over 1.2–2.0s with expo.out, so the centre grows 1.72× and the edges squeeze. Mask the frame with a circle that shrinks from 1110px to 880px radius as k rises, darken the rim by up to 55% and sample red and blue with k ±8%. Switch the remap off when k reaches 0 so flat frames stay sharp.\n\nMake it a tracking shot. The shoe (700x281px) slides 940px along the ledge from 2.0s to 5.4s: 0.5s ramp-up, about 355px/s, 1.0s ramp-down. The camera follows with a ±70px lead so the shoe stays in the middle third while the bricks, sign and stickers stream behind it. Roll -4° → +5° → -6°, add a handheld bob of about ±12px, and take up to 9 motion-blur samples of the background only; draw the shoe once on top so it stays solid. Add the caption at 2.3s in screen space so it stays flat. At 5.4s swing the camera 200px off the shoe and whip back, bring the roll to 0° and the zoom to 1.18x, relax k to 0 over 6.0–6.6s and hold the flat frame until 7.0s.\n\nPress the copy button to send this recipe to Claude Code, Codex, Cursor or any coding agent, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the street, the shoe, the sign and the lens math. Fade the scene out 7.0–7.5s, pop the red mark at 7.55s, rise the word Grindline at 7.7s and fade in the tagline at 8.1s, settled by 8.65s. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
       }
     ],
     "alt": "A white and red skate shoe on a street ledge bulges in a fisheye lens, with a bent brick wall and black round corners.",
@@ -165,14 +165,14 @@
       "checked": "2026-12-07"
     },
     "title": "鱼眼效果：示例与代码配方",
-    "description": "鱼眼镜头下的一双滑板鞋：桶形畸变把街道拉弯，四角收成黑色，最后镜头变平。用 Claude Code 或 Codex 按免费配方做出这个鱼眼效果。",
+    "description": "鱼眼镜头下的一双滑板鞋：桶形畸变把街道拉弯，四角收成黑色，最后镜头变平。用 Claude Code、Codex 或 Cursor 按免费配方做出这个鱼眼效果。",
     "lede": "一双白红配色的滑板鞋放在街边台阶上，后面墙上是喷涂的 GRINDLINE 01 招牌。鱼眼突然打开，鞋向镜头鼓出来，砖墙、台阶和路面线条随着镜头沿台阶跟拍而弯曲；镜头甩回来，在鞋上变平，接着是 Grindline 字标。",
     "name": "鱼眼效果",
     "ownName": "鱼眼滑板跟拍",
     "body": [
       {
-        "h2": "用 Claude Code 或 Codex 做鱼眼效果",
-        "body": "把场景在一块宽画布（4000x1700px）上画一次，让镜头在上面移动，再对每一帧做桶形重映射。对 960x540 输出的每个像素，取距中心的 dx、dy（除以半宽），算 r² = dx² + dy²，在 1920x1080 的场景里取中心加 (dx, dy) × (1 + k·r²) / (1 + k) 处的样。样点落在场景之外就写黑色。k 在 1.2–2.0s 用 expo.out 从 0 到 0.72，中心放大 1.72 倍，边缘被压缩。再用一个圆做遮罩，随 k 升高半径从 1110px 收到 880px，边缘最多暗化 55%，红蓝通道用 k ±8% 取样。k 回到 0 时关掉重映射，平直画面保持清晰。\n\n做成跟拍。鞋（700x281px）在 2.0s 到 5.4s 沿台阶滑行 940px：0.5s 加速，约 355px/s，1.0s 减速。镜头带 ±70px 的前后摆动跟着它，鞋始终在画面中间三分之一，砖墙、招牌和贴纸在它身后掠过。滚转 -4° → +5° → -6°，加约 ±12px 的手持晃动，只对背景做最多 9 个采样的动态模糊；鞋在最上面画一次，保持实心。字幕 2.3s 进入，放在屏幕空间，保持平直。5.4s 把镜头摆开鞋 200px 再甩回来，滚转回 0°，变焦到 1.18 倍，6.0–6.6s 把 k 回落到 0，平直画面保持到 7.0s。\n\n点击复制按钮，把配方发给 Claude Code 或 Codex，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会做出街景、鞋、招牌和镜头数学。7.0–7.5s 场景淡出，7.55s 红色图形弹出，7.7s Grindline 字标升起，8.1s 标语淡入，8.65s 就位。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
+        "h2": "用 AI 编程 agent 做鱼眼效果",
+        "body": "把场景在一块宽画布（4000x1700px）上画一次，让镜头在上面移动，再对每一帧做桶形重映射。对 960x540 输出的每个像素，取距中心的 dx、dy（除以半宽），算 r² = dx² + dy²，在 1920x1080 的场景里取中心加 (dx, dy) × (1 + k·r²) / (1 + k) 处的样。样点落在场景之外就写黑色。k 在 1.2–2.0s 用 expo.out 从 0 到 0.72，中心放大 1.72 倍，边缘被压缩。再用一个圆做遮罩，随 k 升高半径从 1110px 收到 880px，边缘最多暗化 55%，红蓝通道用 k ±8% 取样。k 回到 0 时关掉重映射，平直画面保持清晰。\n\n做成跟拍。鞋（700x281px）在 2.0s 到 5.4s 沿台阶滑行 940px：0.5s 加速，约 355px/s，1.0s 减速。镜头带 ±70px 的前后摆动跟着它，鞋始终在画面中间三分之一，砖墙、招牌和贴纸在它身后掠过。滚转 -4° → +5° → -6°，加约 ±12px 的手持晃动，只对背景做最多 9 个采样的动态模糊；鞋在最上面画一次，保持实心。字幕 2.3s 进入，放在屏幕空间，保持平直。5.4s 把镜头摆开鞋 200px 再甩回来，滚转回 0°，变焦到 1.18 倍，6.0–6.6s 把 k 回落到 0，平直画面保持到 7.0s。\n\n点击复制按钮，把配方发给 Claude Code、Codex、Cursor 等编程 agent，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会做出街景、鞋、招牌和镜头数学。7.0–7.5s 场景淡出，7.55s 红色图形弹出，7.7s Grindline 字标升起，8.1s 标语淡入，8.65s 就位。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
       }
     ],
     "alt": "街边台阶上的白红滑板鞋在鱼眼镜头里鼓起，砖墙弯曲，四角是黑色的圆弧。",

@@ -156,14 +156,14 @@
       "checked": "2026-11-28"
     },
     "title": "Logo Wordmark Reveal: Logo Animation Recipe and Code",
-    "description": "A logo mark slides aside while the wordmark unfolds letter by letter from behind it, each letter sharpening from blur. Make it with Claude Code or Codex.",
+    "description": "A logo mark slides aside while the wordmark unfolds letter by letter from behind it, each letter sharpening from blur. Make it with any coding agent.",
     "lede": "A logo mark sits centered, then the wordmark unfolds from behind it or outward from its center, optionally with a scramble-then-lock effect.",
     "name": "Logo Wordmark Reveal",
     "ownName": "Mark-to-Wordmark Unfold",
     "body": [
       {
-        "h2": "How to make a Logo Wordmark Reveal with Claude Code or Codex",
-        "body": "Start on a product window in 1600 px perspective (rotationY 9 to 5.5 degrees, scale 1.06 to 1.16 over 2.6 s). Push about 12.6x into the sidebar mark over 1.0 s with expo.out while the tilt flattens. At 3.6 s swap to a 328 x 208 px vector mark at the same size and position on the same frame.\n\nLean the accent half back -20 degrees over 0.3 s and return it with back.out(2.2). From 4.15 s slide the mark left 322 px over 1.3 s with expo.out while a clip-path edge follows its right side. Four letters start 0.08 s apart and go from blur 12 px to sharp. For a scramble, cycle random characters in the newest slot before it locks.\n\nPress the copy button on the recipe page and paste it into Claude Code or Codex, or run npx skills add krisyangdev/motionboard. The agent renders an MP4 with HyperFrames, or ports the GSAP timeline to your site with your own mark and name."
+        "h2": "How to make a Logo Wordmark Reveal with an AI coding agent",
+        "body": "Start on a product window in 1600 px perspective (rotationY 9 to 5.5 degrees, scale 1.06 to 1.16 over 2.6 s). Push about 12.6x into the sidebar mark over 1.0 s with expo.out while the tilt flattens. At 3.6 s swap to a 328 x 208 px vector mark at the same size and position on the same frame.\n\nLean the accent half back -20 degrees over 0.3 s and return it with back.out(2.2). From 4.15 s slide the mark left 322 px over 1.3 s with expo.out while a clip-path edge follows its right side. Four letters start 0.08 s apart and go from blur 12 px to sharp. For a scramble, cycle random characters in the newest slot before it locks.\n\nPress the copy button on the recipe page and paste it into Claude Code, Codex, Cursor or any coding agent, or run npx skills add krisyangdev/motionboard. The agent renders an MP4 with HyperFrames, or ports the GSAP timeline to your site with your own mark and name."
       }
     ],
     "alt": "The vela logo: a black quarter-circle mark with a red corner beside the black wordmark, on off-white.",
@@ -190,14 +190,14 @@
       "checked": "2026-11-28"
     },
     "title": "Logo 字标展开动画：示例与配方",
-    "description": "Logo 符号向一侧滑开，字标从符号背后逐个字母展开，字母从模糊变清晰。用免费配方，让 Claude Code 或 Codex 做出这段 Logo 动画。",
+    "description": "Logo 符号向一侧滑开，字标从符号背后逐个字母展开，字母从模糊变清晰。用免费配方，让 Claude Code、Codex 或 Cursor 做出这段 Logo 动画。",
     "lede": "logo 符号居中，字标从符号背后或中心向两侧展开，可带乱码定格。",
     "name": "Logo 字标展开动画",
     "ownName": "符号展开字标",
     "body": [
       {
-        "h2": "用 Claude Code 或 Codex 做Logo 字标展开动画",
-        "body": "开场是 1600px 透视下倾斜的产品窗口（rotationY 从 9° 到 5.5°，2.6 秒内缩放 1.06 到 1.16）。随后用 expo.out 在 1.0 秒内推近约 12.6 倍到侧栏的符号，倾斜同时归零。3.6 秒的同一帧换成 328 x 208px 的矢量符号，大小和位置与原符号一致。\n\n彩色半边向后倾 -20°，用时 0.3 秒，再用 back.out(2.2) 回正。4.15 秒起，符号用 expo.out 在 1.3 秒内左移 322px，clip-path 的边缘跟着符号右侧移动。四个字母间隔 0.08 秒出现，从 12px 模糊变清晰。要加乱码，就让最新一个位置先轮换随机字符再定格。\n\n在配方页点复制按钮，粘贴给 Claude Code 或 Codex，也可以运行 npx skills add krisyangdev/motionboard 安装技能。智能体会用 HyperFrames 渲染 MP4，或者把 GSAP 时间线移植到你的网站，换成你自己的符号和名字。"
+        "h2": "用 AI 编程 agent 做Logo 字标展开动画",
+        "body": "开场是 1600px 透视下倾斜的产品窗口（rotationY 从 9° 到 5.5°，2.6 秒内缩放 1.06 到 1.16）。随后用 expo.out 在 1.0 秒内推近约 12.6 倍到侧栏的符号，倾斜同时归零。3.6 秒的同一帧换成 328 x 208px 的矢量符号，大小和位置与原符号一致。\n\n彩色半边向后倾 -20°，用时 0.3 秒，再用 back.out(2.2) 回正。4.15 秒起，符号用 expo.out 在 1.3 秒内左移 322px，clip-path 的边缘跟着符号右侧移动。四个字母间隔 0.08 秒出现，从 12px 模糊变清晰。要加乱码，就让最新一个位置先轮换随机字符再定格。\n\n在配方页点复制按钮，粘贴给 Claude Code、Codex、Cursor 等编程 agent，也可以运行 npx skills add krisyangdev/motionboard 安装技能。智能体会用 HyperFrames 渲染 MP4，或者把 GSAP 时间线移植到你的网站，换成你自己的符号和名字。"
       }
     ],
     "alt": "米白底上的 vela 标志：黑色四分之一圆图形带红色角块，旁边是黑色字标。",

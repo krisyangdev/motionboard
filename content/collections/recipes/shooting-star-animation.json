@@ -144,14 +144,14 @@
       "checked": "2026-11-26"
     },
     "title": "Shooting Star Animation: Example and Code Recipe",
-    "description": "A point of light with a long trail lights four keywords, streaks across the frame and bursts into a logo. Make it with Claude Code or Codex.",
+    "description": "A point of light with a long trail lights four keywords, streaks across the frame and bursts into a logo. Make it with Claude Code, Codex or Cursor.",
     "lede": "On blue-black, a bright point with a long trail travels a curved path and lights the words see, hear, understand and create as it passes. It then streaks diagonally across the frame and bursts into the Orbit mark, which settles into the wordmark and tagline.",
     "name": "Shooting Star Animation",
     "ownName": "Comet Through Keywords",
     "body": [
       {
-        "h2": "How to make a Shooting Star Animation with Claude Code or Codex",
-        "body": "Draw the point and its trail on one 1920x1080 canvas that is redrawn from timeline time. Build the path as a centripetal Catmull-Rom curve through control points, sample it into arc length, and move the point along it with a cubic Hermite speed curve through timed knots: 500 px/s at 0.4s, the four words at 1.8s, 3.1s, 4.45s and 5.7s, 2,000 px/s at 6.4s and 4,300 px/s at 6.9s. The trail is the last 96 positions of the point over 0.55s (0.3s on the streak), drawn as quads that taper from 5.5px at the head to 0 (8.5px on the streak), opaque white fading to blue with shadowBlur 12. Do not use additive blending, because a bright trail over a dark frame blows out to white.\n\nPlace the words in Inter 600 at 124px, with the path passing about 90px below the centre of each one. Light each word from 0.3s before the pass: colour to white and a 40px blue text-shadow over 0.4s with power2.out, plus a scale pulse to 1.07. At 6.05s fade the words out together, send the point out of the frame in a hairpin at the lower left, and bring it back as a straight diagonal streak that ends at (960,395). At 6.9s draw a bloom up to 490px, a ring up to 810px and 120 seeded particles, and resolve the mark from 6.92s with scale 0.5 to 1 and blur 18px to 0 over 0.9s.\n\nPress the copy button to send this recipe to Claude Code or Codex, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the words, the path, the canvas layer and the mark. Add the wordmark at 7.4s and the tagline at 7.85s, let the satellite settle at 8.8s and hold the lockup to the end. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
+        "h2": "How to make a Shooting Star Animation with an AI coding agent",
+        "body": "Draw the point and its trail on one 1920x1080 canvas that is redrawn from timeline time. Build the path as a centripetal Catmull-Rom curve through control points, sample it into arc length, and move the point along it with a cubic Hermite speed curve through timed knots: 500 px/s at 0.4s, the four words at 1.8s, 3.1s, 4.45s and 5.7s, 2,000 px/s at 6.4s and 4,300 px/s at 6.9s. The trail is the last 96 positions of the point over 0.55s (0.3s on the streak), drawn as quads that taper from 5.5px at the head to 0 (8.5px on the streak), opaque white fading to blue with shadowBlur 12. Do not use additive blending, because a bright trail over a dark frame blows out to white.\n\nPlace the words in Inter 600 at 124px, with the path passing about 90px below the centre of each one. Light each word from 0.3s before the pass: colour to white and a 40px blue text-shadow over 0.4s with power2.out, plus a scale pulse to 1.07. At 6.05s fade the words out together, send the point out of the frame in a hairpin at the lower left, and bring it back as a straight diagonal streak that ends at (960,395). At 6.9s draw a bloom up to 490px, a ring up to 810px and 120 seeded particles, and resolve the mark from 6.92s with scale 0.5 to 1 and blur 18px to 0 over 0.9s.\n\nPress the copy button to send this recipe to Claude Code, Codex, Cursor or any coding agent, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the words, the path, the canvas layer and the mark. Add the wordmark at 7.4s and the tagline at 7.85s, let the satellite settle at 8.8s and hold the lockup to the end. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
       }
     ],
     "alt": "Four lit words, see, hear, understand and create, on blue-black with a faint curved path and a point leaving the frame.",
@@ -178,14 +178,14 @@
       "checked": "2026-12-01"
     },
     "title": "流星动画：示例与代码配方",
-    "description": "一个带长拖尾的光点依次点亮四个关键词，划过画面后爆开成 logo。用 Claude Code 或 Codex 按免费配方做出这个流星动画。",
+    "description": "一个带长拖尾的光点依次点亮四个关键词，划过画面后爆开成 logo。用 Claude Code、Codex 或 Cursor 按免费配方做出这个流星动画。",
     "lede": "蓝黑底上，一个带长拖尾的亮点沿曲线路径飞行，经过时点亮 see、hear、understand、create 四个词，然后沿对角线划过画面，爆开成 Orbit 标记，再落成字标和标语。",
     "name": "流星动画",
     "ownName": "穿词流星",
     "body": [
       {
-        "h2": "用 Claude Code 或 Codex 做流星动画",
-        "body": "光点和拖尾画在一块 1920x1080 的画布上，按时间线时间重画。路径用向心 Catmull-Rom 曲线穿过控制点，采样成弧长，再用穿过定时节点的三次 Hermite 速度曲线驱动光点：0.4s 速度 500 px/s，四个词分别在 1.8s、3.1s、4.45s、5.7s，6.4s 速度 2,000 px/s，6.9s 速度 4,300 px/s。拖尾取光点最近 96 个位置，跨度 0.55s（流星时 0.3s），画成四边形，头部宽 5.5px 向尾部收到 0（流星时 8.5px），不透明的白色渐变到蓝色，用 shadowBlur 12。不要用叠加混合，亮拖尾叠在暗底上会爆成白色。\n\n词用 Inter 600、124px，路径从每个词中心下方约 90px 经过。每个词从经过前 0.3s 开始变亮：颜色变白，text-shadow 变成 40px 的蓝色发光，用 0.4s、power2.out，再加一个缩放到 1.07 的脉冲。6.05s 四个词一起淡出，光点在左下角用发夹弯甩出画面，再以一条直线对角流星回来，终点是 (960,395)。6.9s 画出最大 490px 的光晕、最大 810px 的环和 120 个固定种子的粒子，从 6.92s 起标记以缩放 0.5 到 1、模糊 18px 到 0、0.9s 的方式成形。\n\n点击复制按钮，把配方发给 Claude Code 或 Codex，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会做出文字、路径、canvas 层和标记。7.4s 加字标，7.85s 加标语，8.8s 卫星停稳，收尾画面保持到片尾。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
+        "h2": "用 AI 编程 agent 做流星动画",
+        "body": "光点和拖尾画在一块 1920x1080 的画布上，按时间线时间重画。路径用向心 Catmull-Rom 曲线穿过控制点，采样成弧长，再用穿过定时节点的三次 Hermite 速度曲线驱动光点：0.4s 速度 500 px/s，四个词分别在 1.8s、3.1s、4.45s、5.7s，6.4s 速度 2,000 px/s，6.9s 速度 4,300 px/s。拖尾取光点最近 96 个位置，跨度 0.55s（流星时 0.3s），画成四边形，头部宽 5.5px 向尾部收到 0（流星时 8.5px），不透明的白色渐变到蓝色，用 shadowBlur 12。不要用叠加混合，亮拖尾叠在暗底上会爆成白色。\n\n词用 Inter 600、124px，路径从每个词中心下方约 90px 经过。每个词从经过前 0.3s 开始变亮：颜色变白，text-shadow 变成 40px 的蓝色发光，用 0.4s、power2.out，再加一个缩放到 1.07 的脉冲。6.05s 四个词一起淡出，光点在左下角用发夹弯甩出画面，再以一条直线对角流星回来，终点是 (960,395)。6.9s 画出最大 490px 的光晕、最大 810px 的环和 120 个固定种子的粒子，从 6.92s 起标记以缩放 0.5 到 1、模糊 18px 到 0、0.9s 的方式成形。\n\n点击复制按钮，把配方发给 Claude Code、Codex、Cursor 等编程 agent，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会做出文字、路径、canvas 层和标记。7.4s 加字标，7.85s 加标语，8.8s 卫星停稳，收尾画面保持到片尾。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
       }
     ],
     "alt": "蓝黑底上四个亮着的词 see、hear、understand、create，由一条淡淡的曲线相连，一个光点正离开画面。",

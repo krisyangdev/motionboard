@@ -144,14 +144,14 @@
       "checked": "2026-11-26"
     },
     "title": "Underline Animation: Example and Code Recipe",
-    "description": "A hand-drawn underline draws under a headline word, then a marker band sweeps behind two checklist items. Make it with Claude Code or Codex.",
+    "description": "A hand-drawn underline draws under a headline word, then a marker band sweeps behind two checklist items. Make it with Claude Code, Codex or Cursor.",
     "lede": "The headline Meet the new Margin sits on paper and an orange hand-drawn underline draws under the word new. The film then moves to a document with a short checklist, where a yellow marker band sweeps behind one item and then a second, before the Margin lockup.",
     "name": "Underline Animation",
     "ownName": "Hand-Drawn Underline",
     "body": [
       {
-        "h2": "How to make an Underline Animation with Claude Code or Codex",
-        "body": "Draw the underline as a tapered filled path and reveal it with a mask, so the ends are pointed and the line looks drawn while the motion is still a stroke-dashoffset tween. On the headline Meet the new Margin (150px, weight 700) the words rise over 0.95s with expo.out from 0.3s. At 1.4s a mask stroke of 40px with pathLength 1 goes from dashoffset 1.02 to 0 over 0.5s with power2.in, so it starts slowly and finishes fast. A second, shorter sliver draws at 2.0s over 0.28s. The path is about 13px thick in the middle and sits 0.84em down from the top of the word.\n\nFor the marker, put a 400x60 SVG band behind the text of an open checklist row, with torn edges, two layers (#ffd500 at 78% and #ffc400 at 28%) and mix-blend-mode multiply. Hide it with a clip-path polygon and sweep it to polygon(0% 0%, 112% 0%, 100% 100%, 0% 100%), so the top edge leads the bottom by 12% and the front looks slanted. Band 1 sweeps at 5.2s over 0.6s and band 2 at 5.95s over 0.72s, both with power2.inOut. A toolbar pill with a yellow swatch appears at 4.75s and the swatch presses at 5.1s, just before the first sweep.\n\nPress the copy button to send this recipe to Claude Code or Codex, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the headline, the document card and both effects. Keep the lockup after the move: from 7.9s the Margin mark, the wordmark at 140px and the tagline settle by 8.8s and hold 2.2s. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
+        "h2": "How to make an Underline Animation with an AI coding agent",
+        "body": "Draw the underline as a tapered filled path and reveal it with a mask, so the ends are pointed and the line looks drawn while the motion is still a stroke-dashoffset tween. On the headline Meet the new Margin (150px, weight 700) the words rise over 0.95s with expo.out from 0.3s. At 1.4s a mask stroke of 40px with pathLength 1 goes from dashoffset 1.02 to 0 over 0.5s with power2.in, so it starts slowly and finishes fast. A second, shorter sliver draws at 2.0s over 0.28s. The path is about 13px thick in the middle and sits 0.84em down from the top of the word.\n\nFor the marker, put a 400x60 SVG band behind the text of an open checklist row, with torn edges, two layers (#ffd500 at 78% and #ffc400 at 28%) and mix-blend-mode multiply. Hide it with a clip-path polygon and sweep it to polygon(0% 0%, 112% 0%, 100% 100%, 0% 100%), so the top edge leads the bottom by 12% and the front looks slanted. Band 1 sweeps at 5.2s over 0.6s and band 2 at 5.95s over 0.72s, both with power2.inOut. A toolbar pill with a yellow swatch appears at 4.75s and the swatch presses at 5.1s, just before the first sweep.\n\nPress the copy button to send this recipe to Claude Code, Codex, Cursor or any coding agent, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the headline, the document card and both effects. Keep the lockup after the move: from 7.9s the Margin mark, the wordmark at 140px and the tagline settle by 8.8s and hold 2.2s. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
       }
     ],
     "alt": "The headline Meet the new Margin on paper with an orange hand-drawn underline under the word new and a subline below.",
@@ -178,14 +178,14 @@
       "checked": "2026-11-30"
     },
     "title": "下划线动画：示例与代码配方",
-    "description": "标题里的一个词下面被手画出一道下划线，接着荧光笔色带依次扫过清单里的两条。用 Claude Code 或 Codex 按免费配方做出这个下划线动画。",
+    "description": "标题里的一个词下面被手画出一道下划线，接着荧光笔色带依次扫过清单里的两条。用 Claude Code、Codex 或 Cursor 按免费配方做出这个下划线动画。",
     "lede": "标题 Meet the new Margin 放在纸色背景上，词 new 下面画出一道橙色手绘下划线；接着切到一份带短清单的文档，黄色荧光笔色带先扫过一条，再扫过第二条，最后是 Margin 字标。",
     "name": "下划线动画",
     "ownName": "手绘下划线",
     "body": [
       {
-        "h2": "用 Claude Code 或 Codex 做下划线动画",
-        "body": "把下划线画成一个两端收尖的填充路径，再用遮罩逐段显出，这样笔画两头尖、看起来是手画的，而动画本身仍然是一个 stroke-dashoffset 补间。标题 Meet the new Margin（150px，字重 700）各词从 0.3s 起用 0.95s 升起，缓动 expo.out。1.4s 起，一根 40px、pathLength 为 1 的遮罩描边用 0.5s、power2.in 从 dashoffset 1.02 补到 0，起笔慢、收笔快。2.0s 再画一道更短的第二笔，用 0.28s。路径中段约 13px 厚，位于该词顶部下方 0.84em 处。\n\n荧光笔做法是在一条未完成清单的文字后面放一个 400x60 的 SVG 色带，边缘毛糙，两层填充（#ffd500 78% 和 #ffc400 28%），mix-blend-mode 设为 multiply。用 clip-path 多边形把它藏起来，再扫到 polygon(0% 0%, 112% 0%, 100% 100%, 0% 100%)，上沿比下沿领先 12%，前沿看起来是斜的。色带 1 在 5.2s 开始扫 0.6s，色带 2 在 5.95s 开始扫 0.72s，都用 power2.inOut。4.75s 出现带黄色色块的工具条，5.1s 色块按下，正好在第一次扫过之前。\n\n点击复制按钮，把配方发给 Claude Code 或 Codex，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会做出标题、文档卡和这两个效果。字标放在动作之后：7.9s 起 Margin 标志、140px 的字标和标语在 8.8s 前到位，保持 2.2s。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
+        "h2": "用 AI 编程 agent 做下划线动画",
+        "body": "把下划线画成一个两端收尖的填充路径，再用遮罩逐段显出，这样笔画两头尖、看起来是手画的，而动画本身仍然是一个 stroke-dashoffset 补间。标题 Meet the new Margin（150px，字重 700）各词从 0.3s 起用 0.95s 升起，缓动 expo.out。1.4s 起，一根 40px、pathLength 为 1 的遮罩描边用 0.5s、power2.in 从 dashoffset 1.02 补到 0，起笔慢、收笔快。2.0s 再画一道更短的第二笔，用 0.28s。路径中段约 13px 厚，位于该词顶部下方 0.84em 处。\n\n荧光笔做法是在一条未完成清单的文字后面放一个 400x60 的 SVG 色带，边缘毛糙，两层填充（#ffd500 78% 和 #ffc400 28%），mix-blend-mode 设为 multiply。用 clip-path 多边形把它藏起来，再扫到 polygon(0% 0%, 112% 0%, 100% 100%, 0% 100%)，上沿比下沿领先 12%，前沿看起来是斜的。色带 1 在 5.2s 开始扫 0.6s，色带 2 在 5.95s 开始扫 0.72s，都用 power2.inOut。4.75s 出现带黄色色块的工具条，5.1s 色块按下，正好在第一次扫过之前。\n\n点击复制按钮，把配方发给 Claude Code、Codex、Cursor 等编程 agent，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会做出标题、文档卡和这两个效果。字标放在动作之后：7.9s 起 Margin 标志、140px 的字标和标语在 8.8s 前到位，保持 2.2s。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
       }
     ],
     "alt": "纸色背景上的标题 Meet the new Margin，词 new 下面有一道橙色手绘下划线，下方有一行副标题。",

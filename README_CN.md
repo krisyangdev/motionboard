@@ -2,11 +2,10 @@
 
 # Motionboard
 
-用 Claude Code 或 Codex 做宣传片和动效：免费的 HyperFrames skill，120 个镜头配方（匹配剪辑转场、Logo 动画、动态文字排版、液态玻璃效果、打字机动画等），每个都拆自苹果、Linear、Figma 等公司的宣传片，用代码复刻。风格类配方包括故障效果和 Datamosh、VHS、胶片颗粒和电视雪花屏、人名条、Ken Burns、黏土定格动画、速度线、白板动画和手绘动画。
+用你的编程 agent（Claude Code、Codex、Cursor、Gemini CLI、GitHub Copilot）做宣传片和动效：免费的 HyperFrames skill，120 个镜头配方（匹配剪辑转场、Logo 动画、动态文字排版、液态玻璃效果、打字机动画等），每个都拆自苹果、Linear、Figma 等公司的宣传片，用代码复刻。风格类配方包括故障效果和 Datamosh、VHS、胶片颗粒和电视雪花屏、人名条、Ken Burns、黏土定格动画、速度线、白板动画和手绘动画。
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Claude Code skill](https://img.shields.io/badge/Claude%20Code-skill-d97757)](#安装)
-[![Codex skill](https://img.shields.io/badge/Codex-skill-111111)](#安装)
+[![Agent Skills](https://img.shields.io/badge/Agent%20Skills-Claude%20Code%20%C2%B7%20Codex%20%C2%B7%20Cursor%20%C2%B7%20Gemini%20CLI%20%C2%B7%20Copilot-d97757)](#安装)
 
 [motionboard.app](https://motionboard.app/zh/) · [全部配方](https://motionboard.app/zh/#recipes)
 
@@ -26,6 +25,20 @@
 npx skills add krisyangdev/motionboard
 ```
 
+这条命令会找出你电脑上的编程 agent，逐个装好。只装给某一个 agent：
+
+| Agent | 命令 | 目录 |
+| --- | --- | --- |
+| Claude Code | `npx skills add krisyangdev/motionboard -a claude-code`（或用下面的插件） | `.claude/skills/` |
+| Codex | `npx skills add krisyangdev/motionboard -a codex` | `.agents/skills/` |
+| Cursor | `npx skills add krisyangdev/motionboard -a cursor` | `.agents/skills/` |
+| Gemini CLI | `npx skills add krisyangdev/motionboard -a gemini-cli` | `.agents/skills/` |
+| GitHub Copilot | `npx skills add krisyangdev/motionboard -a github-copilot` | `.agents/skills/` |
+| OpenCode | `npx skills add krisyangdev/motionboard -a opencode` | `.agents/skills/` |
+| 其他 | 见 [skills CLI 支持的 agent 列表](https://github.com/vercel-labs/skills#supported-agents) | |
+
+加 `-g` 装到全局。
+
 也可以把链接交给你的 Agent：
 
 > Install this skill: https://github.com/krisyangdev/motionboard
@@ -37,12 +50,12 @@ npx skills add krisyangdev/motionboard
 /plugin install motionboard@motionboard
 ```
 
-在 Claude Code 和 Codex 中手动安装：
+手动安装（`~/.agents/skills` 这条链接给 Codex、Cursor、Gemini CLI、GitHub Copilot 和 OpenCode 共用）：
 
 ```sh
 git clone https://github.com/krisyangdev/motionboard.git ~/motionboard
 ln -s ~/motionboard/skills/motionboard ~/.claude/skills/motionboard
-ln -s ~/motionboard/skills/motionboard ~/.codex/skills/motionboard
+ln -s ~/motionboard/skills/motionboard ~/.agents/skills/motionboard
 ```
 
 ## 使用

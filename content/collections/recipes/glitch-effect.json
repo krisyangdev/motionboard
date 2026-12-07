@@ -131,14 +131,14 @@
       "checked": "2026-12-05"
     },
     "title": "Glitch Effect: Example and Code Recipe",
-    "description": "A security panel breaks into shifted slices and colour blocks in bursts, goes black, then the logo glitches in. Make it with Claude Code or Codex.",
+    "description": "A security panel breaks into shifted slices and colour blocks in bursts, goes black, then the logo glitches in. Make it with Claude Code, Codex or Cursor.",
     "lede": "A dark Vanta threat monitor shows a green status dot, a live line chart and three stat tiles. The picture then breaks up in short bursts: horizontal slices slide sideways, rectangular blocks flash in cyan, magenta and white, and one frame drops to black. The panel falls apart into black, and the Vanta lockup glitches in and settles clean.",
     "name": "Glitch Effect",
     "ownName": "Glitch Out",
     "body": [
       {
-        "h2": "How to make a Glitch Effect with Claude Code or Codex",
-        "body": "Render the panel into an offscreen canvas, then compose every visible frame from it. On a glitch frame cut the source into 14–22 horizontal bands of 8–90px over y 180–900 and shift a share of them sideways by 30–220px in hard steps. Stamp 6–12 macroblocks 40–160px wide on top: half copy another region of the picture, the rest are flat #00ffd0, #ff2bd6 or #ffffff. Key a seeded PRNG on the frame index so every render matches, re-roll the bands every 2–3 frames and the blocks every 2 frames, and never ease between steps.\n\nSchedule the damage in bursts. The recipe uses four: frames 91–92, 94–99, 106–111 and 116–121, with clean frames between them, a 3-frame hold after the second and a 2-frame hold after the fourth, and one fully black frame at 3.73s. Put red and cyan channel copies 6–12px apart on exactly three frames (95, 107, 118) so the slices and blocks stay the effect. At 4.17s break the panel apart over 11 frames: the shift grows from about 40px to over 2,000px, bands drop out one by one and the last frame is black.\n\nPress the copy button to send this recipe to Claude Code or Codex, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the Vanta card, the chart and the composer. Draw the lockup into the same source canvas and glitch it in over 4.9–6.83s with intensity (1 − progress)^1.3: a 168px crescent mark, Vanta at 150px and a 48px tagline. From 6.83s draw it plain and keep it still to 10s. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
+        "h2": "How to make a Glitch Effect with an AI coding agent",
+        "body": "Render the panel into an offscreen canvas, then compose every visible frame from it. On a glitch frame cut the source into 14–22 horizontal bands of 8–90px over y 180–900 and shift a share of them sideways by 30–220px in hard steps. Stamp 6–12 macroblocks 40–160px wide on top: half copy another region of the picture, the rest are flat #00ffd0, #ff2bd6 or #ffffff. Key a seeded PRNG on the frame index so every render matches, re-roll the bands every 2–3 frames and the blocks every 2 frames, and never ease between steps.\n\nSchedule the damage in bursts. The recipe uses four: frames 91–92, 94–99, 106–111 and 116–121, with clean frames between them, a 3-frame hold after the second and a 2-frame hold after the fourth, and one fully black frame at 3.73s. Put red and cyan channel copies 6–12px apart on exactly three frames (95, 107, 118) so the slices and blocks stay the effect. At 4.17s break the panel apart over 11 frames: the shift grows from about 40px to over 2,000px, bands drop out one by one and the last frame is black.\n\nPress the copy button to send this recipe to Claude Code, Codex, Cursor or any coding agent, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the Vanta card, the chart and the composer. Draw the lockup into the same source canvas and glitch it in over 4.9–6.83s with intensity (1 − progress)^1.3: a 168px crescent mark, Vanta at 150px and a 48px tagline. From 6.83s draw it plain and keep it still to 10s. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
       }
     ],
     "alt": "A dark security panel with a green status dot and line chart, torn into shifted horizontal slices and colour blocks.",
@@ -165,14 +165,14 @@
       "checked": "2026-12-06"
     },
     "title": "故障效果：示例与代码配方",
-    "description": "安全监控面板被切成错位的横条和色块，分几次爆发后黑屏，品牌字标再以故障方式落定。用 Claude Code 或 Codex 按免费配方做出来。",
+    "description": "安全监控面板被切成错位的横条和色块，分几次爆发后黑屏，品牌字标再以故障方式落定。用 Claude Code、Codex 或 Cursor 按免费配方做出来。",
     "lede": "深色的 Vanta 威胁监控面板上有绿色状态点、实时折线图和三张统计卡。随后画面分几次短爆发崩坏：横向条带左右滑动，矩形色块闪出青、品红和白色，其中一帧掉成全黑。面板崩成黑屏，Vanta 字标以故障方式闪入并干净落定。",
     "name": "故障效果",
     "ownName": "故障崩解",
     "body": [
       {
-        "h2": "用 Claude Code 或 Codex 做故障效果",
-        "body": "把面板画进离屏画布，再从它合成每一帧可见画面。故障帧里把源图在 y 180–900 范围切成 14–22 条高 8–90px 的横向条带，让一部分条带按硬步进左右位移 30–220px。再盖上 6–12 个宽 40–160px 的宏块：一半拷贝画面别处，其余是纯色 #00ffd0、#ff2bd6 或 #ffffff。用以帧序号为种子的 PRNG，让每次渲染一致，条带每 2–3 帧重排，色块每 2 帧重排，步进之间不做缓动。\n\n把破坏安排成爆发。这个配方用四次：第 91–92、94–99、106–111、116–121 帧，爆发之间是干净的帧，第二次之后停住 3 帧，第四次之后停住 2 帧，3.73s 放一帧全黑。红色和青色的通道拷贝相距 6–12px，只放在三帧上（95、107、118），让条带和色块始终是效果的主角。4.17s 起用 11 帧把面板崩开：位移从约 40px 增长到 2000px 以上，条带逐条消失，最后一帧全黑。\n\n点击复制按钮，把配方发给 Claude Code 或 Codex，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会做出 Vanta 卡片、折线图和合成器。把字标画进同一块源画布，4.9–6.83s 按强度 (1 − 进度)^1.3 闪入：168px 的新月标志、150px 的 Vanta 和 48px 的标语。6.83s 起直接画干净的字标，保持静止到 10s。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
+        "h2": "用 AI 编程 agent 做故障效果",
+        "body": "把面板画进离屏画布，再从它合成每一帧可见画面。故障帧里把源图在 y 180–900 范围切成 14–22 条高 8–90px 的横向条带，让一部分条带按硬步进左右位移 30–220px。再盖上 6–12 个宽 40–160px 的宏块：一半拷贝画面别处，其余是纯色 #00ffd0、#ff2bd6 或 #ffffff。用以帧序号为种子的 PRNG，让每次渲染一致，条带每 2–3 帧重排，色块每 2 帧重排，步进之间不做缓动。\n\n把破坏安排成爆发。这个配方用四次：第 91–92、94–99、106–111、116–121 帧，爆发之间是干净的帧，第二次之后停住 3 帧，第四次之后停住 2 帧，3.73s 放一帧全黑。红色和青色的通道拷贝相距 6–12px，只放在三帧上（95、107、118），让条带和色块始终是效果的主角。4.17s 起用 11 帧把面板崩开：位移从约 40px 增长到 2000px 以上，条带逐条消失，最后一帧全黑。\n\n点击复制按钮，把配方发给 Claude Code、Codex、Cursor 等编程 agent，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会做出 Vanta 卡片、折线图和合成器。把字标画进同一块源画布，4.9–6.83s 按强度 (1 − 进度)^1.3 闪入：168px 的新月标志、150px 的 Vanta 和 48px 的标语。6.83s 起直接画干净的字标，保持静止到 10s。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
       }
     ],
     "alt": "深色的安全监控面板，绿色状态点和折线图被撕成错位的横向条带和彩色色块。",

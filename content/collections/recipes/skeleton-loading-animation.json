@@ -138,14 +138,14 @@
       "checked": "2026-11-26"
     },
     "title": "Skeleton Loading Animation: Example and Code Recipe",
-    "description": "A dashboard refresh turns its numbers and charts into grey blocks with a moving shimmer, then fills back in. Make it with Claude Code or Codex.",
+    "description": "A dashboard refresh turns its numbers and charts into grey blocks with a moving shimmer, then fills back in. Make it with Claude Code, Codex or Cursor.",
     "lede": "A cursor opens the Updated menu on a sales dashboard and clicks Refresh now. The numbers, chart bars and list bars cross-fade to grey blocks in the same layout while a light band sweeps across them, then the new KPI values fade in, the chart bars grow from the baseline and the list bars grow from the left, before the Sable lockup.",
     "name": "Skeleton Loading Animation",
     "ownName": "Skeleton Refresh",
     "body": [
       {
-        "h2": "How to make a Skeleton Loading Animation with Claude Code or Codex",
-        "body": "Keep the layout and replace only the data. Build every number, delta chip, chart bar and list bar twice in the same position, an old layer and a new layer, and draw grey blocks (#ebe4d5, radius 10–16px) over the data positions only, so labels and titles stay on screen. Start with the cause: a cursor clicks the Updated 9:41 AM button at 1.2s, opens a 360px menu with 26px rows and clicks Refresh now at 2.2s; the button turns to Refreshing… with a spinner at 2.32s. Cross-fade the data to blocks over 0.3s each from 2.45s, KPI cards at 2.45, 2.52 and 2.59s, the chart at 2.6s and the list at 2.75s.\n\nDraw the shimmer from the timeline time. One band 340px wide, skewed 24°, white at 90% in the centre, sweeps from x −380 to 2300 once every 1.1s between 2.6s and 6.9s. Put a copy inside every block and offset it by the block position so the angle and speed are shared across the page. Push the camera in to scale 1.4 on the menu over 0.95–2.0s, pull back to 1.0 over 2.35–3.35s and drift to 1.06 until 7.6s.\n\nBring the content back in order: KPI values fade in 0.45s at 5.6, 5.72 and 5.84s with new numbers ($5.43M to $5.87M), chart bars grow from the baseline over 0.85s with expo.out from 6.15s, 0.09s apart, then list bars grow from the left over 0.75s from 6.6s, 0.1s apart. Press the copy button to send this recipe to Claude Code or Codex, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the dashboard and the shimmer function. Fade a #f5f0e6 veil in at 7.7s and start the lockup at 7.85s with the orange mark, the word Sable and the tagline Your numbers, always current. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
+        "h2": "How to make a Skeleton Loading Animation with an AI coding agent",
+        "body": "Keep the layout and replace only the data. Build every number, delta chip, chart bar and list bar twice in the same position, an old layer and a new layer, and draw grey blocks (#ebe4d5, radius 10–16px) over the data positions only, so labels and titles stay on screen. Start with the cause: a cursor clicks the Updated 9:41 AM button at 1.2s, opens a 360px menu with 26px rows and clicks Refresh now at 2.2s; the button turns to Refreshing… with a spinner at 2.32s. Cross-fade the data to blocks over 0.3s each from 2.45s, KPI cards at 2.45, 2.52 and 2.59s, the chart at 2.6s and the list at 2.75s.\n\nDraw the shimmer from the timeline time. One band 340px wide, skewed 24°, white at 90% in the centre, sweeps from x −380 to 2300 once every 1.1s between 2.6s and 6.9s. Put a copy inside every block and offset it by the block position so the angle and speed are shared across the page. Push the camera in to scale 1.4 on the menu over 0.95–2.0s, pull back to 1.0 over 2.35–3.35s and drift to 1.06 until 7.6s.\n\nBring the content back in order: KPI values fade in 0.45s at 5.6, 5.72 and 5.84s with new numbers ($5.43M to $5.87M), chart bars grow from the baseline over 0.85s with expo.out from 6.15s, 0.09s apart, then list bars grow from the left over 0.75s from 6.6s, 0.1s apart. Press the copy button to send this recipe to Claude Code, Codex, Cursor or any coding agent, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the dashboard and the shimmer function. Fade a #f5f0e6 veil in at 7.7s and start the lockup at 7.85s with the orange mark, the word Sable and the tagline Your numbers, always current. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
       }
     ],
     "alt": "A sales dashboard with new KPI values, chart bars nearly grown and a list still shown as grey placeholder bars.",
@@ -172,14 +172,14 @@
       "checked": "2026-11-30"
     },
     "title": "骨架屏动画：示例与代码配方",
-    "description": "点击刷新后，仪表盘的数字和图表变成带流动亮带的灰色占位块，再分批填回新数据。用 Claude Code 或 Codex 按免费配方做出这个骨架屏动画。",
+    "description": "点击刷新后，仪表盘的数字和图表变成带流动亮带的灰色占位块，再分批填回新数据。用 Claude Code、Codex 或 Cursor 按免费配方做出这个骨架屏动画。",
     "lede": "光标在销售仪表盘上打开更新菜单，点击 Refresh now。数字、图表柱和列表条按原版面渐变成灰块，一条亮带从上面扫过；然后新的 KPI 数值淡入，图表柱从基线长出，列表条从左边长出，最后是 Sable 字标。",
     "name": "骨架屏动画",
     "ownName": "骨架屏刷新",
     "body": [
       {
-        "h2": "用 Claude Code 或 Codex 做骨架屏动画",
-        "body": "保留版面，只替换数据。每个数字、涨幅标签、图表柱和列表条各做两份放在同一位置，一份旧的一份新的，只在数据位置上盖灰块（#ebe4d5，圆角 10–16px），标签和标题留在画面上。先交代起因：1.2s 光标点击 Updated 9:41 AM 按钮，打开 360px 宽、行文字 26px 的菜单，2.2s 点 Refresh now；2.32s 按钮变成带转圈的 Refreshing…。数据从 2.45s 开始渐变成灰块，每块 0.3s：KPI 卡 2.45、2.52、2.59s，图表 2.6s，列表 2.75s。\n\n亮带由时间线时间画出。一条 340px 宽、倾斜 24°、中心白色 90% 的亮带，在 2.6–6.9s 之间每 1.1s 从 x −380 扫到 2300 一次。每个灰块里放一份副本，按块的位置做偏移，让整页共用同一个角度和速度。镜头 0.95–2.0s 推到缩放 1.4 对准菜单，2.35–3.35s 拉回 1.0，再漂到 1.06，持续到 7.6s。\n\n内容按顺序回来：KPI 数值 5.6、5.72、5.84s 带新数字淡入 0.45s（$5.43M 变 $5.87M），图表柱从 6.15s 起从基线用 expo.out 长 0.85s，每根相隔 0.09s，列表条从 6.6s 起从左长 0.75s，每行相隔 0.1s。点击复制按钮，把配方发给 Claude Code 或 Codex，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会做出仪表盘和亮带函数。7.7s 淡入 #f5f0e6 遮罩，7.85s 开始字标：橙色方块、Sable 文字和标语 Your numbers, always current.。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
+        "h2": "用 AI 编程 agent 做骨架屏动画",
+        "body": "保留版面，只替换数据。每个数字、涨幅标签、图表柱和列表条各做两份放在同一位置，一份旧的一份新的，只在数据位置上盖灰块（#ebe4d5，圆角 10–16px），标签和标题留在画面上。先交代起因：1.2s 光标点击 Updated 9:41 AM 按钮，打开 360px 宽、行文字 26px 的菜单，2.2s 点 Refresh now；2.32s 按钮变成带转圈的 Refreshing…。数据从 2.45s 开始渐变成灰块，每块 0.3s：KPI 卡 2.45、2.52、2.59s，图表 2.6s，列表 2.75s。\n\n亮带由时间线时间画出。一条 340px 宽、倾斜 24°、中心白色 90% 的亮带，在 2.6–6.9s 之间每 1.1s 从 x −380 扫到 2300 一次。每个灰块里放一份副本，按块的位置做偏移，让整页共用同一个角度和速度。镜头 0.95–2.0s 推到缩放 1.4 对准菜单，2.35–3.35s 拉回 1.0，再漂到 1.06，持续到 7.6s。\n\n内容按顺序回来：KPI 数值 5.6、5.72、5.84s 带新数字淡入 0.45s（$5.43M 变 $5.87M），图表柱从 6.15s 起从基线用 expo.out 长 0.85s，每根相隔 0.09s，列表条从 6.6s 起从左长 0.75s，每行相隔 0.1s。点击复制按钮，把配方发给 Claude Code、Codex、Cursor 等编程 agent，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会做出仪表盘和亮带函数。7.7s 淡入 #f5f0e6 遮罩，7.85s 开始字标：橙色方块、Sable 文字和标语 Your numbers, always current.。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
       }
     ],
     "alt": "销售仪表盘上 KPI 已显示新数值，图表柱接近长满，下方列表仍是灰色占位条。",

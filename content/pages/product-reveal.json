@@ -5,7 +5,7 @@
   "updated": "2026-12-07",
   "en": {
     "title": "Product Reveal Animation Examples and Code Recipes",
-    "description": "26 product reveal animation recipes from launch films: light reveal, turntable, earth zoom, holographic foil, parallax. Copy one into Claude Code or Codex.",
+    "description": "26 product reveal recipes from launch films: light reveal, turntable, earth zoom, holographic foil, parallax. Copy one into Claude Code, Codex or Cursor.",
     "h1": "Product reveal animation examples from launch films",
     "short": "26 product reveals from real launch films. Open one and copy it to your agent.",
     "lede": "A product reveal animation is the shot where a launch video first shows the product, brought in with light, camera movement or object motion. These 26 recipes cover product turntables, thermal camera effects, phone mockups, stickers, bar charts, before and after sliders, dither and halftone reveals, light reveals, macro pull-outs, x-ray dissolves, accessory line-ups, fluted glass, dolly zoom, light beams, lens flare, count-up numbers, rack focus, exploded views and clay stop motion, taken from product launch videos. Each film runs 10 to 12 seconds at 1920x1080, is built in code with HyperFrames and is shown next to the original clip, with camera and timing numbers for every move.",
@@ -102,11 +102,11 @@
       },
       {
         "t": "h2",
-        "text": "How to make these with Claude Code or Codex"
+        "text": "How to make these with Claude Code, Codex or Cursor"
       },
       {
         "t": "p",
-        "text": "Install the Motionboard skill in Claude Code or Codex. Then paste the copy prompt from a recipe page, or ask the skill for a recipe by name and give it your product, logo and brand colors."
+        "text": "Install the Motionboard skill in Claude Code, Codex or Cursor. Then paste the copy prompt from a recipe page, or ask the skill for a recipe by name and give it your product, logo and brand colors."
       },
       {
         "t": "cmd",
@@ -145,7 +145,7 @@
   },
   "zh": {
     "title": "产品揭示动画：发布片示例与代码配方",
-    "description": "26 个产品揭示动画配方，来自真实发布片：光线揭示、产品旋转、地球缩放、全息镭射、视差等，附原片对照，可复制给 Claude Code 或 Codex。",
+    "description": "26 个产品揭示动画配方：光线揭示、产品旋转、地球缩放、全息镭射、视差等，附原片对照，可复制给 Claude Code、Codex 或 Cursor。",
     "h1": "发布片里的产品揭示动画示例",
     "short": "26 个发布片产品揭示。点开一个，复制给你的 agent。",
     "lede": "产品揭示动画是发布视频第一次展示产品的镜头，用光线、运镜或物体运动把产品带出来。这 26 个配方来自产品发布视频，覆盖产品 360 度旋转、热成像效果、手机样机、贴纸、柱状图、前后对比滑块、半色调显现、光线揭示、微距拉出、X 光叠化、配件排列、棱镜玻璃、希区柯克变焦、光束、镜头光晕、数字滚动、拉焦、爆炸图和黏土定格动画。每个都是用 HyperFrames 写代码做出的 10 到 12 秒 1920x1080 短片，旁边附上原片，并标出每个运镜和动作的时间数据。",
@@ -242,11 +242,11 @@
       },
       {
         "t": "h2",
-        "text": "用 Claude Code 或 Codex 做出这些效果"
+        "text": "用 Claude Code、Codex 或 Cursor 做出这些效果"
       },
       {
         "t": "p",
-        "text": "在 Claude Code 或 Codex 里安装 Motionboard skill。之后可以粘贴配方页上的复制提示词，也可以直接按名字向 skill 要一个配方，并提供你的产品、logo 和品牌色。"
+        "text": "在 Claude Code、Codex 或 Cursor 里安装 Motionboard skill。之后可以粘贴配方页上的复制提示词，也可以直接按名字向 skill 要一个配方，并提供你的产品、logo 和品牌色。"
       },
       {
         "t": "cmd",

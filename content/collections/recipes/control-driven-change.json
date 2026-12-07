@@ -150,14 +150,14 @@
       "checked": "2026-11-28"
     },
     "title": "Control-Driven Change: Example and Code Recipe",
-    "description": "Dragging a color dot or flipping a dark-mode switch changes the whole page on the same frame. Make this control-driven animation with Claude Code or Codex.",
+    "description": "Dragging a color dot or flipping a dark-mode switch changes the whole page on the same frame. Make this control-driven animation with any coding agent.",
     "lede": "The frame a control (color picker, toggle, dial) lands, the page result changes on that same frame. It can be split-screen with the control on the left and the result on the right.",
     "name": "Control-Driven Change",
     "ownName": "Control-Driven Change",
     "body": [
       {
-        "h2": "How to make a Control-Driven Change with Claude Code or Codex",
-        "body": "Open with a 2.6× close-up on the inspector and Brand popover, then pull out over 0.9s on expo.out to the whole window at 1.3×. Drag a dot across a 200×132px color field, 0.4s per drag on power3.inOut, from indigo #6366f1 to emerald #10b981, orange #f97316 and violet #8b5cf6. The cursor drifts 5–6px off the dot path mid-drag.\n\nOn the frame the dot lands, set --brand, --brand-t and --soft on the root so the hex field and the entire page change color together with no transition. The dark-mode knob slides 5.0–5.17s and the theme variables swap on its arrival frame. One timeline drives both the control and the page, and page changes are hard sets.\n\nPress the copy button to send this recipe to Claude Code or Codex, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the editor window with its popover and the theme variables. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
+        "h2": "How to make a Control-Driven Change with an AI coding agent",
+        "body": "Open with a 2.6× close-up on the inspector and Brand popover, then pull out over 0.9s on expo.out to the whole window at 1.3×. Drag a dot across a 200×132px color field, 0.4s per drag on power3.inOut, from indigo #6366f1 to emerald #10b981, orange #f97316 and violet #8b5cf6. The cursor drifts 5–6px off the dot path mid-drag.\n\nOn the frame the dot lands, set --brand, --brand-t and --soft on the root so the hex field and the entire page change color together with no transition. The dark-mode knob slides 5.0–5.17s and the theme variables swap on its arrival frame. One timeline drives both the control and the page, and page changes are hard sets.\n\nPress the copy button to send this recipe to Claude Code, Codex, Cursor or any coding agent, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the editor window with its popover and the theme variables. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
       }
     ],
     "alt": "A theme editor's colour picker setting an orange brand colour while the website preview beside it updates.",
@@ -184,14 +184,14 @@
       "checked": "2026-11-28"
     },
     "title": "控件联动动画：示例与代码配方",
-    "description": "拖一下取色点或拨一下深色模式开关，整页在同一帧跟着变化。用 Claude Code 或 Codex 按免费配方做出这个控件联动动画。",
+    "description": "拖一下取色点或拨一下深色模式开关，整页在同一帧跟着变化。用 Claude Code、Codex 或 Cursor 按免费配方做出这个控件联动动画。",
     "lede": "控件（取色器、开关、调节盘）一到位，页面结果同帧变化，可分屏左控件右结果。",
     "name": "控件联动动画",
     "ownName": "控件驱动",
     "body": [
       {
-        "h2": "用 Claude Code 或 Codex 做控件联动动画",
-        "body": "开场是对准检查器和 Brand 弹层的 2.6 倍特写，随后用 0.9s、expo.out 拉出到 1.3 倍的整窗视角。在 200×132px 的色域里拖动取色点，每次拖动 0.4s，缓动 power3.inOut，颜色依次是靛蓝 #6366f1、翡翠绿 #10b981、橙色 #f97316 和紫罗兰 #8b5cf6。拖动途中光标偏离取色点轨迹 5–6px。\n\n取色点落下的那一帧，在根元素上设置 --brand、--brand-t 和 --soft，十六进制输入框和整个页面一起变色，没有过渡。深色模式开关在 5.0–5.17s 滑动，到位那一帧主题变量切换。控件和页面由同一条时间线驱动，页面变化直接硬设置。\n\n点击复制按钮，把配方发给 Claude Code 或 Codex，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会搭出带弹层的编辑器窗口和主题变量。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
+        "h2": "用 AI 编程 agent 做控件联动动画",
+        "body": "开场是对准检查器和 Brand 弹层的 2.6 倍特写，随后用 0.9s、expo.out 拉出到 1.3 倍的整窗视角。在 200×132px 的色域里拖动取色点，每次拖动 0.4s，缓动 power3.inOut，颜色依次是靛蓝 #6366f1、翡翠绿 #10b981、橙色 #f97316 和紫罗兰 #8b5cf6。拖动途中光标偏离取色点轨迹 5–6px。\n\n取色点落下的那一帧，在根元素上设置 --brand、--brand-t 和 --soft，十六进制输入框和整个页面一起变色，没有过渡。深色模式开关在 5.0–5.17s 滑动，到位那一帧主题变量切换。控件和页面由同一条时间线驱动，页面变化直接硬设置。\n\n点击复制按钮，把配方发给 Claude Code、Codex、Cursor 等编程 agent，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会搭出带弹层的编辑器窗口和主题变量。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
       }
     ],
     "alt": "主题编辑器的取色器在设定橙色品牌色，旁边的网站预览跟着变化。",

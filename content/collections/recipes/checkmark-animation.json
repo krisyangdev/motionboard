@@ -138,14 +138,14 @@
       "checked": "2026-12-02"
     },
     "title": "Checkmark Animation: Example and Code Recipe",
-    "description": "A pairing icon with pulse rings becomes a green circle, the check strokes in and one ring pulses out. Make it with Claude Code or Codex from the free recipe.",
+    "description": "A pairing icon with pulse rings becomes a green circle, the check strokes in and one ring pulses out. Make it with any coding agent from the free recipe.",
     "lede": "A TV setup screen titled Setting up Halo shows a streaming box icon with pulse rings and the line Connecting to Living Room…. The icon turns into a large green circle, a check draws in, one ring pulses out and the line changes to You're all set, before the Halo lockup.",
     "name": "Checkmark Animation",
     "ownName": "Setup Complete Check",
     "body": [
       {
-        "h2": "How to make a Checkmark Animation with Claude Code or Codex",
-        "body": "Build the setup screen first: a 1760x960px TV screen with a 14px near-black bezel, the title Setting up Halo at 56px and a step row of Network, Pairing and Finish at the bottom. Put a 220px device icon at the centre and start a 220px ring behind it every 0.5s (0.5, 1.0, 1.5 and 2.0s), each growing to 2.1x over 1.8s with power1.out while it fades. Show Connecting to Living Room… at 36px. At 3.0s cross-fade the icon into a 280px green circle and squash it 1 → 0.92 → 1.04 → 1 over 0.54s.\n\nDraw the check as an SVG path with pathLength 100, a dasharray of 100 and a 22px round-capped stroke, and animate stroke-dashoffset from 100 to 0 over 0.35s with power2.out starting at 3.5s. Hide the path in CSS until it starts, because a round cap leaves a dot at full offset. At 3.62s send one 7px ring from the circle to 1.9x while it fades over 0.9s. Replace the status line with You're all set at 76px, weight 800, at 3.5–4.1s, and turn the Pairing and Finish steps green. Hold until 6.4s, long enough to read every line.\n\nPress the copy button to send this recipe to Claude Code or Codex, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the screen, the rings and the check timing. Clear the screen at 6.4–7.0s, then build the lockup at 7.0–8.2s: a 176px green mark, the word Halo at 188px and a 56px tagline, and keep it still to 11s. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
+        "h2": "How to make a Checkmark Animation with an AI coding agent",
+        "body": "Build the setup screen first: a 1760x960px TV screen with a 14px near-black bezel, the title Setting up Halo at 56px and a step row of Network, Pairing and Finish at the bottom. Put a 220px device icon at the centre and start a 220px ring behind it every 0.5s (0.5, 1.0, 1.5 and 2.0s), each growing to 2.1x over 1.8s with power1.out while it fades. Show Connecting to Living Room… at 36px. At 3.0s cross-fade the icon into a 280px green circle and squash it 1 → 0.92 → 1.04 → 1 over 0.54s.\n\nDraw the check as an SVG path with pathLength 100, a dasharray of 100 and a 22px round-capped stroke, and animate stroke-dashoffset from 100 to 0 over 0.35s with power2.out starting at 3.5s. Hide the path in CSS until it starts, because a round cap leaves a dot at full offset. At 3.62s send one 7px ring from the circle to 1.9x while it fades over 0.9s. Replace the status line with You're all set at 76px, weight 800, at 3.5–4.1s, and turn the Pairing and Finish steps green. Hold until 6.4s, long enough to read every line.\n\nPress the copy button to send this recipe to Claude Code, Codex, Cursor or any coding agent, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the screen, the rings and the check timing. Clear the screen at 6.4–7.0s, then build the lockup at 7.0–8.2s: a 176px green mark, the word Halo at 188px and a 56px tagline, and keep it still to 11s. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
       }
     ],
     "alt": "A TV setup screen with a large green circle and white check, You're all set below it and three completed steps.",
@@ -172,14 +172,14 @@
       "checked": "2026-12-02"
     },
     "title": "对勾动画：示例与代码配方",
-    "description": "配对图标带着脉冲圈，变成绿色圆，对勾一笔画出，光圈扩散一次。用 Claude Code 或 Codex 按免费配方做出这个对勾动画。",
+    "description": "配对图标带着脉冲圈，变成绿色圆，对勾一笔画出，光圈扩散一次。用 Claude Code、Codex 或 Cursor 按免费配方做出这个对勾动画。",
     "lede": "电视设置界面的标题是 Setting up Halo，一个流媒体盒子图标带着脉冲圈，状态行是 Connecting to Living Room…。图标变成一个大绿圆，对勾画出，一个光圈扩散出去，状态行换成 You're all set，最后是 Halo 字标。",
     "name": "对勾动画",
     "ownName": "设置完成对勾",
     "body": [
       {
-        "h2": "用 Claude Code 或 Codex 做对勾动画",
-        "body": "先做设置界面：1760x960px 的电视屏幕，14px 近黑边框，顶部标题 Setting up Halo 56px，底部一行 Network、Pairing、Finish 步骤。中心放一个 220px 的设备图标，每隔 0.5s（0.5、1.0、1.5、2.0s）在它后面放出一个 220px 的圆环，每个用 power1.out 在 1.8s 内放大到 2.1 倍并淡出。状态行 Connecting to Living Room… 36px。3.0s 把图标交叉淡化成 280px 的绿圆，并在 0.54s 内挤压 1 → 0.92 → 1.04 → 1。\n\n对勾用 SVG 路径画：pathLength 100、dasharray 100、22px 圆头描边，3.5s 起用 power2.out 在 0.35s 内把 stroke-dashoffset 从 100 动画到 0。路径在 CSS 里先隐藏，因为圆头在完整偏移时会留下一个点。3.62s 从圆上放出一个 7px 的光圈，放大到 1.9 倍并在 0.9s 内淡出。3.5–4.1s 把状态行换成 76px、字重 800 的 You're all set，同时 Pairing 和 Finish 两个步骤变绿。保持到 6.4s，足够读完每一行字。\n\n点击复制按钮，把配方发给 Claude Code 或 Codex，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会做出屏幕、圆环和对勾的时间点。6.4–7.0s 清掉屏幕，7.0–8.2s 搭好字标：176px 的绿色 Logo、188px 的 Halo 和 56px 的标语，之后静止到 11s。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
+        "h2": "用 AI 编程 agent 做对勾动画",
+        "body": "先做设置界面：1760x960px 的电视屏幕，14px 近黑边框，顶部标题 Setting up Halo 56px，底部一行 Network、Pairing、Finish 步骤。中心放一个 220px 的设备图标，每隔 0.5s（0.5、1.0、1.5、2.0s）在它后面放出一个 220px 的圆环，每个用 power1.out 在 1.8s 内放大到 2.1 倍并淡出。状态行 Connecting to Living Room… 36px。3.0s 把图标交叉淡化成 280px 的绿圆，并在 0.54s 内挤压 1 → 0.92 → 1.04 → 1。\n\n对勾用 SVG 路径画：pathLength 100、dasharray 100、22px 圆头描边，3.5s 起用 power2.out 在 0.35s 内把 stroke-dashoffset 从 100 动画到 0。路径在 CSS 里先隐藏，因为圆头在完整偏移时会留下一个点。3.62s 从圆上放出一个 7px 的光圈，放大到 1.9 倍并在 0.9s 内淡出。3.5–4.1s 把状态行换成 76px、字重 800 的 You're all set，同时 Pairing 和 Finish 两个步骤变绿。保持到 6.4s，足够读完每一行字。\n\n点击复制按钮，把配方发给 Claude Code、Codex、Cursor 等编程 agent，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会做出屏幕、圆环和对勾的时间点。6.4–7.0s 清掉屏幕，7.0–8.2s 搭好字标：176px 的绿色 Logo、188px 的 Halo 和 56px 的标语，之后静止到 11s。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
       }
     ],
     "alt": "电视设置界面上一个大绿圆和白色对勾，下方是 You're all set 和三个已完成的步骤。",

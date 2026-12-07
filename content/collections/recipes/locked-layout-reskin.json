@@ -138,14 +138,14 @@
       "checked": "2026-11-28"
     },
     "title": "Locked-Layout Reskin: Example and Code Recipe",
-    "description": "One site layout stays locked while color and font skins hard-cut every 6 to 16 frames. Make this reskin animation with Claude Code or Codex.",
+    "description": "One site layout stays locked while color and font skins hard-cut every 6 to 16 frames. Make this reskin animation with Claude Code, Codex or Cursor.",
     "lede": "Layout positions stay locked while the color scheme and fonts hard-cut every 6–10 frames.",
     "name": "Locked-Layout Reskin",
     "ownName": "Locked-Layout Reskin",
     "body": [
       {
-        "h2": "How to make a Locked-Layout Reskin with Claude Code or Codex",
-        "body": "Build one site canvas (1240×828px) inside a fixed editor window (1632×918px) and define eight theme classes through CSS variables for background, text, accent, border and font: Mono, Gazette, Neon, Fern, Block, Sorbet, Poster and Noir. Each cut is a class swap with tl.set on a single frame, with no transition.\n\nSpeed up the cuts: 4 at 16-frame spacing (0.53s) from 1.0s, 10 at 8 frames (0.27s) from 3.73s, then 11 at 6 frames (0.2s) from 6.4s. Light an arrow-down key cap for 3 frames on every cut. Place saturated solid skins (Block #ff5a1f, Poster #2340ff) between quiet light and dark ones, land on one skin and press Enter at 8.67s.\n\nPress the copy button to send this recipe to Claude Code or Codex, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the eight skins and the cut schedule. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
+        "h2": "How to make a Locked-Layout Reskin with an AI coding agent",
+        "body": "Build one site canvas (1240×828px) inside a fixed editor window (1632×918px) and define eight theme classes through CSS variables for background, text, accent, border and font: Mono, Gazette, Neon, Fern, Block, Sorbet, Poster and Noir. Each cut is a class swap with tl.set on a single frame, with no transition.\n\nSpeed up the cuts: 4 at 16-frame spacing (0.53s) from 1.0s, 10 at 8 frames (0.27s) from 3.73s, then 11 at 6 frames (0.2s) from 6.4s. Light an arrow-down key cap for 3 frames on every cut. Place saturated solid skins (Block #ff5a1f, Poster #2340ff) between quiet light and dark ones, land on one skin and press Enter at 8.67s.\n\nPress the copy button to send this recipe to Claude Code, Codex, Cursor or any coding agent, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the eight skins and the cut schedule. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
       }
     ],
     "alt": "A headphone store page in a site builder, styled with a warm serif theme picked from the theme list on the right.",
@@ -172,14 +172,14 @@
       "checked": "2026-11-28"
     },
     "title": "固定版式换肤动画：示例与代码配方",
-    "description": "同一个网页版式位置锁定，配色和字体每隔 6 到 16 帧硬切一次。用 Claude Code 或 Codex 按免费配方做出这个换肤快切动画。",
+    "description": "同一个网页版式位置锁定，配色和字体每隔 6 到 16 帧硬切一次。用 Claude Code、Codex 或 Cursor 按免费配方做出这个换肤快切动画。",
     "lede": "布局位置不变，每 6–10 帧硬切换一套配色和字体。",
     "name": "固定版式换肤动画",
     "ownName": "同版换肤快切",
     "body": [
       {
-        "h2": "用 Claude Code 或 Codex 做固定版式换肤动画",
-        "body": "在固定的编辑器窗口（1632×918px）里放一个 1240×828px 的网页画布，用 CSS 变量定义八个主题类，控制背景、文字、强调色、边框和字体：Mono、Gazette、Neon、Fern、Block、Sorbet、Poster、Noir。每次切换是一帧内用 tl.set 换类名，没有过渡。\n\n切换越来越快：1.0s 起 4 次，间隔 16 帧（0.53s）；3.73s 起 10 次，间隔 8 帧（0.27s）；6.4s 起 11 次，间隔 6 帧（0.2s）。每次切换让向下箭头键帽亮 3 帧。饱和的纯色皮肤（Block #ff5a1f、Poster #2340ff）放在安静的浅色和深色皮肤之间，最后落在一套皮肤上，8.67s 按下 Enter。\n\n点击复制按钮，把配方发给 Claude Code 或 Codex，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会做出八套皮肤和切换节奏表。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
+        "h2": "用 AI 编程 agent 做固定版式换肤动画",
+        "body": "在固定的编辑器窗口（1632×918px）里放一个 1240×828px 的网页画布，用 CSS 变量定义八个主题类，控制背景、文字、强调色、边框和字体：Mono、Gazette、Neon、Fern、Block、Sorbet、Poster、Noir。每次切换是一帧内用 tl.set 换类名，没有过渡。\n\n切换越来越快：1.0s 起 4 次，间隔 16 帧（0.53s）；3.73s 起 10 次，间隔 8 帧（0.27s）；6.4s 起 11 次，间隔 6 帧（0.2s）。每次切换让向下箭头键帽亮 3 帧。饱和的纯色皮肤（Block #ff5a1f、Poster #2340ff）放在安静的浅色和深色皮肤之间，最后落在一套皮肤上，8.67s 按下 Enter。\n\n点击复制按钮，把配方发给 Claude Code、Codex、Cursor 等编程 agent，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会做出八套皮肤和切换节奏表。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
       }
     ],
     "alt": "建站工具里的耳机商店页面，用右侧主题列表选中的暖色衬线主题重新排版。",

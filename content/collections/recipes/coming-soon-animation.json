@@ -138,14 +138,14 @@
       "checked": "2026-12-02"
     },
     "title": "Coming Soon Animation: Example and Code Recipe",
-    "description": "A mono teaser types NEW KESTREL and COMING 2027 on black, glitches once, then shows a mark and a waitlist URL. Make it with Claude Code or Codex.",
+    "description": "A mono teaser types NEW KESTREL and COMING 2027 on black, glitches once, then shows a mark and a waitlist URL. Make it with Claude Code, Codex or Cursor.",
     "lede": "On black with a faint dot grid, a monospace teaser types NEW KESTREL and COMING 2027, each letter flickering through random glyphs before it settles. After a pause the text glitches once, the Kestrel mark appears above it and the line kestrel.app/waitlist types underneath.",
     "name": "Coming Soon Animation",
     "ownName": "Coming Soon Card",
     "body": [
       {
-        "h2": "How to make a Coming Soon Animation with Claude Code or Codex",
-        "body": "Build every character as its own span in a fixed-width cell (96px for the big lines, 24px for the URL) and decide each state from a list of times, so spacing stays put while glyphs change. For each key, flash 2–3 seeded random glyphs (2 frames each, grey, the last one amber) and then show the real letter; the cursor, a 70x110px amber block, moves one cell ahead on the same frame. Type NEW KESTREL at 144px from 0.9–2.3s with gaps of 0.08–0.14s and a 0.24s beat at the space, then COMING 2027 from 2.85s, slowing down so the final 7 cycles through seven glyphs and lands at 5.09s.\n\nLet the cursor blink (0.4s on, 0.4s off) through the pause until 5.8s. Then run a 3-frame glitch: hide the text, show three copies clipped to bands at y 380–470, 470–600 and 600–730, and shift them by −48/+36/0px, +72/−88/+24px and −30/+20/−16px, with the middle band amber for one frame. At 6.1s flicker the 150px mark on in 2-frame steps and scale it from 0.92 to 1 over 0.6s (expo.out), then drop the amber chevron into place at 6.62s. Type kestrel.app/waitlist at 36px from 6.85s.\n\nPress the copy button to send this recipe to Claude Code or Codex, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the cells, the flicker schedule and the glitch bands. Keep the dot grid at 26% opacity and the vignette at 55%, switch the small cursor off at 8.43s and let the card hold still until 11s. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
+        "h2": "How to make a Coming Soon Animation with an AI coding agent",
+        "body": "Build every character as its own span in a fixed-width cell (96px for the big lines, 24px for the URL) and decide each state from a list of times, so spacing stays put while glyphs change. For each key, flash 2–3 seeded random glyphs (2 frames each, grey, the last one amber) and then show the real letter; the cursor, a 70x110px amber block, moves one cell ahead on the same frame. Type NEW KESTREL at 144px from 0.9–2.3s with gaps of 0.08–0.14s and a 0.24s beat at the space, then COMING 2027 from 2.85s, slowing down so the final 7 cycles through seven glyphs and lands at 5.09s.\n\nLet the cursor blink (0.4s on, 0.4s off) through the pause until 5.8s. Then run a 3-frame glitch: hide the text, show three copies clipped to bands at y 380–470, 470–600 and 600–730, and shift them by −48/+36/0px, +72/−88/+24px and −30/+20/−16px, with the middle band amber for one frame. At 6.1s flicker the 150px mark on in 2-frame steps and scale it from 0.92 to 1 over 0.6s (expo.out), then drop the amber chevron into place at 6.62s. Type kestrel.app/waitlist at 36px from 6.85s.\n\nPress the copy button to send this recipe to Claude Code, Codex, Cursor or any coding agent, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the cells, the flicker schedule and the glitch bands. Keep the dot grid at 26% opacity and the vignette at 55%, switch the small cursor off at 8.43s and let the card hold still until 11s. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
       }
     ],
     "alt": "Monospace text NEW KESTREL COMING 2027 in white on black with a faint dot grid and an amber block cursor.",
@@ -172,14 +172,14 @@
       "checked": "2026-12-02"
     },
     "title": "敬请期待动画：示例与代码配方",
-    "description": "黑底上用等宽字体打出两行预告，故障抖动一次后出现 Logo 和候补名单网址。用 Claude Code 或 Codex 按免费配方做出这个敬请期待动画。",
+    "description": "黑底上用等宽字体打出两行预告，故障抖动一次后出现 Logo 和候补名单网址。用 Claude Code、Codex 或 Cursor 按免费配方做出这个敬请期待动画。",
     "lede": "黑底上有淡淡的点阵网格，等宽字体的预告打出 NEW KESTREL 和 COMING 2027，每个字母落定前先闪过几个随机字形。停顿后文字故障抖动一次，Kestrel 的 Logo 出现在上方，下面打出 kestrel.app/waitlist 一行小字。",
     "name": "敬请期待动画",
     "ownName": "敬请期待卡片",
     "body": [
       {
-        "h2": "用 Claude Code 或 Codex 做敬请期待动画",
-        "body": "把每个字符做成固定宽度字格里的独立 span（大字 96px，网址 24px），所有状态都按时间表决定，这样字形变化时间距不动。每个按键先闪 2–3 个带种子的随机字形（每个 2 帧，灰色，最后一个琥珀色），再显示真正的字母；光标是 70x110px 的琥珀色方块，在同一帧前进一格。NEW KESTREL 用 144px 在 0.9–2.3s 打出，间隔 0.08–0.14s，空格处停 0.24s；COMING 2027 从 2.85s 开始并逐渐放慢，最后的 7 换 7 个字形，5.09s 落定。\n\n停顿期间让光标闪烁（亮 0.4s，灭 0.4s）到 5.8s。然后做 3 帧故障：隐藏文字，显示三份裁成 y 380–470、470–600、600–730 三条水平带的拷贝，分别错位 −48/+36/0px、+72/−88/+24px、−30/+20/−16px，中间那条有一帧是琥珀色。6.1s 让 150px 的 Logo 以 2 帧一步闪现，并用 0.6s 从 0.92 缩放到 1（expo.out），6.62s 琥珀色人字形下落到位。6.85s 起用 36px 打出 kestrel.app/waitlist。\n\n点击复制按钮，把配方发给 Claude Code 或 Codex，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会做出字格、闪烁时间表和故障条。点阵网格保持 26% 不透明度，暗角 55%，小光标 8.43s 关掉，整张卡静止保持到 11s。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
+        "h2": "用 AI 编程 agent 做敬请期待动画",
+        "body": "把每个字符做成固定宽度字格里的独立 span（大字 96px，网址 24px），所有状态都按时间表决定，这样字形变化时间距不动。每个按键先闪 2–3 个带种子的随机字形（每个 2 帧，灰色，最后一个琥珀色），再显示真正的字母；光标是 70x110px 的琥珀色方块，在同一帧前进一格。NEW KESTREL 用 144px 在 0.9–2.3s 打出，间隔 0.08–0.14s，空格处停 0.24s；COMING 2027 从 2.85s 开始并逐渐放慢，最后的 7 换 7 个字形，5.09s 落定。\n\n停顿期间让光标闪烁（亮 0.4s，灭 0.4s）到 5.8s。然后做 3 帧故障：隐藏文字，显示三份裁成 y 380–470、470–600、600–730 三条水平带的拷贝，分别错位 −48/+36/0px、+72/−88/+24px、−30/+20/−16px，中间那条有一帧是琥珀色。6.1s 让 150px 的 Logo 以 2 帧一步闪现，并用 0.6s 从 0.92 缩放到 1（expo.out），6.62s 琥珀色人字形下落到位。6.85s 起用 36px 打出 kestrel.app/waitlist。\n\n点击复制按钮，把配方发给 Claude Code、Codex、Cursor 等编程 agent，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会做出字格、闪烁时间表和故障条。点阵网格保持 26% 不透明度，暗角 55%，小光标 8.43s 关掉，整张卡静止保持到 11s。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
       }
     ],
     "alt": "黑底点阵上，白色等宽字体写着 NEW KESTREL 和 COMING 2027，旁边有一个琥珀色方块光标。",

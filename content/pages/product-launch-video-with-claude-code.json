@@ -22,7 +22,7 @@
       },
       {
         "t": "p",
-        "text": "Run the install command once. `-g` installs the skill for all your projects, so Claude Code and Codex can use it from any folder."
+        "text": "Run the install command once. `-g` installs the skill for all your projects, so Claude Code, Codex and Cursor can use it from any folder."
       },
       {
         "t": "cmd",
@@ -176,6 +176,24 @@
         "text": "For other kinds of video, see [Claude Code video skills](/guides/claude-code-video-skills/). For the framework comparison, see [HyperFrames vs Remotion](/guides/hyperframes-vs-remotion/). [Can Claude make videos?](/guides/can-claude-make-videos/) covers what Claude does without a skill."
       },
       {
+        "t": "h2",
+        "text": "Also works in Codex, Cursor, Gemini CLI and Copilot"
+      },
+      {
+        "t": "p",
+        "text": "The Motionboard skill is a plain Agent Skills folder, so any coding agent that reads Agent Skills can use it. `npx skills add` detects the agents on your machine, and `-a` picks one directly. Each command below installs into `.agents/skills/motionboard`."
+      },
+      {
+        "t": "ul",
+        "items": [
+          "Codex: `npx skills add krisyangdev/motionboard -a codex`",
+          "Cursor: `npx skills add krisyangdev/motionboard -a cursor`",
+          "Gemini CLI: `npx skills add krisyangdev/motionboard -a gemini-cli`",
+          "GitHub Copilot: `npx skills add krisyangdev/motionboard -a github-copilot`",
+          "OpenCode: `npx skills add krisyangdev/motionboard -a opencode`"
+        ]
+      },
+      {
         "t": "faq",
         "items": [
           [
@@ -188,7 +206,7 @@
           ],
           [
             "Is there a GitHub repository for a Claude Code product launch video?",
-            "Yes. The Motionboard skill is on GitHub at krisyangdev/motionboard under the MIT licence, and `npx skills add krisyangdev/motionboard -g -y` installs it for Claude Code and Codex. HeyGen's `product-launch-video` skill in heygen-com/hyperframes and latent-spaces/brag are other GitHub options, compared in the Claude Code video skills guide."
+            "Yes. The Motionboard skill is on GitHub at krisyangdev/motionboard under the MIT licence, and `npx skills add krisyangdev/motionboard -g -y` installs it for Claude Code, Codex, Cursor and other agents that read Agent Skills. HeyGen's `product-launch-video` skill in heygen-com/hyperframes and latent-spaces/brag are other GitHub options, compared in the Claude Code video skills guide."
           ],
           [
             "Can Claude Code make a launch video from my repository?",
@@ -246,7 +264,7 @@
       },
       {
         "t": "p",
-        "text": "运行一次安装命令。`-g` 把 skill 安装给你的所有项目，Claude Code 和 Codex 在任意文件夹里都能使用。"
+        "text": "运行一次安装命令。`-g` 把 skill 安装给你的所有项目，Claude Code、Codex 和 Cursor 在任意文件夹里都能使用。"
       },
       {
         "t": "cmd",
@@ -400,6 +418,24 @@
         "text": "其他类型的视频见 [Claude Code 视频 skills 清单](/guides/claude-code-video-skills/)。框架对比见 [HyperFrames 与 Remotion](/guides/hyperframes-vs-remotion/)。[Claude 能做视频吗](/guides/can-claude-make-videos/)介绍不用 skill 时 Claude 能做什么。"
       },
       {
+        "t": "h2",
+        "text": "在 Codex、Cursor、Gemini CLI 和 Copilot 里也能用"
+      },
+      {
+        "t": "p",
+        "text": "Motionboard skill 是一个普通的 Agent Skills 文件夹，任何支持 Agent Skills 的 AI 编程 agent 都能使用。`npx skills add` 会检测你电脑上的 agent，`-a` 可以直接指定一个。下面每条命令都会安装到 `.agents/skills/motionboard`。"
+      },
+      {
+        "t": "ul",
+        "items": [
+          "Codex：`npx skills add krisyangdev/motionboard -a codex`",
+          "Cursor：`npx skills add krisyangdev/motionboard -a cursor`",
+          "Gemini CLI：`npx skills add krisyangdev/motionboard -a gemini-cli`",
+          "GitHub Copilot：`npx skills add krisyangdev/motionboard -a github-copilot`",
+          "OpenCode：`npx skills add krisyangdev/motionboard -a opencode`"
+        ]
+      },
+      {
         "t": "faq",
         "items": [
           [
@@ -412,7 +448,7 @@
           ],
           [
             "Claude Code 做产品发布视频有 GitHub 仓库吗？",
-            "有。Motionboard skill 在 GitHub 的 krisyangdev/motionboard，使用 MIT 许可证，`npx skills add krisyangdev/motionboard -g -y` 可以把它安装到 Claude Code 和 Codex。HeyGen 在 heygen-com/hyperframes 里的 `product-launch-video` skill 和 latent-spaces/brag 是另外两个 GitHub 选项，对比见 Claude Code 视频 skills 清单。"
+            "有。Motionboard skill 在 GitHub 的 krisyangdev/motionboard，使用 MIT 许可证，`npx skills add krisyangdev/motionboard -g -y` 可以把它安装到 Claude Code、Codex、Cursor 等支持 Agent Skills 的 agent。HeyGen 在 heygen-com/hyperframes 里的 `product-launch-video` skill 和 latent-spaces/brag 是另外两个 GitHub 选项，对比见 Claude Code 视频 skills 清单。"
           ],
           [
             "Claude Code 能从我的仓库做发布视频吗？",

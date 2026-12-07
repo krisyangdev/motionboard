@@ -131,14 +131,14 @@
       "checked": "2026-11-26"
     },
     "title": "Title Sequence: Example and Code Recipe",
-    "description": "Flat cut-paper cards, bars, a circle and a wedge cut on the beat to four credits and a title, as in 1950s–60s film openings. Make it with Claude Code or Codex.",
+    "description": "Flat cut-paper cards, bars, a circle and a wedge cut on the beat to four credits and a title, as in 1950s–60s film openings. Make it with any coding agent.",
     "lede": "Black, paper and orange cards cut on a steady beat: an orange bar and paper bars carry Fieldnote presents, a circle carries a release by the Fieldnote team, a black wedge splits the frame for three names and a pole carries design by. Columns of colour fill the frame, then the Fieldnote title lands and holds still.",
     "name": "Title Sequence",
     "ownName": "Modernist Credit Sequence",
     "body": [
       {
-        "h2": "How to make a Title Sequence with Claude Code or Codex",
-        "body": "Pick a beat and start every card on a multiple of it. Here the beat is 0.4s (150 BPM), so the cards start at 0, 1.6, 3.2, 5.2, 6.8 and 7.6s. Make each card its own full-frame clip, so every cut is a hard cut with no cross-fade. Inside a card, move one shape first and slide the type up from behind a mask 0.1–0.3s later: an orange bar 1920x110px sweeps in over 0.5s, a circle 800px grows from its centre over 0.65s, a black wedge tweens a clip-path polygon to polygon(48% 0, 100% 0, 100% 100%, 66% 100%) over 0.55s. Use expo.out for all of it and back.out(1.8) for the small dots.\n\nKeep the type readable on the frame where it lands. Fieldnote is 190px, the Fieldnote team is 112px, the three names are 112px and Anika Rao is 220px, with the small lines (presents, a release by, with, design by) at 72–100px. Set the names on beats at 3.6, 4.0 and 4.4s and raise a paper bar 100px wide in the wedge on the same frame as each one. Fill the frame with eight columns 240px wide, alternating orange and black, from 6.8s.\n\nPress the copy button to send this recipe to Claude Code or Codex, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the cards and the timeline. Cut to paper at 7.6s, scale the 200px mark in, slide the 260px wordmark Fieldnote up letter by letter from 7.65s, draw the orange rule at 7.95s and the tagline at 8.0s, and leave everything still from 8.45s to the end. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
+        "h2": "How to make a Title Sequence with an AI coding agent",
+        "body": "Pick a beat and start every card on a multiple of it. Here the beat is 0.4s (150 BPM), so the cards start at 0, 1.6, 3.2, 5.2, 6.8 and 7.6s. Make each card its own full-frame clip, so every cut is a hard cut with no cross-fade. Inside a card, move one shape first and slide the type up from behind a mask 0.1–0.3s later: an orange bar 1920x110px sweeps in over 0.5s, a circle 800px grows from its centre over 0.65s, a black wedge tweens a clip-path polygon to polygon(48% 0, 100% 0, 100% 100%, 66% 100%) over 0.55s. Use expo.out for all of it and back.out(1.8) for the small dots.\n\nKeep the type readable on the frame where it lands. Fieldnote is 190px, the Fieldnote team is 112px, the three names are 112px and Anika Rao is 220px, with the small lines (presents, a release by, with, design by) at 72–100px. Set the names on beats at 3.6, 4.0 and 4.4s and raise a paper bar 100px wide in the wedge on the same frame as each one. Fill the frame with eight columns 240px wide, alternating orange and black, from 6.8s.\n\nPress the copy button to send this recipe to Claude Code, Codex, Cursor or any coding agent, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the cards and the timeline. Cut to paper at 7.6s, scale the 200px mark in, slide the 260px wordmark Fieldnote up letter by letter from 7.65s, draw the orange rule at 7.95s and the tagline at 8.0s, and leave everything still from 8.45s to the end. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
       }
     ],
     "alt": "An orange card split by a black diagonal wedge, with the names Maya Okafor, Daniel Reyes and Ines Laurent in black type.",
@@ -165,14 +165,14 @@
       "checked": "2026-11-30"
     },
     "title": "片头动画：示例与代码配方",
-    "description": "平涂剪纸风的色卡、横条、圆和斜楔在节拍上硬切，依次带出四条字幕和标题字标。用 Claude Code 或 Codex 按免费配方做出这个片头动画。",
+    "description": "平涂剪纸风的色卡、横条、圆和斜楔在节拍上硬切，依次带出四条字幕和标题字标。用 Claude Code、Codex 或 Cursor 按免费配方做出这个片头动画。",
     "lede": "黑、纸白、橙红三种颜色的卡片在稳定的节拍上硬切：橙色横条和纸白条带出 Fieldnote presents，圆带出 a release by the Fieldnote team，黑色斜楔把画面分开放三个名字，立柱带出 design by。一排排彩色列铺满画面，然后 Fieldnote 标题落下并静止。",
     "name": "片头动画",
     "ownName": "现代主义片头字幕卡",
     "body": [
       {
-        "h2": "用 Claude Code 或 Codex 做片头动画",
-        "body": "先选一个节拍，让每张卡都从它的整数倍开始。这里节拍是 0.4s（150 BPM），所以卡片从 0、1.6、3.2、5.2、6.8、7.6s 开始。每张卡是独立的整屏片段，每次切换都是硬切，没有交叉淡化。卡片里先动一个形状，0.1–0.3s 后文字从遮罩后面升起：1920x110px 的橙色横条用 0.5s 扫入，800px 的圆用 0.65s 从中心长出，黑楔用 0.55s 把 clip-path 多边形补间到 polygon(48% 0, 100% 0, 100% 100%, 66% 100%)。全部用 expo.out，小圆点用 back.out(1.8)。\n\n文字要在落下的那一帧就读得清。Fieldnote 190px，the Fieldnote team 112px，三个名字 112px，Anika Rao 220px，小行（presents、a release by、with、design by）72–100px。三个名字落在 3.6、4.0、4.4s 的节拍上，每个名字同一帧在楔形里升起一根宽 100px 的纸白条。从 6.8s 起用 8 根宽 240px、橙黑相间的列铺满画面。\n\n点击复制按钮，把配方发给 Claude Code 或 Codex，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会做出卡片和时间线。7.6s 切到纸白底，200px 的标志缩放进入，260px 的字标 Fieldnote 从 7.65s 起逐字母升起，7.95s 画出橙色横线，8.0s 升起标语，从 8.45s 到片尾全部静止。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
+        "h2": "用 AI 编程 agent 做片头动画",
+        "body": "先选一个节拍，让每张卡都从它的整数倍开始。这里节拍是 0.4s（150 BPM），所以卡片从 0、1.6、3.2、5.2、6.8、7.6s 开始。每张卡是独立的整屏片段，每次切换都是硬切，没有交叉淡化。卡片里先动一个形状，0.1–0.3s 后文字从遮罩后面升起：1920x110px 的橙色横条用 0.5s 扫入，800px 的圆用 0.65s 从中心长出，黑楔用 0.55s 把 clip-path 多边形补间到 polygon(48% 0, 100% 0, 100% 100%, 66% 100%)。全部用 expo.out，小圆点用 back.out(1.8)。\n\n文字要在落下的那一帧就读得清。Fieldnote 190px，the Fieldnote team 112px，三个名字 112px，Anika Rao 220px，小行（presents、a release by、with、design by）72–100px。三个名字落在 3.6、4.0、4.4s 的节拍上，每个名字同一帧在楔形里升起一根宽 100px 的纸白条。从 6.8s 起用 8 根宽 240px、橙黑相间的列铺满画面。\n\n点击复制按钮，把配方发给 Claude Code、Codex、Cursor 等编程 agent，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会做出卡片和时间线。7.6s 切到纸白底，200px 的标志缩放进入，260px 的字标 Fieldnote 从 7.65s 起逐字母升起，7.95s 画出橙色横线，8.0s 升起标语，从 8.45s 到片尾全部静止。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
       }
     ],
     "alt": "橙色卡片被一块黑色斜楔分开，左边是黑色的名字 Maya Okafor、Daniel Reyes 和 Ines Laurent，楔形里升起三根纸白条。",

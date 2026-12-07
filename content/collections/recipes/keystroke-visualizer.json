@@ -138,14 +138,14 @@
       "checked": "2026-11-26"
     },
     "title": "Keystroke Visualizer: Example and Code Recipe",
-    "description": "Keycap chips pop in as each shortcut runs: Cmd K opens a command bar, two arrows move the highlight, Enter runs it. Make it with Claude Code or Codex.",
+    "description": "Keycap chips pop in as each shortcut runs: Cmd K opens a command bar, two arrows move the highlight, Enter runs it. Make it with any coding agent.",
     "lede": "Keycap chips pop in at the bottom left as each shortcut runs. ⌘ K opens a command bar, two ↓ presses move the highlight down two rows, and ↵ runs Start Timer with a toast, then the Strata lockup.",
     "name": "Keystroke Visualizer",
     "ownName": "Keycap Chips",
     "body": [
       {
-        "h2": "How to make a Keystroke Visualizer with Claude Code or Codex",
-        "body": "Draw each key as a 120x120px keycap with 28px corners: a gradient face from #484853 to #27272f, an inset top plate and an 8px base shadow. A chip pops in with scale 0 to 1.08 over 0.16s (power2.out) and back to 1 over 0.16s (power2.inOut), with 0.07s between keys of one combo. A press moves the cap down 4px in 0.07s, shrinks the base shadow to 4px and fades in an accent overlay; the release takes 0.2s. Put a 36px label 28px after the last chip, starting about 0.25s after the chip pops.\n\nStart each press and its interface change on the same frame. K goes down at 1.0s as the 1300x700px window (scaled 1.08) opens in 0.6s with expo.out. The ↓ chips are pressed at 3.3s and 4.1s, and each press moves the 84px highlight down one row in 0.24s with power3.out. ↵ is pressed at 6.0s: the row flashes and a 780x112px toast with Timer started · 25:00 at 44px rises over the window footer at 6.05s. Keep one combo on screen at a time, never more than two chips, and clear each set 0.1–0.15s before the next one pops in.\n\nPress the copy button to send this recipe to Claude Code or Codex, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the keycaps, the six command rows and the timing. Close the window at 7.1s, let the toast go at 7.5s, then bring in the 176px mark, the word Strata at 184px and the tagline at 46px from 7.85s, settled by 8.65s. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
+        "h2": "How to make a Keystroke Visualizer with an AI coding agent",
+        "body": "Draw each key as a 120x120px keycap with 28px corners: a gradient face from #484853 to #27272f, an inset top plate and an 8px base shadow. A chip pops in with scale 0 to 1.08 over 0.16s (power2.out) and back to 1 over 0.16s (power2.inOut), with 0.07s between keys of one combo. A press moves the cap down 4px in 0.07s, shrinks the base shadow to 4px and fades in an accent overlay; the release takes 0.2s. Put a 36px label 28px after the last chip, starting about 0.25s after the chip pops.\n\nStart each press and its interface change on the same frame. K goes down at 1.0s as the 1300x700px window (scaled 1.08) opens in 0.6s with expo.out. The ↓ chips are pressed at 3.3s and 4.1s, and each press moves the 84px highlight down one row in 0.24s with power3.out. ↵ is pressed at 6.0s: the row flashes and a 780x112px toast with Timer started · 25:00 at 44px rises over the window footer at 6.05s. Keep one combo on screen at a time, never more than two chips, and clear each set 0.1–0.15s before the next one pops in.\n\nPress the copy button to send this recipe to Claude Code, Codex, Cursor or any coding agent, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the keycaps, the six command rows and the timing. Close the window at 7.1s, let the toast go at 7.5s, then bring in the 176px mark, the word Strata at 184px and the tagline at 46px from 7.85s, settled by 8.65s. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
       }
     ],
     "alt": "A dark command bar with Start Timer highlighted, keycap chips at bottom left and a Timer started toast.",
@@ -172,14 +172,14 @@
       "checked": "2026-12-03"
     },
     "title": "按键显示：示例与代码配方",
-    "description": "每次按键，键帽就弹出在画面左下角：⌘K 打开命令栏，两次向下键移动高亮，回车执行。用 Claude Code 或 Codex 按免费配方做出来。",
+    "description": "每次按键，键帽就弹出在画面左下角：⌘K 打开命令栏，两次向下键移动高亮，回车执行。用 Claude Code、Codex 或 Cursor 按免费配方做出来。",
     "lede": "每执行一个快捷键，左下角就弹出对应的键帽。⌘ K 打开命令栏，两次 ↓ 把高亮下移两行，↵ 执行 Start Timer 并弹出提示条，接着是 Strata 字标。",
     "name": "按键显示效果",
     "ownName": "键帽按键提示",
     "body": [
       {
-        "h2": "用 Claude Code 或 Codex 做按键显示效果",
-        "body": "把每个键画成 120x120px、圆角 28px 的键帽：面板渐变从 #484853 到 #27272f，内嵌顶板，8px 底部阴影。键帽弹出时缩放 0 到 1.08 用 0.16s（power2.out），再用 0.16s（power2.inOut）回到 1，同一组按键之间相隔 0.07s。按下时键帽向下 4px 用 0.07s，底部阴影缩到 4px，并淡入一层强调色；松开用 0.2s。36px 的标签放在最后一个键帽后 28px，在键帽弹出约 0.25s 后出现。\n\n每次按键和它带来的界面变化从同一帧开始。1.0s K 按下，1300x700px 的窗口（放大 1.08 倍）用 0.6s、expo.out 打开。↓ 键帽在 3.3s 和 4.1s 按下，每次按下让 84px 的高亮条用 0.24s、power3.out 下移一行。6.0s 按下 ↵：这一行闪一下，6.05s 窗口底栏位置升起 780x112px 的提示条，文字 Timer started · 25:00 为 44px。同一时间只显示一组按键，最多两个键帽，上一组在下一组弹出前 0.1–0.15s 清掉。\n\n点击复制按钮，把配方发给 Claude Code 或 Codex，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会做出键帽、六行命令和时间。7.1s 关闭窗口，7.5s 让提示条离开，从 7.85s 起带入 176px 的图形、184px 的 Strata 文字和 46px 的标语，8.65s 前定稿。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
+        "h2": "用 AI 编程 agent 做按键显示效果",
+        "body": "把每个键画成 120x120px、圆角 28px 的键帽：面板渐变从 #484853 到 #27272f，内嵌顶板，8px 底部阴影。键帽弹出时缩放 0 到 1.08 用 0.16s（power2.out），再用 0.16s（power2.inOut）回到 1，同一组按键之间相隔 0.07s。按下时键帽向下 4px 用 0.07s，底部阴影缩到 4px，并淡入一层强调色；松开用 0.2s。36px 的标签放在最后一个键帽后 28px，在键帽弹出约 0.25s 后出现。\n\n每次按键和它带来的界面变化从同一帧开始。1.0s K 按下，1300x700px 的窗口（放大 1.08 倍）用 0.6s、expo.out 打开。↓ 键帽在 3.3s 和 4.1s 按下，每次按下让 84px 的高亮条用 0.24s、power3.out 下移一行。6.0s 按下 ↵：这一行闪一下，6.05s 窗口底栏位置升起 780x112px 的提示条，文字 Timer started · 25:00 为 44px。同一时间只显示一组按键，最多两个键帽，上一组在下一组弹出前 0.1–0.15s 清掉。\n\n点击复制按钮，把配方发给 Claude Code、Codex、Cursor 等编程 agent，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会做出键帽、六行命令和时间。7.1s 关闭窗口，7.5s 让提示条离开，从 7.85s 起带入 176px 的图形、184px 的 Strata 文字和 46px 的标语，8.65s 前定稿。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
       }
     ],
     "alt": "深色命令栏，Start Timer 一行高亮，左下角是键帽，窗口下方弹出 Timer started 提示条。",

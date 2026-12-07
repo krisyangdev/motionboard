@@ -5,7 +5,7 @@
   "updated": "2026-12-07",
   "en": {
     "title": "UI Animation Examples: UI Effects and Motion Graphics",
-    "description": "28 UI animation examples from launch films: dashboards, notification stacks, heartbeat lines, hand-drawn arrows. Copy a recipe into Claude Code or Codex.",
+    "description": "28 UI animation examples from launch films: dashboards, notification stacks, heartbeat lines, arrows. Copy a recipe into Claude Code, Codex or Cursor.",
     "h1": "UI animation examples from launch films",
     "short": "28 UI animations from real launch films. Open one and copy it to your agent.",
     "lede": "UI animation, also called UI motion or UI effects, shows an interface working: a cursor clicks, a card flips, a layout rearranges. These 28 recipes, including Siri-style glow, checkmark, skeleton loading, line graph, process and sound wave animations, are motion graphics examples from software launch films. Each film runs 10 to 11 seconds at 1920x1080, is built in code with HyperFrames and is shown next to the original clip, with frame timing for every push, click and state change.",
@@ -96,11 +96,11 @@
       },
       {
         "t": "h2",
-        "text": "How to make these with Claude Code or Codex"
+        "text": "How to make these with Claude Code, Codex or Cursor"
       },
       {
         "t": "p",
-        "text": "Install the Motionboard skill in Claude Code or Codex. Then paste the copy prompt from a recipe page, or ask the skill for a recipe by name and give it your product, logo and brand colors."
+        "text": "Install the Motionboard skill in Claude Code, Codex or Cursor. Then paste the copy prompt from a recipe page, or ask the skill for a recipe by name and give it your product, logo and brand colors."
       },
       {
         "t": "cmd",
@@ -135,7 +135,7 @@
   },
   "zh": {
     "title": "UI 动画示例：界面动效与动态图形",
-    "description": "28 个来自软件发布片的 UI 动画示例：仪表盘、通知堆叠、心跳曲线、手绘箭头等，附代码配方，可复制给 Claude Code 或 Codex。",
+    "description": "28 个来自软件发布片的 UI 动画示例：仪表盘、通知堆叠、心跳曲线、手绘箭头等，附代码配方，可复制给 Claude Code、Codex 或 Cursor。",
     "h1": "发布片里的 UI 动画示例",
     "short": "28 个发布片 UI 动画。点开一个，复制给你的 agent。",
     "lede": "UI 动画（也叫 UI 动效）展示界面在运行：光标点击、卡片翻转、布局重排。这 28 个配方（含 Siri 光效、对勾、骨架屏、折线图、流程和声波动画）是软件发布片里的动态图形示例。每个都是用 HyperFrames 写代码做出的 10 到 11 秒 1920x1080 短片，旁边附上原片，并标出每次推近、点击和状态变化的帧时间。",
@@ -226,11 +226,11 @@
       },
       {
         "t": "h2",
-        "text": "用 Claude Code 或 Codex 做出这些效果"
+        "text": "用 Claude Code、Codex 或 Cursor 做出这些效果"
       },
       {
         "t": "p",
-        "text": "在 Claude Code 或 Codex 里安装 Motionboard skill。之后可以粘贴配方页上的复制提示词，也可以直接按名字向 skill 要一个配方，并提供你的产品、logo 和品牌色。"
+        "text": "在 Claude Code、Codex 或 Cursor 里安装 Motionboard skill。之后可以粘贴配方页上的复制提示词，也可以直接按名字向 skill 要一个配方，并提供你的产品、logo 和品牌色。"
       },
       {
         "t": "cmd",

@@ -131,14 +131,14 @@
       "checked": "2026-11-26"
     },
     "title": "Rolling Credits: Example and Code Recipe",
-    "description": "End credits roll up at constant speed in two columns, then slow to a stop on a product lockup. Make it with Claude Code or Codex.",
+    "description": "End credits roll up at constant speed in two columns, then slow to a stop on a product lockup. Make it with Claude Code, Codex or Cursor.",
     "lede": "A column of credits rises on black: section headings with a short mint bar, each followed by role and name pairs split around a centre gutter. The roll runs at constant speed, slows to a stop, and the Release 3.0 line, the Juniper mark and the wordmark settle in the centre of the frame.",
     "name": "Rolling Credits",
     "ownName": "Release Credits",
     "body": [
       {
-        "h2": "How to make Rolling Credits with Claude Code or Codex",
-        "body": "Put one 1920px-wide column of credits in a layer with a vertical mask (transparent above 5% of the frame height, fully visible from 24% to 91%) and move it with a single y tween. Build five sections, each with a centred heading (Inter 700, 76px, a 130px block with a 56x4px mint bar) and 72px rows split at x=960 with 44px padding on each side: the role on the left in Inter 500 at 32px, #878c96, right-aligned; the name on the right in Inter 600 at 40px, #f4f5f7, left-aligned. Put the lockup block, 430px tall, 150px after the last row.\n\nStart the column at y=300 so the first heading is already on screen at 0s, and tween y to 540 minus the centre of the lockup block (about −1915px, a travel of about 2215px) over 8.2s with a function ease: constant speed of about 308px/s until 6.2s, then a linear velocity ramp to zero at 8.2s. Fade the names out 6.6–8.0s, raise the mint glow 6.6–8.2s and bring the tagline in at 7.3s over 0.7s with expo.out. The lockup then holds still for 2.4s.\n\nPress the copy button to send this recipe to Claude Code or Codex, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the column, the mask and the ease. Replace the sections, roles and names with your own team, the Release 3.0 line with your version, and swap the mint #5ad1a0 for your accent. With fewer rows the travel is shorter and the roll runs slower; add rows to speed it up. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
+        "h2": "How to make Rolling Credits with an AI coding agent",
+        "body": "Put one 1920px-wide column of credits in a layer with a vertical mask (transparent above 5% of the frame height, fully visible from 24% to 91%) and move it with a single y tween. Build five sections, each with a centred heading (Inter 700, 76px, a 130px block with a 56x4px mint bar) and 72px rows split at x=960 with 44px padding on each side: the role on the left in Inter 500 at 32px, #878c96, right-aligned; the name on the right in Inter 600 at 40px, #f4f5f7, left-aligned. Put the lockup block, 430px tall, 150px after the last row.\n\nStart the column at y=300 so the first heading is already on screen at 0s, and tween y to 540 minus the centre of the lockup block (about −1915px, a travel of about 2215px) over 8.2s with a function ease: constant speed of about 308px/s until 6.2s, then a linear velocity ramp to zero at 8.2s. Fade the names out 6.6–8.0s, raise the mint glow 6.6–8.2s and bring the tagline in at 7.3s over 0.7s with expo.out. The lockup then holds still for 2.4s.\n\nPress the copy button to send this recipe to Claude Code, Codex, Cursor or any coding agent, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the column, the mask and the ease. Replace the sections, roles and names with your own team, the Release 3.0 line with your version, and swap the mint #5ad1a0 for your accent. With fewer rows the travel is shorter and the roll runs slower; add rows to speed it up. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
       }
     ],
     "alt": "Design and Research credit headings over role and name pairs in two columns on black, with a mint bar under each heading.",
@@ -165,14 +165,14 @@
       "checked": "2026-11-30"
     },
     "title": "片尾字幕：示例与代码配方",
-    "description": "片尾字幕按固定速度向上滚动，职位和名字分列两侧，最后减速停在产品标识上。用 Claude Code 或 Codex 按免费配方做出这个片尾字幕。",
+    "description": "片尾字幕按固定速度向上滚动，职位和名字分列两侧，最后减速停在产品标识上。用 Claude Code、Codex 或 Cursor 按免费配方做出这个片尾字幕。",
     "lede": "黑底上一整列字幕向上升起：分组标题下带一小段薄荷绿横条，每组后面是在中缝两侧分开的职位和名字。字幕匀速滚动，随后减速停下，Release 3.0 一行、Juniper 符号和字标停在画面正中。",
     "name": "片尾字幕",
     "ownName": "发布片尾字幕",
     "body": [
       {
-        "h2": "用 Claude Code 或 Codex 做片尾字幕",
-        "body": "把一整列字幕放进一个带竖向蒙版的图层（画面高度 5% 以上透明，24% 到 91% 完全可见），只用一个 y 的 tween 移动它。做五个分组，每组一个居中的标题（Inter 700，76px，130px 高的标题块，带 56x4px 的薄荷绿横条），下面是 72px 高的行，在 x=960 处分开，两侧各 44px 内边距：左边职位 Inter 500，32px，#878c96，右对齐；右边名字 Inter 600，40px，#f4f5f7，左对齐。标识块高 430px，放在最后一行之后 150px。\n\n整列从 y=300 开始，0s 时第一个标题就已经在画面里；用 8.2s 把 y 补间到 540 减去标识块中心（约 −1915px，行程约 2215px），缓动用函数：6.2s 之前约 308px/s 匀速，之后速度线性降到零，8.2s 停下。名字 6.6–8.0s 淡出，薄荷绿光晕 6.6–8.2s 升起，标语 7.3s 起用 0.7s 以 expo.out 进来。标识之后保持静止 2.4s。\n\n点击复制按钮，把配方发给 Claude Code 或 Codex，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会做出整列字幕、蒙版和缓动。把分组、职位和名字换成你自己的团队，把 Release 3.0 一行换成你的版本号，把薄荷绿 #5ad1a0 换成你的强调色。行数变少，行程变短，滚动就变慢；加行可以让它变快。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
+        "h2": "用 AI 编程 agent 做片尾字幕",
+        "body": "把一整列字幕放进一个带竖向蒙版的图层（画面高度 5% 以上透明，24% 到 91% 完全可见），只用一个 y 的 tween 移动它。做五个分组，每组一个居中的标题（Inter 700，76px，130px 高的标题块，带 56x4px 的薄荷绿横条），下面是 72px 高的行，在 x=960 处分开，两侧各 44px 内边距：左边职位 Inter 500，32px，#878c96，右对齐；右边名字 Inter 600，40px，#f4f5f7，左对齐。标识块高 430px，放在最后一行之后 150px。\n\n整列从 y=300 开始，0s 时第一个标题就已经在画面里；用 8.2s 把 y 补间到 540 减去标识块中心（约 −1915px，行程约 2215px），缓动用函数：6.2s 之前约 308px/s 匀速，之后速度线性降到零，8.2s 停下。名字 6.6–8.0s 淡出，薄荷绿光晕 6.6–8.2s 升起，标语 7.3s 起用 0.7s 以 expo.out 进来。标识之后保持静止 2.4s。\n\n点击复制按钮，把配方发给 Claude Code、Codex、Cursor 等编程 agent，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会做出整列字幕、蒙版和缓动。把分组、职位和名字换成你自己的团队，把 Release 3.0 一行换成你的版本号，把薄荷绿 #5ad1a0 换成你的强调色。行数变少，行程变短，滚动就变慢；加行可以让它变快。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
       }
     ],
     "alt": "黑底上 Design 和 Research 两个分组标题，下面是左右两列的职位和名字，标题下有薄荷绿横条。",

@@ -4,10 +4,10 @@
   "path": "/guides/launch-video-examples/",
   "updated": "2026-11-26",
   "en": {
-    "title": "AI Launch Video Examples: 3 Claude Code Skills Compared",
-    "description": "Launch films made by three Claude Code skills (Motionboard, HyperFrames, brag) for the same three products, with input, wall time, renders and sound.",
-    "h1": "Product launch videos made by three Claude Code skills",
-    "lede": "Three Claude Code skills, the Motionboard skill, the HyperFrames skill from HeyGen and brag, each made a launch film for the same three products: ShotFrames, Fancy Fonts and Motionboard. Every tool got its default one-line input and only free local features were used, with no sign-in. All films were rendered at 1920×1080 and 30 fps on the same Windows GPU machine.",
+    "title": "AI Launch Video Examples: 3 AI Agent Skills Compared",
+    "description": "Launch films made by three AI agent skills (Motionboard, HyperFrames, brag) for the same three products, with input, wall time, renders and sound.",
+    "h1": "Product launch videos made by three AI agent skills",
+    "lede": "Three AI agent skills, the Motionboard skill, the HyperFrames skill from HeyGen and brag, each made a launch film for the same three products: ShotFrames, Fancy Fonts and Motionboard. Every tool got its default one-line input and only free local features were used, with no sign-in. All films were rendered at 1920×1080 and 30 fps on the same Windows GPU machine. All runs were made in Claude Code.",
     "blocks": [
       {
         "t": "p",
@@ -395,10 +395,10 @@
     ]
   },
   "zh": {
-    "title": "AI 产品宣传片示例：3 个 Claude Code 技能对比",
-    "description": "同样三个产品，Motionboard、HyperFrames、brag 三个 Claude Code 技能各做了一支宣传片，并排放在一起，附输入、耗时、渲染次数和声音。",
-    "h1": "三个 Claude Code 技能做的产品宣传片",
-    "lede": "Motionboard 技能、HeyGen 的 HyperFrames 技能和 brag 三个 Claude Code 技能，分别为同样三个产品做了宣传片：ShotFrames、Fancy Fonts 和 Motionboard。每个工具都用它默认的一句话输入，只用免费的本地功能，无需登录。所有影片都在同一台 Windows 显卡机器上以 1920×1080、30 fps 渲染。",
+    "title": "AI 产品宣传片示例：3 个 AI Agent 技能对比",
+    "description": "同样三个产品，Motionboard、HyperFrames、brag 三个 AI agent 技能各做了一支宣传片，并排放在一起，附输入、耗时、渲染次数和声音。",
+    "h1": "三个 AI agent 技能做的产品宣传片",
+    "lede": "Motionboard 技能、HeyGen 的 HyperFrames 技能和 brag 三个 AI agent 技能，分别为同样三个产品做了宣传片：ShotFrames、Fancy Fonts 和 Motionboard。每个工具都用它默认的一句话输入，只用免费的本地功能，无需登录。所有影片都在同一台 Windows 显卡机器上以 1920×1080、30 fps 渲染。所有运行都在 Claude Code 里完成。",
     "blocks": [
       {
         "t": "p",

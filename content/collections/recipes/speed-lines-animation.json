@@ -131,14 +131,14 @@
       "checked": "2026-12-05"
     },
     "title": "Speed Lines Animation: Example and Code Recipe",
-    "description": "Manga speed lines and radial focus lines around a phone that slams at the camera, with an inverted impact frame. Make it with Claude Code or Codex.",
+    "description": "Manga speed lines and radial focus lines around a phone that slams at the camera, with an inverted impact frame. Make it with Claude Code, Codex or Cursor.",
     "lede": "On white paper, black speed lines stream right to left while a red Dash phone streaks in from the right and stops in the centre. The phone pulls back and slams forward into a burst of radial focus lines, with two inverted frames and a shake at the hit. A 12 MIN! caption lands beside it, the lines retract, a halftone dot field fades in and the Dash lockup settles.",
     "name": "Speed Lines Animation",
     "ownName": "Speed Slam",
     "body": [
       {
-        "h2": "How to make a Speed Lines Animation with Claude Code or Codex",
-        "body": "Draw the lines on one canvas from a seeded random generator keyed on the frame index, and redraw them every 2 frames so they flicker like inked pages. Beat 1 (0–2.4s) is 64 tapered horizontal streaks, 2–11px thick and 160–1060px long, running right to left at 2800–8200px/s, with the 420x860px Dash phone sliding in over 0.3–1.3s on a quartic ease-out and a horizontal blur of 0.014 × its speed. Beat 2 starts at 2.4s: the background switches to 132 radial wedges with tips at 440px × the phone scale from its centre, and the phone slams from 0.8 to 1.12 over 2.4–2.667s on a cubic ease-in while the wedges rush in from twice the radius.\n\nPut two inverted frames (background #0a0a0a, white lines 1.6x wider) on the largest scale, frames 80 and 81, then settle the phone to 1.0 over 2.733–3.3s and shake the whole layer by 26px with exp(−6.5t) decay. Let the lines breathe ±4% from 3.4s. At 4.55–5.1s slide the phone 260px left and let the line centre follow, then slam the caption 12 MIN! (150px, weight 800 italic, red with a black stroke, shadow and white halo) at 5.0–5.2s from 2.8x to 0.92x and hold it to 6.7s. Retract the lines over 6.6–7.3s, take the phone and caption out, and fade in a halftone grid over 7.0–8.2s.\n\nPress the copy button to send this recipe to Claude Code or Codex, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the phone screen, the canvas lines and the render function. Start the lockup at 7.35s with a red mark scaling from 1.8x, the word Dash at 140px and a 44px tagline, all settled by 8.5s. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
+        "h2": "How to make a Speed Lines Animation with an AI coding agent",
+        "body": "Draw the lines on one canvas from a seeded random generator keyed on the frame index, and redraw them every 2 frames so they flicker like inked pages. Beat 1 (0–2.4s) is 64 tapered horizontal streaks, 2–11px thick and 160–1060px long, running right to left at 2800–8200px/s, with the 420x860px Dash phone sliding in over 0.3–1.3s on a quartic ease-out and a horizontal blur of 0.014 × its speed. Beat 2 starts at 2.4s: the background switches to 132 radial wedges with tips at 440px × the phone scale from its centre, and the phone slams from 0.8 to 1.12 over 2.4–2.667s on a cubic ease-in while the wedges rush in from twice the radius.\n\nPut two inverted frames (background #0a0a0a, white lines 1.6x wider) on the largest scale, frames 80 and 81, then settle the phone to 1.0 over 2.733–3.3s and shake the whole layer by 26px with exp(−6.5t) decay. Let the lines breathe ±4% from 3.4s. At 4.55–5.1s slide the phone 260px left and let the line centre follow, then slam the caption 12 MIN! (150px, weight 800 italic, red with a black stroke, shadow and white halo) at 5.0–5.2s from 2.8x to 0.92x and hold it to 6.7s. Retract the lines over 6.6–7.3s, take the phone and caption out, and fade in a halftone grid over 7.0–8.2s.\n\nPress the copy button to send this recipe to Claude Code, Codex, Cursor or any coding agent, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the phone screen, the canvas lines and the render function. Start the lockup at 7.35s with a red mark scaling from 1.8x, the word Dash at 140px and a 44px tagline, all settled by 8.5s. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
       }
     ],
     "alt": "A red Dash phone reading On the way inside a ring of black radial focus lines, with a red 12 MIN! caption beside it.",
@@ -165,14 +165,14 @@
       "checked": "2026-12-06"
     },
     "title": "速度线动画：示例与代码配方",
-    "description": "漫画速度线和集中线配合手机撞向镜头：横线飞过，放射线收束，两帧反相冲击。用 Claude Code 或 Codex 按免费配方做出速度线动画。",
+    "description": "漫画速度线和集中线配合手机撞向镜头：横线飞过，放射线收束，两帧反相冲击。用 Claude Code、Codex 或 Cursor 按免费配方做出速度线动画。",
     "lede": "白纸上，黑色速度线从右向左飞过，红色的 Dash 手机从右侧冲进来停在中央。手机后撤再撞向镜头，背景换成放射状集中线，撞击时有两帧反相和一次抖动。「12 MIN!」撞到手机旁边，线条收回，网点淡入，Dash 字标落定。",
     "name": "速度线动画",
     "ownName": "速度线冲击",
     "body": [
       {
-        "h2": "用 Claude Code 或 Codex 做速度线动画",
-        "body": "把线条画在一个 canvas 上，用按帧号取种子的随机数生成，每 2 帧重画一次，让它们像墨线页面那样闪动。第 1 段（0–2.4s）是 64 条渐细的横向速度线，粗 2–11px、长 160–1060px，以 2800–8200px/s 从右向左流过，420x860px 的 Dash 手机 0.3–1.3s 用四次方缓出滑入，并加上等于速度 0.014 倍的横向模糊。第 2 段从 2.4s 开始：背景切换为 132 条放射楔形线，尖端在距手机中心 440px × 手机缩放处，手机在 2.4–2.667s 用三次方缓入从 0.8 撞到 1.12，楔形线同时从两倍半径向内收。\n\n在最大缩放处放两帧反相（第 80、81 帧，背景 #0a0a0a，白线加宽到 1.6 倍），然后手机在 2.733–3.3s 回落到 1.0，整层按 26px、exp(−6.5t) 衰减抖动。3.4s 起让线条 ±4% 呼吸。4.55–5.1s 手机向左移 260px，线条中心跟着移，5.0–5.2s 文字「12 MIN!」（150px，800 粗斜体，红色加黑色描边、阴影和白色外边）从 2.8 倍撞到 0.92 倍，保持到 6.7s。6.6–7.3s 收回线条，让手机和文字离场，7.0–8.2s 淡入网点网格。\n\n点击复制按钮，把配方发给 Claude Code 或 Codex，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会做出手机界面、canvas 线条和 render 函数。7.35s 开始字标：红色标志从 1.8 倍缩入，140px 的 Dash 和 44px 的标语，8.5s 前全部落定。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
+        "h2": "用 AI 编程 agent 做速度线动画",
+        "body": "把线条画在一个 canvas 上，用按帧号取种子的随机数生成，每 2 帧重画一次，让它们像墨线页面那样闪动。第 1 段（0–2.4s）是 64 条渐细的横向速度线，粗 2–11px、长 160–1060px，以 2800–8200px/s 从右向左流过，420x860px 的 Dash 手机 0.3–1.3s 用四次方缓出滑入，并加上等于速度 0.014 倍的横向模糊。第 2 段从 2.4s 开始：背景切换为 132 条放射楔形线，尖端在距手机中心 440px × 手机缩放处，手机在 2.4–2.667s 用三次方缓入从 0.8 撞到 1.12，楔形线同时从两倍半径向内收。\n\n在最大缩放处放两帧反相（第 80、81 帧，背景 #0a0a0a，白线加宽到 1.6 倍），然后手机在 2.733–3.3s 回落到 1.0，整层按 26px、exp(−6.5t) 衰减抖动。3.4s 起让线条 ±4% 呼吸。4.55–5.1s 手机向左移 260px，线条中心跟着移，5.0–5.2s 文字「12 MIN!」（150px，800 粗斜体，红色加黑色描边、阴影和白色外边）从 2.8 倍撞到 0.92 倍，保持到 6.7s。6.6–7.3s 收回线条，让手机和文字离场，7.0–8.2s 淡入网点网格。\n\n点击复制按钮，把配方发给 Claude Code、Codex、Cursor 等编程 agent，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会做出手机界面、canvas 线条和 render 函数。7.35s 开始字标：红色标志从 1.8 倍缩入，140px 的 Dash 和 44px 的标语，8.5s 前全部落定。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
       }
     ],
     "alt": "红色的 Dash 手机显示 On the way，周围是一圈黑色放射集中线，旁边有红色的 12 MIN! 字样。",

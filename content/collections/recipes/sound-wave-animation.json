@@ -144,14 +144,14 @@
       "checked": "2026-11-26"
     },
     "title": "Sound Wave Animation: Example and Code Recipe",
-    "description": "A mic button widens into a pill with a live waveform and transcript, then a note card and audio players appear. Make it with Claude Code or Codex.",
+    "description": "A mic button widens into a pill with a live waveform and transcript, then a note card and audio players appear. Make it with Claude Code, Codex or Cursor.",
     "lede": "A round mic button is clicked and widens into a pill with a live waveform, a record dot and a timer, while a transcript appears word by word above it. The pill then collapses into a note card, three audio player cards stack in with a playhead sweeping the first, and the Echo lockup follows.",
     "name": "Sound Wave Animation",
     "ownName": "Voice Note Pill",
     "body": [
       {
-        "h2": "How to make a Sound Wave Animation with Claude Code or Codex",
-        "body": "Draw the waveform from time. Give 11 words a start and a length (Remind at 1.75s for 0.30s, Friday at 4.45s for 0.40s), shape each as sin(pi·u)^0.6 times a syllable factor and sample the level every 1/15s, so 62 bars 6px wide with a 5px gap scroll left every 2 frames and reach 130px at the loudest word. The pill opens at 0.95s over 0.75s with expo.inOut from a 160px mic button to 1100x180px; the timer reads 0:03 at 4.6s. Reveal each transcript word 0.14s after its swell over 0.3s with power2.out, from grey #8b8b95 to #f4f4f6, and keep every word in the layout from the start so the line never shifts.\n\nEnd the listening with a click. The cursor reaches the stop button at 5.0s and clicks at 5.05s, the bars are already flat, and the pill morphs for 0.8s with power3.inOut into a 1200x250px note card at top 154px. Three player cards 1200x150px enter at 6.0s, 6.18s and 6.36s with expo.out. Press play on the first at 6.65s and sweep a 3px playhead linearly from 6.75s to 7.95s to 72%, turning the bars it passes coral #ff5b45; leave the second card paused at 34%.\n\nPress the copy button to send this recipe to Claude Code or Codex, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the pill, the envelope, the transcript and the cards from your own sentence and note titles. Clear the scene at 7.95s and hold the Echo lockup from 8.8s for 2.2s. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
+        "h2": "How to make a Sound Wave Animation with an AI coding agent",
+        "body": "Draw the waveform from time. Give 11 words a start and a length (Remind at 1.75s for 0.30s, Friday at 4.45s for 0.40s), shape each as sin(pi·u)^0.6 times a syllable factor and sample the level every 1/15s, so 62 bars 6px wide with a 5px gap scroll left every 2 frames and reach 130px at the loudest word. The pill opens at 0.95s over 0.75s with expo.inOut from a 160px mic button to 1100x180px; the timer reads 0:03 at 4.6s. Reveal each transcript word 0.14s after its swell over 0.3s with power2.out, from grey #8b8b95 to #f4f4f6, and keep every word in the layout from the start so the line never shifts.\n\nEnd the listening with a click. The cursor reaches the stop button at 5.0s and clicks at 5.05s, the bars are already flat, and the pill morphs for 0.8s with power3.inOut into a 1200x250px note card at top 154px. Three player cards 1200x150px enter at 6.0s, 6.18s and 6.36s with expo.out. Press play on the first at 6.65s and sweep a 3px playhead linearly from 6.75s to 7.95s to 72%, turning the bars it passes coral #ff5b45; leave the second card paused at 34%.\n\nPress the copy button to send this recipe to Claude Code, Codex, Cursor or any coding agent, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the pill, the envelope, the transcript and the cards from your own sentence and note titles. Clear the scene at 7.95s and hold the Echo lockup from 8.8s for 2.2s. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
       }
     ],
     "alt": "A dark pill with a live white waveform, a red record dot and a 0:03 timer under the transcript of a voice note.",
@@ -178,14 +178,14 @@
       "checked": "2026-12-01"
     },
     "title": "声波动画：示例与代码配方",
-    "description": "麦克风按钮展开成带实时声波和转写文字的胶囊，收成笔记卡后，音频播放卡依次进场。用 Claude Code 或 Codex 按免费配方做出这个声波动画。",
+    "description": "麦克风按钮展开成带实时声波和转写文字的胶囊，收成笔记卡后，音频播放卡依次进场。用 Claude Code、Codex 或 Cursor 按免费配方做出这个声波动画。",
     "lede": "点击圆形麦克风按钮，它展开成带实时声波、录音红点和计时器的胶囊，上方的转写文字逐词出现；胶囊随后收成一张笔记卡，三张音频播放卡叠进来，播放头扫过第一张，最后是 Echo 字标。",
     "name": "声波动画",
     "ownName": "语音胶囊",
     "body": [
       {
-        "h2": "用 Claude Code 或 Codex 做声波动画",
-        "body": "声波要由时间画出来。给 11 个词各设一个起点和长度（Remind 1.75s 起、长 0.30s，Friday 4.45s 起、长 0.40s），每个词用 sin(pi·u)^0.6 乘音节系数，每 1/15s 取一次音量，62 根宽 6px、间距 5px 的柱每 2 帧向左滚一格，最响的词里升到 130px。胶囊 0.95s 开始，用 0.75s 和 expo.inOut 从 160px 的麦克风按钮展开成 1100x180px；计时器 4.6s 显示 0:03。每个转写词在声波起伏后 0.14s 用 0.3s、power2.out 出现，颜色从灰 #8b8b95 变到 #f4f4f6，所有词从一开始就在排版里，整行不会跳动。\n\n用一次点击结束收音。光标 5.0s 到达停止按钮，5.05s 点击，此时声波柱已经归平，胶囊用 0.8s 和 power3.inOut 变形成顶部 154px、1200x250px 的笔记卡。三张 1200x150px 的播放卡在 6.0s、6.18s、6.36s 用 expo.out 进场。6.65s 按下第一张的播放，一条 3px 的播放头 6.75s 到 7.95s 线性走到 72%，经过的柱变成珊瑚色 #ff5b45；第二张停在 34%。\n\n点击复制按钮，把配方发给 Claude Code 或 Codex，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会按你自己的句子和笔记标题做出胶囊、包络、转写文字和卡片。7.95s 清空场景，8.8s 起 Echo 字标保持 2.2s。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
+        "h2": "用 AI 编程 agent 做声波动画",
+        "body": "声波要由时间画出来。给 11 个词各设一个起点和长度（Remind 1.75s 起、长 0.30s，Friday 4.45s 起、长 0.40s），每个词用 sin(pi·u)^0.6 乘音节系数，每 1/15s 取一次音量，62 根宽 6px、间距 5px 的柱每 2 帧向左滚一格，最响的词里升到 130px。胶囊 0.95s 开始，用 0.75s 和 expo.inOut 从 160px 的麦克风按钮展开成 1100x180px；计时器 4.6s 显示 0:03。每个转写词在声波起伏后 0.14s 用 0.3s、power2.out 出现，颜色从灰 #8b8b95 变到 #f4f4f6，所有词从一开始就在排版里，整行不会跳动。\n\n用一次点击结束收音。光标 5.0s 到达停止按钮，5.05s 点击，此时声波柱已经归平，胶囊用 0.8s 和 power3.inOut 变形成顶部 154px、1200x250px 的笔记卡。三张 1200x150px 的播放卡在 6.0s、6.18s、6.36s 用 expo.out 进场。6.65s 按下第一张的播放，一条 3px 的播放头 6.75s 到 7.95s 线性走到 72%，经过的柱变成珊瑚色 #ff5b45；第二张停在 34%。\n\n点击复制按钮，把配方发给 Claude Code、Codex、Cursor 等编程 agent，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会按你自己的句子和笔记标题做出胶囊、包络、转写文字和卡片。7.95s 清空场景，8.8s 起 Echo 字标保持 2.2s。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
       }
     ],
     "alt": "深色胶囊里是实时的白色声波、红色录音点和 0:03 的计时器，上方是语音笔记的转写文字。",

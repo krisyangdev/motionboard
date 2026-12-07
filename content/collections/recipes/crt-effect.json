@@ -138,14 +138,14 @@
       "checked": "2026-12-03"
     },
     "title": "CRT Effect: Example and Code Recipe",
-    "description": "A CRT power-on, amber phosphor terminal and power-off, with scanlines, phosphor mask and bloom. Make it with Claude Code or Codex.",
+    "description": "A CRT power-on, amber phosphor terminal and power-off, with scanlines, phosphor mask and bloom. Make it with Claude Code, Codex or Cursor.",
     "lede": "A black screen lights as a bright line that opens into an amber terminal. A deploy command types, a progress bar fills and two check lines appear under scanlines and a soft glow. The picture then collapses to a line and a dot, and the Termloop lockup lights up on the dark glass.",
     "name": "CRT Effect",
     "ownName": "CRT Power Cycle",
     "body": [
       {
-        "h2": "How to make a CRT Effect with Claude Code or Codex",
-        "body": "Build the picture clean, then add each CRT signal as its own layer. Use 2px black scanlines at 34% on a 4px period, a 3px red, green and blue stripe mask with multiply blending, two blurred copies of the picture for bloom (6px at 50% and 26px at 60%, screen blending), a red copy 1px left and a blue copy 1px right, edge darkening plus a 130px inner shadow, and a ±1.5% flicker. Put the picture in a 1600x900px glass with a 110px by 90px radius inside a 1800x1020px bezel. Leave out snow, noise bars and tracking errors, so the text stays readable at 40px and the look stays apart from VHS and TV static.\n\nPower it on and off with transforms. At 0.3s an 8px line grows across the glass in 0.18s with expo.out. At 0.5s the picture opens from a line to 105% height in 0.34s and settles to 100% in 0.16s while a white layer fades out. Type the terminal from timeline time: the TERMLOOP title from 1.0s, the command $ termloop deploy --prod at 1.9s, a 26-character bar from 3.0s to 3.85s and the check lines at 3.95s and 4.15s. At 5.6s squash the picture to a line in 0.25s with power2.in, shrink the line to a dot in 0.3s with power3.in, and fade the dot with a 240px afterglow.\n\nPress the copy button to send this recipe to Claude Code or Codex, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the bezel, the glass, the effect layers and the terminal. Light the lockup on the same dark glass from 7.1s: the mark first, the word Termloop letter by letter from 7.3s and the tagline at 7.95s. Stop the flicker and the refresh band before it, and hold everything still from 8.45s. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
+        "h2": "How to make a CRT Effect with an AI coding agent",
+        "body": "Build the picture clean, then add each CRT signal as its own layer. Use 2px black scanlines at 34% on a 4px period, a 3px red, green and blue stripe mask with multiply blending, two blurred copies of the picture for bloom (6px at 50% and 26px at 60%, screen blending), a red copy 1px left and a blue copy 1px right, edge darkening plus a 130px inner shadow, and a ±1.5% flicker. Put the picture in a 1600x900px glass with a 110px by 90px radius inside a 1800x1020px bezel. Leave out snow, noise bars and tracking errors, so the text stays readable at 40px and the look stays apart from VHS and TV static.\n\nPower it on and off with transforms. At 0.3s an 8px line grows across the glass in 0.18s with expo.out. At 0.5s the picture opens from a line to 105% height in 0.34s and settles to 100% in 0.16s while a white layer fades out. Type the terminal from timeline time: the TERMLOOP title from 1.0s, the command $ termloop deploy --prod at 1.9s, a 26-character bar from 3.0s to 3.85s and the check lines at 3.95s and 4.15s. At 5.6s squash the picture to a line in 0.25s with power2.in, shrink the line to a dot in 0.3s with power3.in, and fade the dot with a 240px afterglow.\n\nPress the copy button to send this recipe to Claude Code, Codex, Cursor or any coding agent, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the bezel, the glass, the effect layers and the terminal. Light the lockup on the same dark glass from 7.1s: the mark first, the word Termloop letter by letter from 7.3s and the tagline at 7.95s. Stop the flicker and the refresh band before it, and hold everything still from 8.45s. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
       }
     ],
     "alt": "An amber terminal on a curved CRT screen with scanlines, showing the TERMLOOP title and a deploy command.",
@@ -172,14 +172,14 @@
       "checked": "2026-12-07"
     },
     "title": "CRT 效果：示例与代码配方",
-    "description": "显像管屏幕开机亮线、琥珀色终端、关机收成光点，带扫描线、荧光粉栅格和辉光。用 Claude Code 或 Codex 按免费配方做出这个 CRT 效果。",
+    "description": "显像管屏幕开机亮线、琥珀色终端、关机收成光点，带扫描线、荧光粉栅格和辉光。用 Claude Code、Codex 或 Cursor 按免费配方做出这个 CRT 效果。",
     "lede": "黑屏先亮起一条亮线，再展开成琥珀色终端。一条部署命令敲出，进度条填满，两行打勾结果出现，画面上有扫描线和柔光。随后画面收成一条线、一个光点，Termloop 字标在暗玻璃上亮起。",
     "name": "CRT 效果",
     "ownName": "显像管开关机",
     "body": [
       {
-        "h2": "用 Claude Code 或 Codex 做 CRT 效果",
-        "body": "先把画面做干净，再把每个 CRT 特征做成独立图层。扫描线每 4px 一条、2px、黑 34%；3px 的红绿蓝竖条栅格用正片叠底；辉光用画面的两份模糊副本（6px 50% 和 26px 60%，滤色混合）；红色副本向左 1px，蓝色副本向右 1px；边缘变暗加 130px 的内阴影；再加 ±1.5% 的闪烁。画面放在 1600x900px、圆角 110px x 90px 的玻璃里，玻璃在 1800x1020px 的外框中。不用雪花、噪点条和跟踪错误，这样 40px 的字依然清楚，也和录像带、电视雪花两种风格分得开。\n\n开机和关机用变换来做。0.3s 一条 8px 的亮线用 0.18s（expo.out）长满玻璃宽度；0.5s 画面用 0.34s 从一条线展开到 105% 高度，再用 0.16s 回到 100%，白屏同时淡出。终端按时间线时间敲出：1.0s 起出现标题 TERMLOOP，1.9s 敲命令 $ termloop deploy --prod，3.0–3.85s 填满一个 26 格的进度条，3.95s 和 4.15s 出现两行打勾结果。5.6s 用 0.25s（power2.in）把画面压成一条线，再用 0.3s（power3.in）把线收成光点，光点带着 240px 的余晖淡出。\n\n点击复制按钮，把配方发给 Claude Code 或 Codex，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会做出外框、玻璃、效果图层和终端。7.1s 起字标在同一块暗玻璃上亮起：先是图形，7.3s 起 Termloop 逐个字母点亮，7.95s 出现标语。闪烁和刷新带在这之前就停掉，8.45s 起所有东西都保持不动。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
+        "h2": "用 AI 编程 agent 做 CRT 效果",
+        "body": "先把画面做干净，再把每个 CRT 特征做成独立图层。扫描线每 4px 一条、2px、黑 34%；3px 的红绿蓝竖条栅格用正片叠底；辉光用画面的两份模糊副本（6px 50% 和 26px 60%，滤色混合）；红色副本向左 1px，蓝色副本向右 1px；边缘变暗加 130px 的内阴影；再加 ±1.5% 的闪烁。画面放在 1600x900px、圆角 110px x 90px 的玻璃里，玻璃在 1800x1020px 的外框中。不用雪花、噪点条和跟踪错误，这样 40px 的字依然清楚，也和录像带、电视雪花两种风格分得开。\n\n开机和关机用变换来做。0.3s 一条 8px 的亮线用 0.18s（expo.out）长满玻璃宽度；0.5s 画面用 0.34s 从一条线展开到 105% 高度，再用 0.16s 回到 100%，白屏同时淡出。终端按时间线时间敲出：1.0s 起出现标题 TERMLOOP，1.9s 敲命令 $ termloop deploy --prod，3.0–3.85s 填满一个 26 格的进度条，3.95s 和 4.15s 出现两行打勾结果。5.6s 用 0.25s（power2.in）把画面压成一条线，再用 0.3s（power3.in）把线收成光点，光点带着 240px 的余晖淡出。\n\n点击复制按钮，把配方发给 Claude Code、Codex、Cursor 等编程 agent，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会做出外框、玻璃、效果图层和终端。7.1s 起字标在同一块暗玻璃上亮起：先是图形，7.3s 起 Termloop 逐个字母点亮，7.95s 出现标语。闪烁和刷新带在这之前就停掉，8.45s 起所有东西都保持不动。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
       }
     ],
     "alt": "弯曲的显像管屏幕上，琥珀色终端带着扫描线，显示 TERMLOOP 标题和部署命令。",

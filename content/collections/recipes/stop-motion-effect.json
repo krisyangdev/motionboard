@@ -138,14 +138,14 @@
       "checked": "2026-12-05"
     },
     "title": "Stop Motion Effect: Example and Code Recipe",
-    "description": "Clay balls roll in, press into a speaker, hop and spell its name in clay letters at 12 poses a second. Make it with Claude Code or Codex.",
+    "description": "Clay balls roll in, press into a speaker, hop and spell its name in clay letters at 12 poses a second. Make it with Claude Code, Codex or Cursor.",
     "lede": "Five clay balls roll onto a paper backdrop, bump together and press into one coral clay speaker. The speaker hops twice and two sound arcs pop out, then the clay letters of Pebble drop in beside it and the tagline Sound you can hold. appears.",
     "name": "Stop Motion Effect",
     "ownName": "Clay Build",
     "body": [
       {
-        "h2": "How to make a Stop Motion Effect with Claude Code or Codex",
-        "body": "Quantize time, not the tweens. Compute every pose in one draw(t) function and call it from the onUpdate of a paused GSAP timeline with t = floor(t × 12) / 12, so every pose holds for 2–3 frames at 30fps. On each step add a seeded hand-placed jitter to every object (±1.5px, ±1.2px, ±0.6°) and switch an feTurbulence plus feDisplacementMap filter (scale 8, 2 octaves) between 8 seeds, so even a still object boils a little. Draw the clay as matte radial gradients with a few thumbprint dimples and no gloss, on a #d9d5cf to #f0eeea paper sweep with a floor line at y=720.\n\nGive the motion the weight of clay. Five balls roll in 0–2.2s with 1 − (1 − k)^1.5 and squash by 15% where they arrive, the neighbour by 10% 0.083s later, using amp × exp(−7dt) × cos(15dt). From 2.5s they squish to 1.3 × 0.62; at 3.0s swap the flat coral ball for a 512x420px speaker body at 0.5 × 0.3 and grow it with ease-out-back over 3.0–4.0s while the other balls shrink. Press in a darker fabric band and light a #ffe0b5 ring by 5.05s, then hop 170px at 5.25–5.65s and 130px at 6.15–6.5s with a squash on each landing, popping a yellow and a teal sound arc on the landing steps.\n\nPress the copy button to send this recipe to Claude Code or Codex, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the clay shapes, the wobble filter and the stepped timeline. Move the speaker left over 6.9–7.3s and start the letters only after it has landed: six 170px letters drop from 7.35s, one every 0.14s, with their own displacement of 2 so the counters of e and b stay open, and the tagline at 52px steps in by 8.55s. Stop the jitter at 8.6s so the lockup holds still. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
+        "h2": "How to make a Stop Motion Effect with an AI coding agent",
+        "body": "Quantize time, not the tweens. Compute every pose in one draw(t) function and call it from the onUpdate of a paused GSAP timeline with t = floor(t × 12) / 12, so every pose holds for 2–3 frames at 30fps. On each step add a seeded hand-placed jitter to every object (±1.5px, ±1.2px, ±0.6°) and switch an feTurbulence plus feDisplacementMap filter (scale 8, 2 octaves) between 8 seeds, so even a still object boils a little. Draw the clay as matte radial gradients with a few thumbprint dimples and no gloss, on a #d9d5cf to #f0eeea paper sweep with a floor line at y=720.\n\nGive the motion the weight of clay. Five balls roll in 0–2.2s with 1 − (1 − k)^1.5 and squash by 15% where they arrive, the neighbour by 10% 0.083s later, using amp × exp(−7dt) × cos(15dt). From 2.5s they squish to 1.3 × 0.62; at 3.0s swap the flat coral ball for a 512x420px speaker body at 0.5 × 0.3 and grow it with ease-out-back over 3.0–4.0s while the other balls shrink. Press in a darker fabric band and light a #ffe0b5 ring by 5.05s, then hop 170px at 5.25–5.65s and 130px at 6.15–6.5s with a squash on each landing, popping a yellow and a teal sound arc on the landing steps.\n\nPress the copy button to send this recipe to Claude Code, Codex, Cursor or any coding agent, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the clay shapes, the wobble filter and the stepped timeline. Move the speaker left over 6.9–7.3s and start the letters only after it has landed: six 170px letters drop from 7.35s, one every 0.14s, with their own displacement of 2 so the counters of e and b stay open, and the tagline at 52px steps in by 8.55s. Stop the jitter at 8.6s so the lockup holds still. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
       }
     ],
     "alt": "Coral clay speaker with a fabric band and a lit ring on a light paper backdrop, with two sound arcs beside it.",
@@ -172,14 +172,14 @@
       "checked": "2026-12-06"
     },
     "title": "定格动画效果：示例与代码配方",
-    "description": "黏土球滚进画面、压成一台音箱、跳两下，再用黏土字母拼出名字，全片每秒 12 格。用 Claude Code 或 Codex 按免费配方做出这个定格动画效果。",
+    "description": "黏土球滚进画面、压成一台音箱、跳两下，再用黏土字母拼出名字，全片每秒 12 格。用 Claude Code、Codex 或 Cursor 按免费配方做出这个定格动画效果。",
     "lede": "五个黏土球滚到纸背景上，撞在一起，压成一台珊瑚色的黏土音箱；音箱跳两下，弹出两道声波弧线，接着 Pebble 的黏土字母落在它旁边，标语 Sound you can hold. 出现。",
     "name": "定格动画效果",
     "ownName": "黏土音箱成形",
     "body": [
       {
-        "h2": "用 Claude Code 或 Codex 做定格动画效果",
-        "body": "量化的是时间，不是补间。把每个姿势放进一个 draw(t) 函数，从暂停的 GSAP 时间线的 onUpdate 里调用，t = floor(t × 12) / 12，这样 30fps 下每个姿势保持 2–3 帧。每一步给每个物体加一个带种子的手摆抖动（±1.5px、±1.2px、±0.6°），并让 feTurbulence 加 feDisplacementMap 滤镜（scale 8，2 个倍频）在 8 个种子之间切换，这样静止的物体也会轻轻“沸腾”。黏土用哑光径向渐变加几个指纹压痕来画，不要高光，背景是 #d9d5cf 到 #f0eeea 的纸背景，地面线在 y=720。\n\n动作要有黏土的重量。五个球用 1 − (1 − k)^1.5 在 0–2.2s 滚入，到达处压扁 15%，邻居 0.083s 后压扁 10%，公式 amp × exp(−7dt) × cos(15dt)。2.5s 起它们挤压到 1.3 × 0.62；3.0s 把压扁的珊瑚球换成 0.5 × 0.3 的 512x420px 音箱主体，3.0–4.0s 用 ease-out-back 长出来，同时其他球缩没。压入一条更深的织物带，5.05s 前点亮 #ffe0b5 的环，然后 5.25–5.65s 跳 170px，6.15–6.5s 跳 130px，每次落地压扁，并在落地那一步弹出黄色和青绿色的声波弧线。\n\n点击复制按钮，把配方发给 Claude Code 或 Codex，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会做出黏土形体、抖形滤镜和分步时间线。6.9–7.3s 把音箱移到左边，等它落稳之后才开始放字母：六个 170px 的字母从 7.35s 起每 0.14s 掉一个，用单独的位移 2，让 e 和 b 的内孔保持张开，52px 的标语 8.55s 前出现。8.6s 停止抖动，让字标静止。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
+        "h2": "用 AI 编程 agent 做定格动画效果",
+        "body": "量化的是时间，不是补间。把每个姿势放进一个 draw(t) 函数，从暂停的 GSAP 时间线的 onUpdate 里调用，t = floor(t × 12) / 12，这样 30fps 下每个姿势保持 2–3 帧。每一步给每个物体加一个带种子的手摆抖动（±1.5px、±1.2px、±0.6°），并让 feTurbulence 加 feDisplacementMap 滤镜（scale 8，2 个倍频）在 8 个种子之间切换，这样静止的物体也会轻轻“沸腾”。黏土用哑光径向渐变加几个指纹压痕来画，不要高光，背景是 #d9d5cf 到 #f0eeea 的纸背景，地面线在 y=720。\n\n动作要有黏土的重量。五个球用 1 − (1 − k)^1.5 在 0–2.2s 滚入，到达处压扁 15%，邻居 0.083s 后压扁 10%，公式 amp × exp(−7dt) × cos(15dt)。2.5s 起它们挤压到 1.3 × 0.62；3.0s 把压扁的珊瑚球换成 0.5 × 0.3 的 512x420px 音箱主体，3.0–4.0s 用 ease-out-back 长出来，同时其他球缩没。压入一条更深的织物带，5.05s 前点亮 #ffe0b5 的环，然后 5.25–5.65s 跳 170px，6.15–6.5s 跳 130px，每次落地压扁，并在落地那一步弹出黄色和青绿色的声波弧线。\n\n点击复制按钮，把配方发给 Claude Code、Codex、Cursor 等编程 agent，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会做出黏土形体、抖形滤镜和分步时间线。6.9–7.3s 把音箱移到左边，等它落稳之后才开始放字母：六个 170px 的字母从 7.35s 起每 0.14s 掉一个，用单独的位移 2，让 e 和 b 的内孔保持张开，52px 的标语 8.55s 前出现。8.6s 停止抖动，让字标静止。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
       }
     ],
     "alt": "浅色纸背景上的珊瑚色黏土音箱，带织物带和亮环，旁边是两道声波弧线。",

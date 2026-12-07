@@ -138,14 +138,14 @@
       "checked": "2026-11-26"
     },
     "title": "Rotating Text Animation: Example and Code Recipe",
-    "description": "A phrase inside a sentence rolls vertically through six options, the pill resizing to fit each. Make it with Claude Code or Codex.",
+    "description": "A phrase inside a sentence rolls vertically through six options, the pill resizing to fit each. Make it with Claude Code, Codex or Cursor.",
     "lede": "One sentence, One AI tool to, ends in a pill whose phrase rolls up and out with a short blur while the next one rolls in from below. The pill resizes to each phrase, the last roll lands on do it all, and the sentence moves up for the Quire lockup.",
     "name": "Rotating Text Animation",
     "ownName": "Word Roll",
     "body": [
       {
-        "h2": "How to make a Rotating Text Animation with Claude Code or Codex",
-        "body": "Keep the sentence fixed and change only one phrase inside a pill. Set the line in Inter 600 at 100px on a flex row centred on the frame, then stack six phrases inside the pill in a window that clips only at the top and bottom edges (write docs, plan sprints, answer questions, draft emails, sum up meetings, do it all). Measure each phrase once with a hidden span and set the pill width to that width plus 92px. Five rolls of 0.46s start at 1.5s, 2.72s, 3.94s, 5.16s and 6.38s with a 0.76s hold between them: the old phrase moves up 100px with power3.inOut, fades out over 0.3s and blurs 0 to 6px, and the new phrase starts 100px below at 6px blur and settles in.\n\nTween the pill width on the same frames and the same curve as each roll, so the pill follows the phrase and the centred sentence moves only as much as the width changes. After the last roll ends at 6.84s, flash the pill background from #e7e4ff to #c4bdff at 6.9s with a 22px ring, drop the period in at 7.04s with back.out(2.4), then dissolve the pill into plain text from 7.4s to 7.8s so the line reads One AI tool to do it all. Move the whole sentence up 250px at 7.9s over 0.65s.\n\nPress the copy button to send this recipe to Claude Code or Codex, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the sentence, the measured pill and the lockup. Rise the indigo #4f46e5 mark, the word Quire and the tagline from 8.2s, and hold everything still from 8.75s to the end at 11s. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
+        "h2": "How to make a Rotating Text Animation with an AI coding agent",
+        "body": "Keep the sentence fixed and change only one phrase inside a pill. Set the line in Inter 600 at 100px on a flex row centred on the frame, then stack six phrases inside the pill in a window that clips only at the top and bottom edges (write docs, plan sprints, answer questions, draft emails, sum up meetings, do it all). Measure each phrase once with a hidden span and set the pill width to that width plus 92px. Five rolls of 0.46s start at 1.5s, 2.72s, 3.94s, 5.16s and 6.38s with a 0.76s hold between them: the old phrase moves up 100px with power3.inOut, fades out over 0.3s and blurs 0 to 6px, and the new phrase starts 100px below at 6px blur and settles in.\n\nTween the pill width on the same frames and the same curve as each roll, so the pill follows the phrase and the centred sentence moves only as much as the width changes. After the last roll ends at 6.84s, flash the pill background from #e7e4ff to #c4bdff at 6.9s with a 22px ring, drop the period in at 7.04s with back.out(2.4), then dissolve the pill into plain text from 7.4s to 7.8s so the line reads One AI tool to do it all. Move the whole sentence up 250px at 7.9s over 0.65s.\n\nPress the copy button to send this recipe to Claude Code, Codex, Cursor or any coding agent, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the sentence, the measured pill and the lockup. Rise the indigo #4f46e5 mark, the word Quire and the tagline from 8.2s, and hold everything still from 8.75s to the end at 11s. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
       }
     ],
     "alt": "One AI tool to followed by a pale indigo pill with a phrase rolling inside it, on an off-white background.",
@@ -172,14 +172,14 @@
       "checked": "2026-12-03"
     },
     "title": "文字轮播动画：示例与代码配方",
-    "description": "句子里的一个短语沿垂直方向滚动换成下一个，胶囊宽度随之变化。用 Claude Code 或 Codex 按免费配方做出这个文字轮播动画。",
+    "description": "句子里的一个短语沿垂直方向滚动换成下一个，胶囊宽度随之变化。用 Claude Code、Codex 或 Cursor 按免费配方做出这个文字轮播动画。",
     "lede": "一句 One AI tool to 以一个胶囊收尾，胶囊里的短语带一点虚化向上滚出，下一个短语从下方滚入，胶囊随短语变宽变窄，最后一次滚动落在 do it all，整句上移，接着是 Quire 字标。",
     "name": "文字轮播动画",
     "ownName": "短语滚动",
     "body": [
       {
-        "h2": "用 Claude Code 或 Codex 做文字轮播动画",
-        "body": "整句话固定，只让胶囊里的一个短语变化。用 Inter 600、100px 把这一行放在居中的 flex 行里，把六个短语叠在胶囊内一个只裁上下边的窗口里（write docs、plan sprints、answer questions、draft emails、sum up meetings、do it all）。用隐藏的 span 测一次每个短语的宽度，胶囊宽度取这个宽度加 92px。五次滚动各 0.46s，分别在 1.5s、2.72s、3.94s、5.16s、6.38s 开始，中间停留 0.76s：旧短语用 power3.inOut 上移 100px，0.3s 淡出并虚化 0 到 6px，新短语从下方 100px、6px 虚化处出发并落位。\n\n胶囊宽度和每次滚动在同一帧、用同一条曲线补间，胶囊始终贴着短语，居中的整句只按宽度的变化移动。最后一次滚动 6.84s 结束后，6.9s 胶囊背景从 #e7e4ff 闪到 #c4bdff 并扩出 22px 的光环，7.04s 用 back.out(2.4) 落下句号，7.4s 到 7.8s 让胶囊融进正文，整行读成 One AI tool to do it all.。7.9s 整句用 0.65s 上移 250px。\n\n点击复制按钮，把配方发给 Claude Code 或 Codex，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会做出整句话、按宽度测量的胶囊和字标。8.2s 起让靛蓝 #4f46e5 的标志、Quire 字标和标语升起，8.75s 到 11s 片尾全部静止。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
+        "h2": "用 AI 编程 agent 做文字轮播动画",
+        "body": "整句话固定，只让胶囊里的一个短语变化。用 Inter 600、100px 把这一行放在居中的 flex 行里，把六个短语叠在胶囊内一个只裁上下边的窗口里（write docs、plan sprints、answer questions、draft emails、sum up meetings、do it all）。用隐藏的 span 测一次每个短语的宽度，胶囊宽度取这个宽度加 92px。五次滚动各 0.46s，分别在 1.5s、2.72s、3.94s、5.16s、6.38s 开始，中间停留 0.76s：旧短语用 power3.inOut 上移 100px，0.3s 淡出并虚化 0 到 6px，新短语从下方 100px、6px 虚化处出发并落位。\n\n胶囊宽度和每次滚动在同一帧、用同一条曲线补间，胶囊始终贴着短语，居中的整句只按宽度的变化移动。最后一次滚动 6.84s 结束后，6.9s 胶囊背景从 #e7e4ff 闪到 #c4bdff 并扩出 22px 的光环，7.04s 用 back.out(2.4) 落下句号，7.4s 到 7.8s 让胶囊融进正文，整行读成 One AI tool to do it all.。7.9s 整句用 0.65s 上移 250px。\n\n点击复制按钮，把配方发给 Claude Code、Codex、Cursor 等编程 agent，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会做出整句话、按宽度测量的胶囊和字标。8.2s 起让靛蓝 #4f46e5 的标志、Quire 字标和标语升起，8.75s 到 11s 片尾全部静止。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
       }
     ],
     "alt": "米白背景上，One AI tool to 后面跟着一个淡靛蓝色的胶囊，胶囊里有一个正在滚动的短语。",

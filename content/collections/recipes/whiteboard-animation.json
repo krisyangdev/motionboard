@@ -138,14 +138,14 @@
       "checked": "2026-12-05"
     },
     "title": "Whiteboard Animation: Example and Code Recipe",
-    "description": "A marker draws a lightbulb, a checklist and a rocket on a whiteboard, stroke by stroke, then writes a wordmark. Make it with Claude Code or Codex.",
+    "description": "A marker draws a lightbulb, a checklist and a rocket on a whiteboard, stroke by stroke, then writes a wordmark. Make it with Claude Code, Codex or Cursor.",
     "lede": "A marker pen draws a lightbulb on a clean whiteboard and writes Idea under it, then an arrow, a checklist with blue ticks and Plan, then an arrow, a rocket and Ship with a red circle around it. The sketch shrinks to the top and the pen writes the Ferry mark, the wordmark and a typed tagline.",
     "name": "Whiteboard Animation",
     "ownName": "Whiteboard Sketch",
     "body": [
       {
-        "h2": "How to make a Whiteboard Animation with Claude Code or Codex",
-        "body": "Draw every line as an SVG path with pathLength 1 and a stroke-dashoffset that runs from 1 to 0, with round caps, 8px wide and ink #17171c. Hide each path with opacity 0 until its start time and give the ink group a turbulence filter (baseFrequency 0.035, displacement 3.2px) so the edges look rough. Write Idea, Plan and Ship as stroke paths, letter by letter, with a 104px ascender on a baseline at y = 770, so the words read as handwriting. Never fade in a font.\n\nPlan the drawing as three beats: a lightbulb with Idea (0.4–2.0s), an arrow, a checklist with three blue ticks and Plan (2.2–4.15s), then an arrow, a rocket and Ship (4.3–5.85s), and finally a red circle around the rocket at 6.0–6.3s. Each doodle finishes before the next starts. Add a 262px marker pen tilted −34° and place its tip on the end of the current stroke with getPointAtLength on every frame. Between strokes lift it up to 70px and move it in a short arc with power2.inOut, and switch its cap colour to blue or red for those strokes.\n\nAt 6.55–7.2s scale the finished diagram to 0.6 and move it up 202px with power3.inOut. Then let the same pen draw a 140px circle mark, the wordmark Ferry at 155px cap height in 11px strokes (6.95–8.3s) and type the tagline at 44px over 8.22–8.68s. Take the pen out at 8.3–8.72s and hold everything still from 8.75s.\n\nPress the copy button to send this recipe to Claude Code or Codex, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the stroke list, the glyph paths and the pen. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
+        "h2": "How to make a Whiteboard Animation with an AI coding agent",
+        "body": "Draw every line as an SVG path with pathLength 1 and a stroke-dashoffset that runs from 1 to 0, with round caps, 8px wide and ink #17171c. Hide each path with opacity 0 until its start time and give the ink group a turbulence filter (baseFrequency 0.035, displacement 3.2px) so the edges look rough. Write Idea, Plan and Ship as stroke paths, letter by letter, with a 104px ascender on a baseline at y = 770, so the words read as handwriting. Never fade in a font.\n\nPlan the drawing as three beats: a lightbulb with Idea (0.4–2.0s), an arrow, a checklist with three blue ticks and Plan (2.2–4.15s), then an arrow, a rocket and Ship (4.3–5.85s), and finally a red circle around the rocket at 6.0–6.3s. Each doodle finishes before the next starts. Add a 262px marker pen tilted −34° and place its tip on the end of the current stroke with getPointAtLength on every frame. Between strokes lift it up to 70px and move it in a short arc with power2.inOut, and switch its cap colour to blue or red for those strokes.\n\nAt 6.55–7.2s scale the finished diagram to 0.6 and move it up 202px with power3.inOut. Then let the same pen draw a 140px circle mark, the wordmark Ferry at 155px cap height in 11px strokes (6.95–8.3s) and type the tagline at 44px over 8.22–8.68s. Take the pen out at 8.3–8.72s and hold everything still from 8.75s.\n\nPress the copy button to send this recipe to Claude Code, Codex, Cursor or any coding agent, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the stroke list, the glyph paths and the pen. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
       }
     ],
     "alt": "A whiteboard sketch of a lightbulb, a checklist and a rocket, with Idea, Plan and Ship written under them.",
@@ -172,14 +172,14 @@
       "checked": "2026-12-06"
     },
     "title": "白板动画：示例与代码配方",
-    "description": "马克笔在白板上一笔一笔画出灯泡、清单和火箭，再写出字标。用 Claude Code 或 Codex 按免费配方做出这个白板动画。",
+    "description": "马克笔在白板上一笔一笔画出灯泡、清单和火箭，再写出字标。用 Claude Code、Codex 或 Cursor 按免费配方做出这个白板动画。",
     "lede": "一支马克笔在干净的白板上画出灯泡并在下面写 Idea，接着画箭头、带蓝色勾的清单和 Plan，再画箭头、火箭和 Ship，并在火箭外圈出红圈。画好的草图缩到上方，笔再写出 Ferry 的标志、字标和打字出来的标语。",
     "name": "白板动画",
     "ownName": "白板手绘动画",
     "body": [
       {
-        "h2": "用 Claude Code 或 Codex 做白板动画",
-        "body": "每一条线都画成 SVG path，pathLength 设为 1，stroke-dashoffset 从 1 走到 0，圆头，宽 8px，墨色 #17171c。每个 path 到开始时间前保持 opacity 0，并给墨迹组加湍流滤镜（baseFrequency 0.035，位移 3.2px）让边缘粗糙。Idea、Plan、Ship 要写成笔画路径，一个字母一个字母地画，上伸部分 104px，基线 y = 770，这样文字读起来才是手写，不要用字体淡入。\n\n把绘制分成三段：灯泡加 Idea（0.4–2.0s），箭头、带三个蓝色勾的清单加 Plan（2.2–4.15s），再画箭头、火箭和 Ship（4.3–5.85s），最后 6.0–6.3s 在火箭外画一个红圈。每个涂鸦画完才画下一个。加一支 262px 长、倾斜 −34° 的马克笔，每一帧用 getPointAtLength 把笔尖放在当前笔画的末端。两笔之间把笔抬起最多 70px，用 power2.inOut 沿一小段弧线移动，画勾和红圈时把笔帽换成蓝色或红色。\n\n6.55–7.2s 用 power3.inOut 把画好的图缩小到 0.6 并上移 202px。随后还是这支笔，画出 140px 的圆形标志和大写高度 155px、笔画 11px 的字标 Ferry（6.95–8.3s），并在 8.22–8.68s 用 44px 逐字打出标语。笔在 8.3–8.72s 离开，8.75s 起全部静止。\n\n点击复制按钮，把配方发给 Claude Code 或 Codex，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会做出笔画列表、字形路径和马克笔。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
+        "h2": "用 AI 编程 agent 做白板动画",
+        "body": "每一条线都画成 SVG path，pathLength 设为 1，stroke-dashoffset 从 1 走到 0，圆头，宽 8px，墨色 #17171c。每个 path 到开始时间前保持 opacity 0，并给墨迹组加湍流滤镜（baseFrequency 0.035，位移 3.2px）让边缘粗糙。Idea、Plan、Ship 要写成笔画路径，一个字母一个字母地画，上伸部分 104px，基线 y = 770，这样文字读起来才是手写，不要用字体淡入。\n\n把绘制分成三段：灯泡加 Idea（0.4–2.0s），箭头、带三个蓝色勾的清单加 Plan（2.2–4.15s），再画箭头、火箭和 Ship（4.3–5.85s），最后 6.0–6.3s 在火箭外画一个红圈。每个涂鸦画完才画下一个。加一支 262px 长、倾斜 −34° 的马克笔，每一帧用 getPointAtLength 把笔尖放在当前笔画的末端。两笔之间把笔抬起最多 70px，用 power2.inOut 沿一小段弧线移动，画勾和红圈时把笔帽换成蓝色或红色。\n\n6.55–7.2s 用 power3.inOut 把画好的图缩小到 0.6 并上移 202px。随后还是这支笔，画出 140px 的圆形标志和大写高度 155px、笔画 11px 的字标 Ferry（6.95–8.3s），并在 8.22–8.68s 用 44px 逐字打出标语。笔在 8.3–8.72s 离开，8.75s 起全部静止。\n\n点击复制按钮，把配方发给 Claude Code、Codex、Cursor 等编程 agent，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会做出笔画列表、字形路径和马克笔。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
       }
     ],
     "alt": "白板上手绘的灯泡、清单和火箭，下面写着 Idea、Plan 和 Ship。",

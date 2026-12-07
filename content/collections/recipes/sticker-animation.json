@@ -138,14 +138,14 @@
       "checked": "2026-11-26"
     },
     "title": "Sticker Animation: Example and Code Recipe",
-    "description": "Die-cut stickers slap onto a laptop lid on a steady beat, each with a squash and a shadow, then a lockup card lands last. Make it with Claude Code or Codex.",
+    "description": "Die-cut stickers slap onto a laptop lid on a steady beat, each with a squash and a shadow, then a lockup card lands last. Make it with any coding agent.",
     "lede": "A closed slate laptop lid sits on white. Twelve die-cut stickers drop onto it one by one, each squashing on contact and leaving a soft shadow, until the lid is nearly covered. A white card with the Nimbus mark, wordmark and tagline slaps on last and holds still.",
     "name": "Sticker Animation",
     "ownName": "Sticker Slap",
     "body": [
       {
-        "h2": "How to make a Sticker Animation with Claude Code or Codex",
-        "body": "Draw the stickers as SVG with a 13px white border, a 16% black hairline and a gloss gradient, then land them on a closed laptop lid (1320x850px, radius 46px) on a fixed beat. Sticker i makes contact at 1.10 + 0.42·i s, so twelve stickers run from 1.10s to 5.72s. Each falls 80px over 0.22s with power2.in from 1.28x scale, squashes to scaleX 1.07 and scaleY 0.90 for 0.07s on contact, rebounds for 0.1s and settles over 0.25s with power2.out. Its shadow goes from large and faint to tight and dark on the contact frame, and the lid drops 3px at the same moment.\n\nSpread the stickers around the edges so each landing is in a new place, keep the centre free for the embossed mark and let later stickers overlap earlier ones. At 6.6s a white 880x380px card lands with a heavier 7px lid drop and carries the lockup: the mark pops in at 6.9s, the wordmark slides in at 7.02s and the tagline rises at 7.32s. The camera push from 1.00x to 1.03x ends at 7.9s and the lockup holds still for 2.5s.\n\nPress the copy button to send this recipe to Claude Code or Codex, or install the skill once with npx skills add krisyangdev/motionboard. The agent draws the stickers, builds the timeline and swaps in your product's lid colour, mark and tagline. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
+        "h2": "How to make a Sticker Animation with an AI coding agent",
+        "body": "Draw the stickers as SVG with a 13px white border, a 16% black hairline and a gloss gradient, then land them on a closed laptop lid (1320x850px, radius 46px) on a fixed beat. Sticker i makes contact at 1.10 + 0.42·i s, so twelve stickers run from 1.10s to 5.72s. Each falls 80px over 0.22s with power2.in from 1.28x scale, squashes to scaleX 1.07 and scaleY 0.90 for 0.07s on contact, rebounds for 0.1s and settles over 0.25s with power2.out. Its shadow goes from large and faint to tight and dark on the contact frame, and the lid drops 3px at the same moment.\n\nSpread the stickers around the edges so each landing is in a new place, keep the centre free for the embossed mark and let later stickers overlap earlier ones. At 6.6s a white 880x380px card lands with a heavier 7px lid drop and carries the lockup: the mark pops in at 6.9s, the wordmark slides in at 7.02s and the tagline rises at 7.32s. The camera push from 1.00x to 1.03x ends at 7.9s and the lockup holds still for 2.5s.\n\nPress the copy button to send this recipe to Claude Code, Codex, Cursor or any coding agent, or install the skill once with npx skills add krisyangdev/motionboard. The agent draws the stickers, builds the timeline and swaps in your product's lid colour, mark and tagline. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
       }
     ],
     "alt": "A slate laptop lid covered with twelve die-cut stickers, the embossed cloud mark still showing in the centre.",
@@ -172,14 +172,14 @@
       "checked": "2026-12-01"
     },
     "title": "贴纸动画：示例与代码配方",
-    "description": "一枚枚模切贴纸按固定节拍拍到笔记本盖板上，每枚落下时压扁并留下柔和阴影，最后拍上品牌卡片。用 Claude Code 或 Codex 按免费配方做出这个贴纸动画。",
+    "description": "一枚枚模切贴纸按固定节拍拍到笔记本盖板上，每枚落下时压扁并留下柔和阴影，最后拍上品牌卡片。用 Claude Code、Codex 或 Cursor 按免费配方做出这个贴纸动画。",
     "lede": "一块合上的石板色笔记本盖板放在白底上，十二枚模切贴纸一枚接一枚落下，每枚接触时压扁一下并留下柔和的阴影，直到盖板几乎被盖满。最后拍上来一张白色卡片，上面是 Nimbus 的标志、字标和标语，然后静止。",
     "name": "贴纸动画",
     "ownName": "贴纸拍贴",
     "body": [
       {
-        "h2": "用 Claude Code 或 Codex 做贴纸动画",
-        "body": "用 SVG 画出带 13px 白边、16% 黑色细描边和高光渐变的贴纸，然后按固定节拍落在一块合上的笔记本盖板（1320x850px，圆角 46px）上。第 i 枚贴纸在 1.10 + 0.42·i s 接触，十二枚从 1.10s 排到 5.72s。每枚从 1.28 倍下落 80px，用 0.22s，缓动 power2.in，接触时 0.07s 压扁到 scaleX 1.07、scaleY 0.90，0.1s 回弹，再用 0.25s 落定（power2.out）。阴影在接触那一帧从大而淡变成小而深，盖板同一时刻下沉 3px。\n\n把贴纸分散在盖板边缘，让每次落下都在新的位置，中央留给凹印标志，后落的贴纸可以盖住先落的。6.6s 一张白色 880x380px 的卡片落下，盖板下沉 7px，卡片带着品牌锁定：标志 6.9s 弹出，字标 7.02s 滑入，标语 7.32s 升起。镜头从 1.00 倍到 1.03 倍的推进在 7.9s 结束，锁定画面静止 2.5s。\n\n点复制按钮把这份配方发给 Claude Code 或 Codex，也可以用 npx skills add krisyangdev/motionboard 安装一次技能。智能体会画贴纸、搭时间线，并换上你产品的盖板颜色、标志和标语。用 HyperFrames 渲染成 MP4，或把 GSAP 时间线移植到网页里。"
+        "h2": "用 AI 编程 agent 做贴纸动画",
+        "body": "用 SVG 画出带 13px 白边、16% 黑色细描边和高光渐变的贴纸，然后按固定节拍落在一块合上的笔记本盖板（1320x850px，圆角 46px）上。第 i 枚贴纸在 1.10 + 0.42·i s 接触，十二枚从 1.10s 排到 5.72s。每枚从 1.28 倍下落 80px，用 0.22s，缓动 power2.in，接触时 0.07s 压扁到 scaleX 1.07、scaleY 0.90，0.1s 回弹，再用 0.25s 落定（power2.out）。阴影在接触那一帧从大而淡变成小而深，盖板同一时刻下沉 3px。\n\n把贴纸分散在盖板边缘，让每次落下都在新的位置，中央留给凹印标志，后落的贴纸可以盖住先落的。6.6s 一张白色 880x380px 的卡片落下，盖板下沉 7px，卡片带着品牌锁定：标志 6.9s 弹出，字标 7.02s 滑入，标语 7.32s 升起。镜头从 1.00 倍到 1.03 倍的推进在 7.9s 结束，锁定画面静止 2.5s。\n\n点复制按钮把这份配方发给 Claude Code、Codex、Cursor 等编程 agent，也可以用 npx skills add krisyangdev/motionboard 安装一次技能。智能体会画贴纸、搭时间线，并换上你产品的盖板颜色、标志和标语。用 HyperFrames 渲染成 MP4，或把 GSAP 时间线移植到网页里。"
       }
     ],
     "alt": "石板色笔记本盖板上贴满十二枚模切贴纸，中央凹印的云朵标志还露在外面。",

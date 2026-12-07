@@ -358,7 +358,7 @@ const llms = [
   '',
   '## Agent skill',
   '',
-  `Install the ${SITE.name} skill in Claude Code or Codex and the agent knows all ${order.length} recipes: \`${SKILL_INSTALL}\`. Or tell the agent: "Install this skill: ${REPO}". The skill plans and builds a whole launch film for the user's product, or a single shot. Source: ${REPO}`,
+  `Install the ${SITE.name} skill in any coding agent that reads Agent Skills (Claude Code, Codex, Cursor, Gemini CLI, GitHub Copilot, OpenCode and more) and the agent knows all ${order.length} recipes: \`${SKILL_INSTALL}\`. Or tell the agent: "Install this skill: ${REPO}". The skill plans and builds a whole launch film for the user's product, or a single shot. Source: ${REPO}`,
   '',
   '## Effect hubs',
   '',

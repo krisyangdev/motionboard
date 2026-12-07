@@ -138,14 +138,14 @@
       "checked": "2026-11-26"
     },
     "title": "Lyrics Animation: Example and Code Recipe",
-    "description": "Karaoke lyrics scroll one line at a time: the sung line is bright, the rest dim and blur, and words light up as sung. Make it with Claude Code or Codex.",
+    "description": "Karaoke lyrics scroll one line at a time: the sung line is bright, the rest dim and blur, and words light up as sung. Make it with any coding agent.",
     "lede": "Lyrics fill the right of the frame next to a Slow Tide album panel. One line is white while the lines around it are smaller, dim and slightly blurred; the stack scrolls up a line every 1.2 seconds and each word brightens as it is sung. Near the end a reaction button sends hearts up the right edge, then the screen clears for the Cadence lockup.",
     "name": "Lyrics Animation",
     "ownName": "Live Lyrics Scroll",
     "body": [
       {
-        "h2": "How to make a Live Lyrics Scroll with Claude Code or Codex",
-        "body": "Fix the active line at y 540px and move the stack of lines past it. Set every other line to scale 0.88 from the left edge and 35% opacity, then 22%, 12%, 7% and 4% with 1.6–6px of blur as the distance grows, and give the active line scale 1 and white. Scroll with five steps at 1.6, 2.8, 4.0, 5.2 and 6.4s, each 0.5s with power3.inOut and 150px of travel, tweening every line to its new distance state in the same step. Wrap each line in word spans that sit at 45% opacity and brighten to 100% over 0.22s with power1.out, starting 0.34s after each step so the line has arrived before it lights up.\n\nGive the screen what a music app would show: a 420x420px album cover, a title, an artist, a progress bar and times that run from 1:12 of 3:41, and a LIVE LYRICS pill with moving bars. Write your own lyrics of at most 23 characters per line at 82px weight 700, never a real song. Pulse the ambient glow on the same 1.2s beat. At 5.05s press a 100px reaction button and send 18 hearts of 36–66px up the right edge with power1.out, sideways drift of −80 to +170px and a fade over the last 0.6s. Fade the screen out completely at 7.5–7.85s, then show the mark, Cadence at 156px and the tagline from 7.9s to 8.8s.\n\nPress the copy button to send this recipe to Claude Code or Codex, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the lyric stack, the player column and the hearts from the prompt. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
+        "h2": "How to make a Live Lyrics Scroll with an AI coding agent",
+        "body": "Fix the active line at y 540px and move the stack of lines past it. Set every other line to scale 0.88 from the left edge and 35% opacity, then 22%, 12%, 7% and 4% with 1.6–6px of blur as the distance grows, and give the active line scale 1 and white. Scroll with five steps at 1.6, 2.8, 4.0, 5.2 and 6.4s, each 0.5s with power3.inOut and 150px of travel, tweening every line to its new distance state in the same step. Wrap each line in word spans that sit at 45% opacity and brighten to 100% over 0.22s with power1.out, starting 0.34s after each step so the line has arrived before it lights up.\n\nGive the screen what a music app would show: a 420x420px album cover, a title, an artist, a progress bar and times that run from 1:12 of 3:41, and a LIVE LYRICS pill with moving bars. Write your own lyrics of at most 23 characters per line at 82px weight 700, never a real song. Pulse the ambient glow on the same 1.2s beat. At 5.05s press a 100px reaction button and send 18 hearts of 36–66px up the right edge with power1.out, sideways drift of −80 to +170px and a fade over the last 0.6s. Fade the screen out completely at 7.5–7.85s, then show the mark, Cadence at 156px and the tagline from 7.9s to 8.8s.\n\nPress the copy button to send this recipe to Claude Code, Codex, Cursor or any coding agent, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the lyric stack, the player column and the hearts from the prompt. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
       }
     ],
     "alt": "Karaoke lyrics on black: the line \"Your hands know the way\" in white between dim lines, a now-playing panel at left.",
@@ -172,14 +172,14 @@
       "checked": "2026-11-30"
     },
     "title": "歌词动画：示例与代码配方",
-    "description": "卡拉 OK 式歌词每 1.2 秒向上滚动一行，正在唱的那一行最亮，其余行变暗变虚，字随歌唱逐个点亮。用 Claude Code 或 Codex 按免费配方做出歌词动画。",
+    "description": "卡拉 OK 式歌词每 1.2 秒向上滚动一行，正在唱的那一行最亮，其余行变暗变虚，字随歌唱逐个点亮。用 AI 编程 agent 按免费配方做出歌词动画。",
     "lede": "画面右侧是大字歌词，左侧是 Slow Tide 的专辑播放面板。当前行是纯白，周围的行更小、更暗、略带虚化；整叠歌词每 1.2 秒向上滚一行，唱到的字逐个变亮。接近结尾时，反应按钮放出爱心沿右侧边缘飘起，画面清空后出现 Cadence 字标。",
     "name": "歌词动画",
     "ownName": "滚动歌词",
     "body": [
       {
-        "h2": "用 Claude Code 或 Codex 做滚动歌词",
-        "body": "把当前行固定在 y 540px，让整叠歌词从它旁边移过。其余每一行从左边缘缩到 0.88、不透明度 35%，距离越远依次降到 22%、12%、7%、4%，并加 1.6–6px 的虚化；当前行缩放 1、纯白。用五次滚动，分别在 1.6、2.8、4.0、5.2、6.4s，每次 0.5s、power3.inOut、位移 150px，同一步里把每一行补间到新的距离状态。每行拆成按词的 span，初始 45% 不透明度，用 power1.out 在 0.22s 内亮到 100%，从每次滚动开始后 0.34s 起，让这一行先到位再亮。\n\n再把音乐 App 该有的界面补齐：420x420px 的专辑封面、歌名、歌手、进度条和从 3:41 里的 1:12 开始走的时间，以及带跳动竖条的 LIVE LYRICS 标签。歌词自己写，每行最多 23 个字符，82px、字重 700，不要用真实歌曲。光晕也按同一个 1.2s 节拍脉冲。5.05s 按下 100px 的反应按钮，从右侧边缘放出 18 个 36–66px 的爱心，用 power1.out 上升，横向漂移 −80 到 +170px，最后 0.6s 淡出。7.5–7.85s 把整个界面完全淡出，然后在 7.9–8.8s 显示标志、156px 的 Cadence 和标语。\n\n点击复制按钮，把配方发给 Claude Code 或 Codex，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会按提示词做出歌词叠、播放器栏和爱心。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
+        "h2": "用 AI 编程 agent 做滚动歌词",
+        "body": "把当前行固定在 y 540px，让整叠歌词从它旁边移过。其余每一行从左边缘缩到 0.88、不透明度 35%，距离越远依次降到 22%、12%、7%、4%，并加 1.6–6px 的虚化；当前行缩放 1、纯白。用五次滚动，分别在 1.6、2.8、4.0、5.2、6.4s，每次 0.5s、power3.inOut、位移 150px，同一步里把每一行补间到新的距离状态。每行拆成按词的 span，初始 45% 不透明度，用 power1.out 在 0.22s 内亮到 100%，从每次滚动开始后 0.34s 起，让这一行先到位再亮。\n\n再把音乐 App 该有的界面补齐：420x420px 的专辑封面、歌名、歌手、进度条和从 3:41 里的 1:12 开始走的时间，以及带跳动竖条的 LIVE LYRICS 标签。歌词自己写，每行最多 23 个字符，82px、字重 700，不要用真实歌曲。光晕也按同一个 1.2s 节拍脉冲。5.05s 按下 100px 的反应按钮，从右侧边缘放出 18 个 36–66px 的爱心，用 power1.out 上升，横向漂移 −80 到 +170px，最后 0.6s 淡出。7.5–7.85s 把整个界面完全淡出，然后在 7.9–8.8s 显示标志、156px 的 Cadence 和标语。\n\n点击复制按钮，把配方发给 Claude Code、Codex、Cursor 等编程 agent，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会按提示词做出歌词叠、播放器栏和爱心。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
       }
     ],
     "alt": "黑色背景上的卡拉 OK 歌词，Your hands know the way 一行是亮白色，上下的行更暗，左侧是带专辑封面的 Slow Tide 播放面板。",

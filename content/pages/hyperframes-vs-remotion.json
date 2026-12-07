@@ -5,9 +5,9 @@
   "updated": "2026-11-16",
   "en": {
     "title": "HyperFrames vs Remotion for AI Video Agents (2026)",
-    "description": "HyperFrames vs Remotion with Claude Code and Codex: HTML and GSAP vs React, Apache 2.0 vs Remotion's company licence, rendering and skills, November 2026.",
+    "description": "HyperFrames vs Remotion with AI coding agents (Claude Code, Codex, Cursor): HTML and GSAP vs React, Apache 2.0 vs company licence, rendering, skills.",
     "h1": "HyperFrames vs Remotion: which to use with an AI coding agent",
-    "lede": "HyperFrames and Remotion both turn code into MP4 video and both ship agent skills for Claude Code and Codex. HyperFrames uses HTML, CSS and GSAP under Apache 2.0. Remotion uses React and TypeScript, and it is free for individuals and companies of up to 3 people, with paid licences above that (terms checked on 16 November 2026).",
+    "lede": "HyperFrames and Remotion both turn code into MP4 video and both ship agent skills for AI coding agents such as Claude Code, Codex and Cursor. HyperFrames uses HTML, CSS and GSAP under Apache 2.0. Remotion uses React and TypeScript, and it is free for individuals and companies of up to 3 people, with paid licences above that (terms checked on 16 November 2026).",
     "blocks": [
       {
         "t": "h2",
@@ -142,7 +142,7 @@
         "items": [
           "Pick HyperFrames when your team writes HTML, CSS and GSAP, when you want video files that open in a browser, when you have existing web animations to reuse, or when a company of 4 or more people wants no licence fee.",
           "Pick Remotion when your video code belongs in a React and TypeScript codebase, when you reuse React components and data, or when you want the paid support that comes with the Company License.",
-          "Pick either for a first video with Claude Code or Codex. Both have official skills, both render locally, and a Remotion project can be converted with the remotion-to-hyperframes skill."
+          "Pick either for a first video with Claude Code, Codex or Cursor. Both have official skills, both render locally, and a Remotion project can be converted with the remotion-to-hyperframes skill."
         ]
       },
       {
@@ -171,7 +171,7 @@
       },
       {
         "t": "p",
-        "text": "Install the recipes in Claude Code or Codex with the command below."
+        "text": "Install the recipes in Claude Code, Codex or Cursor with the command below."
       },
       {
         "t": "cmd",
@@ -281,9 +281,9 @@
   },
   "zh": {
     "title": "HyperFrames 与 Remotion：AI 视频 agent 怎么选（2026）",
-    "description": "对比 Claude Code 和 Codex 下的 HyperFrames 与 Remotion：创作方式、许可证、渲染和技能（2026 年 11 月）。",
+    "description": "AI 编程 agent（Claude Code、Codex、Cursor）下 HyperFrames 与 Remotion 对比：创作方式、许可证、渲染、技能。",
     "h1": "HyperFrames 与 Remotion：配合 AI 编程 agent 该选哪个",
-    "lede": "HyperFrames 和 Remotion 都能把代码变成 MP4 视频，也都为 Claude Code 和 Codex 提供了 agent 技能。HyperFrames 使用 HTML、CSS 和 GSAP，采用 Apache 2.0 许可证。Remotion 使用 React 和 TypeScript，个人和不超过 3 人的公司免费，更大的公司需要付费许可（条款核对于 2026 年 11 月 16 日）。",
+    "lede": "HyperFrames 和 Remotion 都能把代码变成 MP4 视频，也都为 Claude Code、Codex、Cursor 等 AI 编程 agent 提供了技能。HyperFrames 使用 HTML、CSS 和 GSAP，采用 Apache 2.0 许可证。Remotion 使用 React 和 TypeScript，个人和不超过 3 人的公司免费，更大的公司需要付费许可（条款核对于 2026 年 11 月 16 日）。",
     "blocks": [
       {
         "t": "h2",
@@ -418,7 +418,7 @@
         "items": [
           "团队写 HTML、CSS 和 GSAP，希望视频文件能在浏览器里打开，手头有可复用的网页动画，或者 4 人及以上的公司不想付许可费时，选 HyperFrames。",
           "视频代码要放进 React 和 TypeScript 代码库，要复用 React 组件和数据，或者需要 Company License 附带的付费支持时，选 Remotion。",
-          "用 Claude Code 或 Codex 做第一支视频，两者都可以。两者都有官方技能，都能在本地渲染，Remotion 项目也可以用 remotion-to-hyperframes 技能转换。"
+          "用 Claude Code、Codex 或 Cursor 做第一支视频，两者都可以。两者都有官方技能，都能在本地渲染，Remotion 项目也可以用 remotion-to-hyperframes 技能转换。"
         ]
       },
       {
@@ -447,7 +447,7 @@
       },
       {
         "t": "p",
-        "text": "用下面的命令在 Claude Code 或 Codex 里安装这些配方。"
+        "text": "用下面的命令在 Claude Code、Codex 或 Cursor 里安装这些配方。"
       },
       {
         "t": "cmd",

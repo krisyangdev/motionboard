@@ -138,14 +138,14 @@
       "checked": "2026-11-26"
     },
     "title": "Pixel Transition: Example and Code Recipe",
-    "description": "A dark stats card flips into a saturated blue scene block by block in a diagonal sweep. Make this pixel transition with Claude Code or Codex.",
+    "description": "A dark stats card flips into a saturated blue scene block by block in a diagonal sweep. Make this pixel transition with Claude Code, Codex or Cursor.",
     "lede": "A white stats card sits on a dark screen with four counting numbers. Square blocks then flip from the top left to the bottom right, turning the dark scene into a saturated blue one with the headline See what to improve next, before the Pylon lockup.",
     "name": "Pixel Transition",
     "ownName": "Pixel Flip",
     "body": [
       {
-        "h2": "How to make a Pixel Transition with Claude Code or Codex",
-        "body": "Keep two full-frame layers, scene A on top and scene B below, and clip each one every frame from timeline time. Divide the 1920x1080 frame into 32x18 blocks of 60px. A block's start delay is (column + row) / 48 × 0.85s plus a seeded jitter of ±0.04s (mulberry32, seed 93) plus 0.04s, so the sweep runs on a 45° front from the top left to the bottom right and its blocks start between 3.4s and about 4.33s. Each block flips over 0.34s with power3.inOut: while progress is below 0.5 it shows scene A at a width of 60 × (1 − 2f), from 0.5 it shows scene B at 60 × (2f − 1), with a 12% height squeeze. Build both clip-path paths in one render(t) function and merge finished blocks in a row into single rectangles.\n\nSet the root background to #101a9c, so the gaps of narrowing blocks mark the front. Give each scene something worth looking at before and after the cut: the card's four numbers (48,210 sent, 61% opened, 9.4% clicked, 1,312 sign-ups) count over 1.3s each from 0.5s and finish at 2.1s, 1.3s before the sweep. The headline sits in scene B's layer from the start, 124px on 134px lines, and settles from scale 1.08 to 1 over 3.4–5.2s with expo.out. It holds about 1.5s and leaves at 6.2–6.75s.\n\nPress the copy button to send this recipe to Claude Code or Codex, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the card, the block grid and the clip paths. Start the lockup at 7.0s on the blue: the 160px white mark, the word Pylon at 7.2s and the tagline Campaigns that learn. at 7.6s, all settled by 8.4s. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
+        "h2": "How to make a Pixel Transition with an AI coding agent",
+        "body": "Keep two full-frame layers, scene A on top and scene B below, and clip each one every frame from timeline time. Divide the 1920x1080 frame into 32x18 blocks of 60px. A block's start delay is (column + row) / 48 × 0.85s plus a seeded jitter of ±0.04s (mulberry32, seed 93) plus 0.04s, so the sweep runs on a 45° front from the top left to the bottom right and its blocks start between 3.4s and about 4.33s. Each block flips over 0.34s with power3.inOut: while progress is below 0.5 it shows scene A at a width of 60 × (1 − 2f), from 0.5 it shows scene B at 60 × (2f − 1), with a 12% height squeeze. Build both clip-path paths in one render(t) function and merge finished blocks in a row into single rectangles.\n\nSet the root background to #101a9c, so the gaps of narrowing blocks mark the front. Give each scene something worth looking at before and after the cut: the card's four numbers (48,210 sent, 61% opened, 9.4% clicked, 1,312 sign-ups) count over 1.3s each from 0.5s and finish at 2.1s, 1.3s before the sweep. The headline sits in scene B's layer from the start, 124px on 134px lines, and settles from scale 1.08 to 1 over 3.4–5.2s with expo.out. It holds about 1.5s and leaves at 6.2–6.75s.\n\nPress the copy button to send this recipe to Claude Code, Codex, Cursor or any coding agent, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the card, the block grid and the clip paths. Start the lockup at 7.0s on the blue: the 160px white mark, the word Pylon at 7.2s and the tagline Campaigns that learn. at 7.6s, all settled by 8.4s. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
       }
     ],
     "alt": "A dark stats card turning into a blue scene through a diagonal band of flipping square blocks.",
@@ -172,14 +172,14 @@
       "checked": "2026-12-03"
     },
     "title": "像素转场：示例与代码配方",
-    "description": "深色统计卡片沿对角线被一格格方块翻成饱和蓝色场景。用 Claude Code 或 Codex 按免费配方做出这个像素转场。",
+    "description": "深色统计卡片沿对角线被一格格方块翻成饱和蓝色场景。用 Claude Code、Codex 或 Cursor 按免费配方做出这个像素转场。",
     "lede": "深色画面上一张白色统计卡片，四个数字在滚动。方块从左上到右下依次翻转，深色场景变成饱和的蓝色场景，出现标题 See what to improve next，随后是 Pylon 字标。",
     "name": "像素转场",
     "ownName": "像素翻转",
     "body": [
       {
-        "h2": "用 Claude Code 或 Codex 做像素转场",
-        "body": "保持两个全画面图层，场景 A 在上、场景 B 在下，每一帧按时间线时间裁剪它们。把 1920x1080 的画面划成 32x18 个 60px 方块。方块的起始延迟 =（列 + 行）/ 48 × 0.85s，加上 ±0.04s 的固定种子抖动（mulberry32，种子 93），再加 0.04s，所以扫动沿 45° 前沿从左上到右下，方块在 3.4s 到约 4.33s 之间陆续开始。每个方块用 0.34s 翻转，缓动 power3.inOut：进度 f 小于 0.5 时显示场景 A，宽度 60 ×（1 − 2f），从 0.5 起显示场景 B，宽度 60 ×（2f − 1），高度再压缩 12%。两个 clip-path 路径都在一个 render(t) 函数里生成，同一行里翻完的方块合并成一个矩形。\n\n把根背景设成 #101a9c，窄下去的方块之间露出这个颜色，标出前沿。让两个场景在切换前后都有可看的内容：卡片上的四个数字（48,210 sent、61% opened、9.4% clicked、1,312 sign-ups）从 0.5s 起各滚动 1.3s，2.1s 数完，比扫动早 1.3s。标题从一开始就在场景 B 的图层里，124px，行高 134px，3.4–5.2s 用 expo.out 从 1.08 倍落到 1 倍；停留约 1.5s，6.2–6.75s 离开。\n\n点击复制按钮，把配方发给 Claude Code 或 Codex，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会做出卡片、方块网格和裁剪路径。7.0s 在蓝底上开始字标：160px 白色图标，7.2s 出现字标 Pylon，7.6s 出现标语 Campaigns that learn.，8.4s 全部定稿。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
+        "h2": "用 AI 编程 agent 做像素转场",
+        "body": "保持两个全画面图层，场景 A 在上、场景 B 在下，每一帧按时间线时间裁剪它们。把 1920x1080 的画面划成 32x18 个 60px 方块。方块的起始延迟 =（列 + 行）/ 48 × 0.85s，加上 ±0.04s 的固定种子抖动（mulberry32，种子 93），再加 0.04s，所以扫动沿 45° 前沿从左上到右下，方块在 3.4s 到约 4.33s 之间陆续开始。每个方块用 0.34s 翻转，缓动 power3.inOut：进度 f 小于 0.5 时显示场景 A，宽度 60 ×（1 − 2f），从 0.5 起显示场景 B，宽度 60 ×（2f − 1），高度再压缩 12%。两个 clip-path 路径都在一个 render(t) 函数里生成，同一行里翻完的方块合并成一个矩形。\n\n把根背景设成 #101a9c，窄下去的方块之间露出这个颜色，标出前沿。让两个场景在切换前后都有可看的内容：卡片上的四个数字（48,210 sent、61% opened、9.4% clicked、1,312 sign-ups）从 0.5s 起各滚动 1.3s，2.1s 数完，比扫动早 1.3s。标题从一开始就在场景 B 的图层里，124px，行高 134px，3.4–5.2s 用 expo.out 从 1.08 倍落到 1 倍；停留约 1.5s，6.2–6.75s 离开。\n\n点击复制按钮，把配方发给 Claude Code、Codex、Cursor 等编程 agent，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会做出卡片、方块网格和裁剪路径。7.0s 在蓝底上开始字标：160px 白色图标，7.2s 出现字标 Pylon，7.6s 出现标语 Campaigns that learn.，8.4s 全部定稿。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
       }
     ],
     "alt": "深色统计卡片通过一条由翻转方块组成的对角线带，变成蓝色场景。",

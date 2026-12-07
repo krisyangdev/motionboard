@@ -36,7 +36,7 @@ export function CommandBox({ text, what }: { text: string; what: 'install' | 'co
 
 export const InstallCommand = () => <CommandBox text={SKILL_INSTALL} what="install" />
 
-// The Motionboard skill for Claude Code: the install command and a link to the repo.
+// The Motionboard skill for any coding agent that reads skills: the install command and a link to the repo.
 export function SkillInstall() {
   const s = useStrings()
   return (

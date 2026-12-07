@@ -144,14 +144,14 @@
       "checked": "2026-11-28"
     },
     "title": "Focus Hop: Example and Code Recipe",
-    "description": "A highlight block hops one cell at a time with the cursor and takes the color of the icon inside it. Make this focus animation with Claude Code or Codex.",
+    "description": "A highlight block hops one cell at a time with the cursor and takes the color of the icon inside it. Make this focus animation with any coding agent.",
     "lede": "A highlight block or focus frame hops one cell at a time with the cursor, and the frame can take the color of the icon inside it.",
     "name": "Focus Hop",
     "ownName": "Focus Hop",
     "body": [
       {
-        "h2": "How to make a Focus Hop with Claude Code or Codex",
-        "body": "On a dark app-store window, use two acts. On the shelf, 10 cards (156×162px, 172px pitch) slide left one step at a time, 0.25s on expo.out with 0.25s holds, under a fixed focus frame on the third slot. The frame’s 2px outline and rgba(r,g,b,0.15) fill take the main color of the icon inside it, tweening on power1.inOut.\n\nIn the grid act (12 cells of 307×134px, 4 columns) the highlight hops as hard jumps (tl.set) along a snake path across 11 cells, dwelling 0.22–0.34s on each, with the cursor following within 8px of the cell center. Camera moves take 0.8s on expo.out. The last cell’s Install chip flips to Installed on the click frame at 7.84s.\n\nPress the copy button to send this recipe to Claude Code or Codex, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the shelf, the grid and the focus frame. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
+        "h2": "How to make a Focus Hop with an AI coding agent",
+        "body": "On a dark app-store window, use two acts. On the shelf, 10 cards (156×162px, 172px pitch) slide left one step at a time, 0.25s on expo.out with 0.25s holds, under a fixed focus frame on the third slot. The frame’s 2px outline and rgba(r,g,b,0.15) fill take the main color of the icon inside it, tweening on power1.inOut.\n\nIn the grid act (12 cells of 307×134px, 4 columns) the highlight hops as hard jumps (tl.set) along a snake path across 11 cells, dwelling 0.22–0.34s on each, with the cursor following within 8px of the cell center. Camera moves take 0.8s on expo.out. The last cell’s Install chip flips to Installed on the click frame at 7.84s.\n\nPress the copy button to send this recipe to Claude Code, Codex, Cursor or any coding agent, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the shelf, the grid and the focus frame. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
       }
     ],
     "alt": "A dark app store grid where a green focus ring outlines the Cadence card and the cursor rests on it.",
@@ -178,14 +178,14 @@
       "checked": "2026-11-28"
     },
     "title": "焦点跳转动画：示例与代码配方",
-    "description": "高亮块随光标一格一停地跳动，焦点框取框内图标的颜色。用 Claude Code 或 Codex 按免费配方做出这个焦点跳转动画。",
+    "description": "高亮块随光标一格一停地跳动，焦点框取框内图标的颜色。用 Claude Code、Codex 或 Cursor 按免费配方做出这个焦点跳转动画。",
     "lede": "高亮块或焦点框随光标一格一停跳动，焦点框可取框内图标的颜色。",
     "name": "焦点跳转动画",
     "ownName": "焦点跳格",
     "body": [
       {
-        "h2": "用 Claude Code 或 Codex 做焦点跳转动画",
-        "body": "在深色应用商店窗口里分两幕。货架幕里，10 张卡片（156×162px，间距 172px）每步向左滑一格，用 0.25s、expo.out，停 0.25s，固定的焦点框停在第三个位置。焦点框的 2px 描边和 rgba(r,g,b,0.15) 填充取框内图标的主色，用 power1.inOut 过渡。\n\n网格幕有 12 个格子（307×134px，4 列），高亮沿蛇形路径在 11 个格子间硬跳（tl.set），每格停留 0.22–0.34s，光标跟随，偏离格子中心不超过 8px。镜头移动用 0.8s、expo.out。最后一格的 Install 标签在 7.84s 点击那一帧变成 Installed。\n\n点击复制按钮，把配方发给 Claude Code 或 Codex，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会做出货架、网格和焦点框。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
+        "h2": "用 AI 编程 agent 做焦点跳转动画",
+        "body": "在深色应用商店窗口里分两幕。货架幕里，10 张卡片（156×162px，间距 172px）每步向左滑一格，用 0.25s、expo.out，停 0.25s，固定的焦点框停在第三个位置。焦点框的 2px 描边和 rgba(r,g,b,0.15) 填充取框内图标的主色，用 power1.inOut 过渡。\n\n网格幕有 12 个格子（307×134px，4 列），高亮沿蛇形路径在 11 个格子间硬跳（tl.set），每格停留 0.22–0.34s，光标跟随，偏离格子中心不超过 8px。镜头移动用 0.8s、expo.out。最后一格的 Install 标签在 7.84s 点击那一帧变成 Installed。\n\n点击复制按钮，把配方发给 Claude Code、Codex、Cursor 等编程 agent，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会做出货架、网格和焦点框。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
       }
     ],
     "alt": "深色应用商店网格里，绿色焦点框圈住 Cadence 卡片，鼠标停在上面。",

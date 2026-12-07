@@ -154,14 +154,14 @@
       "checked": "2026-11-28"
     },
     "title": "Macro Pull-out Reveal: Example and Code Recipe",
-    "description": "The camera drifts over a dashboard at extreme close range, then one fast pull-out shows the whole window. Make it with Claude Code or Codex.",
+    "description": "The camera drifts over a dashboard at extreme close range, then one fast pull-out shows the whole window. Make it with Claude Code, Codex or Cursor.",
     "lede": "The camera drifts slowly across a surface at extreme close range, then one pull-back reveals the whole device or page.",
     "name": "Macro Pull-out Reveal",
     "ownName": "Macro Pull-out Reveal",
     "body": [
       {
-        "h2": "How to make a Macro Pull-out Reveal with Claude Code or Codex",
-        "body": "Rebuild a 1536×880 dashboard window in DOM and SVG, tilt it with CSS 3D (perspective 2000px, rotateX 25°, rotateZ −3°) and move only the camera. Three macro shots at 4.0–4.2× scale last 1.7s, 1.6s and 1.5s, each drifting linearly at about 8–11% of frame width per second, on a chart, a deployment row and the primary button.\n\nThe pull-out runs 1.2s (4.8–6.0s) on expo.out, cubic-bezier(0.16,1,0.3,1), from 4.0× to 1× with rotateX 25° to 11°, ending with the window at 80% of frame width. Shallow depth of field comes from four stacked copies at blur 0, 2.6, 6 and 11px under a tilted focus band, and a pixel grid fades out 4.8–5.15s.\n\nPress the copy button to send this recipe to Claude Code or Codex, or install the skill once with npx skills add krisyangdev/motionboard. The agent rebuilds the dashboard window and moves the CSS 3D camera over it. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
+        "h2": "How to make a Macro Pull-out Reveal with an AI coding agent",
+        "body": "Rebuild a 1536×880 dashboard window in DOM and SVG, tilt it with CSS 3D (perspective 2000px, rotateX 25°, rotateZ −3°) and move only the camera. Three macro shots at 4.0–4.2× scale last 1.7s, 1.6s and 1.5s, each drifting linearly at about 8–11% of frame width per second, on a chart, a deployment row and the primary button.\n\nThe pull-out runs 1.2s (4.8–6.0s) on expo.out, cubic-bezier(0.16,1,0.3,1), from 4.0× to 1× with rotateX 25° to 11°, ending with the window at 80% of frame width. Shallow depth of field comes from four stacked copies at blur 0, 2.6, 6 and 11px under a tilted focus band, and a pixel grid fades out 4.8–5.15s.\n\nPress the copy button to send this recipe to Claude Code, Codex, Cursor or any coding agent, or install the skill once with npx skills add krisyangdev/motionboard. The agent rebuilds the dashboard window and moves the CSS 3D camera over it. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
       }
     ],
     "alt": "A tilted close view of a dark deployment dashboard with error rate, cold starts and top routes.",
@@ -188,14 +188,14 @@
       "checked": "2026-11-28"
     },
     "title": "微距拉远揭示：示例与代码配方",
-    "description": "镜头贴着仪表盘局部超近距离慢移，最后一次快速后拉交代整个窗口。用 Claude Code 或 Codex 按免费配方做出这个微距拉远效果。",
+    "description": "镜头贴着仪表盘局部超近距离慢移，最后一次快速后拉交代整个窗口。用 Claude Code、Codex 或 Cursor 按免费配方做出这个微距拉远效果。",
     "lede": "镜头贴着局部超近距离慢移，最后一次后拉把整机或整页交代出来。",
     "name": "微距拉远揭示",
     "ownName": "微距拉出",
     "body": [
       {
-        "h2": "用 Claude Code 或 Codex 做微距拉远揭示",
-        "body": "用 DOM 和 SVG 重建一个 1536×880 的仪表盘窗口，用 CSS 3D 倾斜（perspective 2000px，rotateX 25°，rotateZ −3°），只移动镜头。三个微距镜头缩放 4.0–4.2 倍，依次拍图表、部署行和主按钮，分别持续 1.7s、1.6s、1.5s，每个镜头以每秒约 8–11% 画面宽度线性漂移。\n\n后拉在 4.8–6.0s 用 1.2s，缓动 expo.out（cubic-bezier(0.16,1,0.3,1)），缩放从 4.0 倍到 1 倍，rotateX 从 25° 到 11°，结束时窗口占画面宽度 80%。浅景深用四层叠放的副本实现，模糊分别为 0、2.6、6、11px，放在一条倾斜的焦点带下，像素网格在 4.8–5.15s 淡出。\n\n点击复制按钮，把配方发给 Claude Code 或 Codex，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会重建仪表盘窗口，并用 CSS 3D 相机在上面移动。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
+        "h2": "用 AI 编程 agent 做微距拉远揭示",
+        "body": "用 DOM 和 SVG 重建一个 1536×880 的仪表盘窗口，用 CSS 3D 倾斜（perspective 2000px，rotateX 25°，rotateZ −3°），只移动镜头。三个微距镜头缩放 4.0–4.2 倍，依次拍图表、部署行和主按钮，分别持续 1.7s、1.6s、1.5s，每个镜头以每秒约 8–11% 画面宽度线性漂移。\n\n后拉在 4.8–6.0s 用 1.2s，缓动 expo.out（cubic-bezier(0.16,1,0.3,1)），缩放从 4.0 倍到 1 倍，rotateX 从 25° 到 11°，结束时窗口占画面宽度 80%。浅景深用四层叠放的副本实现，模糊分别为 0、2.6、6、11px，放在一条倾斜的焦点带下，像素网格在 4.8–5.15s 淡出。\n\n点击复制按钮，把配方发给 Claude Code、Codex、Cursor 等编程 agent，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会重建仪表盘窗口，并用 CSS 3D 相机在上面移动。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
       }
     ],
     "alt": "倾斜的深色部署面板特写，显示错误率、冷启动和热门路由。",

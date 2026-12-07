@@ -150,14 +150,14 @@
       "checked": "2026-11-26"
     },
     "title": "Liquid Glass Effect: Motion Example and Code Recipe",
-    "description": "Liquid glass is the translucent, refracting material of iOS 26. Watch glass lenses pop onto a phone UI, then build it with Claude Code or Codex.",
+    "description": "Liquid glass is the translucent, refracting material of iOS 26. Watch glass lenses pop onto a phone UI, then build it with Claude Code, Codex or Cursor.",
     "lede": "Liquid glass is a translucent interface material that bends and magnifies the content behind it, with a bright edge and color dispersion at the rim. Here glass lenses move over a phone screen and refract what is below.",
     "name": "Liquid Glass Effect",
     "ownName": "Glass Lens",
     "body": [
       {
-        "h2": "How to make a Liquid Glass Effect with Claude Code or Codex",
-        "body": "Build each lens as a scaled copy of the same content clipped to a pill, with saturate(1.2) contrast(1.03): tab bar 72 x 56 px at 1.55x, caret loupe 132 x 58 at 1.7x, toggle 64 x 40 at 1.5x. Pop each lens in over 0.28 s with expo.out from scale 0.7 to 0.85 up to 1.0 to 1.12. Controls stay solid at rest and turn to glass only while dragged.\n\nGive the glass a white top highlight, a 1.2 px conic-gradient rim (pink, amber, green, blue, violet) and 3 px pink and blue inner edge shadows. The lens and its content copy move in the same tween with the same ease and duration, 0.7 s on the tab bar and 1.1 s on the scrubber. The camera pushes the scaled stage to 1.75, 2.3, 2.9 and finally 6.0 into the knob.\n\nPress the copy button on the recipe page and paste it into Claude Code or Codex, or run npx skills add krisyangdev/motionboard. The agent renders an MP4 with HyperFrames, or ports the GSAP timeline to your site with your own interface."
+        "h2": "How to make a Liquid Glass Effect with an AI coding agent",
+        "body": "Build each lens as a scaled copy of the same content clipped to a pill, with saturate(1.2) contrast(1.03): tab bar 72 x 56 px at 1.55x, caret loupe 132 x 58 at 1.7x, toggle 64 x 40 at 1.5x. Pop each lens in over 0.28 s with expo.out from scale 0.7 to 0.85 up to 1.0 to 1.12. Controls stay solid at rest and turn to glass only while dragged.\n\nGive the glass a white top highlight, a 1.2 px conic-gradient rim (pink, amber, green, blue, violet) and 3 px pink and blue inner edge shadows. The lens and its content copy move in the same tween with the same ease and duration, 0.7 s on the tab bar and 1.1 s on the scrubber. The camera pushes the scaled stage to 1.75, 2.3, 2.9 and finally 6.0 into the knob.\n\nPress the copy button on the recipe page and paste it into Claude Code, Codex, Cursor or any coding agent, or run npx skills add krisyangdev/motionboard. The agent renders an MP4 with HyperFrames, or ports the GSAP timeline to your site with your own interface."
       },
       {
         "h2": "What tools make a liquid glass animation?",
@@ -192,14 +192,14 @@
       "checked": "2026-11-28"
     },
     "title": "液态玻璃效果：示例与制作配方",
-    "description": "液态玻璃是 iOS 26 的半透明折射材质。玻璃透镜依次出现在手机界面上，折射放大下方内容。用免费配方，让 Claude Code 或 Codex 做出来。",
+    "description": "液态玻璃是 iOS 26 的半透明折射材质。玻璃透镜依次出现在手机界面上，折射放大下方内容。用免费配方，让 Claude Code、Codex 或 Cursor 做出来。",
     "lede": "液态玻璃是一种半透明的界面材质，折射并放大背后的内容，边缘明亮并带色散。这里玻璃透镜在手机界面上移动，折射放大下方的内容。",
     "name": "液态玻璃效果",
     "ownName": "玻璃透镜",
     "body": [
       {
-        "h2": "用 Claude Code 或 Codex 做液态玻璃效果",
-        "body": "每个透镜都是同一份内容的放大副本，裁成胶囊形，加 saturate(1.2) contrast(1.03)：标签栏 72 x 56px 放大 1.55 倍，光标放大镜 132 x 58 放大 1.7 倍，开关 64 x 40 放大 1.5 倍。透镜用 expo.out 在 0.28 秒内从 0.7 到 0.85 的缩放弹到 1.0 到 1.12。控件静止时是实体，只在被拖动时变成玻璃。\n\n玻璃带白色顶部高光、1.2px 的锥形渐变边缘（粉、琥珀、绿、蓝、紫），以及 3px 的粉色和蓝色内边缘阴影。透镜和它下面的内容副本放在同一个动画里，缓动和时长一致，标签栏 0.7 秒，进度条 1.1 秒。镜头推动放大的舞台，依次到 1.75、2.3、2.9 倍，最后以 6.0 倍推进旋钮。\n\n在配方页点复制按钮，粘贴给 Claude Code 或 Codex，也可以运行 npx skills add krisyangdev/motionboard 安装技能。智能体会用 HyperFrames 渲染 MP4，或者把 GSAP 时间线移植到你的网站，界面换成你自己的。"
+        "h2": "用 AI 编程 agent 做液态玻璃效果",
+        "body": "每个透镜都是同一份内容的放大副本，裁成胶囊形，加 saturate(1.2) contrast(1.03)：标签栏 72 x 56px 放大 1.55 倍，光标放大镜 132 x 58 放大 1.7 倍，开关 64 x 40 放大 1.5 倍。透镜用 expo.out 在 0.28 秒内从 0.7 到 0.85 的缩放弹到 1.0 到 1.12。控件静止时是实体，只在被拖动时变成玻璃。\n\n玻璃带白色顶部高光、1.2px 的锥形渐变边缘（粉、琥珀、绿、蓝、紫），以及 3px 的粉色和蓝色内边缘阴影。透镜和它下面的内容副本放在同一个动画里，缓动和时长一致，标签栏 0.7 秒，进度条 1.1 秒。镜头推动放大的舞台，依次到 1.75、2.3、2.9 倍，最后以 6.0 倍推进旋钮。\n\n在配方页点复制按钮，粘贴给 Claude Code、Codex、Cursor 等编程 agent，也可以运行 npx skills add krisyangdev/motionboard 安装技能。智能体会用 HyperFrames 渲染 MP4，或者把 GSAP 时间线移植到你的网站，界面换成你自己的。"
       },
       {
         "h2": "用什么工具做液态玻璃动画？",

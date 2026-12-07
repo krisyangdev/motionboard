@@ -150,14 +150,14 @@
       "checked": "2026-11-28"
     },
     "title": "Word-by-Word Text Highlight: Recipe and Code",
-    "description": "A 37-word paragraph brightens from gray to white one word at a time as a laptop turns below. Make it with Claude Code or Codex from the free recipe.",
+    "description": "A 37-word paragraph brightens from gray to white one word at a time as a laptop turns below. Make it with any coding agent from the free recipe.",
     "lede": "Words in a small centered line brighten from gray to white one at a time, and the text never moves.",
     "name": "Word-by-Word Text Highlight",
     "ownName": "Word-by-Word Highlight",
     "body": [
       {
-        "h2": "How to make a Word-by-Word Text Highlight with Claude Code or Codex",
-        "body": "Set one centered paragraph in Inter 500 at 33 px, 1000 px wide, line-height 1.42, on pure black. Each word appears at #666 and runs a linear tween to #fff over 0.42 s with no movement. The next word starts while the previous one is still brightening, so the highlight travels along the line.\n\nSpace the words by 0.075 + 0.0125 × letters seconds, add 0.42 s after a period and 0.22 s after a comma. Words appear from 0 to 5.92 s and the paragraph holds until a hard cut at 8.3 s. Under the text a 3D laptop turns at a constant -13° per second with a 2.5% camera push.\n\nPress the copy button on the recipe page and paste it into Claude Code or Codex, or run npx skills add krisyangdev/motionboard. The agent renders an MP4 with HyperFrames, or ports the GSAP timeline to a page where your own copy lights up word by word."
+        "h2": "How to make a Word-by-Word Text Highlight with an AI coding agent",
+        "body": "Set one centered paragraph in Inter 500 at 33 px, 1000 px wide, line-height 1.42, on pure black. Each word appears at #666 and runs a linear tween to #fff over 0.42 s with no movement. The next word starts while the previous one is still brightening, so the highlight travels along the line.\n\nSpace the words by 0.075 + 0.0125 × letters seconds, add 0.42 s after a period and 0.22 s after a comma. Words appear from 0 to 5.92 s and the paragraph holds until a hard cut at 8.3 s. Under the text a 3D laptop turns at a constant -13° per second with a 2.5% camera push.\n\nPress the copy button on the recipe page and paste it into Claude Code, Codex, Cursor or any coding agent, or run npx skills add krisyangdev/motionboard. The agent renders an MP4 with HyperFrames, or ports the GSAP timeline to a page where your own copy lights up word by word."
       }
     ],
     "alt": "A silver laptop on black under a paragraph about its aluminium body, read one word at a time.",
@@ -184,14 +184,14 @@
       "checked": "2026-11-28"
     },
     "title": "逐词高亮文字动画：示例与配方",
-    "description": "黑底上一段 37 个词的小字按顺序由灰变白，一次点亮一个词，下方的笔记本电脑缓慢转动。用免费配方，让 Claude Code 或 Codex 做出来。",
+    "description": "黑底上一段 37 个词的小字按顺序由灰变白，一次点亮一个词，下方的笔记本电脑缓慢转动。用免费配方，让 Claude Code、Codex 或 Cursor 做出来。",
     "lede": "黑场小字按顺序由灰变白，一次点亮一个词，字本身不位移。",
     "name": "逐词高亮动画",
     "ownName": "逐词点亮",
     "body": [
       {
-        "h2": "用 Claude Code 或 Codex 做逐词高亮动画",
-        "body": "黑色背景上放一段居中文字：Inter 500，33px，宽 1000px，行高 1.42。每个词先以 #666 出现，再用线性动画在 0.42 秒内变到 #fff，字本身不位移。上一个词还在变亮时下一个词就开始，高亮会沿着句子推进。\n\n词间隔按 0.075 + 0.0125 × 字母数（秒）计算，句号后多停 0.42 秒，逗号后多停 0.22 秒。文字在 0 到 5.92 秒逐词出现，整段停留到 8.3 秒硬切。文字下方的 3D 笔记本电脑以每秒 -13° 匀速转动，镜头同时推近 2.5%。\n\n在配方页点复制按钮，粘贴给 Claude Code 或 Codex，也可以运行 npx skills add krisyangdev/motionboard 安装技能。智能体会用 HyperFrames 渲染 MP4，或者把 GSAP 时间线移植到网页，让你自己的文案逐词点亮。"
+        "h2": "用 AI 编程 agent 做逐词高亮动画",
+        "body": "黑色背景上放一段居中文字：Inter 500，33px，宽 1000px，行高 1.42。每个词先以 #666 出现，再用线性动画在 0.42 秒内变到 #fff，字本身不位移。上一个词还在变亮时下一个词就开始，高亮会沿着句子推进。\n\n词间隔按 0.075 + 0.0125 × 字母数（秒）计算，句号后多停 0.42 秒，逗号后多停 0.22 秒。文字在 0 到 5.92 秒逐词出现，整段停留到 8.3 秒硬切。文字下方的 3D 笔记本电脑以每秒 -13° 匀速转动，镜头同时推近 2.5%。\n\n在配方页点复制按钮，粘贴给 Claude Code、Codex、Cursor 等编程 agent，也可以运行 npx skills add krisyangdev/motionboard 安装技能。智能体会用 HyperFrames 渲染 MP4，或者把 GSAP 时间线移植到网页，让你自己的文案逐词点亮。"
       }
     ],
     "alt": "黑底上一台银色笔记本，上方关于铝制机身的一段文字逐词亮起。",

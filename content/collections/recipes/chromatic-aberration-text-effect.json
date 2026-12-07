@@ -130,14 +130,14 @@
       "checked": "2026-11-28"
     },
     "title": "Chromatic Aberration Text Effect: CSS and Motion Recipe",
-    "description": "Chromatic aberration text splits letters into red, green and blue ghosts. A wordmark stretches up to 4.4x, then snaps back. Build it with Claude Code or Codex.",
+    "description": "Chromatic aberration text splits letters into red, green and blue ghosts. A wordmark stretches up to 4.4x, then snaps back. Build it with any coding agent.",
     "lede": "Chromatic aberration text offsets the red, green and blue channels of letters so each edge shows colored ghosts. Here some letters of a wordmark stretch, distort in steps, then snap back clean.",
     "name": "Chromatic Aberration Text Effect",
     "ownName": "Chromatic Stretch",
     "body": [
       {
-        "h2": "How to make a Chromatic Aberration Text Effect with Claude Code or Codex",
-        "body": "Distort the wordmark (Inter 500, 214 px, letter-spacing -0.034em) in steps with no tween. Each state holds 2 frames (66 ms), then ghost strength drops to 0.3 for 1 frame and the line returns clean. The stretch decays across the steps: 4.4x, 3.7x, 2.9x, 1.8x.\n\nPick one segment of 2 to 8 characters, stretch it horizontally, scale it 1.1 to 1.55x vertically, arc the baseline up to 28 px and squeeze the rest of the line to 0.6 to 0.96x. Warp the R, G and B channels separately and offset each by 2.2% of the font size (about 4.7 px), with a 12 px horizontal blur on R and B.\n\nSettled frames are pure black on #f4f4f6, so color shows only on distorted frames. Press the copy button on the recipe page and paste it into Claude Code or Codex, or run npx skills add krisyangdev/motionboard. The agent renders an MP4 with HyperFrames, or ports the GSAP timeline to your site."
+        "h2": "How to make a Chromatic Aberration Text Effect with an AI coding agent",
+        "body": "Distort the wordmark (Inter 500, 214 px, letter-spacing -0.034em) in steps with no tween. Each state holds 2 frames (66 ms), then ghost strength drops to 0.3 for 1 frame and the line returns clean. The stretch decays across the steps: 4.4x, 3.7x, 2.9x, 1.8x.\n\nPick one segment of 2 to 8 characters, stretch it horizontally, scale it 1.1 to 1.55x vertically, arc the baseline up to 28 px and squeeze the rest of the line to 0.6 to 0.96x. Warp the R, G and B channels separately and offset each by 2.2% of the font size (about 4.7 px), with a 12 px horizontal blur on R and B.\n\nSettled frames are pure black on #f4f4f6, so color shows only on distorted frames. Press the copy button on the recipe page and paste it into Claude Code, Codex, Cursor or any coding agent, or run npx skills add krisyangdev/motionboard. The agent renders an MP4 with HyperFrames, or ports the GSAP timeline to your site."
       },
       {
         "h2": "How do you make chromatic aberration text in CSS or After Effects?",
@@ -172,14 +172,14 @@
       "checked": "2026-11-28"
     },
     "title": "色散文字效果：RGB 重影示例与配方",
-    "description": "色散文字把字母分成红、绿、蓝三层重影。字标局部字母横向拉长最多 4.4 倍，阶跃式扭曲后回正。让 Claude Code 或 Codex 按免费配方做出来。",
+    "description": "色散文字把字母分成红、绿、蓝三层重影。字标局部字母横向拉长最多 4.4 倍，阶跃式扭曲后回正。让 Claude Code、Codex 或 Cursor 按免费配方做出来。",
     "lede": "色散文字让字母的红、绿、蓝通道错开，每条边缘都带彩色重影。这里字标的局部字母被拉长，阶跃式扭曲后回正。",
     "name": "色散文字效果",
     "ownName": "色散拉伸",
     "body": [
       {
-        "h2": "用 Claude Code 或 Codex 做色散文字效果",
-        "body": "字标（Inter 500，214px，字距 -0.034em）按阶跃方式扭曲，状态之间没有补间。每个状态保持 2 帧（66 毫秒），然后重影强度降到 0.3 保持 1 帧，再回到干净状态。拉伸量逐步衰减：4.4 倍、3.7 倍、2.9 倍、1.8 倍。\n\n每次选一段 2 到 8 个字符，横向拉长，纵向放大 1.1 到 1.55 倍，基线最多弧起 28px，其余部分压缩到 0.6 到 0.96 倍。R、G、B 三个通道分别变形，各自偏移字号的 2.2%（约 4.7px），R 和 B 再加 12px 的横向模糊。\n\n稳定帧是 #f4f4f6 底上的纯黑字，颜色只在扭曲的几帧出现。在配方页点复制按钮，粘贴给 Claude Code 或 Codex，也可以运行 npx skills add krisyangdev/motionboard 安装技能。智能体会用 HyperFrames 渲染 MP4，或者把 GSAP 时间线移植到你的网站。"
+        "h2": "用 AI 编程 agent 做色散文字效果",
+        "body": "字标（Inter 500，214px，字距 -0.034em）按阶跃方式扭曲，状态之间没有补间。每个状态保持 2 帧（66 毫秒），然后重影强度降到 0.3 保持 1 帧，再回到干净状态。拉伸量逐步衰减：4.4 倍、3.7 倍、2.9 倍、1.8 倍。\n\n每次选一段 2 到 8 个字符，横向拉长，纵向放大 1.1 到 1.55 倍，基线最多弧起 28px，其余部分压缩到 0.6 到 0.96 倍。R、G、B 三个通道分别变形，各自偏移字号的 2.2%（约 4.7px），R 和 B 再加 12px 的横向模糊。\n\n稳定帧是 #f4f4f6 底上的纯黑字，颜色只在扭曲的几帧出现。在配方页点复制按钮，粘贴给 Claude Code、Codex、Cursor 等编程 agent，也可以运行 npx skills add krisyangdev/motionboard 安装技能。智能体会用 HyperFrames 渲染 MP4，或者把 GSAP 时间线移植到你的网站。"
       },
       {
         "h2": "怎样用 CSS 或 After Effects 做色散文字？",

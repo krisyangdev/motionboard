@@ -5,7 +5,7 @@
   "updated": "2026-12-07",
   "en": {
     "title": "Logo Animation in HTML and Code: Launch Film Examples",
-    "description": "23 logo animation recipes from launch films, built in HTML and GSAP: particle, glitch, signature, CRT and glow logos. Copy one into Claude Code or Codex.",
+    "description": "23 logo animation recipes from launch films, built in HTML and GSAP: particle, glitch, signature, CRT, glow. Copy one into Claude Code, Codex or Cursor.",
     "h1": "Logo animation examples from launch films",
     "short": "23 logo reveals, end cards and title shots from real launch films. Open one and copy it to your agent.",
     "lede": "A logo animation is the part of a launch film where a mark or wordmark appears, usually at the end. In code it is an HTML or SVG logo animated with a GSAP timeline. These 23 recipes cover logo reveals, a glow logo, a logo outro, a logo carousel, an app icon, a QR code end card, a coming soon card, a ribbon logo intro, an aurora background, a shooting star, a title sequence, rolling credits and a glitch logo. Each film runs 10 to 11 seconds at 1920x1080, is built in code with HyperFrames and is shown next to the original clip, with the timing and easing written out so you can reuse them for your own logo.",
@@ -80,11 +80,11 @@
       },
       {
         "t": "h2",
-        "text": "How to make these with Claude Code or Codex"
+        "text": "How to make these with Claude Code, Codex or Cursor"
       },
       {
         "t": "p",
-        "text": "Install the Motionboard skill in Claude Code or Codex. Then paste the copy prompt from a recipe page, or ask the skill for a recipe by name and give it your product, logo and brand colors."
+        "text": "Install the Motionboard skill in Claude Code, Codex or Cursor. Then paste the copy prompt from a recipe page, or ask the skill for a recipe by name and give it your product, logo and brand colors."
       },
       {
         "t": "cmd",
@@ -106,7 +106,7 @@
             "The wordmark in the Logo Wordmark Reveal and Converging Logo Reveal recipes uses cubic-bezier(0.16,1,0.3,1), known as expo.out, which starts fast and settles slowly. Converge Logo Reveal lands its mark with back.out(2.1), a small overshoot that settles into place."
           ],
           [
-            "Can Claude Code or Codex make a logo animation from my own logo?",
+            "Can Claude Code, Codex or Cursor make a logo animation from my own logo?",
             "Yes. Install the skill, give the agent your logo as an SVG or image plus the recipe name, and it writes the HyperFrames composition. The output is an MP4 you render locally, or GSAP motion you can place on your website."
           ],
           [
@@ -119,7 +119,7 @@
   },
   "zh": {
     "title": "Logo 动画：用 HTML 和代码做的示例",
-    "description": "23 个来自发布片的 Logo 动画配方，用 HTML 和 GSAP 做出：粒子、故障、签名、CRT、发光 Logo 等，可复制给 Claude Code 或 Codex。",
+    "description": "23 个发布片 Logo 动画配方，用 HTML 和 GSAP 做出：粒子、故障、签名等，可复制给 Claude Code、Codex 或 Cursor。",
     "h1": "发布片里的 Logo 动画示例",
     "short": "23 个发布片 Logo 动画和片头片尾。点开一个，复制给你的 agent。",
     "lede": "Logo 动画指发布片里符号或字标出场的那一段，通常放在片尾。用代码做，它是一个由 GSAP 时间线驱动的 HTML 或 SVG Logo。这 23 个配方覆盖 Logo 揭示、发光 Logo、Logo 片尾、Logo 轮播、应用图标、二维码片尾卡、敬请期待卡片、彩带 Logo 片头、极光背景、流星动画、片头字幕、片尾滚动字幕和故障 Logo，每个都是用 HyperFrames 写代码做出的 10 到 11 秒 1920x1080 短片，旁边附上原片，并写明时间和缓动参数，方便你套用到自己的 logo 上。",
@@ -194,11 +194,11 @@
       },
       {
         "t": "h2",
-        "text": "用 Claude Code 或 Codex 做出这些效果"
+        "text": "用 Claude Code、Codex 或 Cursor 做出这些效果"
       },
       {
         "t": "p",
-        "text": "在 Claude Code 或 Codex 里安装 Motionboard skill。之后可以粘贴配方页上的复制提示词，也可以直接按名字向 skill 要一个配方，并提供你的产品、logo 和品牌色。"
+        "text": "在 Claude Code、Codex 或 Cursor 里安装 Motionboard skill。之后可以粘贴配方页上的复制提示词，也可以直接按名字向 skill 要一个配方，并提供你的产品、logo 和品牌色。"
       },
       {
         "t": "cmd",
@@ -220,7 +220,7 @@
             "Logo 字标展开和元素汇聚两个配方里的字标都用 cubic-bezier(0.16,1,0.3,1)，也就是 expo.out，起步快、收尾慢。聚合 Logo 揭示的符号落定用 back.out(2.1)，有一点回弹后再稳住。"
           ],
           [
-            "Claude Code 或 Codex 能用我自己的 logo 做 Logo 动画吗？",
+            "Claude Code、Codex 或 Cursor 能用我自己的 logo 做 Logo 动画吗？",
             "可以。安装 skill 后，把 SVG 或图片格式的 logo 和配方名交给 agent，它会写出 HyperFrames 合成。输出是可以在本机渲染的 MP4，也可以是放进网站的 GSAP 动效。"
           ],
           [

@@ -93,11 +93,11 @@
       },
       {
         "t": "h2",
-        "text": "How to make these with Claude Code or Codex"
+        "text": "How to make these with Claude Code, Codex or Cursor"
       },
       {
         "t": "p",
-        "text": "Install the Motionboard skill in Claude Code or Codex. Then paste the copy prompt from a recipe page, or ask the skill for a recipe by name and give it your product, logo and brand colors."
+        "text": "Install the Motionboard skill in Claude Code, Codex or Cursor. Then paste the copy prompt from a recipe page, or ask the skill for a recipe by name and give it your product, logo and brand colors."
       },
       {
         "t": "cmd",
@@ -220,11 +220,11 @@
       },
       {
         "t": "h2",
-        "text": "用 Claude Code 或 Codex 做出这些效果"
+        "text": "用 Claude Code、Codex 或 Cursor 做出这些效果"
       },
       {
         "t": "p",
-        "text": "在 Claude Code 或 Codex 里安装 Motionboard skill。之后可以粘贴配方页上的复制提示词，也可以直接按名字向 skill 要一个配方，并提供你的产品、logo 和品牌色。"
+        "text": "在 Claude Code、Codex 或 Cursor 里安装 Motionboard skill。之后可以粘贴配方页上的复制提示词，也可以直接按名字向 skill 要一个配方，并提供你的产品、logo 和品牌色。"
       },
       {
         "t": "cmd",

@@ -5,7 +5,7 @@
   "updated": "2026-12-07",
   "en": {
     "title": "Text Animation Examples: Kinetic Typography, Typing, Letters",
-    "description": "25 text animation recipes from launch films: letter animations, typing, kinetic typography, matrix code rain and more. Copy one into Claude Code or Codex.",
+    "description": "25 text animation recipes from launch films: letter animations, typing, kinetic type, code rain and more. Copy one into Claude Code, Codex or Cursor.",
     "h1": "Text animation examples from launch films",
     "short": "25 text effects from real launch films. Open one and copy it to your agent.",
     "lede": "Text animation, also called motion text or moving text, moves words and letters on screen to carry a message in a launch film. These 25 recipes cover kinetic typography, a coming soon card, gradient text, shimmer text, underline animation, lyrics animation, typing animation, the typewriter effect, word-by-word highlight, text that interacts with objects, text behind an object, folded 3D ribbons, scrolling text, one word per cut, blur text, a Star Wars style text crawl, count-up numbers, a lower third and a whiteboard animation. Each film runs 10 to 12 seconds at 1920x1080, is built in code with HyperFrames and is shown next to the original clip, with timing per word, letter and character.",
@@ -97,11 +97,11 @@
       },
       {
         "t": "h2",
-        "text": "How to make these with Claude Code or Codex"
+        "text": "How to make these with Claude Code, Codex or Cursor"
       },
       {
         "t": "p",
-        "text": "Install the Motionboard skill in Claude Code or Codex. Then paste the copy prompt from a recipe page, or ask the skill for a recipe by name and give it your product, logo and brand colors."
+        "text": "Install the Motionboard skill in Claude Code, Codex or Cursor. Then paste the copy prompt from a recipe page, or ask the skill for a recipe by name and give it your product, logo and brand colors."
       },
       {
         "t": "cmd",
@@ -140,7 +140,7 @@
   },
   "zh": {
     "title": "文字动画示例：动态文字排版、打字动画、逐字动画",
-    "description": "25 个来自发布片的文字动画配方：动态文字排版、打字动画、逐字动画、代码雨等，标出每个词和字母的时间，可复制给 Claude Code 或 Codex。",
+    "description": "25 个发布片文字动画配方：动态文字排版、打字、逐字动画、代码雨等，标出每个字母的时间，可复制给 Claude Code、Codex 或 Cursor。",
     "h1": "发布片里的文字动画示例",
     "short": "25 个发布片文字效果。点开一个，复制给你的 agent。",
     "lede": "文字动画（也叫动态文字、动效文字）让文字和字母在画面上运动，用来传达发布片里的信息。这 25 个配方覆盖动态文字排版（kinetic typography）、敬请期待卡片、渐变文字、流光文字、下划线动画、歌词动画、打字动画、打字机效果、逐词高亮、文字与物体的互动、文字在物体后面、3D 折带文字、滚动文字、一词一切、模糊文字、星战风格字幕滚动、数字滚动、人名条和白板动画。每个都是用 HyperFrames 写代码做出的 10 到 12 秒 1920x1080 短片，旁边附上原片，并标出每个词、字母和字符的时间。",
@@ -232,11 +232,11 @@
       },
       {
         "t": "h2",
-        "text": "用 Claude Code 或 Codex 做出这些效果"
+        "text": "用 Claude Code、Codex 或 Cursor 做出这些效果"
       },
       {
         "t": "p",
-        "text": "在 Claude Code 或 Codex 里安装 Motionboard skill。之后可以粘贴配方页上的复制提示词，也可以直接按名字向 skill 要一个配方，并提供你的产品、logo 和品牌色。"
+        "text": "在 Claude Code、Codex 或 Cursor 里安装 Motionboard skill。之后可以粘贴配方页上的复制提示词，也可以直接按名字向 skill 要一个配方，并提供你的产品、logo 和品牌色。"
       },
       {
         "t": "cmd",

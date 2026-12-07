@@ -131,14 +131,14 @@
       "checked": "2026-12-03"
     },
     "title": "Parallax Effect: Example and Code Recipe",
-    "description": "Layers of an illustrated landscape slide past each other at different speeds, with a title between them. Make it with Claude Code or Codex.",
+    "description": "Layers of an illustrated landscape slide past each other at different speeds, with a title between them. Make it with Claude Code, Codex or Cursor.",
     "lede": "A dusk landscape made of seven layers drifts sideways: stars, a low sun, pale mountains, blue-green mountains, pine hills, mist and dark foreground trees slide past each other at different speeds. The title Trailhead hangs between the mountains and the trees, a phone with a map and a dotted route rises from behind the hills, and the camera stops before the Trailhead lockup.",
     "name": "Parallax Effect",
     "ownName": "Parallax Layers",
     "body": [
       {
-        "h2": "How to make a Parallax Effect with Claude Code or Codex",
-        "body": "Cut the scene into seven layers and give each a depth factor: sky 0.02, sun 0.04, far mountains 0.12, mid mountains 0.3, hills 0.6, fog 0.8 and foreground trees 1.6. Move the camera once, 640px right and 40px up over 0–6.4s with a 1→1.06 push-in, and move each layer by 640px times its factor, so the sky shifts 13px and the foreground 1,024px. Use one shared ease, 1 − (1 − t)^1.6, so every layer stops on the same frame. Make each layer wider than the frame by its travel plus 120px, otherwise its edge shows at the end of the move.\n\nPlace text and product between layers. The 150px title Trailhead sits at factor 0.9, in front of the mountains and the fog and behind the foreground trees. Arrange the near trees so that after 1.0s none of them overlaps the title box; one tall tree may sweep its left end in the first second for depth. Give the product its own middle depth: at 4.0s a 400x700px phone rises over 1.4s from behind the hills layer at factor 0.45, and its map screen draws a dotted route from 5.0s to 6.3s.\n\nPress the copy button to send this recipe to Claude Code or Codex, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the seven layers, the phone screen and the camera move. Everything is still from 6.4s. The title slides out at 6.6–7.2s, the orange #ff6a2b mark and the word Trailhead enter on the left at 7.3s, and the tagline Find your next trail. follows at 7.85s. The lockup holds still from 8.5s to the end at 10.8s. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
+        "h2": "How to make a Parallax Effect with an AI coding agent",
+        "body": "Cut the scene into seven layers and give each a depth factor: sky 0.02, sun 0.04, far mountains 0.12, mid mountains 0.3, hills 0.6, fog 0.8 and foreground trees 1.6. Move the camera once, 640px right and 40px up over 0–6.4s with a 1→1.06 push-in, and move each layer by 640px times its factor, so the sky shifts 13px and the foreground 1,024px. Use one shared ease, 1 − (1 − t)^1.6, so every layer stops on the same frame. Make each layer wider than the frame by its travel plus 120px, otherwise its edge shows at the end of the move.\n\nPlace text and product between layers. The 150px title Trailhead sits at factor 0.9, in front of the mountains and the fog and behind the foreground trees. Arrange the near trees so that after 1.0s none of them overlaps the title box; one tall tree may sweep its left end in the first second for depth. Give the product its own middle depth: at 4.0s a 400x700px phone rises over 1.4s from behind the hills layer at factor 0.45, and its map screen draws a dotted route from 5.0s to 6.3s.\n\nPress the copy button to send this recipe to Claude Code, Codex, Cursor or any coding agent, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the seven layers, the phone screen and the camera move. Everything is still from 6.4s. The title slides out at 6.6–7.2s, the orange #ff6a2b mark and the word Trailhead enter on the left at 7.3s, and the tagline Find your next trail. follows at 7.85s. The lockup holds still from 8.5s to the end at 10.8s. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
       }
     ],
     "alt": "Layered dusk mountains under the title Trailhead, with a phone showing a topo map and a dotted orange route.",
@@ -165,14 +165,14 @@
       "checked": "2026-12-07"
     },
     "title": "视差效果：示例与代码配方",
-    "description": "插画风景分成 7 层，各层按远近以不同速度滑过，标题夹在山和前景树之间，手机从丘陵后升起。用 Claude Code 或 Codex 按免费配方做出视差效果。",
+    "description": "插画风景分成 7 层，各层按远近以不同速度滑过，标题夹在山和前景树之间，手机从丘陵后升起。用 Claude Code、Codex 或 Cursor 按免费配方做出视差效果。",
     "lede": "一幅黄昏风景由七层组成并向侧面漂移：星空、低垂的太阳、淡色远山、蓝绿中景山、松树丘陵、雾和深色前景树以不同的速度互相滑过。标题 Trailhead 悬在山和树之间，一部显示地图和虚线路线的手机从丘陵后面升起，镜头停住后是 Trailhead 落版。",
     "name": "视差效果",
     "ownName": "视差分层",
     "body": [
       {
-        "h2": "用 Claude Code 或 Codex 做视差效果",
-        "body": "把场景切成七层，给每层一个深度系数：天空 0.02，太阳 0.04，远山 0.12，中景山 0.3，丘陵 0.6，雾 0.8，前景树 1.6。镜头只动一次，0–6.4s 向右 640px、向上 40px，同时推近 1→1.06，每一层移动 640px 乘以它的系数，所以天空移动 13px，前景移动 1,024px。所有图层共用一条缓动 1 − (1 − t)^1.6，在同一帧停住。每一层都要比画幅宽出它的行程再加 120px，否则移动结束时会露出图层边缘。\n\n文字和产品也放在图层之间。150px 的标题 Trailhead 用系数 0.9，在山和雾的前面、前景树的后面。摆放近处的树，让 1.0s 之后没有任何一棵压到标题框；一棵高树可以在第一秒里扫过标题左端，增加景深。产品有自己的中间深度：4.0s 一部 400x700px 的手机用 1.4s 从丘陵层后面升起，系数 0.45，它的地图屏幕 5.0s 到 6.3s 画出一条虚线路线。\n\n点击复制按钮，把配方发给 Claude Code 或 Codex，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会做出七个图层、手机屏幕和镜头移动。6.4s 起一切静止。标题 6.6–7.2s 滑出，7.3s 橙色 #ff6a2b 的图标和字标 Trailhead 在左侧进入，7.85s 出现标语 Find your next trail.。落版 8.5s 起保持静止，到 10.8s 片尾。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
+        "h2": "用 AI 编程 agent 做视差效果",
+        "body": "把场景切成七层，给每层一个深度系数：天空 0.02，太阳 0.04，远山 0.12，中景山 0.3，丘陵 0.6，雾 0.8，前景树 1.6。镜头只动一次，0–6.4s 向右 640px、向上 40px，同时推近 1→1.06，每一层移动 640px 乘以它的系数，所以天空移动 13px，前景移动 1,024px。所有图层共用一条缓动 1 − (1 − t)^1.6，在同一帧停住。每一层都要比画幅宽出它的行程再加 120px，否则移动结束时会露出图层边缘。\n\n文字和产品也放在图层之间。150px 的标题 Trailhead 用系数 0.9，在山和雾的前面、前景树的后面。摆放近处的树，让 1.0s 之后没有任何一棵压到标题框；一棵高树可以在第一秒里扫过标题左端，增加景深。产品有自己的中间深度：4.0s 一部 400x700px 的手机用 1.4s 从丘陵层后面升起，系数 0.45，它的地图屏幕 5.0s 到 6.3s 画出一条虚线路线。\n\n点击复制按钮，把配方发给 Claude Code、Codex、Cursor 等编程 agent，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会做出七个图层、手机屏幕和镜头移动。6.4s 起一切静止。标题 6.6–7.2s 滑出，7.3s 橙色 #ff6a2b 的图标和字标 Trailhead 在左侧进入，7.85s 出现标语 Find your next trail.。落版 8.5s 起保持静止，到 10.8s 片尾。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
       }
     ],
     "alt": "分层的黄昏山景，上方是标题 Trailhead，一部手机显示带橙色虚线路线的地形图。",

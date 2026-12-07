@@ -138,14 +138,14 @@
       "checked": "2026-12-03"
     },
     "title": "Button Click Animation: Example and Code Recipe",
-    "description": "A cursor presses a large Publish button, ripples spread, and the label turns into a spinner, then a check. Make it with Claude Code or Codex.",
+    "description": "A cursor presses a large Publish button, ripples spread, and the label turns into a spinner, then a check. Make it with Claude Code, Codex or Cursor.",
     "lede": "Three words, Design. Build. Launch., cut in one after another on white. A large blue Publish button scales in, a cursor arrow glides to it, and the click squashes the button and sends ripples out. The label turns into a spinner, then a check with Live, and the film ends on the Plume lockup.",
     "name": "Button Click Animation",
     "ownName": "Publish Press",
     "body": [
       {
-        "h2": "How to make a Button Click Animation with Claude Code or Codex",
-        "body": "Split the film into three beats. Three words at 240px cut in at 0s, 1.0s and 1.9s, each about 0.9s long; Launch. is in the accent color. At 3.0s the Publish button (640x200px, 100px radius, label 96px) scales in with expo.out. The cursor glides in at 3.5–4.7s from the bottom right (1580, 1010) to the click point (1100, 600), with x on power3.out and y on power2.inOut so the path curves. At 4.5s the button brightens to #5873ff, which tells the viewer the pointer is on target.\n\nBuild the press from three things on one frame at 5.0s. The button squashes to 0.94 over 0.07s and turns #2a43d6, the cursor shrinks to 0.86, and two ripples start at the click point: a white disc inside the button (clip it) that grows to 6x, and a 6px blue ring outside the button that grows to 4.2x. Release at 5.12s with back.out(2.2) so the button springs. Then change the label in two states: a 100px spinner turning 900° over 0.8s from 5.2s, then a check drawn over 0.35s next to the word Live at 96px from 5.98s. Keep each state on screen for at least 0.7s so it can be read, and add a short URL line under the button at 6.2s.\n\nPress the copy button to send this recipe to Claude Code or Codex, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the button, the cursor and the three label states. Clear the button at 6.85–7.05s, then start the lockup at 7.1s with the blue mark, the word Plume and a tagline, settled by 8.3s and still to the end. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
+        "h2": "How to make a Button Click Animation with an AI coding agent",
+        "body": "Split the film into three beats. Three words at 240px cut in at 0s, 1.0s and 1.9s, each about 0.9s long; Launch. is in the accent color. At 3.0s the Publish button (640x200px, 100px radius, label 96px) scales in with expo.out. The cursor glides in at 3.5–4.7s from the bottom right (1580, 1010) to the click point (1100, 600), with x on power3.out and y on power2.inOut so the path curves. At 4.5s the button brightens to #5873ff, which tells the viewer the pointer is on target.\n\nBuild the press from three things on one frame at 5.0s. The button squashes to 0.94 over 0.07s and turns #2a43d6, the cursor shrinks to 0.86, and two ripples start at the click point: a white disc inside the button (clip it) that grows to 6x, and a 6px blue ring outside the button that grows to 4.2x. Release at 5.12s with back.out(2.2) so the button springs. Then change the label in two states: a 100px spinner turning 900° over 0.8s from 5.2s, then a check drawn over 0.35s next to the word Live at 96px from 5.98s. Keep each state on screen for at least 0.7s so it can be read, and add a short URL line under the button at 6.2s.\n\nPress the copy button to send this recipe to Claude Code, Codex, Cursor or any coding agent, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the button, the cursor and the three label states. Clear the button at 6.85–7.05s, then start the lockup at 7.1s with the blue mark, the word Plume and a tagline, settled by 8.3s and still to the end. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
       }
     ],
     "alt": "A large blue Publish button on white with a cursor arrow at its lower right and a ripple ring spreading outward.",
@@ -172,14 +172,14 @@
       "checked": "2026-12-03"
     },
     "title": "按钮点击动画：示例与代码配方",
-    "description": "光标按下一个大的 Publish 按钮，按钮压扁并扩出涟漪，标签依次变成加载圈和对勾。用 Claude Code 或 Codex 按免费配方做出按钮点击动画。",
+    "description": "光标按下一个大的 Publish 按钮，按钮压扁并扩出涟漪，标签依次变成加载圈和对勾。用 Claude Code、Codex 或 Cursor 按免费配方做出按钮点击动画。",
     "lede": "白底上依次硬切出三个单词：Design. Build. Launch.。一个很大的蓝色 Publish 按钮放大进入，光标箭头滑到按钮上，点击让按钮压扁并扩出涟漪，标签先变成加载圈，再变成对勾加 Live，最后是 Plume 字标。",
     "name": "按钮点击动画",
     "ownName": "发布按钮点击动画",
     "body": [
       {
-        "h2": "用 Claude Code 或 Codex 做按钮点击动画",
-        "body": "把片子分成三段。三个 240px 的单词在 0s、1.0s、1.9s 切入，每个约 0.9s；Launch. 用强调色。3.0s，Publish 按钮（640x200px，圆角 100px，标签 96px）用 expo.out 放大进入。光标在 3.5–4.7s 从右下角 (1580, 1010) 滑向点击点 (1100, 600)，x 用 power3.out，y 用 power2.inOut，路径因此弯曲。4.5s 按钮提亮到 #5873ff，告诉观众指针已经对准。\n\n按下这一刻在 5.0s 同一帧里放三样东西：按钮用 0.07s 压扁到 0.94 并变成 #2a43d6，光标缩到 0.86，点击点上同时起两层涟漪：按钮内部一个白色圆盘（要裁切）放大到 6 倍，按钮外部一个 6px 蓝色圆环放大到 4.2 倍。5.12s 用 back.out(2.2) 放开，让按钮有回弹。随后标签分两个状态：5.2s 起一个 100px 的加载圈用 0.8s 转 900°，5.98s 起一个用 0.35s 画出的对勾，旁边是 96px 的 Live。每个状态至少停留 0.7s，保证能读完，并在 6.2s 于按钮下方加一行简短的网址。\n\n点击复制按钮，把配方发给 Claude Code 或 Codex，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会做出按钮、光标和三个标签状态。6.85–7.05s 清掉按钮，7.1s 开始字标：蓝色 Logo、Plume 文字和一行标语，8.3s 前到位，之后静止到片尾。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
+        "h2": "用 AI 编程 agent 做按钮点击动画",
+        "body": "把片子分成三段。三个 240px 的单词在 0s、1.0s、1.9s 切入，每个约 0.9s；Launch. 用强调色。3.0s，Publish 按钮（640x200px，圆角 100px，标签 96px）用 expo.out 放大进入。光标在 3.5–4.7s 从右下角 (1580, 1010) 滑向点击点 (1100, 600)，x 用 power3.out，y 用 power2.inOut，路径因此弯曲。4.5s 按钮提亮到 #5873ff，告诉观众指针已经对准。\n\n按下这一刻在 5.0s 同一帧里放三样东西：按钮用 0.07s 压扁到 0.94 并变成 #2a43d6，光标缩到 0.86，点击点上同时起两层涟漪：按钮内部一个白色圆盘（要裁切）放大到 6 倍，按钮外部一个 6px 蓝色圆环放大到 4.2 倍。5.12s 用 back.out(2.2) 放开，让按钮有回弹。随后标签分两个状态：5.2s 起一个 100px 的加载圈用 0.8s 转 900°，5.98s 起一个用 0.35s 画出的对勾，旁边是 96px 的 Live。每个状态至少停留 0.7s，保证能读完，并在 6.2s 于按钮下方加一行简短的网址。\n\n点击复制按钮，把配方发给 Claude Code、Codex、Cursor 等编程 agent，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会做出按钮、光标和三个标签状态。6.85–7.05s 清掉按钮，7.1s 开始字标：蓝色 Logo、Plume 文字和一行标语，8.3s 前到位，之后静止到片尾。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
       }
     ],
     "alt": "白底上一个很大的蓝色 Publish 按钮，右下角有光标箭头，一圈涟漪向外扩散。",

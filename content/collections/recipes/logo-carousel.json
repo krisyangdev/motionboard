@@ -138,14 +138,14 @@
       "checked": "2026-11-26"
     },
     "title": "Logo Carousel: Example and Code Recipe",
-    "description": "Two rows of integration logo cards stagger in, then scroll in opposite directions on a seamless loop. Make it with Claude Code or Codex.",
+    "description": "Two rows of integration logo cards stagger in, then scroll in opposite directions on a seamless loop. Make it with Claude Code, Codex or Cursor.",
     "lede": "A headline, Connects to the tools you already use., sits above two rows of white integration cards that rise in one by one. Then row 1 scrolls left and row 2 scrolls right at constant speed with soft fades at the edges, before the Hatch lockup.",
     "name": "Logo Carousel",
     "ownName": "Logo Carousel",
     "body": [
       {
-        "h2": "How to make a Logo Carousel with Claude Code or Codex",
-        "body": "Build two rows of white cards, each with an invented mark and name, and move them on an endless loop. Make each card 260x110px with a 48px mark and a 30px name, a 284px pitch and six cards per row, then repeat that set four times inside one row element. Drive both rows from one proxy value s: ramp it to 42px over 2.7–3.3s with power1.in, then run it linearly from 3.3s to 7.6s at 140px/s. Row 1 sits at x = 120 - 1704 + wrap(-s) and row 2 at x = 120 - 1704 + wrap(-142 + s), with wrap(v) = ((v mod 1704) + 1704) mod 1704 - 1704. The wrap makes the loop seamless, and the 142px shift keeps the rows from lining up.\n\nGive the move two beats. The cards rise 48px and fade in over 0.7s with power3.out from 1.2s, one card every 0.06s with the rows alternating, so the wall fills before anything scrolls. The scroll starts at 2.7s. Put 150px paper-coloured fades at the left and right edges so cards enter and leave softly, and keep the headline at 100px above the rows. The Notion AI clip shows only the row of icons staggering in; the endless scroll is the standard website logo carousel, recreated here.\n\nPress the copy button to send this recipe to Claude Code or Codex, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the cards, the wrap math and the edge fades. Clear the headline and rows at 7.0–7.6s, then settle the lockup (140px mark, Hatch at 176px, tagline at 48px) by 8.8s. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
+        "h2": "How to make a Logo Carousel with an AI coding agent",
+        "body": "Build two rows of white cards, each with an invented mark and name, and move them on an endless loop. Make each card 260x110px with a 48px mark and a 30px name, a 284px pitch and six cards per row, then repeat that set four times inside one row element. Drive both rows from one proxy value s: ramp it to 42px over 2.7–3.3s with power1.in, then run it linearly from 3.3s to 7.6s at 140px/s. Row 1 sits at x = 120 - 1704 + wrap(-s) and row 2 at x = 120 - 1704 + wrap(-142 + s), with wrap(v) = ((v mod 1704) + 1704) mod 1704 - 1704. The wrap makes the loop seamless, and the 142px shift keeps the rows from lining up.\n\nGive the move two beats. The cards rise 48px and fade in over 0.7s with power3.out from 1.2s, one card every 0.06s with the rows alternating, so the wall fills before anything scrolls. The scroll starts at 2.7s. Put 150px paper-coloured fades at the left and right edges so cards enter and leave softly, and keep the headline at 100px above the rows. The Notion AI clip shows only the row of icons staggering in; the endless scroll is the standard website logo carousel, recreated here.\n\nPress the copy button to send this recipe to Claude Code, Codex, Cursor or any coding agent, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the cards, the wrap math and the edge fades. Clear the headline and rows at 7.0–7.6s, then settle the lockup (140px mark, Hatch at 176px, tagline at 48px) by 8.8s. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
       }
     ],
     "alt": "A headline above two rows of white integration cards, each with a colourful mark and a name, fading at the edges.",
@@ -172,14 +172,14 @@
       "checked": "2026-12-02"
     },
     "title": "Logo 轮播：示例与代码配方",
-    "description": "两行集成 Logo 卡片依次入场，然后向相反方向无缝循环滚动。用 Claude Code 或 Codex 按免费配方做出这个 Logo 轮播。",
+    "description": "两行集成 Logo 卡片依次入场，然后向相反方向无缝循环滚动。用 Claude Code、Codex 或 Cursor 按免费配方做出这个 Logo 轮播。",
     "lede": "标题 Connects to the tools you already use. 下面是两行白色集成卡片，一张一张升起入场；然后第 1 行向左、第 2 行向右恒速滚动，两侧柔和渐隐，最后出现 Hatch 字标。",
     "name": "Logo 轮播动画",
     "ownName": "Logo 轮播",
     "body": [
       {
-        "h2": "用 Claude Code 或 Codex 做 Logo 轮播",
-        "body": "做两行白色卡片，每张带一个虚构标志和名字，让它们无限循环滚动。每张卡片 260x110px，48px 标志加 30px 名字，节距 284px，每行 6 张，再把这一组在一个行元素里重复 4 遍。两行都由一个代理值 s 驱动：2.7–3.3s 用 power1.in 推到 42px，然后从 3.3s 到 7.6s 以 140px/s 线性推进。第 1 行 x = 120 - 1704 + wrap(-s)，第 2 行 x = 120 - 1704 + wrap(-142 + s)，wrap(v) = ((v mod 1704) + 1704) mod 1704 - 1704。回绕让循环无缝，142px 的错位让两行不会对齐。\n\n把这个动作分成两个节拍。卡片从 1.2s 起上升 48px 并以 power3.out 淡入 0.7s，每 0.06s 一张、两行交替，卡片墙先铺满，再开始滚动。滚动从 2.7s 开始。左右边缘各放 150px 纸色渐隐，卡片进出画面时没有硬边，标题 100px 放在卡片上方。Notion AI 的片段只有一排图标依次入场；无限滚动是网站上常见的 Logo 轮播，这里是照标准做法重建的。\n\n点击复制按钮，把配方发给 Claude Code 或 Codex，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会做出卡片、回绕计算和边缘渐隐。7.0–7.6s 清掉标题和卡片行，8.8s 前让字标落定（140px 图形、176px 的 Hatch、48px 标语）。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
+        "h2": "用 AI 编程 agent 做 Logo 轮播",
+        "body": "做两行白色卡片，每张带一个虚构标志和名字，让它们无限循环滚动。每张卡片 260x110px，48px 标志加 30px 名字，节距 284px，每行 6 张，再把这一组在一个行元素里重复 4 遍。两行都由一个代理值 s 驱动：2.7–3.3s 用 power1.in 推到 42px，然后从 3.3s 到 7.6s 以 140px/s 线性推进。第 1 行 x = 120 - 1704 + wrap(-s)，第 2 行 x = 120 - 1704 + wrap(-142 + s)，wrap(v) = ((v mod 1704) + 1704) mod 1704 - 1704。回绕让循环无缝，142px 的错位让两行不会对齐。\n\n把这个动作分成两个节拍。卡片从 1.2s 起上升 48px 并以 power3.out 淡入 0.7s，每 0.06s 一张、两行交替，卡片墙先铺满，再开始滚动。滚动从 2.7s 开始。左右边缘各放 150px 纸色渐隐，卡片进出画面时没有硬边，标题 100px 放在卡片上方。Notion AI 的片段只有一排图标依次入场；无限滚动是网站上常见的 Logo 轮播，这里是照标准做法重建的。\n\n点击复制按钮，把配方发给 Claude Code、Codex、Cursor 等编程 agent，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会做出卡片、回绕计算和边缘渐隐。7.0–7.6s 清掉标题和卡片行，8.8s 前让字标落定（140px 图形、176px 的 Hatch、48px 标语）。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
       }
     ],
     "alt": "标题下方两行白色集成卡片，每张带彩色标志和名字，两侧渐隐。",

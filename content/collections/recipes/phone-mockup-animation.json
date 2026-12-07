@@ -144,14 +144,14 @@
       "checked": "2026-11-26"
     },
     "title": "Phone Mockup Animation: Example and Code Recipe",
-    "description": "A phone mockup animation: a close-up on the typed prompt pulls back to the whole phone while the chat answers. Make it with Claude Code or Codex.",
+    "description": "A phone mockup animation: a close-up on the typed prompt pulls back to the whole phone while the chat answers. Make it with Claude Code, Codex or Cursor.",
     "lede": "The film opens on a keyboard close-up as Draft a reply to Maya is typed and each key lights up. One long pull-back reveals a phone standing on a flat apricot field while the sent bubble lifts, a reply streams in and a draft email card appears. The phone turns a few degrees, slides left and the Tern lockup lands.",
     "name": "Phone Mockup Animation",
     "ownName": "Phone Pull-back",
     "body": [
       {
-        "h2": "How to make a Phone Mockup Animation with Claude Code or Codex",
-        "body": "Draw the phone in CSS and put it in one camera element with perspective 1500px at the phone centre. Open at 3.1x on the composer and the first two key rows, type a 21-character prompt from 0.2s with a letter every 0.06–0.08s, and flash each key #ffc891 as its letter appears. Pull back over 1.8–3.8s to 0.82x with the phone centred, about 1000px tall. Ease the progress with power3.inOut, compute scale = 3.16 × (0.82 / 3.16)^progress and move x and y linearly in scale, so the move is a true zoom about a fixed point.\n\nLet the chat answer while the camera settles. Tap send at 3.3s, lift the bubble over 0.7s with expo.out, slide the keyboard away over 0.6s, show thinking dots at 3.75s, stream the reply at 4.2s and 4.4s and raise a draft email card at 4.65s with its rows following in order. Keep chat text at 32px or more at design size so it stays above 26px on screen. Turn the phone to −18° over 3.6–6.8s, thicken its edge with twelve slabs 4px apart graded from light at the face to dark at the back, and sweep a soft white glare across the glass over 3.7–6.6s so the turn is visible. Ease it back to −6° at 7.15–8.15s.\n\nPress the copy button to send this recipe to Claude Code or Codex, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the phone, the keyboard, the chat and the card. Slide the phone to x = 570 at 7.15–8.15s and bring the Tern lockup in from 40px to its right at 7.8s so it never overlaps the phone, then hold it still for 2.2s. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
+        "h2": "How to make a Phone Mockup Animation with an AI coding agent",
+        "body": "Draw the phone in CSS and put it in one camera element with perspective 1500px at the phone centre. Open at 3.1x on the composer and the first two key rows, type a 21-character prompt from 0.2s with a letter every 0.06–0.08s, and flash each key #ffc891 as its letter appears. Pull back over 1.8–3.8s to 0.82x with the phone centred, about 1000px tall. Ease the progress with power3.inOut, compute scale = 3.16 × (0.82 / 3.16)^progress and move x and y linearly in scale, so the move is a true zoom about a fixed point.\n\nLet the chat answer while the camera settles. Tap send at 3.3s, lift the bubble over 0.7s with expo.out, slide the keyboard away over 0.6s, show thinking dots at 3.75s, stream the reply at 4.2s and 4.4s and raise a draft email card at 4.65s with its rows following in order. Keep chat text at 32px or more at design size so it stays above 26px on screen. Turn the phone to −18° over 3.6–6.8s, thicken its edge with twelve slabs 4px apart graded from light at the face to dark at the back, and sweep a soft white glare across the glass over 3.7–6.6s so the turn is visible. Ease it back to −6° at 7.15–8.15s.\n\nPress the copy button to send this recipe to Claude Code, Codex, Cursor or any coding agent, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the phone, the keyboard, the chat and the card. Slide the phone to x = 570 at 7.15–8.15s and bring the Tern lockup in from 40px to its right at 7.8s so it never overlaps the phone, then hold it still for 2.2s. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
       }
     ],
     "alt": "A phone tilted on a flat apricot field shows a chat with the prompt Draft a reply to Maya and a draft email card below.",
@@ -178,14 +178,14 @@
       "checked": "2026-11-30"
     },
     "title": "手机样机动画：示例与代码配方",
-    "description": "镜头从键盘上打出的提示词特写拉远，露出整部手机，聊天界面同时给出回答。用 Claude Code 或 Codex 按免费配方做出这个手机样机动画。",
+    "description": "镜头从键盘上打出的提示词特写拉远，露出整部手机，聊天界面同时给出回答。用 Claude Code、Codex 或 Cursor 按免费配方做出这个手机样机动画。",
     "lede": "开场是键盘特写，Draft a reply to Maya 一个字母一个字母被打出来，按键随之亮起。一次长拉远露出立在杏色底上的手机，发出的气泡升起，回复逐行出现，一张邮件草稿卡片落下。手机转了几度、滑向左侧，最后是 Tern 字标。",
     "name": "手机样机动画",
     "ownName": "手机拉远",
     "body": [
       {
-        "h2": "用 Claude Code 或 Codex 做手机样机动画",
-        "body": "用 CSS 画一部手机，放进一个摄影机元素，透视 1500px、原点在手机中心。开场 3.1 倍对准输入框和键盘前两排，0.2s 起打出 21 个字符的提示词，每 0.06–0.08s 一个字母，字母出现时把对应按键闪成 #ffc891。1.8–3.8s 拉远到 0.82 倍，手机居中、高约 1000px。对进度用 power3.inOut，计算 scale = 3.16 × (0.82 / 3.16)^进度，x 和 y 随 scale 线性变化，这样整个运动是围绕固定点的真实变焦。\n\n让聊天在镜头落定的过程里给出回答。3.3s 点击发送，气泡用 expo.out 在 0.7s 内升起，键盘 0.6s 内滑走，3.75s 出现思考点，4.2s 和 4.4s 流出回复，4.65s 升起邮件草稿卡片，信息行依次跟上。聊天文字设计尺寸不小于 32px，这样屏幕上仍在 26px 以上。3.6–6.8s 把手机转到 −18°，用间隔 4px 的十二层薄片加厚边缘，颜色从面板处的浅色渐变到最后的深色，再让一道柔和的白色高光在 3.7–6.6s 扫过玻璃，让转动看得出来。7.15–8.15s 再回到 −6°。\n\n点击复制按钮，把配方发给 Claude Code 或 Codex，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会做出手机、键盘、聊天和卡片。7.15–8.15s 把手机滑到 x = 570，7.8s 让 Tern 字标从自己最终位置右边 40px 处进入，保证它不压到手机，然后静止 2.2s。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
+        "h2": "用 AI 编程 agent 做手机样机动画",
+        "body": "用 CSS 画一部手机，放进一个摄影机元素，透视 1500px、原点在手机中心。开场 3.1 倍对准输入框和键盘前两排，0.2s 起打出 21 个字符的提示词，每 0.06–0.08s 一个字母，字母出现时把对应按键闪成 #ffc891。1.8–3.8s 拉远到 0.82 倍，手机居中、高约 1000px。对进度用 power3.inOut，计算 scale = 3.16 × (0.82 / 3.16)^进度，x 和 y 随 scale 线性变化，这样整个运动是围绕固定点的真实变焦。\n\n让聊天在镜头落定的过程里给出回答。3.3s 点击发送，气泡用 expo.out 在 0.7s 内升起，键盘 0.6s 内滑走，3.75s 出现思考点，4.2s 和 4.4s 流出回复，4.65s 升起邮件草稿卡片，信息行依次跟上。聊天文字设计尺寸不小于 32px，这样屏幕上仍在 26px 以上。3.6–6.8s 把手机转到 −18°，用间隔 4px 的十二层薄片加厚边缘，颜色从面板处的浅色渐变到最后的深色，再让一道柔和的白色高光在 3.7–6.6s 扫过玻璃，让转动看得出来。7.15–8.15s 再回到 −6°。\n\n点击复制按钮，把配方发给 Claude Code、Codex、Cursor 等编程 agent，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会做出手机、键盘、聊天和卡片。7.15–8.15s 把手机滑到 x = 570，7.8s 让 Tern 字标从自己最终位置右边 40px 处进入，保证它不压到手机，然后静止 2.2s。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
       }
     ],
     "alt": "杏色底上一部微微转动的手机，聊天里有提示词 Draft a reply to Maya、一段简短回复和带 To、Subject、Send 的邮件草稿卡片。",

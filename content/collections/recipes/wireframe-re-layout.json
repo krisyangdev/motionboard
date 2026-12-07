@@ -138,14 +138,14 @@
       "checked": "2026-11-28"
     },
     "title": "Wireframe Re-layout: Example and Code Recipe",
-    "description": "Content fades to blue wireframes, the frames re-flow into a 2×2 bento grid, then each cell fills with new content. Make it with Claude Code or Codex.",
+    "description": "Content fades to blue wireframes, the frames re-flow into a 2×2 bento grid, then each cell fills with new content. Make it with any coding agent.",
     "lede": "Content fades to wireframes, the wireframes re-flow into a new layout, then each cell fills with new content in turn.",
     "name": "Wireframe Re-layout",
     "ownName": "Wireframe Re-layout",
     "body": [
       {
-        "h2": "How to make a Wireframe Re-layout with Claude Code or Codex",
-        "body": "Show two sections side by side (544×420px each) in an editor window. Wireframe mode fades their content out over 0.5s, leaving 1.5px blue frames (rgb(10,132,255)) with 7% fill. The Grid click at 3.3s starts the re-layout, which runs 0.8s on power3.inOut, interpolating size and position together as the frames split into four.\n\nThe four frames settle into a 2×2 bento grid (640×202, 448×202 over 448×202, 640×202, with 16px gaps). Content stays hidden while they move. The cells then fill from the top left, 0.35s each and 0.15s apart on expo.out, starting 0.7s after the layout lands. The camera pushes to 1.6× over 1.1s and pulls back over 0.8s.\n\nPress the copy button to send this recipe to Claude Code or Codex, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the editor window, the frames and the four content panels. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
+        "h2": "How to make a Wireframe Re-layout with an AI coding agent",
+        "body": "Show two sections side by side (544×420px each) in an editor window. Wireframe mode fades their content out over 0.5s, leaving 1.5px blue frames (rgb(10,132,255)) with 7% fill. The Grid click at 3.3s starts the re-layout, which runs 0.8s on power3.inOut, interpolating size and position together as the frames split into four.\n\nThe four frames settle into a 2×2 bento grid (640×202, 448×202 over 448×202, 640×202, with 16px gaps). Content stays hidden while they move. The cells then fill from the top left, 0.35s each and 0.15s apart on expo.out, starting 0.7s after the layout lands. The camera pushes to 1.6× over 1.1s and pulls back over 0.8s.\n\nPress the copy button to send this recipe to Claude Code, Codex, Cursor or any coding agent, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the editor window, the frames and the four content panels. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
       }
     ],
     "alt": "A support landing page in a design tool with its feature section turned into a two-by-two wireframe grid.",
@@ -172,14 +172,14 @@
       "checked": "2026-11-28"
     },
     "title": "线框重排动画：示例与代码配方",
-    "description": "内容退成蓝色线框，线框重排成 2×2 便当网格，再依次填入新内容。用 Claude Code 或 Codex 按免费配方做出这个线框重排动画。",
+    "description": "内容退成蓝色线框，线框重排成 2×2 便当网格，再依次填入新内容。用 Claude Code、Codex 或 Cursor 按免费配方做出这个线框重排动画。",
     "lede": "内容退成线框，线框 Flip 重排成新布局，各格依次填入新内容。",
     "name": "线框重排动画",
     "ownName": "线框重排",
     "body": [
       {
-        "h2": "用 Claude Code 或 Codex 做线框重排动画",
-        "body": "在编辑器窗口里并排放两个区块，各 544×420px。线框模式用 0.5s 让内容淡出，只留 1.5px 的蓝色框（rgb(10,132,255)）和 7% 填充。3.3s 点击 Grid 启动重排，用 0.8s、power3.inOut，让尺寸和位置一起插值，线框分裂成四个。\n\n四个框落成 2×2 便当网格（640×202、448×202 叠 448×202、640×202，间距 16px）。移动期间内容保持隐藏。重排落定 0.7s 后，各格从左上角依次填入内容，每格 0.35s，间隔 0.15s，缓动 expo.out。镜头 1.1s 内推到 1.6 倍，再用 0.8s 拉回。\n\n点击复制按钮，把配方发给 Claude Code 或 Codex，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会搭出编辑器窗口、线框和四块内容面板。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
+        "h2": "用 AI 编程 agent 做线框重排动画",
+        "body": "在编辑器窗口里并排放两个区块，各 544×420px。线框模式用 0.5s 让内容淡出，只留 1.5px 的蓝色框（rgb(10,132,255)）和 7% 填充。3.3s 点击 Grid 启动重排，用 0.8s、power3.inOut，让尺寸和位置一起插值，线框分裂成四个。\n\n四个框落成 2×2 便当网格（640×202、448×202 叠 448×202、640×202，间距 16px）。移动期间内容保持隐藏。重排落定 0.7s 后，各格从左上角依次填入内容，每格 0.35s，间隔 0.15s，缓动 expo.out。镜头 1.1s 内推到 1.6 倍，再用 0.8s 拉回。\n\n点击复制按钮，把配方发给 Claude Code、Codex、Cursor 等编程 agent，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会搭出编辑器窗口、线框和四块内容面板。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
       }
     ],
     "alt": "设计工具里的客服落地页，功能区被改成 2×2 的线框网格。",

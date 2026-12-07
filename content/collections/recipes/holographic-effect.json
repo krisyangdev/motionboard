@@ -131,14 +131,14 @@
       "checked": "2026-12-03"
     },
     "title": "Holographic Effect: Example and Code Recipe",
-    "description": "A silver membership card tilts in a spotlight while a rainbow foil band, diffraction lines and sparkles follow its angle. Make it with Claude Code or Codex.",
+    "description": "A silver membership card tilts in a spotlight while a rainbow foil band, diffraction lines and sparkles follow its angle. Make it with any coding agent.",
     "lede": "A silver membership card rises into a spotlight on a dark frame and tilts slowly, and a pastel rainbow band, fine diffraction lines and a few star glints slide across its face while the prism emblem changes colour. The card flips to a calmer back that reads Member since 2026 and Tier: Founding, turns face-on at the upper left, and the Prism lockup settles on the right.",
     "name": "Holographic Effect",
     "ownName": "Holo Foil Pass",
     "body": [
       {
-        "h2": "How to make a Holographic Effect with Claude Code or Codex",
-        "body": "Compute every foil effect from one tilt value and redraw it each frame from timeline time. Put the card in CSS 3D with perspective 1600px, then tilt it with sine.inOut: rotateY -25° to 25° over 1.4–3.9s and back to -10° over 3.9–5.6s, rotateX 12° to -10° over 1.4–5.6s. Each frame set s = clamp(0.035 × rotateY − 0.02 × rotateX, −1.4, 1.4) and use it to place a 520px pastel rainbow band in <code>color-dodge</code> at x = 500 + 520s, a 300px counter-band moving the other way, an ambient spectrum in <code>overlay</code>, 1px diagonal diffraction lines and the hue of a faceted emblem. Add a white specular that slides with the angle and 18 seeded star glints that light up only at certain angles.\n\nKeep the card legible. Silver is the base, with embossed PRISM at 72px and 28px labels, and the glints stay outside the text lines. Rise from 760px below in 0–1.4s while the spotlight comes up. Flip to the back at 5.6–6.6s (power2.inOut), where a 124px foil stripe is calmer and Member since 2026 and Tier: Founding sit at 30px, and hold it for about 1.5s. Turn the card face-on and move it to the upper left at 0.62 scale over 7.5–8.4s.\n\nPress the copy button to send this recipe to Claude Code or Codex, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the card, the foil layers and the tilt math. Start the lockup at 8.1s on the right of the card: a 130px Prism mark, the word Prism at 140px and a 44px tagline rising together, settled by 8.75s. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
+        "h2": "How to make a Holographic Effect with an AI coding agent",
+        "body": "Compute every foil effect from one tilt value and redraw it each frame from timeline time. Put the card in CSS 3D with perspective 1600px, then tilt it with sine.inOut: rotateY -25° to 25° over 1.4–3.9s and back to -10° over 3.9–5.6s, rotateX 12° to -10° over 1.4–5.6s. Each frame set s = clamp(0.035 × rotateY − 0.02 × rotateX, −1.4, 1.4) and use it to place a 520px pastel rainbow band in <code>color-dodge</code> at x = 500 + 520s, a 300px counter-band moving the other way, an ambient spectrum in <code>overlay</code>, 1px diagonal diffraction lines and the hue of a faceted emblem. Add a white specular that slides with the angle and 18 seeded star glints that light up only at certain angles.\n\nKeep the card legible. Silver is the base, with embossed PRISM at 72px and 28px labels, and the glints stay outside the text lines. Rise from 760px below in 0–1.4s while the spotlight comes up. Flip to the back at 5.6–6.6s (power2.inOut), where a 124px foil stripe is calmer and Member since 2026 and Tier: Founding sit at 30px, and hold it for about 1.5s. Turn the card face-on and move it to the upper left at 0.62 scale over 7.5–8.4s.\n\nPress the copy button to send this recipe to Claude Code, Codex, Cursor or any coding agent, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the card, the foil layers and the tilt math. Start the lockup at 8.1s on the right of the card: a 130px Prism mark, the word Prism at 140px and a 44px tagline rising together, settled by 8.75s. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
       }
     ],
     "alt": "A silver membership card with a faceted prism emblem and a pastel rainbow foil band, tilted in a dark spotlight.",
@@ -165,14 +165,14 @@
       "checked": "2026-12-07"
     },
     "title": "全息效果：示例与代码配方",
-    "description": "银色会员卡在聚光灯下倾斜，彩虹箔带、衍射细线和星点随角度移动，再翻到背面。用 Claude Code 或 Codex 按免费配方做出全息效果。",
+    "description": "银色会员卡在聚光灯下倾斜，彩虹箔带、衍射细线和星点随角度移动，再翻到背面。用 Claude Code、Codex 或 Cursor 按免费配方做出全息效果。",
     "lede": "一张银色会员卡升入深色画面里的聚光灯并缓慢倾斜，粉彩彩虹带、细衍射线和几个星点从卡面滑过，棱镜徽标随之变色。卡片翻到更平静的背面，上面写着 Member since 2026 和 Tier: Founding，随后转正到左上，Prism 字标出现在右侧。",
     "name": "全息效果",
     "ownName": "全息箔会员卡",
     "body": [
       {
-        "h2": "用 Claude Code 或 Codex 做全息效果",
-        "body": "用一个倾斜值算出所有箔面效果，每帧按时间线时间重新计算。把卡片放进 perspective 1600px 的 CSS 3D，用 sine.inOut 倾斜：rotateY 1.4–3.9s 从 -25° 到 25°，3.9–5.6s 回到 -10°，rotateX 1.4–5.6s 从 12° 到 -10°。每帧取 s = clamp(0.035 × rotateY − 0.02 × rotateX, −1.4, 1.4)，用它放置 x = 500 + 520s 处 520px 宽、<code>color-dodge</code> 混合的粉彩彩虹带，一条反向移动的 300px 窄带，<code>overlay</code> 的环境光谱，1px 斜向衍射线，以及棱面徽标的色相。再加一个随角度滑动的白色高光，和 18 个只在特定角度亮起的带种子星点。\n\n保证卡面可读。银色为底，压花 PRISM 72px、标签 28px，星点留在文字行以外。0–1.4s 卡片从下方 760px 升起，同时聚光灯亮起。5.6–6.6s 翻到背面（power2.inOut），背面的 124px 箔条更平静，Member since 2026 和 Tier: Founding 用 30px，保持约 1.5s。7.5–8.4s 把卡片转正，缩放到 0.62 并移到左上。\n\n点击复制按钮，把配方发给 Claude Code 或 Codex，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会做出卡片、箔层和倾斜计算。8.1s 在卡片右侧开始字标：130px 的 Prism 标志、140px 的 Prism 文字和 44px 的标语一起升起，8.75s 就位。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
+        "h2": "用 AI 编程 agent 做全息效果",
+        "body": "用一个倾斜值算出所有箔面效果，每帧按时间线时间重新计算。把卡片放进 perspective 1600px 的 CSS 3D，用 sine.inOut 倾斜：rotateY 1.4–3.9s 从 -25° 到 25°，3.9–5.6s 回到 -10°，rotateX 1.4–5.6s 从 12° 到 -10°。每帧取 s = clamp(0.035 × rotateY − 0.02 × rotateX, −1.4, 1.4)，用它放置 x = 500 + 520s 处 520px 宽、<code>color-dodge</code> 混合的粉彩彩虹带，一条反向移动的 300px 窄带，<code>overlay</code> 的环境光谱，1px 斜向衍射线，以及棱面徽标的色相。再加一个随角度滑动的白色高光，和 18 个只在特定角度亮起的带种子星点。\n\n保证卡面可读。银色为底，压花 PRISM 72px、标签 28px，星点留在文字行以外。0–1.4s 卡片从下方 760px 升起，同时聚光灯亮起。5.6–6.6s 翻到背面（power2.inOut），背面的 124px 箔条更平静，Member since 2026 和 Tier: Founding 用 30px，保持约 1.5s。7.5–8.4s 把卡片转正，缩放到 0.62 并移到左上。\n\n点击复制按钮，把配方发给 Claude Code、Codex、Cursor 等编程 agent，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会做出卡片、箔层和倾斜计算。8.1s 在卡片右侧开始字标：130px 的 Prism 标志、140px 的 Prism 文字和 44px 的标语一起升起，8.75s 就位。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
       }
     ],
     "alt": "聚光灯下倾斜的银色会员卡，带棱面棱镜徽标和粉彩彩虹箔带。",

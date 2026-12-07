@@ -138,14 +138,14 @@
       "checked": "2026-11-26"
     },
     "title": "Dither Effect: Example and Code Recipe",
-    "description": "Images dissolve into ordered-dither halftone dots at growing cell sizes, then resolve back to full colour on a prompt. Make it with Claude Code or Codex.",
+    "description": "Images dissolve into ordered-dither halftone dots at growing cell sizes, then resolve back to full colour on a prompt. Make it with any coding agent.",
     "lede": "Two image cards sit beside a prompt box. When Turn these images into halftone dots is sent, both images dissolve into coarse dots in four colours, and a second prompt brings back the full-colour pictures. A dithered mark then resolves into the Halo lockup.",
     "name": "Dither Effect",
     "ownName": "Dither Reveal",
     "body": [
       {
-        "h2": "How to make a Dither Effect with Claude Code or Codex",
-        "body": "Draw each image on a canvas, sample it into an integral image and redraw the cells every frame from the timeline time. A cell is the average colour of an s by s square of the 500x600 source. It switches to dither when the progress passes 0.4 × its Bayer 8x8 value + 0.6 × its sweep position (0.75 × x + 0.25 × y), so the change has grain and runs left to right. In dither state add (Bayer − 0.5) × 120 to every channel and snap to the nearest of 4 palette colours, for example #080c24, #3a4ab8, #f2814f and #ffe9cf. Draw a square up to 5px and a circle from 13px, with the circle size following luminance.\n\nStep the cell size 3, 6, 10, 16px at 2.45, 2.8, 3.1 and 3.4s while the progress runs 0 to 1 over 1.35s with power2.inOut, starting at 2.45s, 0.2s after the prompt is sent at 2.25s. Hold the coarse dots from 3.8s to 4.25s. The second prompt is sent at 5.3s, and from 5.4s to 6.7s the progress falls from 1 to 0 while the cell size falls as 16 × (1 − k)^1.6 down to 2px, so the dots shrink into the image. A live pill, cell 16 px counting down to cell 0 px, tells the viewer what is happening. Keep every card at least 560x672px and every readable line at 26px or more.\n\nPress the copy button to send this recipe to Claude Code or Codex, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the cards, the chat and the dither engine. Fade the UI out 7.1–7.6s, bring the Halo mark in at 7.3s already dithered at 16px cells, resolve it 7.55–8.25s and enter the word Halo (136px) at 8.0s with the tagline at 8.12s, held to the end. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
+        "h2": "How to make a Dither Effect with an AI coding agent",
+        "body": "Draw each image on a canvas, sample it into an integral image and redraw the cells every frame from the timeline time. A cell is the average colour of an s by s square of the 500x600 source. It switches to dither when the progress passes 0.4 × its Bayer 8x8 value + 0.6 × its sweep position (0.75 × x + 0.25 × y), so the change has grain and runs left to right. In dither state add (Bayer − 0.5) × 120 to every channel and snap to the nearest of 4 palette colours, for example #080c24, #3a4ab8, #f2814f and #ffe9cf. Draw a square up to 5px and a circle from 13px, with the circle size following luminance.\n\nStep the cell size 3, 6, 10, 16px at 2.45, 2.8, 3.1 and 3.4s while the progress runs 0 to 1 over 1.35s with power2.inOut, starting at 2.45s, 0.2s after the prompt is sent at 2.25s. Hold the coarse dots from 3.8s to 4.25s. The second prompt is sent at 5.3s, and from 5.4s to 6.7s the progress falls from 1 to 0 while the cell size falls as 16 × (1 − k)^1.6 down to 2px, so the dots shrink into the image. A live pill, cell 16 px counting down to cell 0 px, tells the viewer what is happening. Keep every card at least 560x672px and every readable line at 26px or more.\n\nPress the copy button to send this recipe to Claude Code, Codex, Cursor or any coding agent, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the cards, the chat and the dither engine. Fade the UI out 7.1–7.6s, bring the Halo mark in at 7.3s already dithered at 16px cells, resolve it 7.55–8.25s and enter the word Halo (136px) at 8.0s with the tagline at 8.12s, held to the end. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
       }
     ],
     "alt": "Two image cards, a dusk ridge and a sunlit dune, drawn as coarse halftone dots beside a chat that says halftone applied.",
@@ -172,14 +172,14 @@
       "checked": "2026-11-30"
     },
     "title": "半色调效果：示例与代码配方",
-    "description": "两张图片按提示词溶解成有序抖动的半色调网点，再按下一条提示词还原成全彩。用 Claude Code 或 Codex 按免费配方做出这个半色调效果。",
+    "description": "两张图片按提示词溶解成有序抖动的半色调网点，再按下一条提示词还原成全彩。用 Claude Code、Codex 或 Cursor 按免费配方做出这个半色调效果。",
     "lede": "两张图片卡片放在输入框旁边。发送 Turn these images into halftone dots 后，两张图片溶解成四种颜色的粗网点，第二条提示词又把全彩图片还原回来，最后一个抖动状态的字标图形还原成 Halo 的字标。",
     "name": "半色调效果",
     "ownName": "抖动还原",
     "body": [
       {
-        "h2": "用 Claude Code 或 Codex 做半色调效果",
-        "body": "把每张图画在 canvas 上，做成积分图，每帧按时间线时间重画格子。一个格子是 500x600 源图里一块 s 乘 s 方块的平均色。当进度超过 0.4 × 该格的 Bayer 8x8 值 + 0.6 × 它的扫过位置（0.75 × x + 0.25 × y）时，格子切换成抖动，所以变化带着颗粒，从左向右推进。抖动状态下每个通道加（Bayer − 0.5）× 120，再吸附到 4 个调色板颜色里最近的一个，比如 #080c24、#3a4ab8、#f2814f 和 #ffe9cf。5px 以内画方块，13px 以上画圆点，圆点大小跟随亮度。\n\n格子大小在 2.45、2.8、3.1、3.4s 依次取 3、6、10、16px，同时进度用 power2.inOut 在 1.35s 内从 0 走到 1，起点 2.45s，比 2.25s 发送提示词晚 0.2s。粗网点从 3.8s 保持到 4.25s。第二条提示词 5.3s 发送，5.4s 到 6.7s 进度从 1 降到 0，格子大小按 16 × (1 − k)^1.6 缩到 2px，网点缩进图片里。一个实时标签 cell 16 px 倒数到 cell 0 px，告诉观众正在发生什么。每张卡片至少 560x672px，每行要读的字至少 26px。\n\n点击复制按钮，把配方发给 Claude Code 或 Codex，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会做出卡片、对话栏和抖动引擎。7.1–7.6s 界面淡出，7.3s 字标图形以 16px 格子的抖动状态进入，7.55–8.25s 还原成实心，8.0s 进入字标文字 Halo（136px），8.12s 进入标语，保持到片尾。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
+        "h2": "用 AI 编程 agent 做半色调效果",
+        "body": "把每张图画在 canvas 上，做成积分图，每帧按时间线时间重画格子。一个格子是 500x600 源图里一块 s 乘 s 方块的平均色。当进度超过 0.4 × 该格的 Bayer 8x8 值 + 0.6 × 它的扫过位置（0.75 × x + 0.25 × y）时，格子切换成抖动，所以变化带着颗粒，从左向右推进。抖动状态下每个通道加（Bayer − 0.5）× 120，再吸附到 4 个调色板颜色里最近的一个，比如 #080c24、#3a4ab8、#f2814f 和 #ffe9cf。5px 以内画方块，13px 以上画圆点，圆点大小跟随亮度。\n\n格子大小在 2.45、2.8、3.1、3.4s 依次取 3、6、10、16px，同时进度用 power2.inOut 在 1.35s 内从 0 走到 1，起点 2.45s，比 2.25s 发送提示词晚 0.2s。粗网点从 3.8s 保持到 4.25s。第二条提示词 5.3s 发送，5.4s 到 6.7s 进度从 1 降到 0，格子大小按 16 × (1 − k)^1.6 缩到 2px，网点缩进图片里。一个实时标签 cell 16 px 倒数到 cell 0 px，告诉观众正在发生什么。每张卡片至少 560x672px，每行要读的字至少 26px。\n\n点击复制按钮，把配方发给 Claude Code、Codex、Cursor 等编程 agent，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会做出卡片、对话栏和抖动引擎。7.1–7.6s 界面淡出，7.3s 字标图形以 16px 格子的抖动状态进入，7.55–8.25s 还原成实心，8.0s 进入字标文字 Halo（136px），8.12s 进入标语，保持到片尾。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
       }
     ],
     "alt": "两张图片卡片，一张暮色山脊、一张向阳沙丘，画成粗的半色调网点，旁边的对话写着半色调已应用。",

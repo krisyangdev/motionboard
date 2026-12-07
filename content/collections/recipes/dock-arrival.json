@@ -138,14 +138,14 @@
       "checked": "2026-11-28"
     },
     "title": "Animated Dock: macOS Dock Arrival Animation Recipe",
-    "description": "An animated macOS Dock: a new app icon grows into the magnified Dock with one small spark, and a click opens a window. Recipe for Claude Code or Codex.",
+    "description": "An animated macOS Dock: a new app icon grows into the magnified Dock with one small spark, and a click opens a window. Recipe for any coding agent.",
     "lede": "An animated Dock shows a new app arriving: a magnified macOS-style Dock opens a gap, the icon grows into it with one small spark, and a cursor click opens the window.",
     "name": "Dock Arrival",
     "ownName": "Dock Arrival",
     "body": [
       {
-        "h2": "How to make a Dock Arrival with Claude Code or Codex",
-        "body": "Start with a 13-slot Dock magnified 3.0x on a fixed point, pushing slowly to 3.06x. At 0.45 s the new icon's slot grows from 0 to 64 px wide while the icon scales from 0.6 to 1 with back.out(1.4) over 0.5 s, and its neighbors slide apart as the Dock re-centers. At 0.95 s four 2.1 px strokes flick out of the icon's upper right corner.\n\nBring in the cursor at 1.5 s with a 0.6 s power3.inOut move. Dim the icon on the press frame at 2.4 s, then open the window at 2.5 s with expo.out over 0.55 s while the shot cuts to a 1.0x medium view. The dim, the click and the window opening sit on adjacent frames, so the three read as one gesture.\n\nPress the copy button on the recipe page and paste it into Claude Code or Codex, or run npx skills add krisyangdev/motionboard. The agent renders an 11-second MP4 with HyperFrames, or ports the GSAP timeline to your website with your own app icon and window content."
+        "h2": "How to make a Dock Arrival with an AI coding agent",
+        "body": "Start with a 13-slot Dock magnified 3.0x on a fixed point, pushing slowly to 3.06x. At 0.45 s the new icon's slot grows from 0 to 64 px wide while the icon scales from 0.6 to 1 with back.out(1.4) over 0.5 s, and its neighbors slide apart as the Dock re-centers. At 0.95 s four 2.1 px strokes flick out of the icon's upper right corner.\n\nBring in the cursor at 1.5 s with a 0.6 s power3.inOut move. Dim the icon on the press frame at 2.4 s, then open the window at 2.5 s with expo.out over 0.55 s while the shot cuts to a 1.0x medium view. The dim, the click and the window opening sit on adjacent frames, so the three read as one gesture.\n\nPress the copy button on the recipe page and paste it into Claude Code, Codex, Cursor or any coding agent, or run npx skills add krisyangdev/motionboard. The agent renders an 11-second MP4 with HyperFrames, or ports the GSAP timeline to your website with your own app icon and window content."
       }
     ],
     "alt": "A notes app window open on a Mac desktop with the dock below and the cursor near a checklist.",
@@ -176,14 +176,14 @@
       "checked": "2026-11-28"
     },
     "title": "Dock 图标动画：示例与配方",
-    "description": "放大的 macOS Dock 撑开空位，新图标长进去并冒出一次小火花，点击后开窗。附示例视频和代码配方，可用 Claude Code 或 Codex 做出来。",
+    "description": "放大的 macOS Dock 撑开空位，新图标长进去并冒出一次小火花，点击后开窗。附示例视频和代码配方，可用 AI 编程 agent 做出来。",
     "lede": "Dock 动画展示一个新应用的到来：放大的 macOS 风格 Dock 撑开空位，新图标长进去并冒一次小火花，光标点击后开窗。",
     "name": "Dock 图标动画",
     "ownName": "Dock 登场",
     "body": [
       {
-        "h2": "用 Claude Code 或 Codex 做Dock 图标动画",
-        "body": "先做一个 13 格、放大 3.0 倍的 Dock，镜头定点缓推到 3.06 倍。0.45 秒起，新图标所在格的宽度从 0 长到 64px，图标缩放从 0.6 到 1，缓动用 back.out(1.4)，历时 0.5 秒，相邻图标随 Dock 重新居中而滑开。0.95 秒时，四条 2.1px 的短线从图标右上角弹出。\n\n光标 1.5 秒出现，用 power3.inOut 移动 0.6 秒。2.4 秒的按下帧让图标变暗，2.5 秒窗口用 expo.out 在 0.55 秒内打开，镜头同时切到 1.0 倍中景。变暗、点击和开窗放在相邻帧上，观众会把它们看成同一个动作。\n\n在配方页点复制按钮，粘贴给 Claude Code 或 Codex，也可以运行 npx skills add krisyangdev/motionboard 安装技能。智能体会用 HyperFrames 渲染 11 秒的 MP4，或者把 GSAP 时间线移植到你的网站，图标和窗口内容换成你自己的产品。"
+        "h2": "用 AI 编程 agent 做Dock 图标动画",
+        "body": "先做一个 13 格、放大 3.0 倍的 Dock，镜头定点缓推到 3.06 倍。0.45 秒起，新图标所在格的宽度从 0 长到 64px，图标缩放从 0.6 到 1，缓动用 back.out(1.4)，历时 0.5 秒，相邻图标随 Dock 重新居中而滑开。0.95 秒时，四条 2.1px 的短线从图标右上角弹出。\n\n光标 1.5 秒出现，用 power3.inOut 移动 0.6 秒。2.4 秒的按下帧让图标变暗，2.5 秒窗口用 expo.out 在 0.55 秒内打开，镜头同时切到 1.0 倍中景。变暗、点击和开窗放在相邻帧上，观众会把它们看成同一个动作。\n\n在配方页点复制按钮，粘贴给 Claude Code、Codex、Cursor 等编程 agent，也可以运行 npx skills add krisyangdev/motionboard 安装技能。智能体会用 HyperFrames 渲染 11 秒的 MP4，或者把 GSAP 时间线移植到你的网站，图标和窗口内容换成你自己的产品。"
       }
     ],
     "alt": "Mac 桌面上打开的笔记应用窗口，下方是程序坞，鼠标停在待办清单旁。",

@@ -138,14 +138,14 @@
       "checked": "2026-12-02"
     },
     "title": "Logo Outro: Example and Code Recipe",
-    "description": "A logo lockup holds, then its letters drop from the last backwards, the mark shrinks to a point and the film cuts to black. Make it with Claude Code or Codex.",
+    "description": "A logo lockup holds, then its letters drop from the last backwards, the mark shrinks to a point and the film cuts to black. Make it with any coding agent.",
     "lede": "A mark appears alone, the wordmark slides out of it to form a lockup with a tagline, and the lockup holds. Then the letters drop out one by one from the last backwards, the mark shrinks to a point and the frame cuts to black.",
     "name": "Logo Outro",
     "ownName": "Letter Drop Outro",
     "body": [
       {
-        "h2": "How to make a Logo Outro with Claude Code or Codex",
-        "body": "Lay the mark and the wordmark out as one centred flex row with a 56px gap, and offset the mark by D = (56 + wordmark width)/2 so it starts alone at the centre. At 0.3s bring the 220px mark in with scale 0.55 to 1 and opacity 0 to 1 over 1.0s with expo.out, then land its orange core with back.out(2) at 0.7s.\n\nAt 3.0s slide the mark left to x 0 over 1.3s with expo.out while a clip-path edge on the wordmark slides from D minus 56px to -80px. Six letters start 0.08s apart from 3.05s and go from blur 12px to sharp over 1.25s. The tagline fades in at 4.6s and the lockup holds still from 5.5s to 8.0s.\n\nFor the outro, drop the letters from the last backwards from 8.0s, 0.09s apart, each falling 60px with a fade over 0.4s with power2.in. Fade the tagline at 8.15s, shrink the mark to scale 0.02 over 0.6s with power3.in from 8.8s, then cut to pure black at 9.4s and hold it 0.8s.\n\nPress the copy button on the recipe page and paste it into Claude Code or Codex, or run npx skills add krisyangdev/motionboard. The agent renders an MP4 with HyperFrames, or ports the GSAP timeline to your site with your own mark and name."
+        "h2": "How to make a Logo Outro with an AI coding agent",
+        "body": "Lay the mark and the wordmark out as one centred flex row with a 56px gap, and offset the mark by D = (56 + wordmark width)/2 so it starts alone at the centre. At 0.3s bring the 220px mark in with scale 0.55 to 1 and opacity 0 to 1 over 1.0s with expo.out, then land its orange core with back.out(2) at 0.7s.\n\nAt 3.0s slide the mark left to x 0 over 1.3s with expo.out while a clip-path edge on the wordmark slides from D minus 56px to -80px. Six letters start 0.08s apart from 3.05s and go from blur 12px to sharp over 1.25s. The tagline fades in at 4.6s and the lockup holds still from 5.5s to 8.0s.\n\nFor the outro, drop the letters from the last backwards from 8.0s, 0.09s apart, each falling 60px with a fade over 0.4s with power2.in. Fade the tagline at 8.15s, shrink the mark to scale 0.02 over 0.6s with power3.in from 8.8s, then cut to pure black at 9.4s and hold it 0.8s.\n\nPress the copy button on the recipe page and paste it into Claude Code, Codex, Cursor or any coding agent, or run npx skills add krisyangdev/motionboard. The agent renders an MP4 with HyperFrames, or ports the GSAP timeline to your site with your own mark and name."
       }
     ],
     "alt": "A white diamond-ring mark with an orange core beside the white wordmark Cinder and the tagline Write less. Ship more.",
@@ -172,14 +172,14 @@
       "checked": "2026-12-02"
     },
     "title": "Logo 片尾动画：示例与代码配方",
-    "description": "Logo 与字标先组成完整字标组合，再从最后一个字母起逐个下落，符号缩成一点后切黑。用免费配方，让 Claude Code 或 Codex 做出这段 Logo 片尾。",
+    "description": "Logo 与字标先组成完整字标组合，再从最后一个字母起逐个下落，符号缩成一点后切黑。用免费配方，让 Claude Code、Codex 或 Cursor 做出这段 Logo 片尾。",
     "lede": "符号单独出现，字标从符号里滑出，组成带标语的字标组合并停留。之后字母从最后一个往前逐个落下，符号缩成一点，画面切黑。",
     "name": "Logo 片尾动画",
     "ownName": "逐字落下片尾",
     "body": [
       {
-        "h2": "用 Claude Code 或 Codex 做Logo 片尾动画",
-        "body": "把符号和字标排成一行居中的 flex，间距 56px，符号起始偏移 D = (56 + 字标宽度)/2，这样它一开始单独位于中心。0.3s 让 220px 的符号用 expo.out 在 1.0s 内从 scale 0.55 放到 1、opacity 0 到 1，0.7s 用 back.out(2) 落下橙色核心。\n\n3.0s 符号用 expo.out 在 1.3s 内左移到 x 0，同时字标上的 clip-path 边缘从 D−56px 滑到 −80px。六个字母从 3.05s 起间隔 0.08s，用 1.25s 从 12px 模糊变清晰。标语 4.6s 淡入，字标组合从 5.5s 到 8.0s 静止。\n\n收尾时，字母从 8.0s 起从最后一个往前下落，间隔 0.09s，每个下落 60px 并用 power2.in 在 0.4s 内淡出。标语 8.15s 淡出，符号 8.8s 起用 power3.in 在 0.6s 内缩到 scale 0.02，9.4s 切到纯黑并停留 0.8s。\n\n在配方页点复制按钮，粘贴给 Claude Code 或 Codex，也可以运行 npx skills add krisyangdev/motionboard 安装技能。智能体会用 HyperFrames 渲染 MP4，或者把 GSAP 时间线移植到你的网站，换成你自己的符号和名字。"
+        "h2": "用 AI 编程 agent 做Logo 片尾动画",
+        "body": "把符号和字标排成一行居中的 flex，间距 56px，符号起始偏移 D = (56 + 字标宽度)/2，这样它一开始单独位于中心。0.3s 让 220px 的符号用 expo.out 在 1.0s 内从 scale 0.55 放到 1、opacity 0 到 1，0.7s 用 back.out(2) 落下橙色核心。\n\n3.0s 符号用 expo.out 在 1.3s 内左移到 x 0，同时字标上的 clip-path 边缘从 D−56px 滑到 −80px。六个字母从 3.05s 起间隔 0.08s，用 1.25s 从 12px 模糊变清晰。标语 4.6s 淡入，字标组合从 5.5s 到 8.0s 静止。\n\n收尾时，字母从 8.0s 起从最后一个往前下落，间隔 0.09s，每个下落 60px 并用 power2.in 在 0.4s 内淡出。标语 8.15s 淡出，符号 8.8s 起用 power3.in 在 0.6s 内缩到 scale 0.02，9.4s 切到纯黑并停留 0.8s。\n\n在配方页点复制按钮，粘贴给 Claude Code、Codex、Cursor 等编程 agent，也可以运行 npx skills add krisyangdev/motionboard 安装技能。智能体会用 HyperFrames 渲染 MP4，或者把 GSAP 时间线移植到你的网站，换成你自己的符号和名字。"
       }
     ],
     "alt": "黑底上白色菱形环符号带橙色核心，旁边是白色字标 Cinder，下方是标语 Write less. Ship more.",

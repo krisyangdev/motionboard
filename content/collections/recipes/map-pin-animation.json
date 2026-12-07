@@ -144,14 +144,14 @@
       "checked": "2026-11-28"
     },
     "title": "Map Pin Drop Animation: Example and Code Recipe",
-    "description": "A map pin drop animation: a pin falls onto a map and bursts into fragments, the map zooms out and a route draws to the next city. For Claude Code or Codex.",
+    "description": "A map pin drop animation: a pin falls onto a map and bursts into fragments, the map zooms out and a route draws to the next city. For any coding agent.",
     "lede": "A map pin drop animation shows a location pin falling onto a map with a bounce and a small burst at the landing point. Here the map then zooms out to the whole country and a route line draws to the next city.",
     "name": "Map Pin Drop Animation",
     "ownName": "Map Pin Drop",
     "body": [
       {
-        "h2": "How to make a Map Pin Drop Animation with Claude Code or Codex",
-        "body": "Drop a navy pin (#0f1f3d, scale 1.45) 360 px from above at 0.5 s over 0.3 s with cubic-bezier(0.34,1.56,0.64,1). At impact (0.63 s) 9 fragments burst outward: 4 white lines, 3 dots and 2 squares, expanding with cubic-bezier(0.16,1,0.3,1) over 0.6 s. The 168 px city name (Oswald, white at 43%) is locked to the map and scales with the camera push.\n\nHold city one until 3.9 s, then pull back over 1.0 s to the whole country with cubic-bezier(0.65,0,0.35,1), interpolating zoom on a log scale. 19 small indigo pins pop from 4.45 s, a white 5 px route arcs between 5.0 and 5.8 s, and the camera pushes into city two from 5.85 to 6.95 s. The second pin drops at 7.0 s with 10 fragments and a ring growing from radius 48 to 150.\n\nDive into the pin at 8.05 to 8.6 s with a t^3 zoom, then cut to the end card. Press the copy button on the recipe page and paste it into Claude Code or Codex, or run npx skills add krisyangdev/motionboard. The agent renders an MP4 with HyperFrames, or ports the GSAP timeline to your site with your own cities."
+        "h2": "How to make a Map Pin Drop Animation with an AI coding agent",
+        "body": "Drop a navy pin (#0f1f3d, scale 1.45) 360 px from above at 0.5 s over 0.3 s with cubic-bezier(0.34,1.56,0.64,1). At impact (0.63 s) 9 fragments burst outward: 4 white lines, 3 dots and 2 squares, expanding with cubic-bezier(0.16,1,0.3,1) over 0.6 s. The 168 px city name (Oswald, white at 43%) is locked to the map and scales with the camera push.\n\nHold city one until 3.9 s, then pull back over 1.0 s to the whole country with cubic-bezier(0.65,0,0.35,1), interpolating zoom on a log scale. 19 small indigo pins pop from 4.45 s, a white 5 px route arcs between 5.0 and 5.8 s, and the camera pushes into city two from 5.85 to 6.95 s. The second pin drops at 7.0 s with 10 fragments and a ring growing from radius 48 to 150.\n\nDive into the pin at 8.05 to 8.6 s with a t^3 zoom, then cut to the end card. Press the copy button on the recipe page and paste it into Claude Code, Codex, Cursor or any coding agent, or run npx skills add krisyangdev/motionboard. The agent renders an MP4 with HyperFrames, or ports the GSAP timeline to your site with your own cities."
       }
     ],
     "alt": "A map of the United States on purple with white pins over many cities and San Francisco labelled.",
@@ -182,14 +182,14 @@
       "checked": "2026-11-28"
     },
     "title": "地图标记动画：示例与配方",
-    "description": "定位钉回弹落在地图上并爆出碎片，镜头拉远到全国，轨迹线划向下一座城市。附示例视频和代码配方，可用 Claude Code 或 Codex 做出来。",
+    "description": "定位钉回弹落在地图上并爆出碎片，镜头拉远到全国，轨迹线划向下一座城市。附示例视频和代码配方，可用 AI 编程 agent 做出来。",
     "lede": "地图标记动画里，定位钉回弹落在地图上，落点爆出一小团碎片。随后镜头拉远到全国，轨迹线划向下一座城市。",
     "name": "地图标记动画",
     "ownName": "地图落钉",
     "body": [
       {
-        "h2": "用 Claude Code 或 Codex 做地图标记动画",
-        "body": "深蓝定位钉（#0f1f3d，缩放 1.45）0.5 秒从上方 360px 处落下，用时 0.3 秒，缓动 cubic-bezier(0.34,1.56,0.64,1)。0.63 秒落地的瞬间爆出 9 个碎片：4 条白线、3 个圆点、2 个方块，用 cubic-bezier(0.16,1,0.3,1) 在 0.6 秒内向外扩散。168px 的城市名（Oswald，白色 43% 不透明度）锁定在地图上，随镜头推拉缩放。\n\n第一座城市停到 3.9 秒，然后用 cubic-bezier(0.65,0,0.35,1) 在 1.0 秒内拉远到全国，缩放按对数插值。19 个靛蓝小钉从 4.45 秒起弹出，白色 5px 的轨迹线在 5.0 到 5.8 秒划过，镜头 5.85 到 6.95 秒推向第二座城市。第二枚钉 7.0 秒落下，带 10 个碎片和一个半径 48 到 150 的扩散环。\n\n8.05 到 8.6 秒用 t^3 的缩放扎进定位钉，再切到结尾画面。在配方页点复制按钮，粘贴给 Claude Code 或 Codex，也可以运行 npx skills add krisyangdev/motionboard 安装技能。智能体会用 HyperFrames 渲染 MP4，或者把 GSAP 时间线移植到你的网站，城市换成你自己的。"
+        "h2": "用 AI 编程 agent 做地图标记动画",
+        "body": "深蓝定位钉（#0f1f3d，缩放 1.45）0.5 秒从上方 360px 处落下，用时 0.3 秒，缓动 cubic-bezier(0.34,1.56,0.64,1)。0.63 秒落地的瞬间爆出 9 个碎片：4 条白线、3 个圆点、2 个方块，用 cubic-bezier(0.16,1,0.3,1) 在 0.6 秒内向外扩散。168px 的城市名（Oswald，白色 43% 不透明度）锁定在地图上，随镜头推拉缩放。\n\n第一座城市停到 3.9 秒，然后用 cubic-bezier(0.65,0,0.35,1) 在 1.0 秒内拉远到全国，缩放按对数插值。19 个靛蓝小钉从 4.45 秒起弹出，白色 5px 的轨迹线在 5.0 到 5.8 秒划过，镜头 5.85 到 6.95 秒推向第二座城市。第二枚钉 7.0 秒落下，带 10 个碎片和一个半径 48 到 150 的扩散环。\n\n8.05 到 8.6 秒用 t^3 的缩放扎进定位钉，再切到结尾画面。在配方页点复制按钮，粘贴给 Claude Code、Codex、Cursor 等编程 agent，也可以运行 npx skills add krisyangdev/motionboard 安装技能。智能体会用 HyperFrames 渲染 MP4，或者把 GSAP 时间线移植到你的网站，城市换成你自己的。"
       }
     ],
     "alt": "紫色底上的美国地图，多个城市插着白色图钉，标出了旧金山。",

@@ -131,14 +131,14 @@
       "checked": "2026-11-26"
     },
     "title": "Before and After Slider: Example and Code Recipe",
-    "description": "A divider with a round handle sweeps across a photo and reveals the graded After over the flat Before. Make it with Claude Code or Codex.",
+    "description": "A divider with a round handle sweeps across a photo and reveals the graded After over the flat Before. Make it with Claude Code, Codex or Cursor.",
     "lede": "A flat, noisy lake photo sits under a Before tag while a cursor takes the handle of a divider, drags it to the right edge to reveal the graded After, pulls it back part way and leaves it in the middle with two result chips, then the Prism lockup appears.",
     "name": "Before and After Slider",
     "ownName": "Grade Slider",
     "body": [
       {
-        "h2": "How to make a Before and After Slider with Claude Code or Codex",
-        "body": "Draw the same 1560x810px picture twice as SVG, a flat grey Before blurred 1.7px with an overlay grain and a saturated After, and stack the After layer on top with clip-path: inset(0px 1560px 0px 0px) so the film opens on the Before. Put a 6px line and a 112px round handle in a wrapper at the frame's top-left, and for every move tween three things with the same duration and ease: the wrapper x, the After clip-path inset(0px (1560 − x)px 0px 0px) and the cursor x.\n\nStart the sweep at 1.55s and take the divider to x=1560px in 1.6s with power2.inOut, hold it until 3.8s, pull it back to x=330px over 1.3s, and settle it at x=780px between 5.35s and 6.35s with power3.inOut. Flip the Original pill to Enhanced at 2.35s, the midpoint of the first sweep, release the handle at 6.4s and bring in the Noise −82% and Sky recovered chips at 6.45s and 6.65s. Fade the scene out 7.3–7.9s, then show the mark at 8.0s, the wordmark at 8.08s and the tagline at 8.2s, held still for 2.25s.\n\nPress the copy button to send this recipe to Claude Code or Codex, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the two pictures, the divider and the lockup. Replace the lake with a real before and after pair of your product, draw both into the same 1560x810px frame, and swap the indigo #5a4df5 for your accent. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
+        "h2": "How to make a Before and After Slider with an AI coding agent",
+        "body": "Draw the same 1560x810px picture twice as SVG, a flat grey Before blurred 1.7px with an overlay grain and a saturated After, and stack the After layer on top with clip-path: inset(0px 1560px 0px 0px) so the film opens on the Before. Put a 6px line and a 112px round handle in a wrapper at the frame's top-left, and for every move tween three things with the same duration and ease: the wrapper x, the After clip-path inset(0px (1560 − x)px 0px 0px) and the cursor x.\n\nStart the sweep at 1.55s and take the divider to x=1560px in 1.6s with power2.inOut, hold it until 3.8s, pull it back to x=330px over 1.3s, and settle it at x=780px between 5.35s and 6.35s with power3.inOut. Flip the Original pill to Enhanced at 2.35s, the midpoint of the first sweep, release the handle at 6.4s and bring in the Noise −82% and Sky recovered chips at 6.45s and 6.65s. Fade the scene out 7.3–7.9s, then show the mark at 8.0s, the wordmark at 8.08s and the tagline at 8.2s, held still for 2.25s.\n\nPress the copy button to send this recipe to Claude Code, Codex, Cursor or any coding agent, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the two pictures, the divider and the lockup. Replace the lake with a real before and after pair of your product, draw both into the same 1560x810px frame, and swap the indigo #5a4df5 for your accent. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
       }
     ],
     "alt": "A dusk mountain lake split down the middle, graded After on the left and flat grey Before on the right, with two edit chips.",
@@ -165,14 +165,14 @@
       "checked": "2026-12-01"
     },
     "title": "前后对比滑块：示例与代码配方",
-    "description": "一条带圆形手柄的分隔线扫过照片，露出调色后的“之后”图。用 Claude Code 或 Codex 按免费配方做出这个前后对比滑块。",
+    "description": "一条带圆形手柄的分隔线扫过照片，露出调色后的“之后”图。用 Claude Code、Codex 或 Cursor 按免费配方做出这个前后对比滑块。",
     "lede": "一张灰、软、带噪点的湖景照片上有 Before 标签，光标握住分隔线的手柄拖到右边缘，露出调色后的 After，再往回拉一段，停在中间并出现两个结果标签，随后出现 Prism 标识。",
     "name": "前后对比滑块",
     "ownName": "调色对比滑块",
     "body": [
       {
-        "h2": "用 Claude Code 或 Codex 做前后对比滑块",
-        "body": "把同一幅 1560x810px 的图画两遍做成 SVG：灰色、模糊 1.7px、叠一层叠加颗粒的“之前”，和饱和清晰的“之后”；把“之后”层叠在上面，设 clip-path: inset(0px 1560px 0px 0px)，让片子从“之前”开始。在画框左上角放一个包裹层，里面是 6px 线和 112px 圆形手柄；每一次移动都用相同的时长和缓动同时补间三样东西：包裹层 x、“之后”的 clip-path inset(0px (1560 − x)px 0px 0px) 和光标 x。\n\n1.55s 开始扫动，用 1.6s、power2.inOut 把分隔线推到 x=1560px，停留到 3.8s，再用 1.3s 拉回 x=330px，最后在 5.35–6.35s 用 power3.inOut 落在 x=780px。2.35s（第一次扫动的中点）把“原图”胶囊变成“已增强”，6.4s 松开手柄，6.45s 和 6.65s 放出 Noise −82% 和 Sky recovered 两个结果标签。7.3–7.9s 场景淡出，8.0s 出现符号，8.08s 字标，8.2s 标语，静止保持 2.25s。\n\n点击复制按钮，把配方发给 Claude Code 或 Codex，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会做出两张图、分隔线和落版。把山湖换成你产品真实的前后对比图，两张都画进同一个 1560x810px 的画框，把靛蓝 #5a4df5 换成你的强调色。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
+        "h2": "用 AI 编程 agent 做前后对比滑块",
+        "body": "把同一幅 1560x810px 的图画两遍做成 SVG：灰色、模糊 1.7px、叠一层叠加颗粒的“之前”，和饱和清晰的“之后”；把“之后”层叠在上面，设 clip-path: inset(0px 1560px 0px 0px)，让片子从“之前”开始。在画框左上角放一个包裹层，里面是 6px 线和 112px 圆形手柄；每一次移动都用相同的时长和缓动同时补间三样东西：包裹层 x、“之后”的 clip-path inset(0px (1560 − x)px 0px 0px) 和光标 x。\n\n1.55s 开始扫动，用 1.6s、power2.inOut 把分隔线推到 x=1560px，停留到 3.8s，再用 1.3s 拉回 x=330px，最后在 5.35–6.35s 用 power3.inOut 落在 x=780px。2.35s（第一次扫动的中点）把“原图”胶囊变成“已增强”，6.4s 松开手柄，6.45s 和 6.65s 放出 Noise −82% 和 Sky recovered 两个结果标签。7.3–7.9s 场景淡出，8.0s 出现符号，8.08s 字标，8.2s 标语，静止保持 2.25s。\n\n点击复制按钮，把配方发给 Claude Code、Codex、Cursor 等编程 agent，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会做出两张图、分隔线和落版。把山湖换成你产品真实的前后对比图，两张都画进同一个 1560x810px 的画框，把靛蓝 #5a4df5 换成你的强调色。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
       }
     ],
     "alt": "黄昏山湖从中间分开，左边是调色后的 After，右边是灰色的 Before，画面上有两个修图标签。",

@@ -150,14 +150,14 @@
       "checked": "2026-11-15"
     },
     "title": "Match Cut Transition: Example and Code Recipe",
-    "description": "Six app scenes cut on one fixed anchor while an orange avatar stays at the same spot. Make it with Claude Code or Codex from the free recipe.",
+    "description": "Six app scenes cut on one fixed anchor while an orange avatar stays at the same spot. Make it with Claude Code, Codex or Cursor from the free recipe.",
     "lede": "A match cut transition swaps one shot for another that puts a matching object at the same point on screen, so the viewer's gaze never moves.",
     "name": "Match Cut Transition",
     "ownName": "Match Cut",
     "body": [
       {
-        "h2": "How to make a Match Cut Transition with Claude Code or Codex",
-        "body": "Fix one anchor at (780, 450) and scale each scene's own avatar to exactly 112 px centered there. Six scenes (team chat, calendar invite, issue tracker, pull request, video call, product) cut at 2.0, 3.0, 3.75, 4.4 and 5.05 s. Cuts are hard: opacity flips in one frame with no cross-fade, so the face stays still while everything around it changes.\n\nPlace each in-scene change on one frame after the cut: reaction 1.15 s, status 3.3 s, mic 4.6 s, Approve to Approved 6.85 s. Scenes drift 3% (scene 6: 5%) with ease none, popovers use expo.out over 0.4 s and cards use 0.5 s with a 0.16 s stagger. On the end card the avatar moves 40 px right and 90 px down, scales to 1.45x and swaps initials for a gem glyph.\n\nPress the copy button on the recipe page and paste it into Claude Code or Codex, or run npx skills add krisyangdev/motionboard. The agent renders an MP4 with HyperFrames, or ports the GSAP timeline to your site with your own scenes."
+        "h2": "How to make a Match Cut Transition with an AI coding agent",
+        "body": "Fix one anchor at (780, 450) and scale each scene's own avatar to exactly 112 px centered there. Six scenes (team chat, calendar invite, issue tracker, pull request, video call, product) cut at 2.0, 3.0, 3.75, 4.4 and 5.05 s. Cuts are hard: opacity flips in one frame with no cross-fade, so the face stays still while everything around it changes.\n\nPlace each in-scene change on one frame after the cut: reaction 1.15 s, status 3.3 s, mic 4.6 s, Approve to Approved 6.85 s. Scenes drift 3% (scene 6: 5%) with ease none, popovers use expo.out over 0.4 s and cards use 0.5 s with a 0.16 s stagger. On the end card the avatar moves 40 px right and 90 px down, scales to 1.45x and swaps initials for a gem glyph.\n\nPress the copy button on the recipe page and paste it into Claude Code, Codex, Cursor or any coding agent, or run npx skills add krisyangdev/motionboard. The agent renders an MP4 with HyperFrames, or ports the GSAP timeline to your site with your own scenes."
       }
     ],
     "alt": "A video call grid of colourful initial avatars, with Maya Chen as host in the centre and a participant list.",
@@ -184,14 +184,14 @@
       "checked": "2026-11-28"
     },
     "title": "匹配剪辑转场：示例与制作配方",
-    "description": "六个应用场景围绕同一个锚点硬切，橙色头像始终停在原位。用免费配方，让 Claude Code 或 Codex 做出这段匹配剪辑转场。",
+    "description": "六个应用场景围绕同一个锚点硬切，橙色头像始终停在原位。用免费配方，让 Claude Code、Codex 或 Cursor 做出这段匹配剪辑转场。",
     "lede": "匹配剪辑转场把一个镜头换成另一个镜头，两个镜头在画面同一位置放一个匹配的物体，观众的视线不动。",
     "name": "匹配剪辑转场",
     "ownName": "同位替换",
     "body": [
       {
-        "h2": "用 Claude Code 或 Codex 做匹配剪辑转场",
-        "body": "在 (780, 450) 设一个固定锚点，把每个场景自己的头像缩放到恰好 112px 并居中放在那里。六个场景（团队聊天、日历邀请、问题追踪、代码审查、视频通话、产品）在 2.0、3.0、3.75、4.4、5.05 秒硬切。切换是一帧内翻转 opacity，没有交叉淡化，所以头像不动，周围的一切在变。\n\n场景内的变化都放在切换之后的一帧：反应 1.15 秒，状态 3.3 秒，麦克风 4.6 秒，Approve 变 Approved 6.85 秒。每个场景缓慢漂移 3%（第 6 个场景 5%），缓动为 none；弹出层用 expo.out 0.4 秒，卡片用 0.5 秒并错开 0.16 秒。结尾画面里头像右移 40px、下移 90px，放大到 1.45 倍，首字母换成宝石图形。\n\n在配方页点复制按钮，粘贴给 Claude Code 或 Codex，也可以运行 npx skills add krisyangdev/motionboard 安装技能。智能体会用 HyperFrames 渲染 MP4，或者把 GSAP 时间线移植到你的网站，场景换成你自己的。"
+        "h2": "用 AI 编程 agent 做匹配剪辑转场",
+        "body": "在 (780, 450) 设一个固定锚点，把每个场景自己的头像缩放到恰好 112px 并居中放在那里。六个场景（团队聊天、日历邀请、问题追踪、代码审查、视频通话、产品）在 2.0、3.0、3.75、4.4、5.05 秒硬切。切换是一帧内翻转 opacity，没有交叉淡化，所以头像不动，周围的一切在变。\n\n场景内的变化都放在切换之后的一帧：反应 1.15 秒，状态 3.3 秒，麦克风 4.6 秒，Approve 变 Approved 6.85 秒。每个场景缓慢漂移 3%（第 6 个场景 5%），缓动为 none；弹出层用 expo.out 0.4 秒，卡片用 0.5 秒并错开 0.16 秒。结尾画面里头像右移 40px、下移 90px，放大到 1.45 倍，首字母换成宝石图形。\n\n在配方页点复制按钮，粘贴给 Claude Code、Codex、Cursor 等编程 agent，也可以运行 npx skills add krisyangdev/motionboard 安装技能。智能体会用 HyperFrames 渲染 MP4，或者把 GSAP 时间线移植到你的网站，场景换成你自己的。"
       }
     ],
     "alt": "视频会议的彩色首字母头像网格，主持人 Maya Chen 在中间，右侧是参会名单。",

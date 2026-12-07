@@ -138,14 +138,14 @@
       "checked": "2026-11-26"
     },
     "title": "Glow Logo Animation: Example and Code Recipe",
-    "description": "A black end card where a glowing Series 3 sub-line blooms in and the Pulse wordmark joins it. Make this glow logo animation with Claude Code or Codex.",
+    "description": "A black end card where a glowing Series 3 sub-line blooms in and the Pulse wordmark joins it. Make this glow logo animation with any coding agent.",
     "lede": "On pure black, the sub-line Series 3 blooms up alone in a soft red to violet glow. It slides down to its place, the Pulse mark and wordmark rise above it, then the kicker Introducing and the tagline Know your heart. arrive and the lockup holds still.",
     "name": "Glow Logo Animation",
     "ownName": "Glow Lockup",
     "body": [
       {
-        "h2": "How to make a Glow Logo Animation with Claude Code or Codex",
-        "body": "Build the glow from three stacked copies of one line of text. Fill each with a gradient, #ff4a3a to #ff2d8c to #b04dff, using background-clip text. Keep the front copy crisp and blur the two behind it: 58px at 66% opacity for the wide cloud and 17px at 78% for the tight one, with saturation and a hue rotation of up to 26deg. Cap every opacity at 1 and avoid additive blending, so the colour stays a colour and never turns white.\n\nUse two beats. In beat 1 the 130px sub-line is alone, scaled 1.3 at frame centre: the cloud rises 0.5–2.6s, the crisp letters resolve 1.3–3.4s and the cloud swells around 3.7s. In beat 2 the sub-line slides to its place 4.1–4.8s with power3.inOut, and only then does the rest arrive: the 150px mark and the 200px Pulse wordmark rise 20px at 4.8–5.6s, the kicker Introducing fades in at 5.4s and the tagline Know your heart. at 6.2s. Keep the wordmark clear of the sub-line while it rises.\n\nCompute breathing and hue drift from timeline time and fade them to zero between 5.8s and 8.5s, so the lockup holds perfectly still for the last 2.5s. Press the copy button to send this recipe to Claude Code or Codex, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the glow, the mark and the timeline. Replace Pulse, Series 3 and the tagline with your own product, then render an MP4 with HyperFrames or port the GSAP timeline to your website."
+        "h2": "How to make a Glow Logo Animation with an AI coding agent",
+        "body": "Build the glow from three stacked copies of one line of text. Fill each with a gradient, #ff4a3a to #ff2d8c to #b04dff, using background-clip text. Keep the front copy crisp and blur the two behind it: 58px at 66% opacity for the wide cloud and 17px at 78% for the tight one, with saturation and a hue rotation of up to 26deg. Cap every opacity at 1 and avoid additive blending, so the colour stays a colour and never turns white.\n\nUse two beats. In beat 1 the 130px sub-line is alone, scaled 1.3 at frame centre: the cloud rises 0.5–2.6s, the crisp letters resolve 1.3–3.4s and the cloud swells around 3.7s. In beat 2 the sub-line slides to its place 4.1–4.8s with power3.inOut, and only then does the rest arrive: the 150px mark and the 200px Pulse wordmark rise 20px at 4.8–5.6s, the kicker Introducing fades in at 5.4s and the tagline Know your heart. at 6.2s. Keep the wordmark clear of the sub-line while it rises.\n\nCompute breathing and hue drift from timeline time and fade them to zero between 5.8s and 8.5s, so the lockup holds perfectly still for the last 2.5s. Press the copy button to send this recipe to Claude Code, Codex, Cursor or any coding agent, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the glow, the mark and the timeline. Replace Pulse, Series 3 and the tagline with your own product, then render an MP4 with HyperFrames or port the GSAP timeline to your website."
       }
     ],
     "alt": "A black end card: Introducing, a white ring-and-pulse mark with Pulse, and Series 3 glowing red to violet.",
@@ -172,14 +172,14 @@
       "checked": "2026-12-02"
     },
     "title": "发光 Logo 动画：示例与代码配方",
-    "description": "黑色片尾字卡：副标题 Series 3 先亮起一团红到紫的光晕，再搭出 Pulse 字标。用 Claude Code 或 Codex 按免费配方做出这个发光 Logo 动画。",
+    "description": "黑色片尾字卡：副标题 Series 3 先亮起一团红到紫的光晕，再搭出 Pulse 字标。用 AI 编程 agent 按免费配方做出这个发光 Logo 动画。",
     "lede": "纯黑画面上，副标题 Series 3 独自升起一团由红到紫的柔和光晕。它下滑到自己的位置，Pulse 标志和字标从上方升起，接着引导语 Introducing 和标语 Know your heart. 出现，字卡最后保持静止。",
     "name": "发光 Logo 动画",
     "ownName": "发光字卡",
     "body": [
       {
-        "h2": "用 Claude Code 或 Codex 做发光 Logo 动画",
-        "body": "用同一行文字叠三份来做发光。每份都用 background-clip text 填渐变：#ff4a3a 到 #ff2d8c 再到 #b04dff。最前面一份保持清晰，后面两份做模糊：宽的光晕模糊 58px、不透明度 66%，窄的模糊 17px、不透明度 78%，再加饱和度和最多 26 度的色相旋转。所有不透明度封顶 1，不用叠加混合，颜色就一直是颜色，不会变白。\n\n分两拍。第一拍里 130px 的副标题独自放大 1.3 倍，居于画面中央：光晕 0.5–2.6s 升起，清晰字母 1.3–3.4s 显现，3.7s 前后光晕涨大。第二拍里副标题 4.1–4.8s 用 power3.inOut 滑到自己的位置，之后其余元素才出现：150px 的标志和 200px 的 Pulse 字标在 4.8–5.6s 上升 20px，引导语 Introducing 5.4s 淡入，标语 Know your heart. 6.2s 淡入。字标上升时不碰副标题。\n\n呼吸和色相漂移由时间线时间计算，在 5.8s 到 8.5s 之间淡到零，所以字卡最后 2.5s 完全静止。点击复制按钮，把配方发给 Claude Code 或 Codex，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会做出发光、标志和时间线。把 Pulse、Series 3 和标语换成你自己的产品，再用 HyperFrames 渲染成 MP4，或把 GSAP 时间线移植到网站上。"
+        "h2": "用 AI 编程 agent 做发光 Logo 动画",
+        "body": "用同一行文字叠三份来做发光。每份都用 background-clip text 填渐变：#ff4a3a 到 #ff2d8c 再到 #b04dff。最前面一份保持清晰，后面两份做模糊：宽的光晕模糊 58px、不透明度 66%，窄的模糊 17px、不透明度 78%，再加饱和度和最多 26 度的色相旋转。所有不透明度封顶 1，不用叠加混合，颜色就一直是颜色，不会变白。\n\n分两拍。第一拍里 130px 的副标题独自放大 1.3 倍，居于画面中央：光晕 0.5–2.6s 升起，清晰字母 1.3–3.4s 显现，3.7s 前后光晕涨大。第二拍里副标题 4.1–4.8s 用 power3.inOut 滑到自己的位置，之后其余元素才出现：150px 的标志和 200px 的 Pulse 字标在 4.8–5.6s 上升 20px，引导语 Introducing 5.4s 淡入，标语 Know your heart. 6.2s 淡入。字标上升时不碰副标题。\n\n呼吸和色相漂移由时间线时间计算，在 5.8s 到 8.5s 之间淡到零，所以字卡最后 2.5s 完全静止。点击复制按钮，把配方发给 Claude Code、Codex、Cursor 等编程 agent，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会做出发光、标志和时间线。把 Pulse、Series 3 和标语换成你自己的产品，再用 HyperFrames 渲染成 MP4，或把 GSAP 时间线移植到网站上。"
       }
     ],
     "alt": "黑色片尾字卡：Introducing、白色圆环脉搏标志加 Pulse 字标，下方 Series 3 发出红到紫的光。",

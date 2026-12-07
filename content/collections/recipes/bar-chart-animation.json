@@ -144,14 +144,14 @@
       "checked": "2026-11-26"
     },
     "title": "Bar Chart Animation: Example and Code Recipe",
-    "description": "Benchmark bars grow from a baseline with counting values, and the product's own bar lands last and tallest. Make it with Claude Code or Codex.",
+    "description": "Benchmark bars grow from a baseline with counting values, and the product's own bar lands last and tallest. Make it with Claude Code, Codex or Cursor.",
     "lede": "A dark benchmark chart draws its axes and gridlines, then four grey bars (Model A to Model D) grow in a stagger with values counting up to 57.4%. The Vector bar grows last, taller and in violet-blue, counting to 71.8% with a +14.4 pts chip, before the lockup.",
     "name": "Bar Chart Animation",
     "ownName": "Benchmark Bars",
     "body": [
       {
-        "h2": "How to make a Bar Chart Animation with Claude Code or Codex",
-        "body": "Build the chart as five bars on one baseline, each driven by one proxy tween. Run u from 0 to 1, take p = power3.out(u), set the bar height to p × value × 7.3px and the label to p × value, so the number rides the bar top. The title is 52px; the plot is 1380px wide with the baseline at y=920. Draw the baseline over 0.4–1.4s and the 20%, 40% and 60% gridlines over 0.55–1.65s with expo.out, and stop the gridlines at 60% so none crosses the big figure.\n\nGrow the four grey bars (Model A to Model D, 180px wide) from 1.30s, 0.25s apart, 1.25s each: 41.2%, 48.7%, 52.9% and 57.4%, with 56px values. Start the Vector bar at 3.05s while Model D is still finishing and give it 1.9s to reach 71.8% (524px tall) in #7b8cff with a 56px blurred glow behind it. Its value is 108px. At 4.75s the value pops to 1.07 and settles, a light band sweeps up the bar at 4.85s and a chip, +14.4 pts over the next best, rises at 5.0s. Hold until 7.0s, then clear the chart over 0.55s before the lockup.\n\nPress the copy button to send this recipe to Claude Code or Codex, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the axes, the bars and the counters. Replace the four competitors and the product's value with your own results and keep each bar height equal to value × 7.3px. Start the lockup at 7.7s with the mark, the word Vector and a tagline. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
+        "h2": "How to make a Bar Chart Animation with an AI coding agent",
+        "body": "Build the chart as five bars on one baseline, each driven by one proxy tween. Run u from 0 to 1, take p = power3.out(u), set the bar height to p × value × 7.3px and the label to p × value, so the number rides the bar top. The title is 52px; the plot is 1380px wide with the baseline at y=920. Draw the baseline over 0.4–1.4s and the 20%, 40% and 60% gridlines over 0.55–1.65s with expo.out, and stop the gridlines at 60% so none crosses the big figure.\n\nGrow the four grey bars (Model A to Model D, 180px wide) from 1.30s, 0.25s apart, 1.25s each: 41.2%, 48.7%, 52.9% and 57.4%, with 56px values. Start the Vector bar at 3.05s while Model D is still finishing and give it 1.9s to reach 71.8% (524px tall) in #7b8cff with a 56px blurred glow behind it. Its value is 108px. At 4.75s the value pops to 1.07 and settles, a light band sweeps up the bar at 4.85s and a chip, +14.4 pts over the next best, rises at 5.0s. Hold until 7.0s, then clear the chart over 0.55s before the lockup.\n\nPress the copy button to send this recipe to Claude Code, Codex, Cursor or any coding agent, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the axes, the bars and the counters. Replace the four competitors and the product's value with your own results and keep each bar height equal to value × 7.3px. Start the lockup at 7.7s with the mark, the word Vector and a tagline. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
       }
     ],
     "alt": "A dark benchmark chart: four grey bars and a taller violet Vector bar at 71.8% with a +14.4 pts chip.",
@@ -178,14 +178,14 @@
       "checked": "2026-12-01"
     },
     "title": "柱状图动画：示例与代码配方",
-    "description": "基准对比柱子从基线依次长出，数值同步往上数，产品自己的柱子最后升起、最高。用 Claude Code 或 Codex 按免费配方做出这个柱状图动画。",
+    "description": "基准对比柱子从基线依次长出，数值同步往上数，产品自己的柱子最后升起、最高。用 Claude Code、Codex 或 Cursor 按免费配方做出这个柱状图动画。",
     "lede": "深色的基准测试图先画出坐标轴和网格线，四根灰色柱子（Model A 到 Model D）错开长出，数值数到 57.4%；Vector 柱最后长出，更高、蓝紫色，数到 71.8%，旁边有 +14.4 pts 的标签，接着是字标。",
     "name": "柱状图动画",
     "ownName": "基准对比柱状图",
     "body": [
       {
-        "h2": "用 Claude Code 或 Codex 做柱状图动画",
-        "body": "把图表做成基线上的五根柱子，每根由一个代理 tween 驱动。u 从 0 走到 1，取 p = power3.out(u)，柱高设为 p × 数值 × 7.3px，标签设为 p × 数值，数字就一直跟在柱顶上。标题 52px，绘图区宽 1380px，基线在 y=920。基线用 0.4–1.4s 画出，20%、40%、60% 三条网格线用 0.55–1.65s 画出（expo.out），网格线只画到 60%，这样没有线从大数字中间穿过。\n\n四根灰柱（Model A 到 Model D，宽 180px）从 1.30s 开始，每根相隔 0.25s、用 1.25s 长出：41.2%、48.7%、52.9%、57.4%，数值 56px。Vector 柱在 3.05s 开始，此时 Model D 还没完成，给它 1.9s 长到 71.8%（高 524px），颜色 #7b8cff，背后一层 56px 模糊的光晕，数值 108px。4.75s 数值弹到 1.07 倍再回落，4.85s 一道光带从下向上扫过柱子，5.0s 一个标签（+14.4 pts over the next best）升起。保持到 7.0s，再用 0.55s 把图表退出，然后才是字标。\n\n点击复制按钮，把配方发给 Claude Code 或 Codex，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会做出坐标轴、柱子和计数器。把四个对手和产品的数值换成你自己的结果，并保持每根柱高等于数值 × 7.3px。7.7s 开始字标：图形、Vector 文字和一行标语。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
+        "h2": "用 AI 编程 agent 做柱状图动画",
+        "body": "把图表做成基线上的五根柱子，每根由一个代理 tween 驱动。u 从 0 走到 1，取 p = power3.out(u)，柱高设为 p × 数值 × 7.3px，标签设为 p × 数值，数字就一直跟在柱顶上。标题 52px，绘图区宽 1380px，基线在 y=920。基线用 0.4–1.4s 画出，20%、40%、60% 三条网格线用 0.55–1.65s 画出（expo.out），网格线只画到 60%，这样没有线从大数字中间穿过。\n\n四根灰柱（Model A 到 Model D，宽 180px）从 1.30s 开始，每根相隔 0.25s、用 1.25s 长出：41.2%、48.7%、52.9%、57.4%，数值 56px。Vector 柱在 3.05s 开始，此时 Model D 还没完成，给它 1.9s 长到 71.8%（高 524px），颜色 #7b8cff，背后一层 56px 模糊的光晕，数值 108px。4.75s 数值弹到 1.07 倍再回落，4.85s 一道光带从下向上扫过柱子，5.0s 一个标签（+14.4 pts over the next best）升起。保持到 7.0s，再用 0.55s 把图表退出，然后才是字标。\n\n点击复制按钮，把配方发给 Claude Code、Codex、Cursor 等编程 agent，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会做出坐标轴、柱子和计数器。把四个对手和产品的数值换成你自己的结果，并保持每根柱高等于数值 × 7.3px。7.7s 开始字标：图形、Vector 文字和一行标语。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
       }
     ],
     "alt": "深色基准图：四根灰柱，旁边一根更高的蓝紫 Vector 柱，数值 71.8%，上方有 +14.4 pts 标签。",

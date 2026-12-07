@@ -138,14 +138,14 @@
       "checked": "2026-12-02"
     },
     "title": "QR Code Animation: Example and Code Recipe",
-    "description": "A download end card where a real, scannable QR code builds in module by module, gets its mark and a scan beam. Make it with Claude Code or Codex.",
+    "description": "A download end card where a real, scannable QR code builds in module by module, gets its mark and a scan beam. Make it with Claude Code, Codex or Cursor.",
     "lede": "A light end card for Tide: the mark, the name, a two-line pitch and two store buttons on the left, a large white card on the right. The three corner squares of a QR code land, the rest of the code fills in along a diagonal, the Tide mark pops in at its centre, and one scan beam sweeps it from top to bottom before the card holds still. The code is real and opens motionboard.app; the Linear card in the original is static, so the build-in is our recreation.",
     "name": "QR Code Animation",
     "ownName": "QR End Card",
     "body": [
       {
-        "h2": "How to make a QR Code Animation with Claude Code or Codex",
-        "body": "Build the code from its real matrix. Generate a QR code for your URL with error correction H (29x29 modules here), paste its rows into the file as 29 strings of 0 and 1, and draw each dark module as an 18px rounded square on a 20px grid inside a 700x700px white card with 56px corners. That leaves a quiet zone of 3 modules, 580x580px of code, and a code that still scans. The Linear Mobile card in the original is static, so the build-in is our recreation: the three 7x7 finder patterns each scale in from 0.2 at 1.4s, 1.55s and 1.7s (0.6s, back.out(1.8)), then every other module scales from 0 over 0.3s (back.out(2)) from 2.4s plus its row and column distance, a diagonal wave that finishes at about 3.65s.\n\nAdd the centre and the scan. At 4.1s a 128px white tile with the Tide mark pops in over 0.7s (back.out(2.2)); keep it inside the middle 7x7 modules, which error correction H can cover. At 5.2s a 240px band with a teal gradient and a 5px edge line sweeps from above the card to below it in 2.0s (power1.inOut). At 7.1s one 5px teal ring scales to 1.07 and fades in 0.9s. Put the mark and Tide (132px), a two-line pitch (54px) and two pill buttons (104px high, 32px labels, no store logos) in the left column, and let the card hold still from 8.0s.\n\nPress the copy button to send this recipe to Claude Code or Codex, or install the skill once with npx skills add krisyangdev/motionboard. The agent generates the matrix, builds the card and writes the timeline. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
+        "h2": "How to make a QR Code Animation with an AI coding agent",
+        "body": "Build the code from its real matrix. Generate a QR code for your URL with error correction H (29x29 modules here), paste its rows into the file as 29 strings of 0 and 1, and draw each dark module as an 18px rounded square on a 20px grid inside a 700x700px white card with 56px corners. That leaves a quiet zone of 3 modules, 580x580px of code, and a code that still scans. The Linear Mobile card in the original is static, so the build-in is our recreation: the three 7x7 finder patterns each scale in from 0.2 at 1.4s, 1.55s and 1.7s (0.6s, back.out(1.8)), then every other module scales from 0 over 0.3s (back.out(2)) from 2.4s plus its row and column distance, a diagonal wave that finishes at about 3.65s.\n\nAdd the centre and the scan. At 4.1s a 128px white tile with the Tide mark pops in over 0.7s (back.out(2.2)); keep it inside the middle 7x7 modules, which error correction H can cover. At 5.2s a 240px band with a teal gradient and a 5px edge line sweeps from above the card to below it in 2.0s (power1.inOut). At 7.1s one 5px teal ring scales to 1.07 and fades in 0.9s. Put the mark and Tide (132px), a two-line pitch (54px) and two pill buttons (104px high, 32px labels, no store logos) in the left column, and let the card hold still from 8.0s.\n\nPress the copy button to send this recipe to Claude Code, Codex, Cursor or any coding agent, or install the skill once with npx skills add krisyangdev/motionboard. The agent generates the matrix, builds the card and writes the timeline. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
       }
     ],
     "alt": "A light download card for Tide with a pitch and two buttons on the left and a QR code with the mark at its centre.",
@@ -172,14 +172,14 @@
       "checked": "2026-12-02"
     },
     "title": "二维码动画：示例与代码配方",
-    "description": "下载结束卡：一个真实、能扫的二维码一个点一个点搭起来，再弹出标志、扫过一道光。用 Claude Code 或 Codex 按免费配方做出这个效果。",
+    "description": "下载结束卡：一个真实、能扫的二维码一个点一个点搭起来，再弹出标志、扫过一道光。用 Claude Code、Codex 或 Cursor 按免费配方做出这个效果。",
     "lede": "Tide 的浅色结束卡：左边是标志、名字、两行文案和两个商店按钮，右边是一张大的白色卡片。二维码的三个角先落下，其余的点沿对角线填满，Tide 标志在中心弹出，一道扫描光从上到下扫过一次，然后整张卡片定住。码是真的，能打开 motionboard.app；原片 Linear 的卡片是静态的，所以这个搭起来的过程是我们自己的重现。",
     "name": "二维码动画",
     "ownName": "二维码结束卡",
     "body": [
       {
-        "h2": "用 Claude Code 或 Codex 做二维码动画",
-        "body": "用真实矩阵搭这个码。给你的网址生成纠错等级 H 的二维码（这里是 29x29 个点），把每一行以 29 个由 0 和 1 组成的字符串写进文件，每个深色点画成 20px 网格里的 18px 圆角方块，放在 700x700px、圆角 56px 的白色卡片里。四周留 3 个点的空白边，码本身 580x580px，仍然能扫。原片 Linear Mobile 的卡片是静态的，所以这个搭起来的过程是我们自己的重现：三个 7x7 的定位角在 1.4s、1.55s、1.7s 各从 0.2 缩放到 1（0.6s，back.out(1.8)），然后其余每个点从 2.4s 起按行列距离错开，各用 0.3s 从 0 缩放到 1（back.out(2)），一道对角线波浪约 3.65s 结束。\n\n再加中心和扫描。4.1s 一个 128px 的白色小块带着 Tide 标志用 0.7s 弹出（back.out(2.2)），保持在中间 7x7 个点以内，纠错等级 H 能容下这块遮挡。5.2s 一条 240px 高、青绿渐变加 5px 边线的光带用 2.0s 从卡片上方扫到卡片下方（power1.inOut）。7.1s 一个 5px 的青绿光环放大到 1.07，同时用 0.9s 淡出。左栏放标志和 Tide（132px）、两行文案（54px）、两个胶囊按钮（高 104px，标签 32px，不放商店标志），卡片从 8.0s 起定住。\n\n点击复制按钮，把配方发给 Claude Code 或 Codex，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会生成矩阵、搭好卡片并写出时间线。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
+        "h2": "用 AI 编程 agent 做二维码动画",
+        "body": "用真实矩阵搭这个码。给你的网址生成纠错等级 H 的二维码（这里是 29x29 个点），把每一行以 29 个由 0 和 1 组成的字符串写进文件，每个深色点画成 20px 网格里的 18px 圆角方块，放在 700x700px、圆角 56px 的白色卡片里。四周留 3 个点的空白边，码本身 580x580px，仍然能扫。原片 Linear Mobile 的卡片是静态的，所以这个搭起来的过程是我们自己的重现：三个 7x7 的定位角在 1.4s、1.55s、1.7s 各从 0.2 缩放到 1（0.6s，back.out(1.8)），然后其余每个点从 2.4s 起按行列距离错开，各用 0.3s 从 0 缩放到 1（back.out(2)），一道对角线波浪约 3.65s 结束。\n\n再加中心和扫描。4.1s 一个 128px 的白色小块带着 Tide 标志用 0.7s 弹出（back.out(2.2)），保持在中间 7x7 个点以内，纠错等级 H 能容下这块遮挡。5.2s 一条 240px 高、青绿渐变加 5px 边线的光带用 2.0s 从卡片上方扫到卡片下方（power1.inOut）。7.1s 一个 5px 的青绿光环放大到 1.07，同时用 0.9s 淡出。左栏放标志和 Tide（132px）、两行文案（54px）、两个胶囊按钮（高 104px，标签 32px，不放商店标志），卡片从 8.0s 起定住。\n\n点击复制按钮，把配方发给 Claude Code、Codex、Cursor 等编程 agent，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会生成矩阵、搭好卡片并写出时间线。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
       }
     ],
     "alt": "Tide 的浅色下载卡，左边是文案和两个按钮，右边是中心带标志的二维码。",

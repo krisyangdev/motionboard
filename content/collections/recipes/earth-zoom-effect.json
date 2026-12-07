@@ -131,14 +131,14 @@
       "checked": "2026-12-03"
     },
     "title": "Earth Zoom Effect: Example and Code Recipe",
-    "description": "An earth zoom effect: one continuous zoom from orbit through a region, a city and a block down to a single house. Make it with Claude Code or Codex.",
+    "description": "An earth zoom effect: one continuous zoom from orbit through a region, a city and a block down to a single house. Make it with any coding agent.",
     "lede": "The Earth turns in orbit, then the camera zooms toward one coastline. A region map, a city map, a neighbourhood and a single roof open one inside another around a glowing dot, a pin drops on the roof and a card says Arriving in 9 min before the Porchlight lockup.",
     "name": "Earth Zoom Effect",
     "ownName": "Orbit Zoom",
     "body": [
       {
-        "h2": "How to make an Earth Zoom Effect with Claude Code or Codex",
-        "body": "Drive every level from one zoom value: scale = e^(u·ln 4320), with u eased by power2.inOut over 0.8–6.4s. Nest five levels, each drawn at the exact position and size it has inside the level above and each with the target point at its centre: globe, region map, city map, neighbourhood and one roof, with ratios of 9, 12, 10 and 4. This is one continuous zoom through nested levels, never a crossfade between unrelated pictures. A new level appears as a small patch around the target, fades in while it is still between 0.2 and 0.34 of the frame, and the level above keeps showing the same place underneath.\n\nBuild each level from the geometry of the one above so the hand-offs match. The region map and the city map draw the same coast and river at different scales, the city grid is the neighbourhood world seen 10 times smaller, and the roof level is the neighbourhood drawn 4 times larger with shingles and a chimney added. Use a round mask with a wide feather for the globe-to-region hand-off, start the region map in the globe's own colours and move it to the lighter map palette between 2.0 and 3.0s. Put a glowing guide dot at the target on every level and let six cloud wisps fly past the camera at about 2.2s.\n\nPress the copy button to send this recipe to Claude Code or Codex, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the noise globe, the maps and the camera math. After the camera lands at 6.4s, drop the pin on the roof at 6.3–6.65s, slide up a courier card saying Arriving in 9 min at 6.5s, then dim the map at 8.0s and settle the Porchlight lockup by 8.75s. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
+        "h2": "How to make an Earth Zoom Effect with an AI coding agent",
+        "body": "Drive every level from one zoom value: scale = e^(u·ln 4320), with u eased by power2.inOut over 0.8–6.4s. Nest five levels, each drawn at the exact position and size it has inside the level above and each with the target point at its centre: globe, region map, city map, neighbourhood and one roof, with ratios of 9, 12, 10 and 4. This is one continuous zoom through nested levels, never a crossfade between unrelated pictures. A new level appears as a small patch around the target, fades in while it is still between 0.2 and 0.34 of the frame, and the level above keeps showing the same place underneath.\n\nBuild each level from the geometry of the one above so the hand-offs match. The region map and the city map draw the same coast and river at different scales, the city grid is the neighbourhood world seen 10 times smaller, and the roof level is the neighbourhood drawn 4 times larger with shingles and a chimney added. Use a round mask with a wide feather for the globe-to-region hand-off, start the region map in the globe's own colours and move it to the lighter map palette between 2.0 and 3.0s. Put a glowing guide dot at the target on every level and let six cloud wisps fly past the camera at about 2.2s.\n\nPress the copy button to send this recipe to Claude Code, Codex, Cursor or any coding agent, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the noise globe, the maps and the camera math. After the camera lands at 6.4s, drop the pin on the roof at 6.3–6.65s, slide up a courier card saying Arriving in 9 min at 6.5s, then dim the map at 8.0s and settle the Porchlight lockup by 8.75s. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
       }
     ],
     "alt": "The Earth in orbit against a starfield, with clouds, a green island and a glowing dot marking the target on its coast.",
@@ -165,14 +165,14 @@
       "checked": "2026-12-07"
     },
     "title": "地球缩放效果：示例与代码配方",
-    "description": "从太空看地球开始，连续缩放穿过地区、城市和街区，落到一栋房子上。用 Claude Code 或 Codex 按免费配方做出地球缩放效果。",
+    "description": "从太空看地球开始，连续缩放穿过地区、城市和街区，落到一栋房子上。用 Claude Code、Codex 或 Cursor 按免费配方做出地球缩放效果。",
     "lede": "地球在轨道上转动，镜头随后推向一段海岸线。地区地图、城市地图、街区和一栋屋顶围着一个发光的点一层套一层展开，定位针落在屋顶上，卡片写着 Arriving in 9 min，接着是 Porchlight 字标。",
     "name": "地球缩放效果",
     "ownName": "轨道缩放",
     "body": [
       {
-        "h2": "用 Claude Code 或 Codex 做地球缩放效果",
-        "body": "用一个缩放值驱动所有层级：scale = e^(u·ln 4320)，u 在 0.8–6.4s 用 power2.inOut 缓动。嵌套五个层级，每一层都画在它在上一层里的准确位置和大小，并且每一层的中心都是目标点：地球、地区地图、城市地图、街区和一栋屋顶，层间比例 9、12、10、4。这是一次穿过嵌套层级的连续缩放，没有在无关画面之间做交叉淡化。新的一层先以目标点周围的一小块出现，在还占画面 0.2 到 0.34 的时候淡入，上一层始终在下面显示同一个地方。\n\n每一层都由上一层的几何生成，这样换层才对得上。地区地图和城市地图用不同比例画同一条海岸和河流，城市网格就是街区世界缩小 10 倍，屋顶层是街区放大 4 倍再加上瓦片和烟囱。地球到地区的交接用带宽羽化的圆形遮罩，地区地图一开始用地球自己的颜色，在 2.0 到 3.0s 之间过渡到较浅的地图色。每一层的目标点上都放一个发光的引导点，约 2.2s 让 6 团云丝从镜头边飞过。\n\n点击复制按钮，把配方发给 Claude Code 或 Codex，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会做出噪声地球、各层地图和镜头计算。镜头 6.4s 落定后，在 6.3–6.65s 把定位针落在屋顶上，6.5s 升起写着 Arriving in 9 min 的骑手卡片，8.0s 把地图压暗，8.75s 前让 Porchlight 字标落定。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
+        "h2": "用 AI 编程 agent 做地球缩放效果",
+        "body": "用一个缩放值驱动所有层级：scale = e^(u·ln 4320)，u 在 0.8–6.4s 用 power2.inOut 缓动。嵌套五个层级，每一层都画在它在上一层里的准确位置和大小，并且每一层的中心都是目标点：地球、地区地图、城市地图、街区和一栋屋顶，层间比例 9、12、10、4。这是一次穿过嵌套层级的连续缩放，没有在无关画面之间做交叉淡化。新的一层先以目标点周围的一小块出现，在还占画面 0.2 到 0.34 的时候淡入，上一层始终在下面显示同一个地方。\n\n每一层都由上一层的几何生成，这样换层才对得上。地区地图和城市地图用不同比例画同一条海岸和河流，城市网格就是街区世界缩小 10 倍，屋顶层是街区放大 4 倍再加上瓦片和烟囱。地球到地区的交接用带宽羽化的圆形遮罩，地区地图一开始用地球自己的颜色，在 2.0 到 3.0s 之间过渡到较浅的地图色。每一层的目标点上都放一个发光的引导点，约 2.2s 让 6 团云丝从镜头边飞过。\n\n点击复制按钮，把配方发给 Claude Code、Codex、Cursor 等编程 agent，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会做出噪声地球、各层地图和镜头计算。镜头 6.4s 落定后，在 6.3–6.65s 把定位针落在屋顶上，6.5s 升起写着 Arriving in 9 min 的骑手卡片，8.0s 把地图压暗，8.75s 前让 Porchlight 字标落定。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
       }
     ],
     "alt": "星空中的地球，有云层和一座绿色岛屿，岛的海岸上有一个发光的点标出目标位置。",

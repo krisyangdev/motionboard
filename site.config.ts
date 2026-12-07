@@ -14,10 +14,10 @@ export const SITE = {
   /** One of `languages`. */
   defaultLang: 'en',
   /** Home page <title> and meta description, per language. */
-  title: { en: 'Motionboard: Launch-Film Motion Graphics for Claude Code', zh: 'Motionboard：用 Claude Code 和 Codex 做宣传片动效' },
+  title: { en: 'Motionboard: Launch-Film Motion Graphics for Coding Agents', zh: 'Motionboard：给 AI 编程 agent 的宣传片动效' },
   description: {
-    en: 'Motionboard (motion board): a free HyperFrames skill with 120 shot recipes from Apple, Linear and Figma launch films. Copy one into Claude Code or Codex.',
-    zh: 'Motionboard（motion board）：免费的 HyperFrames skill 和 120 个宣传片镜头配方，拆自苹果、Linear 等发布片，复制给 Claude Code 或 Codex 即可做同款。',
+    en: 'Motionboard (motion board): a free HyperFrames skill with 120 shot recipes from Apple and Linear launch films. Copy one into Claude Code, Codex or Cursor.',
+    zh: 'Motionboard（motion board）：免费的 HyperFrames skill 和 120 个宣传片镜头配方，拆自苹果等发布片，复制给 Claude Code、Codex 或 Cursor 即可做同款。',
   },
   /** Default Open Graph image (absolute URL or a path under public/). */
   ogImage: 'https://media.motionboard.app/hero-film.jpg',

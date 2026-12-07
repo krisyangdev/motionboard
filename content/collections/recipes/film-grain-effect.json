@@ -131,14 +131,14 @@
       "checked": "2026-12-05"
     },
     "title": "Film Grain Effect: Example and Code Recipe",
-    "description": "A photo gets an old-film finish: live grain, gate weave, flicker, dust and a scratch, then a burn into a lockup. Make it with Claude Code or Codex.",
+    "description": "A photo gets an old-film finish: live grain, gate weave, flicker, dust and a scratch, then a burn into a lockup. Make it with Claude Code, Codex or Cursor.",
     "lede": "A desert highway at sunset with a vintage convertible, seen as old film with grain, weave, flicker, dust and a wandering scratch. The title MARLOW presents fades over the sky, a burn grows from the right edge and whites out the frame, and the Marlow lockup settles on a dark film leader.",
     "name": "Film Grain Effect",
     "ownName": "Old Film Burn",
     "body": [
       {
-        "h2": "How to make a Film Grain Effect with Claude Code or Codex",
-        "body": "Build the look from five layers that all change on every frame. Draw grain on a 384x216 canvas with a new seeded pattern each frame, scale it 5x with CSS and blend it with overlay at 0.5 opacity. Move the whole photo by up to ±3px in x and ±2px in y for gate weave, vary brightness between 0.91 and 1.05 for flicker, and draw 5 to 12 dust specks, frequent hairs and wandering scratches on a second small canvas. Under them put the grade: sepia(0.3) saturate(0.84) contrast(0.92), a lifted-black layer #3b281a in screen at 50%, a warm #ff9a40 soft-light layer at 36% and a vignette that reaches 92% dark at the corners. Push the photo in from 1.04 to 1.17 over 6.3s, linear.\n\nPut a title over the sky and keep it readable: MARLOW at 110px with 0.3em tracking fades in 0.5–1.4s, presents follows at 1.0s, and both leave at 3.3–3.9s. A small preset chip at the bottom left, Marlow · Roadside 200, shows the product at 3.6s. The burn runs 5.2–6.15s from the right edge: the radius is 12 + 740 × s^1.55 on a 480x270 canvas, drawn as a union of 74 circles in five colour layers from dark brown #2b1307 to a cream-white core. Fade a #fff3d9 whiteout in 6.08–6.22s and cut to the leader at 6.3s, while the screen is white.\n\nPress the copy button to send this recipe to Claude Code or Codex, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the canvases, the burn and the lockup. On the leader stop the weave, dust and scratches, keep only grain at 0.09 in screen blend, and settle the mark, the word Marlow at 140px and the tagline by 8.35s so they hold still for 2.65s. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
+        "h2": "How to make a Film Grain Effect with an AI coding agent",
+        "body": "Build the look from five layers that all change on every frame. Draw grain on a 384x216 canvas with a new seeded pattern each frame, scale it 5x with CSS and blend it with overlay at 0.5 opacity. Move the whole photo by up to ±3px in x and ±2px in y for gate weave, vary brightness between 0.91 and 1.05 for flicker, and draw 5 to 12 dust specks, frequent hairs and wandering scratches on a second small canvas. Under them put the grade: sepia(0.3) saturate(0.84) contrast(0.92), a lifted-black layer #3b281a in screen at 50%, a warm #ff9a40 soft-light layer at 36% and a vignette that reaches 92% dark at the corners. Push the photo in from 1.04 to 1.17 over 6.3s, linear.\n\nPut a title over the sky and keep it readable: MARLOW at 110px with 0.3em tracking fades in 0.5–1.4s, presents follows at 1.0s, and both leave at 3.3–3.9s. A small preset chip at the bottom left, Marlow · Roadside 200, shows the product at 3.6s. The burn runs 5.2–6.15s from the right edge: the radius is 12 + 740 × s^1.55 on a 480x270 canvas, drawn as a union of 74 circles in five colour layers from dark brown #2b1307 to a cream-white core. Fade a #fff3d9 whiteout in 6.08–6.22s and cut to the leader at 6.3s, while the screen is white.\n\nPress the copy button to send this recipe to Claude Code, Codex, Cursor or any coding agent, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the canvases, the burn and the lockup. On the leader stop the weave, dust and scratches, keep only grain at 0.09 in screen blend, and settle the mark, the word Marlow at 140px and the tagline by 8.35s so they hold still for 2.65s. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
       }
     ],
     "alt": "A desert highway at sunset with a vintage convertible, with film grain, a dark vignette and the title MARLOW.",
@@ -165,14 +165,14 @@
       "checked": "2026-12-06"
     },
     "title": "胶片颗粒效果：示例与代码配方",
-    "description": "给一张照片加老胶片质感：实时颗粒、片门抖动、闪烁、灰尘和划痕，最后烧灼成字标。用 Claude Code 或 Codex 按免费配方做出来。",
+    "description": "给一张照片加老胶片质感：实时颗粒、片门抖动、闪烁、灰尘和划痕，最后烧灼成字标。用 Claude Code、Codex 或 Cursor 按免费配方做出来。",
     "lede": "沙漠公路日落和一辆老式敞篷车，被做成老胶片的样子：颗粒、抖动、闪烁、灰尘和一条游走的划痕。标题 MARLOW presents 在天空上淡入淡出，一块烧灼从右边缘扩大并把画面烧成全白，Marlow 字标在暗色胶片片头上落定。",
     "name": "胶片颗粒效果",
     "ownName": "老胶片烧灼",
     "body": [
       {
-        "h2": "用 Claude Code 或 Codex 做胶片颗粒效果",
-        "body": "用五层每帧都在变的东西搭出这个质感。颗粒画在 384x216 画布上，每帧用新的种子图案，用 CSS 放大 5 倍，叠加混合，不透明度 0.5。整张照片每帧在 x 最多 ±3px、y 最多 ±2px 移动做片门抖动，亮度在 0.91 到 1.05 之间变化做闪烁，再在第二块小画布上画 5 到 12 个灰尘斑点、经常出现的毛发和游走的划痕。下面垫调色：sepia(0.3) saturate(0.84) contrast(0.92)，一层 #3b281a 滤色 50% 的抬黑层，一层 36% 的暖色 #ff9a40 柔光层，以及四角压到 92% 暗的暗角。照片 6.3s 内从 1.04 线性推到 1.17。\n\n标题压在天空上并保持可读：MARLOW 110px、字距 0.3em，0.5–1.4s 淡入，presents 1.0s 跟上，两者 3.3–3.9s 离开。左下角一个小的预设标签 Marlow · Roadside 200 在 3.6s 把产品带进画面。烧灼 5.2–6.15s 从右边缘开始：在 480x270 画布上半径是 12 + 740 × s^1.55，由 74 个圆的并集按五层颜色画出，从深棕 #2b1307 到奶白色核心。6.08–6.22s 淡入 #fff3d9 白场，6.3s 画面全白时切到片头。\n\n点击复制按钮，把配方发给 Claude Code 或 Codex，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会做出画布、烧灼和字标。片头里停掉抖动、灰尘和划痕，只留滤色 0.09 的颗粒，并在 8.35s 前让标志、140px 的 Marlow 和标语落定，静止 2.65s。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
+        "h2": "用 AI 编程 agent 做胶片颗粒效果",
+        "body": "用五层每帧都在变的东西搭出这个质感。颗粒画在 384x216 画布上，每帧用新的种子图案，用 CSS 放大 5 倍，叠加混合，不透明度 0.5。整张照片每帧在 x 最多 ±3px、y 最多 ±2px 移动做片门抖动，亮度在 0.91 到 1.05 之间变化做闪烁，再在第二块小画布上画 5 到 12 个灰尘斑点、经常出现的毛发和游走的划痕。下面垫调色：sepia(0.3) saturate(0.84) contrast(0.92)，一层 #3b281a 滤色 50% 的抬黑层，一层 36% 的暖色 #ff9a40 柔光层，以及四角压到 92% 暗的暗角。照片 6.3s 内从 1.04 线性推到 1.17。\n\n标题压在天空上并保持可读：MARLOW 110px、字距 0.3em，0.5–1.4s 淡入，presents 1.0s 跟上，两者 3.3–3.9s 离开。左下角一个小的预设标签 Marlow · Roadside 200 在 3.6s 把产品带进画面。烧灼 5.2–6.15s 从右边缘开始：在 480x270 画布上半径是 12 + 740 × s^1.55，由 74 个圆的并集按五层颜色画出，从深棕 #2b1307 到奶白色核心。6.08–6.22s 淡入 #fff3d9 白场，6.3s 画面全白时切到片头。\n\n点击复制按钮，把配方发给 Claude Code、Codex、Cursor 等编程 agent，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会做出画布、烧灼和字标。片头里停掉抖动、灰尘和划痕，只留滤色 0.09 的颗粒，并在 8.35s 前让标志、140px 的 Marlow 和标语落定，静止 2.65s。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
       }
     ],
     "alt": "沙漠公路日落和一辆老式敞篷车，带胶片颗粒、深色暗角和标题 MARLOW。",

@@ -148,14 +148,14 @@
       "checked": "2026-11-15"
     },
     "title": "Light Reveal Effect: Product Fade-Up from Black, Recipe",
-    "description": "A light reveal brings a subject out of pure black by raising the light on it, here a phone with a 3% push-in. Build it with Claude Code or Codex.",
+    "description": "A light reveal brings a subject out of pure black by raising the light on it, here a phone with a 3% push-in. Build it with Claude Code, Codex or Cursor.",
     "lede": "A light reveal brings a subject out of darkness by raising the light on it, starting from a pure black frame. Here the product appears on exposure alone with a barely perceptible push-in, and the closing shot runs the same move in reverse.",
     "name": "Light Reveal",
     "ownName": "Light Reveal",
     "body": [
       {
-        "h2": "How to make a Light Reveal with Claude Code or Codex",
-        "body": "Start from a pure black frame with one 3D phone and a 24° perspective camera close on the camera module. Render two light passes and add them: a rim pass that fades in over 0.0–0.4s, and a key pass that rises from 3.5% to 100% exposure over 1.2s (0.4–1.6s) on a power2.inOut curve, cubic-bezier(0.65,0,0.35,1).\n\nApply that one curve to each material in sequence: lens glass first (0–0.55 of the curve), then the flash (0.18–0.72), the metal edges and camera bar (0.30–0.95), and the back glass last (0.45–1.0). Hold 2.8s with a 3% push-in on sine.inOut. At 7.35s the film runs the same move in reverse over 1.2s to close.\n\nPress the copy button to send this recipe to Claude Code or Codex, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds a Three.js scene driven by a seekable time function, with the wordmark in GSAP. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
+        "h2": "How to make a Light Reveal with an AI coding agent",
+        "body": "Start from a pure black frame with one 3D phone and a 24° perspective camera close on the camera module. Render two light passes and add them: a rim pass that fades in over 0.0–0.4s, and a key pass that rises from 3.5% to 100% exposure over 1.2s (0.4–1.6s) on a power2.inOut curve, cubic-bezier(0.65,0,0.35,1).\n\nApply that one curve to each material in sequence: lens glass first (0–0.55 of the curve), then the flash (0.18–0.72), the metal edges and camera bar (0.30–0.95), and the back glass last (0.45–1.0). Hold 2.8s with a 3% push-in on sine.inOut. At 7.35s the film runs the same move in reverse over 1.2s to close.\n\nPress the copy button to send this recipe to Claude Code, Codex, Cursor or any coding agent, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds a Three.js scene driven by a seekable time function, with the wordmark in GSAP. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
       },
       {
         "h2": "How do you do a light reveal in After Effects, CSS or 3D?",
@@ -190,14 +190,14 @@
       "checked": "2026-11-28"
     },
     "title": "暗场打光显影效果：示例与代码配方",
-    "description": "产品在纯黑画面中只靠提高曝光逐步显出，镜头轻推 3%。看看暗场显影怎么做，用 Claude Code 或 Codex 按免费配方做出同款。",
+    "description": "产品在纯黑画面中只靠提高曝光逐步显出，镜头轻推 3%。看看暗场显影怎么做，用 Claude Code、Codex 或 Cursor 按免费配方做出同款。",
     "lede": "暗场打光显影是从全黑画面开始，靠提高灯光把产品从黑暗中逐步显出。这里只靠曝光变化，镜头只有极轻的推近，片尾同镜头反向熄灭。",
     "name": "暗场打光显影",
     "ownName": "暗场显影",
     "body": [
       {
-        "h2": "用 Claude Code 或 Codex 做暗场打光显影",
-        "body": "从纯黑画面开始，放一台 3D 手机，用 24° 透视相机贴近摄像头模组。分两层光渲染再相加：轮廓光 0.0–0.4s 淡入；主光层在 1.2s 内（0.4–1.6s）用 power2.inOut（cubic-bezier(0.65,0,0.35,1)）把曝光从 3.5% 抬到 100%。\n\n这一条曲线按材质依次生效：镜头玻璃最先（曲线的 0–0.55），然后是闪光灯（0.18–0.72）、金属边框和摄像头模组（0.30–0.95），背面玻璃最后（0.45–1.0）。接着保持 2.8s，用 sine.inOut 慢推 3%。7.35s 起用同一条曲线反向熄灭 1.2s，片尾首尾呼应。\n\n点击复制按钮，把配方发给 Claude Code 或 Codex，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会用由可 seek 的时间函数驱动的 Three.js 场景，字标用 GSAP 做。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
+        "h2": "用 AI 编程 agent 做暗场打光显影",
+        "body": "从纯黑画面开始，放一台 3D 手机，用 24° 透视相机贴近摄像头模组。分两层光渲染再相加：轮廓光 0.0–0.4s 淡入；主光层在 1.2s 内（0.4–1.6s）用 power2.inOut（cubic-bezier(0.65,0,0.35,1)）把曝光从 3.5% 抬到 100%。\n\n这一条曲线按材质依次生效：镜头玻璃最先（曲线的 0–0.55），然后是闪光灯（0.18–0.72）、金属边框和摄像头模组（0.30–0.95），背面玻璃最后（0.45–1.0）。接着保持 2.8s，用 sine.inOut 慢推 3%。7.35s 起用同一条曲线反向熄灭 1.2s，片尾首尾呼应。\n\n点击复制按钮，把配方发给 Claude Code、Codex、Cursor 等编程 agent，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会用由可 seek 的时间函数驱动的 Three.js 场景，字标用 GSAP 做。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
       },
       {
         "h2": "在 After Effects、CSS 或 3D 里怎么做暗场显影？",

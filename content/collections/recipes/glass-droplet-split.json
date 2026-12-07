@@ -136,14 +136,14 @@
       "checked": "2026-11-28"
     },
     "title": "Glass Droplet Split: 3D Glass Animation Recipe",
-    "description": "A glass slab stretches into a droplet, its neck thins and breaks, and the bead opens into a ring. Make it with Claude Code or Codex from the free recipe.",
+    "description": "A glass slab stretches into a droplet, its neck thins and breaks, and the bead opens into a ring. Make it with any coding agent from the free recipe.",
     "lede": "A glass slab stretches into a droplet, its neck thins and breaks, leaving a round bead. A dispersive glass ring contracting inward is the sibling form.",
     "name": "Glass Droplet Split",
     "ownName": "Glass Droplet Split",
     "body": [
       {
-        "h2": "How to make a Glass Droplet Split with Claude Code or Codex",
-        "body": "Render glass with a raymarching shader (IOR 1.47, RGB spread 0.016) on #04060b, with an edge highlight only, no fill and no drop shadow. A thin slab (thickness 0.085 of its width) slides along an arc over 0 to 1.2 s while a 15 degree perspective camera arcs from 101.5 to 90 degrees. It then stands up and stretches from 1.2 to 2.2 s with cubic-bezier(0.65,0,0.35,1).\n\nThin the neck from radius 18 to 1.6 between 2.12 and 2.41 s and break it at 2.41 s with a flash. The bead (radius 150 shrinking to 70) swells 5% and rebounds 8% vertically with cubic-bezier(0.34,1.56,0.64,1) over 0.5 s. At 3.45 s it opens into a ring that contracts from radius 1000 to 350 over 0.8 s with expo.out, sprouting up to 18 spikes as the RGB spread grows to 0.12.\n\nPress the copy button on the recipe page and paste it into Claude Code or Codex, or run npx skills add krisyangdev/motionboard. The agent renders an MP4 with HyperFrames, or ports the GSAP timeline to your site where WebGL is available."
+        "h2": "How to make a Glass Droplet Split with an AI coding agent",
+        "body": "Render glass with a raymarching shader (IOR 1.47, RGB spread 0.016) on #04060b, with an edge highlight only, no fill and no drop shadow. A thin slab (thickness 0.085 of its width) slides along an arc over 0 to 1.2 s while a 15 degree perspective camera arcs from 101.5 to 90 degrees. It then stands up and stretches from 1.2 to 2.2 s with cubic-bezier(0.65,0,0.35,1).\n\nThin the neck from radius 18 to 1.6 between 2.12 and 2.41 s and break it at 2.41 s with a flash. The bead (radius 150 shrinking to 70) swells 5% and rebounds 8% vertically with cubic-bezier(0.34,1.56,0.64,1) over 0.5 s. At 3.45 s it opens into a ring that contracts from radius 1000 to 350 over 0.8 s with expo.out, sprouting up to 18 spikes as the RGB spread grows to 0.12.\n\nPress the copy button on the recipe page and paste it into Claude Code, Codex, Cursor or any coding agent, or run npx skills add krisyangdev/motionboard. The agent renders an MP4 with HyperFrames, or ports the GSAP timeline to your site where WebGL is available."
       }
     ],
     "alt": "A spiky glass bubble on a dark screen holding the text \"Quiet until 5:00 PM\", with blurred notifications around it.",
@@ -170,14 +170,14 @@
       "checked": "2026-11-28"
     },
     "title": "玻璃水滴分离动画：3D 玻璃配方",
-    "description": "玻璃片拉长成水滴，颈部收细断开，留下的圆珠再展开成色散玻璃环。用免费配方，让 Claude Code 或 Codex 做出这段 3D 玻璃动画。",
+    "description": "玻璃片拉长成水滴，颈部收细断开，留下的圆珠再展开成色散玻璃环。用免费配方，让 Claude Code、Codex 或 Cursor 做出这段 3D 玻璃动画。",
     "lede": "玻璃片拉长成水滴，颈部收细断开，留下一颗圆珠；同类形式是色散玻璃环向中心收束。",
     "name": "玻璃水滴分离动画",
     "ownName": "玻璃水滴分离",
     "body": [
       {
-        "h2": "用 Claude Code 或 Codex 做玻璃水滴分离动画",
-        "body": "玻璃用光线步进着色器渲染（折射率 1.47，RGB 分离 0.016），背景 #04060b，只有边缘高光，没有填充和投影。一块薄玻璃片（厚度为宽度的 0.085）在 0 到 1.2 秒沿弧线滑入，15° 视场的透视相机同时从 101.5° 转到 90°。1.2 到 2.2 秒玻璃片立起并拉长，缓动 cubic-bezier(0.65,0,0.35,1)。\n\n2.12 到 2.41 秒颈部半径从 18 收细到 1.6，2.41 秒伴随一次闪光断开。圆珠半径从 150 缩到 70，用 cubic-bezier(0.34,1.56,0.64,1) 在 0.5 秒内膨胀 5%，纵向回弹 8%。3.45 秒圆珠展开成环，用 expo.out 在 0.8 秒内从半径 1000 收到 350，长出最多 18 根尖刺，RGB 分离增加到 0.12。\n\n在配方页点复制按钮，粘贴给 Claude Code 或 Codex，也可以运行 npx skills add krisyangdev/motionboard 安装技能。智能体会用 HyperFrames 渲染 MP4，或者把 GSAP 时间线移植到你的网站，在支持 WebGL 的环境里运行。"
+        "h2": "用 AI 编程 agent 做玻璃水滴分离动画",
+        "body": "玻璃用光线步进着色器渲染（折射率 1.47，RGB 分离 0.016），背景 #04060b，只有边缘高光，没有填充和投影。一块薄玻璃片（厚度为宽度的 0.085）在 0 到 1.2 秒沿弧线滑入，15° 视场的透视相机同时从 101.5° 转到 90°。1.2 到 2.2 秒玻璃片立起并拉长，缓动 cubic-bezier(0.65,0,0.35,1)。\n\n2.12 到 2.41 秒颈部半径从 18 收细到 1.6，2.41 秒伴随一次闪光断开。圆珠半径从 150 缩到 70，用 cubic-bezier(0.34,1.56,0.64,1) 在 0.5 秒内膨胀 5%，纵向回弹 8%。3.45 秒圆珠展开成环，用 expo.out 在 0.8 秒内从半径 1000 收到 350，长出最多 18 根尖刺，RGB 分离增加到 0.12。\n\n在配方页点复制按钮，粘贴给 Claude Code、Codex、Cursor 等编程 agent，也可以运行 npx skills add krisyangdev/motionboard 安装技能。智能体会用 HyperFrames 渲染 MP4，或者把 GSAP 时间线移植到你的网站，在支持 WebGL 的环境里运行。"
       }
     ],
     "alt": "深色画面中央有一个带尖刺的玻璃气泡，里面写着 5 点前免打扰，四周是虚化的通知。",

@@ -138,14 +138,14 @@
       "checked": "2026-11-26"
     },
     "title": "Photo Collage Animation: Example and Code Recipe",
-    "description": "A tight cluster of photo cards disperses to the frame edges and a headline settles in the cleared centre. Make it with Claude Code or Codex.",
+    "description": "A tight cluster of photo cards disperses to the frame edges and a headline settles in the cleared centre. Make it with Claude Code, Codex or Cursor.",
     "lede": "Eleven tilted photo cards sit in a tight stack, turn slowly and shuffle. They then fly out to the edges of the frame, partly cropped, and the headline One prompt, a whole scene. settles in the empty centre before the Foley lockup.",
     "name": "Photo Collage Animation",
     "ownName": "Collage Disperse",
     "body": [
       {
-        "h2": "How to make a Photo Collage Animation with Claude Code or Codex",
-        "body": "Draw 11 photo cards in code as SVG scenes (a hallway, a street at night, a forest, a beach) and stack them in one cluster layer: 420x310px or 310x400px with a 6px white border, an 18px radius, offsets within ±90px and rotations from −12° to +11°. They drop in over 0–1.3s with expo.out and a 0.05s stagger. Until 3.0s the layer turns from −8° to 0° and breathes between scale 1.05 and 0.94, and two cards lift out and drop back on top at 1.5–2.85s so the pile keeps changing.\n\nAt 3.0s send every card to its own spot along the frame edges over 1.15s with power3.out, top card first, with a 0.04s stagger. Targets are card centres such as (110,130) and (1770,150) on the top row and (260,960) and (1660,940) on the bottom, at scale 0.58–0.78, so some cards are cropped by the frame and the centre band stays clear. The headline (Inter 700, 88px, one line) rises word by word from 3.75s while the last cards are still landing, with One prompt, in grey #9aa3b3 and the rest in ink. Let the edge cards drift 12–22px until 7.0s, then fly every card 760px away from the centre while the words fade, clear by 7.9s.\n\nPress the copy button to send this recipe to Claude Code or Codex, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the card scenes, the cluster and the dispersal. The lockup starts at 7.95s: the blue #3f5bff mark with five bars, the word Foley and the tagline Sound for every frame., settled by 8.7s and held to 11.0s. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
+        "h2": "How to make a Photo Collage Animation with an AI coding agent",
+        "body": "Draw 11 photo cards in code as SVG scenes (a hallway, a street at night, a forest, a beach) and stack them in one cluster layer: 420x310px or 310x400px with a 6px white border, an 18px radius, offsets within ±90px and rotations from −12° to +11°. They drop in over 0–1.3s with expo.out and a 0.05s stagger. Until 3.0s the layer turns from −8° to 0° and breathes between scale 1.05 and 0.94, and two cards lift out and drop back on top at 1.5–2.85s so the pile keeps changing.\n\nAt 3.0s send every card to its own spot along the frame edges over 1.15s with power3.out, top card first, with a 0.04s stagger. Targets are card centres such as (110,130) and (1770,150) on the top row and (260,960) and (1660,940) on the bottom, at scale 0.58–0.78, so some cards are cropped by the frame and the centre band stays clear. The headline (Inter 700, 88px, one line) rises word by word from 3.75s while the last cards are still landing, with One prompt, in grey #9aa3b3 and the rest in ink. Let the edge cards drift 12–22px until 7.0s, then fly every card 760px away from the centre while the words fade, clear by 7.9s.\n\nPress the copy button to send this recipe to Claude Code, Codex, Cursor or any coding agent, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the card scenes, the cluster and the dispersal. The lockup starts at 7.95s: the blue #3f5bff mark with five bars, the word Foley and the tagline Sound for every frame., settled by 8.7s and held to 11.0s. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
       }
     ],
     "alt": "Photo cards along the edges of a pale blue frame, with the headline One prompt, a whole scene. in the centre.",
@@ -172,14 +172,14 @@
       "checked": "2026-12-03"
     },
     "title": "照片拼贴动画：示例与代码配方",
-    "description": "一团倾斜的照片卡片向画面四周散开，标题在清空的中央落定。用 Claude Code 或 Codex 按免费配方做出这个照片拼贴动画。",
+    "description": "一团倾斜的照片卡片向画面四周散开，标题在清空的中央落定。用 Claude Code、Codex 或 Cursor 按免费配方做出这个照片拼贴动画。",
     "lede": "11 张倾斜的照片卡片叠成紧凑的一堆，缓慢旋转并洗牌，然后飞向画面边缘，被画面裁掉一部分，标题 One prompt, a whole scene. 落在空出来的中央，接着是 Foley 字标。",
     "name": "照片拼贴动画",
     "ownName": "拼贴散开",
     "body": [
       {
-        "h2": "用 Claude Code 或 Codex 做照片拼贴动画",
-        "body": "用代码画 11 张 SVG 照片卡片（走廊、夜晚街道、森林、海滩等），放进同一个整堆图层：420x310px 或 310x400px，6px 白边，18px 圆角，偏移在 ±90px 以内，旋转 −12° 到 +11°。0–1.3s 用 expo.out、间隔 0.05s 落入。3.0s 之前整堆图层从 −8° 转到 0°，并在 1.05 倍和 0.94 倍之间呼吸，1.5–2.85s 有两张卡片被抬出再落回最上层，让这一堆一直在变。\n\n3.0s 让每张卡片用 1.15s、power3.out 飞到自己在画面边缘的位置，从最上面一张开始，间隔 0.04s。目标是卡片中心，例如上沿的 (110,130) 和 (1770,150)、下沿的 (260,960) 和 (1660,940)，缩放 0.58–0.78，所以有些卡片被画面裁掉一部分，中间一整条留空。标题（Inter 700，88px，单行）从 3.75s 起逐词升起，此时最后几张卡片还在落位，One prompt, 用灰色 #9aa3b3，其余用墨色。边缘卡片漂移 12–22px 到 7.0s，然后每张卡片沿远离中心的方向飞出 760px，同时文字淡出，7.9s 清空。\n\n点击复制按钮，把配方发给 Claude Code 或 Codex，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会做出卡片场景、整堆图层和散开动作。字标 7.95s 开始：蓝色 #3f5bff 带五根竖条的标志、文字 Foley 和标语 Sound for every frame.，8.7s 停稳并保持到 11.0s。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
+        "h2": "用 AI 编程 agent 做照片拼贴动画",
+        "body": "用代码画 11 张 SVG 照片卡片（走廊、夜晚街道、森林、海滩等），放进同一个整堆图层：420x310px 或 310x400px，6px 白边，18px 圆角，偏移在 ±90px 以内，旋转 −12° 到 +11°。0–1.3s 用 expo.out、间隔 0.05s 落入。3.0s 之前整堆图层从 −8° 转到 0°，并在 1.05 倍和 0.94 倍之间呼吸，1.5–2.85s 有两张卡片被抬出再落回最上层，让这一堆一直在变。\n\n3.0s 让每张卡片用 1.15s、power3.out 飞到自己在画面边缘的位置，从最上面一张开始，间隔 0.04s。目标是卡片中心，例如上沿的 (110,130) 和 (1770,150)、下沿的 (260,960) 和 (1660,940)，缩放 0.58–0.78，所以有些卡片被画面裁掉一部分，中间一整条留空。标题（Inter 700，88px，单行）从 3.75s 起逐词升起，此时最后几张卡片还在落位，One prompt, 用灰色 #9aa3b3，其余用墨色。边缘卡片漂移 12–22px 到 7.0s，然后每张卡片沿远离中心的方向飞出 760px，同时文字淡出，7.9s 清空。\n\n点击复制按钮，把配方发给 Claude Code、Codex、Cursor 等编程 agent，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会做出卡片场景、整堆图层和散开动作。字标 7.95s 开始：蓝色 #3f5bff 带五根竖条的标志、文字 Foley 和标语 Sound for every frame.，8.7s 停稳并保持到 11.0s。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
       }
     ],
     "alt": "浅蓝画面的四周散落着照片卡片，中央是标题 One prompt, a whole scene.。",

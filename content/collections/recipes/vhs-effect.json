@@ -131,14 +131,14 @@
       "checked": "2026-12-05"
     },
     "title": "VHS Effect: Example and Code Recipe",
-    "description": "A VHS tape look over a video diary app: chroma bleed, tracking bands, a REW roll and a date stamp. Make it with Claude Code or Codex.",
+    "description": "A VHS tape look over a video diary app: chroma bleed, tracking bands, a REW roll and a date stamp. Make it with Claude Code, Codex or Cursor.",
     "lede": "A blue VCR screen with PLAY in the corner rolls into a phone showing a video diary app, with a large Rewind title beside it, all under tape noise and tracking bands. The display flips to REW, the picture rolls and the date stamp counts back to January 1, then the Rewind lockup settles and holds still.",
     "name": "VHS Effect",
     "ownName": "Tape Playback",
     "body": [
       {
-        "h2": "How to make a VHS Effect with Claude Code or Codex",
-        "body": "Draw the clean picture on a 1280x720 canvas and run one per-row pass over it every frame, then scale it up to 1920x1080 with CSS. The pass offsets the red channel 3px and the blue channel 2px and blurs both 4px for chroma bleed, wobbles rows sideways in four Gaussian bands of 1.6–2.6px, and mixes a 54px tracking band 55% toward a noisy bright value as it rises at constant speed during 0–1.2s, 1.9–3.4s and 4.0–5.5s. Tear the last 16 rows by up to 34px, add about ±12 levels of noise from a 480x270 seeded array and 1–3 white dropout streaks on half the frames. Overlay scanlines of 1px every 3px at 13% black and a vignette.\n\nKeep the on-screen display crisp on top in a 5x7 bitmap font: PLAY ▶ at 63px tall until 2.0s, SP at the top right and a bottom-left date stamp at 42px, DEC 06 1998  12:04:31 AM, counting seconds. At 0.7s the picture arrives with a vertical roll that settles in 0.55s. At 5.8s the display changes to ◀◀ REW, the picture rolls 3.3 frame heights for 0.6s with nine noise bars per frame, the scene plays backwards from 5.8s to 0.8s with power3.inOut and the stamp counts back to JAN 01 1998 12:00:00 AM.\n\nPress the copy button to send this recipe to Claude Code or Codex, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the phone, the six clip tiles and the tape pass. Decay every artefact to zero between 6.4s and 7.8s while the Rewind lockup lands (mark 240px, wordmark 190px, tagline 56px), so the last 2.7s is one identical frame. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
+        "h2": "How to make a VHS Effect with an AI coding agent",
+        "body": "Draw the clean picture on a 1280x720 canvas and run one per-row pass over it every frame, then scale it up to 1920x1080 with CSS. The pass offsets the red channel 3px and the blue channel 2px and blurs both 4px for chroma bleed, wobbles rows sideways in four Gaussian bands of 1.6–2.6px, and mixes a 54px tracking band 55% toward a noisy bright value as it rises at constant speed during 0–1.2s, 1.9–3.4s and 4.0–5.5s. Tear the last 16 rows by up to 34px, add about ±12 levels of noise from a 480x270 seeded array and 1–3 white dropout streaks on half the frames. Overlay scanlines of 1px every 3px at 13% black and a vignette.\n\nKeep the on-screen display crisp on top in a 5x7 bitmap font: PLAY ▶ at 63px tall until 2.0s, SP at the top right and a bottom-left date stamp at 42px, DEC 06 1998  12:04:31 AM, counting seconds. At 0.7s the picture arrives with a vertical roll that settles in 0.55s. At 5.8s the display changes to ◀◀ REW, the picture rolls 3.3 frame heights for 0.6s with nine noise bars per frame, the scene plays backwards from 5.8s to 0.8s with power3.inOut and the stamp counts back to JAN 01 1998 12:00:00 AM.\n\nPress the copy button to send this recipe to Claude Code, Codex, Cursor or any coding agent, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the phone, the six clip tiles and the tape pass. Decay every artefact to zero between 6.4s and 7.8s while the Rewind lockup lands (mark 240px, wordmark 190px, tagline 56px), so the last 2.7s is one identical frame. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
       }
     ],
     "alt": "A phone showing a Rewind video diary beside the title Rewind, under VHS tape noise, with PLAY and a date stamp.",
@@ -165,14 +165,14 @@
       "checked": "2026-12-06"
     },
     "title": "VHS 效果：示例与代码配方",
-    "description": "VHS 录像带画质叠在视频日记 App 上：色彩渗出、跟踪条、倒带翻滚和日期戳。用 Claude Code 或 Codex 按免费配方做出这个 VHS 效果。",
+    "description": "VHS 录像带画质叠在视频日记 App 上：色彩渗出、跟踪条、倒带翻滚和日期戳。用 Claude Code、Codex 或 Cursor 按免费配方做出这个 VHS 效果。",
     "lede": "蓝色的录像机屏幕左上角写着 PLAY，随后滚进一部显示视频日记 App 的手机，旁边是大标题 Rewind，整个画面带着录像带噪点和跟踪条。屏显变成 REW，画面翻滚，日期戳倒数回 1 月 1 日，随后 Rewind 字标落定并静止停住。",
     "name": "VHS 效果",
     "ownName": "录像带回放",
     "body": [
       {
-        "h2": "用 Claude Code 或 Codex 做 VHS 效果",
-        "body": "把干净的画面画在 1280x720 的画布上，每帧对它做一遍逐行处理，再用 CSS 放大到 1920x1080。处理包括：红通道偏移 3px、蓝通道偏移 2px，两者虚化 4px，做出色彩渗出；用四条 1.6–2.6px 的高斯带让行左右抖动；54px 高的跟踪条向带噪点的亮值混合 55%，在 0–1.2s、1.9–3.4s、4.0–5.5s 匀速上升。最后 16 行最多撕开 34px，叠上来自 480x270 种子数组的约 ±12 级噪点，一半的帧上加 1–3 条白色掉线。再盖一层每 3px 一条 1px、13% 黑的扫描线和暗角。\n\n屏显用 5x7 点阵字体清晰地叠在最上面：PLAY ▶ 高 63px，保持到 2.0s，右上 SP，左下 42px 的日期戳 DEC 06 1998  12:04:31 AM 逐秒计数。0.7s 画面以垂直翻滚进入，0.55s 回稳。5.8s 屏显变成 ◀◀ REW，画面在 0.6s 内翻滚 3.3 个画面高度，每帧有九条噪点条，场景用 power3.inOut 从 5.8s 倒放到 0.8s，日期戳倒数到 JAN 01 1998 12:00:00 AM。\n\n点击复制按钮，把配方发给 Claude Code 或 Codex，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会做出手机、六张素材卡和录像带处理。6.4s 到 7.8s 把所有瑕疵衰减到零，同时 Rewind 字标落定（方块 240px、文字 190px、标语 56px），最后 2.7s 每一帧都相同。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
+        "h2": "用 AI 编程 agent 做 VHS 效果",
+        "body": "把干净的画面画在 1280x720 的画布上，每帧对它做一遍逐行处理，再用 CSS 放大到 1920x1080。处理包括：红通道偏移 3px、蓝通道偏移 2px，两者虚化 4px，做出色彩渗出；用四条 1.6–2.6px 的高斯带让行左右抖动；54px 高的跟踪条向带噪点的亮值混合 55%，在 0–1.2s、1.9–3.4s、4.0–5.5s 匀速上升。最后 16 行最多撕开 34px，叠上来自 480x270 种子数组的约 ±12 级噪点，一半的帧上加 1–3 条白色掉线。再盖一层每 3px 一条 1px、13% 黑的扫描线和暗角。\n\n屏显用 5x7 点阵字体清晰地叠在最上面：PLAY ▶ 高 63px，保持到 2.0s，右上 SP，左下 42px 的日期戳 DEC 06 1998  12:04:31 AM 逐秒计数。0.7s 画面以垂直翻滚进入，0.55s 回稳。5.8s 屏显变成 ◀◀ REW，画面在 0.6s 内翻滚 3.3 个画面高度，每帧有九条噪点条，场景用 power3.inOut 从 5.8s 倒放到 0.8s，日期戳倒数到 JAN 01 1998 12:00:00 AM。\n\n点击复制按钮，把配方发给 Claude Code、Codex、Cursor 等编程 agent，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会做出手机、六张素材卡和录像带处理。6.4s 到 7.8s 把所有瑕疵衰减到零，同时 Rewind 字标落定（方块 240px、文字 190px、标语 56px），最后 2.7s 每一帧都相同。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
       }
     ],
     "alt": "一部显示 Rewind 视频日记的手机，旁边是标题 Rewind，画面带 VHS 录像带噪点，左上角有 PLAY 和日期戳。",

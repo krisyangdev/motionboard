@@ -138,14 +138,14 @@
       "checked": "2026-11-26"
     },
     "title": "Signature Animation: Example and Code Recipe",
-    "description": "A handwritten word writes itself over warm footage stroke by stroke, then a lockup settles. Make it with Claude Code or Codex from a free recipe.",
+    "description": "A handwritten word writes itself over warm footage stroke by stroke, then a lockup settles. Make it with Claude Code, Codex or Cursor from a free recipe.",
     "lede": "A handwritten hello writes itself in white over a warm, softly blurred room, stroke by stroke, with a faint shadow under the pen line. A sans line fades up under it, the footage darkens, and the word moves up above the Wren lockup.",
     "name": "Signature Animation",
     "ownName": "Script Write-on",
     "body": [
       {
-        "h2": "How to make a Signature Animation with Claude Code or Codex",
-        "body": "Draw the word as one centre-line SVG path in a 760x400px box and reveal it with stroke-dashoffset, never a font outline. Use a 20px stroke with round caps and joins, set pathLength to 1, dasharray to 1 2, and tween the dashoffset from 1.01 to 0. Split the path into five segments at natural pen points: the h, the h arch with the e, the first l, a connector with the second l, and the o with its flick. Give each segment its own start, duration and ease (0.4s for 0.9s, 1.3s for 0.8s, 2.1s for 0.48s, 2.58s for 0.62s, 3.2s for 0.55s, with power1.out and sine.out), so the pen is slower on the loops and quicker on straight strokes. Keep every segment at opacity 0 and set it to 1 at the exact time its draw starts, or a round cap shows as a dot.\n\nKeep the letters readable. The e and o top out at y=192 on a baseline of 300, the h and both l rise to y=36 with loops about 55px apart, and the o is a closed oval as tall as the e, joined by a low connector, so nothing after the second l rises above the e. Behind it, build the footage in code: a 165deg warm gradient, a window glow, dark interior shapes under a 16px blur, 12 seeded bokeh discs and a push-in from 1.0x to 1.04x over 11s. The word is done at 3.75s; at 4.0s a 64px sans line rises under it, and from 6.0s the plate darkens from 20% to 52% while the script moves up 60px and scales to 0.8 at 6.6s.\n\nPress the copy button to send this recipe to Claude Code or Codex, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the plate, the path and the lockup. The mark lands at 7.3s, the Wren wordmark at 7.45s and the tagline at 7.9s, all settled by 8.45s and held to the end. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
+        "h2": "How to make a Signature Animation with an AI coding agent",
+        "body": "Draw the word as one centre-line SVG path in a 760x400px box and reveal it with stroke-dashoffset, never a font outline. Use a 20px stroke with round caps and joins, set pathLength to 1, dasharray to 1 2, and tween the dashoffset from 1.01 to 0. Split the path into five segments at natural pen points: the h, the h arch with the e, the first l, a connector with the second l, and the o with its flick. Give each segment its own start, duration and ease (0.4s for 0.9s, 1.3s for 0.8s, 2.1s for 0.48s, 2.58s for 0.62s, 3.2s for 0.55s, with power1.out and sine.out), so the pen is slower on the loops and quicker on straight strokes. Keep every segment at opacity 0 and set it to 1 at the exact time its draw starts, or a round cap shows as a dot.\n\nKeep the letters readable. The e and o top out at y=192 on a baseline of 300, the h and both l rise to y=36 with loops about 55px apart, and the o is a closed oval as tall as the e, joined by a low connector, so nothing after the second l rises above the e. Behind it, build the footage in code: a 165deg warm gradient, a window glow, dark interior shapes under a 16px blur, 12 seeded bokeh discs and a push-in from 1.0x to 1.04x over 11s. The word is done at 3.75s; at 4.0s a 64px sans line rises under it, and from 6.0s the plate darkens from 20% to 52% while the script moves up 60px and scales to 0.8 at 6.6s.\n\nPress the copy button to send this recipe to Claude Code, Codex, Cursor or any coding agent, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the plate, the path and the lockup. The mark lands at 7.3s, the Wren wordmark at 7.45s and the tagline at 7.9s, all settled by 8.45s and held to the end. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
       }
     ],
     "alt": "The word hello in white handwriting over a warm blurred room, with Wren for Windows in sans type below it.",
@@ -172,14 +172,14 @@
       "checked": "2026-12-03"
     },
     "title": "手写签名动画：示例与代码配方",
-    "description": "一个手写的 hello 在暖色画面上一笔一笔写出来，笔迹带轻微投影，最后停在字标上方。用 Claude Code 或 Codex 按免费配方做出这个手写签名动画。",
+    "description": "一个手写的 hello 在暖色画面上一笔一笔写出来，笔迹带轻微投影，最后停在字标上方。用 Claude Code、Codex 或 Cursor 按免费配方做出这个手写签名动画。",
     "lede": "一个手写的 hello 用白色在暖色、虚化的房间画面上一笔一笔写出来，笔迹下有一层很淡的投影。无衬线的一行字在它下面淡入，背景变暗，手写字上移，停在 Wren 字标上方。",
     "name": "手写签名动画",
     "ownName": "手写书写",
     "body": [
       {
-        "h2": "用 Claude Code 或 Codex 做手写签名动画",
-        "body": "把这个词画成 760x400px 盒子里的一条中心线 SVG 路径，用 stroke-dashoffset 显示出来，不用字体轮廓。描边 20px，圆头圆角，pathLength 设 1，dasharray 设 1 2，dashoffset 从 1.01 补间到 0。路径在自然落笔点切成五段：h，h 的拱加 e，第一个 l，连笔加第二个 l，o 加平挑。每段有自己的开始时刻、时长和缓动（0.4s 用 0.9s，1.3s 用 0.8s，2.1s 用 0.48s，2.58s 用 0.62s，3.2s 用 0.55s，缓动用 power1.out 和 sine.out），所以笔在环上慢、在直笔上快。每段先保持 opacity 0，在它开始画的那个时刻设成 1，否则圆头会先露出一个点。\n\n字要读得出来。基线是 300，e 和 o 的顶在 y=192，h 和两个 l 升到 y=36，环宽约 55px，o 是封闭椭圆，和 e 一样高，由一条低的连笔接入，所以第二个 l 之后没有任何点比 e 更高。背景用代码做素材感：165deg 暖色渐变、窗光、加 16px 模糊的深色室内形状、12 个带种子的光斑，以及 11s 里从 1.0 倍推到 1.04 倍的慢推。词在 3.75s 写完；4.0s 一行 64px 的无衬线字在下面升起；6.0s 起背景从 20% 变暗到 52%，6.6s 手写字上移 60px 并缩到 0.8。\n\n点击复制按钮，把配方发给 Claude Code 或 Codex，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会做出背景、路径和字标。7.3s 标志落位，7.45s 字标 Wren 升起，7.9s 标语出现，8.45s 全部定稿并保持到片尾。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
+        "h2": "用 AI 编程 agent 做手写签名动画",
+        "body": "把这个词画成 760x400px 盒子里的一条中心线 SVG 路径，用 stroke-dashoffset 显示出来，不用字体轮廓。描边 20px，圆头圆角，pathLength 设 1，dasharray 设 1 2，dashoffset 从 1.01 补间到 0。路径在自然落笔点切成五段：h，h 的拱加 e，第一个 l，连笔加第二个 l，o 加平挑。每段有自己的开始时刻、时长和缓动（0.4s 用 0.9s，1.3s 用 0.8s，2.1s 用 0.48s，2.58s 用 0.62s，3.2s 用 0.55s，缓动用 power1.out 和 sine.out），所以笔在环上慢、在直笔上快。每段先保持 opacity 0，在它开始画的那个时刻设成 1，否则圆头会先露出一个点。\n\n字要读得出来。基线是 300，e 和 o 的顶在 y=192，h 和两个 l 升到 y=36，环宽约 55px，o 是封闭椭圆，和 e 一样高，由一条低的连笔接入，所以第二个 l 之后没有任何点比 e 更高。背景用代码做素材感：165deg 暖色渐变、窗光、加 16px 模糊的深色室内形状、12 个带种子的光斑，以及 11s 里从 1.0 倍推到 1.04 倍的慢推。词在 3.75s 写完；4.0s 一行 64px 的无衬线字在下面升起；6.0s 起背景从 20% 变暗到 52%，6.6s 手写字上移 60px 并缩到 0.8。\n\n点击复制按钮，把配方发给 Claude Code、Codex、Cursor 等编程 agent，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会做出背景、路径和字标。7.3s 标志落位，7.45s 字标 Wren 升起，7.9s 标语出现，8.45s 全部定稿并保持到片尾。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
       }
     ],
     "alt": "暖色虚化的房间画面上，白色手写的 hello，下面是无衬线的 Wren for Windows。",

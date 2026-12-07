@@ -138,14 +138,14 @@
       "checked": "2026-11-26"
     },
     "title": "Gradient Text Animation: Example and Code Recipe",
-    "description": "A headline revealed left to right through a soft edge, filled with a drifting blue, violet, pink and orange gradient. Make it with Claude Code or Codex.",
+    "description": "A headline revealed left to right through a soft edge, filled with a drifting blue, violet, pink and orange gradient. Make it with any coding agent.",
     "lede": "A two-line headline, Ask anything. See it answered., is revealed from left to right through a blurred edge while a blue, violet, pink and orange gradient keeps drifting through the letters. The headline shrinks up, a search box types a query under it, and the answer's first line arrives with the same sweep before the Lumen lockup.",
     "name": "Gradient Text Animation",
     "ownName": "Gradient Reveal",
     "body": [
       {
-        "h2": "How to make a Gradient Text Animation with Claude Code or Codex",
-        "body": "Fill the headline with a four-colour gradient using background-clip: text: blue #3b82f6, violet #8b5cf6, pink #ec4899, orange #f97316 and a repeat of blue so the tile loops. Make the tile 1500px wide and move background-position-x from timeline time, one tile every 7s (about 214px/s), so the colours keep sliding across the letters for the whole film. Reveal each line with a mask-image: a linear-gradient whose soft edge is 120px wide moves from left of the line to right of it in 1.2s with power2.inOut, and a blur of 14px × (1 − progress)² clears behind the edge. Start line 2 at 0.6s, 0.3s after line 1, so the two lines read as one sweep. Hide the lines in CSS with a transparent mask, since a tl.set at time 0 may not render on the first frame.\n\nThe headline is 150px at weight 700 with letter-spacing −0.045em. After a 1.1s hold it shrinks to 0.6 and moves up 284px over 0.7s (power3.inOut) at 2.9s. A 1500x120px search pill with a 3px gradient border rises at 3.5s, the query types in over 4.0–4.9s and the send button pulses at 5.0s. At 5.1s the answer's first line (76px) sweeps in with the same mask and gradient, followed by body text at 5.8s and three source chips from 6.1s. Fade the scene out at 7.8–8.15s so the lockup does not overlap it.\n\nPress the copy button to send this recipe to Claude Code or Codex, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the mask reveal, the drifting gradient and the search box. Start the lockup at 8.15s with a gradient spark mark, the word Lumen at 160px in the same drifting gradient and a tagline, settled by 8.8s and held to the end. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
+        "h2": "How to make a Gradient Text Animation with an AI coding agent",
+        "body": "Fill the headline with a four-colour gradient using background-clip: text: blue #3b82f6, violet #8b5cf6, pink #ec4899, orange #f97316 and a repeat of blue so the tile loops. Make the tile 1500px wide and move background-position-x from timeline time, one tile every 7s (about 214px/s), so the colours keep sliding across the letters for the whole film. Reveal each line with a mask-image: a linear-gradient whose soft edge is 120px wide moves from left of the line to right of it in 1.2s with power2.inOut, and a blur of 14px × (1 − progress)² clears behind the edge. Start line 2 at 0.6s, 0.3s after line 1, so the two lines read as one sweep. Hide the lines in CSS with a transparent mask, since a tl.set at time 0 may not render on the first frame.\n\nThe headline is 150px at weight 700 with letter-spacing −0.045em. After a 1.1s hold it shrinks to 0.6 and moves up 284px over 0.7s (power3.inOut) at 2.9s. A 1500x120px search pill with a 3px gradient border rises at 3.5s, the query types in over 4.0–4.9s and the send button pulses at 5.0s. At 5.1s the answer's first line (76px) sweeps in with the same mask and gradient, followed by body text at 5.8s and three source chips from 6.1s. Fade the scene out at 7.8–8.15s so the lockup does not overlap it.\n\nPress the copy button to send this recipe to Claude Code, Codex, Cursor or any coding agent, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the mask reveal, the drifting gradient and the search box. Start the lockup at 8.15s with a gradient spark mark, the word Lumen at 160px in the same drifting gradient and a tagline, settled by 8.8s and held to the end. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
       }
     ],
     "alt": "Two-line headline Ask anything. See it answered. filled with a blue, violet, pink and orange gradient on white.",
@@ -172,14 +172,14 @@
       "checked": "2026-12-01"
     },
     "title": "渐变文字动画：示例与代码配方",
-    "description": "大标题通过柔边从左到右出现，字里的蓝、紫、粉、橙渐变持续漂移。用 Claude Code 或 Codex 按免费配方做出这个渐变文字动画。",
+    "description": "大标题通过柔边从左到右出现，字里的蓝、紫、粉、橙渐变持续漂移。用 Claude Code、Codex 或 Cursor 按免费配方做出这个渐变文字动画。",
     "lede": "两行标题 Ask anything. See it answered. 通过一条模糊的边缘从左到右出现，蓝、紫、粉、橙渐变一直在字里漂移。标题缩小上移，下面的搜索框打出一句查询，答案的第一行用同样的扫过方式出现，最后是 Lumen 字标。",
     "name": "渐变文字动画",
     "ownName": "渐变文字揭示",
     "body": [
       {
-        "h2": "用 Claude Code 或 Codex 做渐变文字动画",
-        "body": "用 background-clip: text 给标题填充一条四色渐变：蓝 #3b82f6、紫 #8b5cf6、粉 #ec4899、橙 #f97316，最后再放一个蓝色，让渐变单元可以循环。渐变单元宽 1500px，用时间线时间移动 background-position-x，每 7s 走完一个单元（约 214px/s），让颜色在整个影片里持续滑过字母。每行用 mask-image 揭示：一条边缘宽 120px 的 linear-gradient 用 1.2s、power2.inOut 从行的左侧移到右侧，边缘后面的虚化按 14px × (1 − 进度)² 清掉。第 2 行 0.6s 开始，比第 1 行晚 0.3s，两行读成一次扫过。用 CSS 里的透明遮罩隐藏这两行，因为时间 0 的 tl.set 可能不会在第一帧生效。\n\n标题 150px，字重 700，字距 −0.045em。保持 1.1s 之后，2.9s 起用 0.7s（power3.inOut）缩到 0.6 并上移 284px。3.5s 一个 1500x120px、带 3px 渐变边框的搜索框升起，4.0–4.9s 打出查询，5.0s 发送按钮按下回弹。5.1s 答案的第一行（76px）用同一套遮罩和渐变扫入，5.8s 出现正文，6.1s 起出现三个来源标签。7.8–8.15s 把场景淡出，避免字标和它重叠。\n\n点击复制按钮，把配方发给 Claude Code 或 Codex，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会做出遮罩揭示、漂移渐变和搜索框。8.15s 开始字标：渐变星芒标记、160px 的 Lumen（使用同一条漂移渐变）和一行标语，8.8s 就位并保持到片尾。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
+        "h2": "用 AI 编程 agent 做渐变文字动画",
+        "body": "用 background-clip: text 给标题填充一条四色渐变：蓝 #3b82f6、紫 #8b5cf6、粉 #ec4899、橙 #f97316，最后再放一个蓝色，让渐变单元可以循环。渐变单元宽 1500px，用时间线时间移动 background-position-x，每 7s 走完一个单元（约 214px/s），让颜色在整个影片里持续滑过字母。每行用 mask-image 揭示：一条边缘宽 120px 的 linear-gradient 用 1.2s、power2.inOut 从行的左侧移到右侧，边缘后面的虚化按 14px × (1 − 进度)² 清掉。第 2 行 0.6s 开始，比第 1 行晚 0.3s，两行读成一次扫过。用 CSS 里的透明遮罩隐藏这两行，因为时间 0 的 tl.set 可能不会在第一帧生效。\n\n标题 150px，字重 700，字距 −0.045em。保持 1.1s 之后，2.9s 起用 0.7s（power3.inOut）缩到 0.6 并上移 284px。3.5s 一个 1500x120px、带 3px 渐变边框的搜索框升起，4.0–4.9s 打出查询，5.0s 发送按钮按下回弹。5.1s 答案的第一行（76px）用同一套遮罩和渐变扫入，5.8s 出现正文，6.1s 起出现三个来源标签。7.8–8.15s 把场景淡出，避免字标和它重叠。\n\n点击复制按钮，把配方发给 Claude Code、Codex、Cursor 等编程 agent，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会做出遮罩揭示、漂移渐变和搜索框。8.15s 开始字标：渐变星芒标记、160px 的 Lumen（使用同一条漂移渐变）和一行标语，8.8s 就位并保持到片尾。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
       }
     ],
     "alt": "白底上的两行标题 Ask anything. See it answered.，字里填充蓝、紫、粉、橙渐变。",

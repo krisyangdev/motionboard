@@ -138,14 +138,14 @@
       "checked": "2026-11-26"
     },
     "title": "Particle Logo Animation: Example and Code Recipe",
-    "description": "A sphere of 5,000 particles swirls, flows into a star mark and resolves into a vector logo. Make it with Claude Code or Codex.",
+    "description": "A sphere of 5,000 particles swirls, flows into a star mark and resolves into a vector logo. Make it with Claude Code, Codex or Cursor.",
     "lede": "On black, a sphere of fine blue and violet particles swirls and tightens, then condenses and flows in spirals into a four-point star mark. The particles cross-fade into a crisp vector mark, which slides left as the name Halcyon and a tagline arrive.",
     "name": "Particle Logo Animation",
     "ownName": "Particle Sphere",
     "body": [
       {
-        "h2": "How to make a Particle Logo Animation with Claude Code or Codex",
-        "body": "Draw 5,000 particles of 1.5–3px on one canvas and redraw it from timeline time. Put them on a sphere of radius 380px, split the latitudes into 18 bands that turn at 0.3–1.2 times a shared rotation angle, and project with a 0.42 rad tilt and perspective 1500/(1500−z) so front particles are larger and brighter. Start with a random offset on every particle that shrinks as (1 − smoothstep)^1.2 over 0–3.5s, so a loose swirl tightens into a clean sphere. Paint opaque cores with a narrow glow, source-over only, so dense areas never blow out to white.\n\nSample 4,750 target points for the mark: a four-point star with tips at 190px crossing four ring arcs of radius 128px, 80% of the points in the star and 20% on the ring. Shrink the sphere to 70% over 3.5–4.9s. Each particle leaves at 3.7–4.9s, freezes its sphere position and flies for 1.25–1.5s with power3.inOut in polar coordinates, sweeping clockwise so every path is a spiral. Keep about 250 particles outside the mark and let them drift slowly to the end.\n\nPress the copy button to send this recipe to Claude Code or Codex, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the particle system, the mark and the lockup. Fade in the crisp SVG mark at 6.3–6.9s over the particle mark, slide it left at 7.15s, bring in the wordmark Halcyon at 8.0s with a 48px gap and the tagline at 8.3s, and hold still from 8.75s. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
+        "h2": "How to make a Particle Logo Animation with an AI coding agent",
+        "body": "Draw 5,000 particles of 1.5–3px on one canvas and redraw it from timeline time. Put them on a sphere of radius 380px, split the latitudes into 18 bands that turn at 0.3–1.2 times a shared rotation angle, and project with a 0.42 rad tilt and perspective 1500/(1500−z) so front particles are larger and brighter. Start with a random offset on every particle that shrinks as (1 − smoothstep)^1.2 over 0–3.5s, so a loose swirl tightens into a clean sphere. Paint opaque cores with a narrow glow, source-over only, so dense areas never blow out to white.\n\nSample 4,750 target points for the mark: a four-point star with tips at 190px crossing four ring arcs of radius 128px, 80% of the points in the star and 20% on the ring. Shrink the sphere to 70% over 3.5–4.9s. Each particle leaves at 3.7–4.9s, freezes its sphere position and flies for 1.25–1.5s with power3.inOut in polar coordinates, sweeping clockwise so every path is a spiral. Keep about 250 particles outside the mark and let them drift slowly to the end.\n\nPress the copy button to send this recipe to Claude Code, Codex, Cursor or any coding agent, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the particle system, the mark and the lockup. Fade in the crisp SVG mark at 6.3–6.9s over the particle mark, slide it left at 7.15s, bring in the wordmark Halcyon at 8.0s with a 48px gap and the tagline at 8.3s, and hold still from 8.75s. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
       }
     ],
     "alt": "Blue and violet particles gathering into a four-point star inside a broken ring on black.",
@@ -172,14 +172,14 @@
       "checked": "2026-12-03"
     },
     "title": "粒子 Logo 动画：示例与代码配方",
-    "description": "5,000 个粒子组成的球体旋转收拢，汇入一枚星形标志，再变成清晰的矢量 Logo。用 Claude Code 或 Codex 按免费配方做出这个粒子 Logo 动画。",
+    "description": "5,000 个粒子组成的球体旋转收拢，汇入一枚星形标志，再变成清晰的矢量 Logo。用 AI 编程 agent 按免费配方做出这个粒子 Logo 动画。",
     "lede": "黑场里，一个由蓝紫色细小粒子组成的球体旋转、收紧，随后向内收拢，沿螺旋汇入一颗四角星标志。粒子交叉淡化成清晰的矢量标志，标志向左滑动，名字 Halcyon 和标语随后出现。",
     "name": "粒子 Logo 动画",
     "ownName": "粒子球",
     "body": [
       {
-        "h2": "用 Claude Code 或 Codex 做粒子 Logo 动画",
-        "body": "在一张 canvas 上画 5,000 个 1.5–3px 的粒子，并由时间线时间重绘。粒子放在半径 380px 的球面上，纬度分成 18 条带，各按共同旋转角的 0.3–1.2 倍转动，用 0.42 rad 的倾斜和 1500/(1500−z) 的透视投影，前面的粒子更大更亮。开场给每个粒子一个随机偏移，偏移按 (1 − smoothstep)^1.2 在 0–3.5s 里缩小，松散的旋涡收紧成干净的球。粒子画成不透明的核心加窄光晕，只用 source-over，密集的地方不会炸成白色。\n\n为标志取 4,750 个目标点：一颗星尖在 190px 处的四角星，穿过四段半径 128px 的圆环，80% 的点在星里，20% 在圆环上。3.5–4.9s 球体缩到 70%。每个粒子在 3.7–4.9s 之间出发，记下球面位置，用 power3.inOut 在极坐标里飞 1.25–1.5s，角度顺时针扫过，每条路径都是螺旋。留约 250 个粒子在标志外面，缓慢漂到片尾。\n\n点击复制按钮，把配方发给 Claude Code 或 Codex，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会做出粒子系统、标志和定版。6.3–6.9s 在粒子标志上方淡入清晰的 SVG 标志，7.15s 向左滑动，8.0s 字标 Halcyon 出现在间距 48px 处，8.3s 出现标语，8.75s 起保持不动。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
+        "h2": "用 AI 编程 agent 做粒子 Logo 动画",
+        "body": "在一张 canvas 上画 5,000 个 1.5–3px 的粒子，并由时间线时间重绘。粒子放在半径 380px 的球面上，纬度分成 18 条带，各按共同旋转角的 0.3–1.2 倍转动，用 0.42 rad 的倾斜和 1500/(1500−z) 的透视投影，前面的粒子更大更亮。开场给每个粒子一个随机偏移，偏移按 (1 − smoothstep)^1.2 在 0–3.5s 里缩小，松散的旋涡收紧成干净的球。粒子画成不透明的核心加窄光晕，只用 source-over，密集的地方不会炸成白色。\n\n为标志取 4,750 个目标点：一颗星尖在 190px 处的四角星，穿过四段半径 128px 的圆环，80% 的点在星里，20% 在圆环上。3.5–4.9s 球体缩到 70%。每个粒子在 3.7–4.9s 之间出发，记下球面位置，用 power3.inOut 在极坐标里飞 1.25–1.5s，角度顺时针扫过，每条路径都是螺旋。留约 250 个粒子在标志外面，缓慢漂到片尾。\n\n点击复制按钮，把配方发给 Claude Code、Codex、Cursor 等编程 agent，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会做出粒子系统、标志和定版。6.3–6.9s 在粒子标志上方淡入清晰的 SVG 标志，7.15s 向左滑动，8.0s 字标 Halcyon 出现在间距 48px 处，8.3s 出现标语，8.75s 起保持不动。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
       }
     ],
     "alt": "蓝紫色粒子在黑场里汇聚成一颗带断环的四角星。",

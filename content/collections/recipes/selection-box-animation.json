@@ -138,14 +138,14 @@
       "checked": "2026-12-03"
     },
     "title": "Selection Box Animation: Example and Code Recipe",
-    "description": "A selection box with eight handles resizes around a title and the text reflows from one line to two to three. Make it with Claude Code or Codex.",
+    "description": "A selection box with eight handles resizes around a title and the text reflows from one line to two to three. Make it with Claude Code, Codex or Cursor.",
     "lede": "A title, Captions that keep up, sits in a blue selection box with eight handles on a dotted canvas. A cursor drags the right handle in and the text re-wraps to two lines and then three, then drags the corner out and the text returns to two lines at a larger size. The box fades, the type shrinks into a tagline and the Glyph lockup settles.",
     "name": "Selection Box Animation",
     "ownName": "Resize Reflow",
     "body": [
       {
-        "h2": "How to make a Selection Box Animation with Claude Code or Codex",
-        "body": "Compute everything from one width. Put the title in four word spans and write a render(t) function that takes the box width W(t) and returns the line breaks, the font size, the box height and the label text. The wrap rule is short: one line if it fits the inner width (W − 120px), two lines (Captions that / keep up) if both halves fit, otherwise fill each line greedily, which gives Captions / that keep / up. Drive W with three drags: 1280→980 over 2.3–3.0s, 980→690 over 4.0–4.7s with power2.inOut, then 690→1260 over 5.85–6.65s with power1.inOut while the font grows to 1.45x.\n\nMake the reflow readable. When a break changes, ease each word from its old place to its new place with power3.inOut over 0.4s and let the box height follow the line count, so no word jumps. Hold every state for at least 1.2s. Draw the outline (3px #2f6bff) from 0.55s, pop eight 18px handles at 1.25s with back.out(2.4), and keep the 28px W and H label under the box updating every frame. Lock the cursor tip to the handle it grabbed: right-middle at 2.1s, bottom-right corner at 5.6s, and turn the held handle solid blue.\n\nPress the copy button to send this recipe to Claude Code or Codex, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the canvas, the box and the layout function. Fade the box at 7.3–7.7s, shrink the four words into a 44px tagline at 7.9–8.5s, then land the 150px mark and the Glyph wordmark by 8.75s and hold them still. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
+        "h2": "How to make a Selection Box Animation with an AI coding agent",
+        "body": "Compute everything from one width. Put the title in four word spans and write a render(t) function that takes the box width W(t) and returns the line breaks, the font size, the box height and the label text. The wrap rule is short: one line if it fits the inner width (W − 120px), two lines (Captions that / keep up) if both halves fit, otherwise fill each line greedily, which gives Captions / that keep / up. Drive W with three drags: 1280→980 over 2.3–3.0s, 980→690 over 4.0–4.7s with power2.inOut, then 690→1260 over 5.85–6.65s with power1.inOut while the font grows to 1.45x.\n\nMake the reflow readable. When a break changes, ease each word from its old place to its new place with power3.inOut over 0.4s and let the box height follow the line count, so no word jumps. Hold every state for at least 1.2s. Draw the outline (3px #2f6bff) from 0.55s, pop eight 18px handles at 1.25s with back.out(2.4), and keep the 28px W and H label under the box updating every frame. Lock the cursor tip to the handle it grabbed: right-middle at 2.1s, bottom-right corner at 5.6s, and turn the held handle solid blue.\n\nPress the copy button to send this recipe to Claude Code, Codex, Cursor or any coding agent, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the canvas, the box and the layout function. Fade the box at 7.3–7.7s, shrink the four words into a 44px tagline at 7.9–8.5s, then land the 150px mark and the Glyph wordmark by 8.75s and hold them still. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
       }
     ],
     "alt": "A title in a blue selection box with eight handles and a size label on a light dotted canvas, a cursor on one handle.",
@@ -172,14 +172,14 @@
       "checked": "2026-12-03"
     },
     "title": "选框动画：示例与代码配方",
-    "description": "设计工具里的选框带八个手柄，拖动缩放时标题的换行从一行变两行再变三行，再拖回变大。用 Claude Code 或 Codex 按免费配方做出这个选框动画。",
+    "description": "设计工具里的选框带八个手柄，拖动缩放时标题的换行从一行变两行再变三行，再拖回变大。用 Claude Code、Codex 或 Cursor 按免费配方做出这个选框动画。",
     "lede": "标题 Captions that keep up 放在浅色点阵画布上的一个蓝色选框里，选框有八个手柄。光标把右侧手柄向里拖，文字重新换行成两行再变三行；再从角点向外拖，文字回到两行并放大。选框淡出，标题缩成标语，Glyph 字标落定。",
     "name": "选框动画",
     "ownName": "拖拽重排",
     "body": [
       {
-        "h2": "用 Claude Code 或 Codex 做选框动画",
-        "body": "所有状态都从一个宽度算出。把标题拆成四个词 span，写一个 render(t) 函数，输入选框宽度 W(t)，输出换行、字号、框高和标签文字。换行规则很短：内宽（W − 120px）放得下就一行，两半都放得下就两行（Captions that / keep up），否则逐行贪心填充，得到 Captions / that keep / up。W 由三次拖动驱动：2.3–3.0s 从 1280 到 980，4.0–4.7s 从 980 到 690，都用 power2.inOut；5.85–6.65s 从 690 到 1260，用 power1.inOut，同时字号放大到 1.45 倍。\n\n让重排看得清楚。换行变化时，每个词用 power3.inOut 在 0.4s 内从旧位置缓动到新位置，框高跟着行数走，没有任何词会跳。每个状态至少保持 1.2s。轮廓（3px #2f6bff）0.55s 开始画出，八个 18px 手柄 1.25s 用 back.out(2.4) 弹出，框下方 28px 的 W、H 标签每帧更新。光标尖锁在它抓住的手柄上：2.1s 抓右中手柄，5.6s 抓右下角，被按住的手柄变成实心蓝色。\n\n点击复制按钮，把配方发给 Claude Code 或 Codex，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会做出画布、选框和排版函数。7.3–7.7s 让选框淡出，7.9–8.5s 把四个词缩成 44px 的标语，8.75s 前落下 150px 的标志和 Glyph 字标并保持不动。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
+        "h2": "用 AI 编程 agent 做选框动画",
+        "body": "所有状态都从一个宽度算出。把标题拆成四个词 span，写一个 render(t) 函数，输入选框宽度 W(t)，输出换行、字号、框高和标签文字。换行规则很短：内宽（W − 120px）放得下就一行，两半都放得下就两行（Captions that / keep up），否则逐行贪心填充，得到 Captions / that keep / up。W 由三次拖动驱动：2.3–3.0s 从 1280 到 980，4.0–4.7s 从 980 到 690，都用 power2.inOut；5.85–6.65s 从 690 到 1260，用 power1.inOut，同时字号放大到 1.45 倍。\n\n让重排看得清楚。换行变化时，每个词用 power3.inOut 在 0.4s 内从旧位置缓动到新位置，框高跟着行数走，没有任何词会跳。每个状态至少保持 1.2s。轮廓（3px #2f6bff）0.55s 开始画出，八个 18px 手柄 1.25s 用 back.out(2.4) 弹出，框下方 28px 的 W、H 标签每帧更新。光标尖锁在它抓住的手柄上：2.1s 抓右中手柄，5.6s 抓右下角，被按住的手柄变成实心蓝色。\n\n点击复制按钮，把配方发给 Claude Code、Codex、Cursor 等编程 agent，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会做出画布、选框和排版函数。7.3–7.7s 让选框淡出，7.9–8.5s 把四个词缩成 44px 的标语，8.75s 前落下 150px 的标志和 Glyph 字标并保持不动。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
       }
     ],
     "alt": "浅色点阵画布上，标题放在带八个手柄和尺寸标签的蓝色选框里，光标停在一个手柄上。",

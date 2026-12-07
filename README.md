@@ -2,11 +2,10 @@
 
 # Motionboard
 
-Make launch videos and motion graphics with Claude Code or Codex: a free HyperFrames skill with 120 shot recipes (match cut, logo reveal, kinetic typography, liquid glass effect, typing animation and more), each rebuilt in code from Apple, Linear, Figma and other launch films. Style recipes cover glitch and datamosh, VHS, film grain and TV static, lower thirds, Ken Burns, claymation stop motion, speed lines, whiteboard and hand-drawn animation.
+Make launch videos and motion graphics with your coding agent (Claude Code, Codex, Cursor, Gemini CLI, GitHub Copilot): a free HyperFrames skill with 120 shot recipes (match cut, logo reveal, kinetic typography, liquid glass effect, typing animation and more), each rebuilt in code from Apple, Linear, Figma and other launch films. Style recipes cover glitch and datamosh, VHS, film grain and TV static, lower thirds, Ken Burns, claymation stop motion, speed lines, whiteboard and hand-drawn animation.
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Claude Code skill](https://img.shields.io/badge/Claude%20Code-skill-d97757)](#install)
-[![Codex skill](https://img.shields.io/badge/Codex-skill-111111)](#install)
+[![Agent Skills](https://img.shields.io/badge/Agent%20Skills-Claude%20Code%20%C2%B7%20Codex%20%C2%B7%20Cursor%20%C2%B7%20Gemini%20CLI%20%C2%B7%20Copilot-d97757)](#install)
 
 [motionboard.app](https://motionboard.app) · [All recipes](https://motionboard.app/#recipes)
 
@@ -26,6 +25,20 @@ Requirements: Node 22+, HyperFrames (`npx hyperframes`), ffmpeg.
 npx skills add krisyangdev/motionboard
 ```
 
+The command detects the coding agents on your machine and installs into each one. To pick one agent:
+
+| Agent | Command | Folder |
+| --- | --- | --- |
+| Claude Code | `npx skills add krisyangdev/motionboard -a claude-code` (or the plugin below) | `.claude/skills/` |
+| Codex | `npx skills add krisyangdev/motionboard -a codex` | `.agents/skills/` |
+| Cursor | `npx skills add krisyangdev/motionboard -a cursor` | `.agents/skills/` |
+| Gemini CLI | `npx skills add krisyangdev/motionboard -a gemini-cli` | `.agents/skills/` |
+| GitHub Copilot | `npx skills add krisyangdev/motionboard -a github-copilot` | `.agents/skills/` |
+| OpenCode | `npx skills add krisyangdev/motionboard -a opencode` | `.agents/skills/` |
+| Others | see the [skills CLI agent list](https://github.com/vercel-labs/skills#supported-agents) | |
+
+Add `-g` to install globally.
+
 Or hand the link to your agent:
 
 > Install this skill: https://github.com/krisyangdev/motionboard
@@ -39,12 +52,12 @@ In Claude Code, add it as a plugin:
 /plugin install motionboard@motionboard
 ```
 
-Manual install for Claude Code and Codex:
+Manual install (the `~/.agents/skills` link serves Codex, Cursor, Gemini CLI, GitHub Copilot and OpenCode):
 
 ```sh
 git clone https://github.com/krisyangdev/motionboard.git ~/motionboard
 ln -s ~/motionboard/skills/motionboard ~/.claude/skills/motionboard
-ln -s ~/motionboard/skills/motionboard ~/.codex/skills/motionboard
+ln -s ~/motionboard/skills/motionboard ~/.agents/skills/motionboard
 ```
 
 ## Use

@@ -19,7 +19,7 @@ export const SKILL_INSTALL = `npx skills add ${SITE.github}`
 export const BRAND = {
   name: SITE.name,
   headline: {
-    en: 'Launch-video effects for Claude Code',
-    zh: '给 Claude Code 的宣传片动效',
+    en: 'Launch-video effects for your coding agent',
+    zh: '给 AI 编程 agent 的宣传片动效',
   },
 }

@@ -138,14 +138,14 @@
       "checked": "2026-11-26"
     },
     "title": "Siri Animation: Example and Code Recipe",
-    "description": "A glowing orb listens, widens into a capsule with a rotating rainbow edge, types a request and grows into an answer card. Make it with Claude Code or Codex.",
+    "description": "A glowing orb listens, widens into a capsule with a rotating rainbow edge, types a request and grows into an answer card. Make it with any coding agent.",
     "lede": "A dark device screen shows a dimmed calendar. A small glowing orb pulses as if listening, stretches into a wide capsule with a rotating rainbow edge, types Move my 3pm with Dana to tomorrow, and grows into an answer card reading Done. Moved to Thu 3:00 PM before the Iris lockup.",
     "name": "Siri Animation",
     "ownName": "Assistant Glow",
     "body": [
       {
-        "h2": "How to make an Assistant Glow with Claude Code or Codex",
-        "body": "Build the orb, the capsule and the answer card as one element and tween only its width, height and radius: 170x170px with an 85px radius, then 1100x150px with a 75px radius over 2.0–2.7s (power3.inOut), then 1100x420px with a 56px radius over 5.5–6.2s. Put the colour on the edge. A 1500px conic-gradient square in pink, orange, violet, blue and cyan rotates 792° over the film behind a 4px opaque ring, and a copy blurred by 30px sits behind it as the halo. Keep the capsule interior dark so the glow stays saturated and never turns white.\n\nGive the orb a listening phase before the morph. Inside it, two layers of radial-gradient blobs counter-rotate (+1500° and −1100°). From 0.9s it pulses to 1.14, 1 and 1.1 in 0.35s sine.inOut steps while two ripple rings leave it at 0.95s and 1.45s. After the morph, type Move my 3pm with Dana to tomorrow at 52px from 2.75s to about 4.0s and hold it until 5.5s, so the request is readable for about 1.5s. Then show the answer in two steps: the 68px headline Done. Moved to Thu 3:00 PM at 6.0s and a 980x200px calendar row at 6.2s, with a rainbow arc that traces the screen edge once from 5.5s to 7.3s.\n\nPress the copy button to send this recipe to Claude Code or Codex, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the dimmed calendar, the orb, the capsule and the card. The film uses an invented assistant, Iris, and no Apple marks; Siri is a trademark of Apple Inc. and this recipe recreates only the shape of the moment. Settle the lockup by 8.75s with a ring mark, the word Iris and a tagline, and hold it to the end. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
+        "h2": "How to make an Assistant Glow with an AI coding agent",
+        "body": "Build the orb, the capsule and the answer card as one element and tween only its width, height and radius: 170x170px with an 85px radius, then 1100x150px with a 75px radius over 2.0–2.7s (power3.inOut), then 1100x420px with a 56px radius over 5.5–6.2s. Put the colour on the edge. A 1500px conic-gradient square in pink, orange, violet, blue and cyan rotates 792° over the film behind a 4px opaque ring, and a copy blurred by 30px sits behind it as the halo. Keep the capsule interior dark so the glow stays saturated and never turns white.\n\nGive the orb a listening phase before the morph. Inside it, two layers of radial-gradient blobs counter-rotate (+1500° and −1100°). From 0.9s it pulses to 1.14, 1 and 1.1 in 0.35s sine.inOut steps while two ripple rings leave it at 0.95s and 1.45s. After the morph, type Move my 3pm with Dana to tomorrow at 52px from 2.75s to about 4.0s and hold it until 5.5s, so the request is readable for about 1.5s. Then show the answer in two steps: the 68px headline Done. Moved to Thu 3:00 PM at 6.0s and a 980x200px calendar row at 6.2s, with a rainbow arc that traces the screen edge once from 5.5s to 7.3s.\n\nPress the copy button to send this recipe to Claude Code, Codex, Cursor or any coding agent, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the dimmed calendar, the orb, the capsule and the card. The film uses an invented assistant, Iris, and no Apple marks; Siri is a trademark of Apple Inc. and this recipe recreates only the shape of the moment. Settle the lockup by 8.75s with a ring mark, the word Iris and a tagline, and hold it to the end. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
       }
     ],
     "alt": "A wide dark capsule with a rainbow edge glow holds the typed request Move my 3pm with Dana to tomorrow over a dim calendar.",
@@ -172,14 +172,14 @@
       "checked": "2026-12-02"
     },
     "title": "Siri 动画：示例与代码配方",
-    "description": "发光光球先聆听，再拉长成带旋转彩虹边的胶囊，打出请求，最后展开成答案卡片。用 Claude Code 或 Codex 按免费配方做出来。",
+    "description": "发光光球先聆听，再拉长成带旋转彩虹边的胶囊，打出请求，最后展开成答案卡片。用 Claude Code、Codex 或 Cursor 按免费配方做出来。",
     "lede": "深色设备屏幕上是调暗的日历。一个小发光球像在聆听一样脉动，拉长成带旋转彩虹边的宽胶囊，打出 Move my 3pm with Dana to tomorrow，再展开成写着 Done. Moved to Thu 3:00 PM 的答案卡片，接着是 Iris 字标。",
     "name": "Siri 动画",
     "ownName": "助手光晕",
     "body": [
       {
-        "h2": "用 Claude Code 或 Codex 做助手光晕",
-        "body": "把光球、胶囊和答案卡片做成同一个元素，只对宽、高和圆角做补间：170x170px、圆角 85px，2.0–2.7s 变成 1100x150px、圆角 75px（power3.inOut），5.5–6.2s 再变成 1100x420px、圆角 56px。颜色放在边缘：一个 1500px 的圆锥渐变方块（粉、橙、紫、蓝、青）在 4px 不透明描边后面整片旋转 792°，后面再放一份 30px 模糊的副本当光晕。胶囊内部保持深色，光才会保持饱和，不会变白。\n\n变形之前先给光球一段聆听。光球内部是两层反向旋转的径向渐变色块（+1500° 和 −1100°）；0.9s 起它按 0.35s 一段的 sine.inOut 脉动到 1.14、1、1.1，同时在 0.95s 和 1.45s 各放出一圈涟漪。变形之后，Move my 3pm with Dana to tomorrow 用 52px 从 2.75s 打到约 4.0s，停留到 5.5s，请求大约有 1.5s 可读。然后答案分两步出现：6.0s 是 68px 的标题 Done. Moved to Thu 3:00 PM，6.2s 是 980x200px 的日历行，5.5s 到 7.3s 有一条彩虹光弧绕屏幕边缘走一圈。\n\n点击复制按钮，把配方发给 Claude Code 或 Codex，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会做出调暗的日历、光球、胶囊和卡片。影片里的助手 Iris 是虚构的，不使用任何 Apple 标识；Siri 是 Apple Inc. 的商标，这个配方只还原了那一刻的形状。8.75s 前让字标落定：圆环标志、Iris 字样和一行标语，并保持到片尾。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
+        "h2": "用 AI 编程 agent 做助手光晕",
+        "body": "把光球、胶囊和答案卡片做成同一个元素，只对宽、高和圆角做补间：170x170px、圆角 85px，2.0–2.7s 变成 1100x150px、圆角 75px（power3.inOut），5.5–6.2s 再变成 1100x420px、圆角 56px。颜色放在边缘：一个 1500px 的圆锥渐变方块（粉、橙、紫、蓝、青）在 4px 不透明描边后面整片旋转 792°，后面再放一份 30px 模糊的副本当光晕。胶囊内部保持深色，光才会保持饱和，不会变白。\n\n变形之前先给光球一段聆听。光球内部是两层反向旋转的径向渐变色块（+1500° 和 −1100°）；0.9s 起它按 0.35s 一段的 sine.inOut 脉动到 1.14、1、1.1，同时在 0.95s 和 1.45s 各放出一圈涟漪。变形之后，Move my 3pm with Dana to tomorrow 用 52px 从 2.75s 打到约 4.0s，停留到 5.5s，请求大约有 1.5s 可读。然后答案分两步出现：6.0s 是 68px 的标题 Done. Moved to Thu 3:00 PM，6.2s 是 980x200px 的日历行，5.5s 到 7.3s 有一条彩虹光弧绕屏幕边缘走一圈。\n\n点击复制按钮，把配方发给 Claude Code、Codex、Cursor 等编程 agent，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会做出调暗的日历、光球、胶囊和卡片。影片里的助手 Iris 是虚构的，不使用任何 Apple 标识；Siri 是 Apple Inc. 的商标，这个配方只还原了那一刻的形状。8.75s 前让字标落定：圆环标志、Iris 字样和一行标语，并保持到片尾。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
       }
     ],
     "alt": "宽大的深色胶囊带彩虹边缘光，里面是打出的请求 Move my 3pm with Dana to tomorrow，后面是调暗的日历。",

@@ -1,0 +1,692 @@
+{
+  "id": "codex-video-skills",
+  "kind": "guide",
+  "path": "/guides/codex-video-skills/",
+  "updated": "2026-12-07",
+  "en": {
+    "title": "Codex Video Skills 2026: Remotion, HyperFrames, Motionboard",
+    "description": "Codex video skills compared: HyperFrames, Remotion, Motionboard, brag and more, with `-a codex` install commands, licences and install counts.",
+    "h1": "Codex Video Skills: The 2026 List",
+    "lede": "A Codex video skill is an Agent Skill, a folder with a `SKILL.md` file that Codex reads, which tells it how to write a video as HTML or React code and render it to MP4. As of 16 November 2026 the main options are HeyGen's HyperFrames skills, Remotion's official skill, Motionboard, brag, and two third-party sets (motion-graphics-skills and motion-graphics). Each one installs into Codex with `npx skills add <owner/repo> -a codex`.",
+    "blocks": [
+      {
+        "t": "h2",
+        "text": "How Codex finds skills"
+      },
+      {
+        "t": "p",
+        "text": "Codex reads skills from `.agents/skills/` in your project and from `~/.agents/skills/` for your whole user account. The current [Codex skills docs](https://learn.chatgpt.com/docs/build-skills) describe these two locations and no longer mention `~/.codex/skills`. The `skills` CLI from [vercel-labs/skills](https://github.com/vercel-labs/skills) writes into them when you pass `-a codex`. We ran the command and it created `./.agents/skills/<name>`. Add `-g` to install at user level instead of the current project."
+      },
+      {
+        "t": "cmd",
+        "text": "npx skills add krisyangdev/motionboard -a codex"
+      },
+      {
+        "t": "p",
+        "text": "The `.agents/skills/` folder is a shared location. Cursor, Gemini CLI, GitHub Copilot and OpenCode also read it, so one install serves those agents as well. Skills for Claude Code live in a different folder, and the Claude list is in [Claude Code video skills](/guides/claude-code-video-skills/)."
+      },
+      {
+        "t": "h2",
+        "text": "The list at a glance"
+      },
+      {
+        "t": "p",
+        "text": "Install counts come from skills.sh and stars from GitHub, both read on 16 November 2026. skills.sh counts installs per skill, so a repository with several skills shows several numbers."
+      },
+      {
+        "t": "table",
+        "head": [
+          "Skill",
+          "Makes",
+          "Licence",
+          "Installs",
+          "Install in Codex"
+        ],
+        "rows": [
+          [
+            "[hyperframes](https://skills.sh/heygen-com/hyperframes/hyperframes)",
+            "Any video from HTML and GSAP; entry point to the other HyperFrames skills",
+            "Apache-2.0 (repository)",
+            "1.5M",
+            "`npx skills add heygen-com/hyperframes --skill hyperframes -a codex`"
+          ],
+          [
+            "[product-launch-video](https://skills.sh/heygen-com/hyperframes/product-launch-video)",
+            "Product launch video with storyboard, script and frames",
+            "Apache-2.0 (repository)",
+            "539.5K",
+            "`npx skills add heygen-com/hyperframes --skill product-launch-video -a codex`"
+          ],
+          [
+            "[general-video](https://skills.sh/heygen-com/hyperframes/general-video)",
+            "Custom, longer or multi-scene videos",
+            "Apache-2.0 (repository)",
+            "661.9K",
+            "`npx skills add heygen-com/hyperframes --skill general-video -a codex`"
+          ],
+          [
+            "[motion-graphics](https://skills.sh/heygen-com/hyperframes/motion-graphics)",
+            "Short motion graphics without narration, under about 10 s",
+            "Apache-2.0 (repository)",
+            "514.5K",
+            "`npx skills add heygen-com/hyperframes --skill motion-graphics -a codex`"
+          ],
+          [
+            "[remotion-best-practices](https://skills.sh/remotion-dev/skills/remotion-best-practices)",
+            "Videos in Remotion projects (React)",
+            "Remotion licence; company licence for for-profit organisations above 3 employees",
+            "827.9K",
+            "`npx skills add remotion-dev/skills -a codex`"
+          ],
+          [
+            "[Motionboard](https://github.com/krisyangdev/motionboard)",
+            "120 launch-film shot recipes, or a whole launch film",
+            "MIT",
+            "13 (plus 27 under the former name motion-lexicon)",
+            "`npx skills add krisyangdev/motionboard -a codex`"
+          ],
+          [
+            "[brag](https://github.com/latent-spaces/brag)",
+            "A short launch video of the project you just built",
+            "MIT",
+            "24.4K",
+            "`npx skills add latent-spaces/brag -a codex`"
+          ],
+          [
+            "[motion-graphics-skills](https://github.com/charlie947/motion-graphics-skills)",
+            "Launch videos, charts, reels and explainers (15 skills); README documents Codex",
+            "MIT",
+            "46.2K across 15 skills",
+            "`npx skills add charlie947/motion-graphics-skills -a codex`"
+          ],
+          [
+            "[motion-graphics (Barty-Bart)](https://github.com/Barty-Bart/motion-graphics)",
+            "Motion B-roll, promos, product demos, sound effects (6 skills); description names Codex",
+            "MIT",
+            "17.7K across 6 skills",
+            "`npx skills add Barty-Bart/motion-graphics -a codex`"
+          ]
+        ]
+      },
+      {
+        "t": "h2",
+        "text": "HeyGen HyperFrames skills in Codex"
+      },
+      {
+        "t": "p",
+        "text": "[HyperFrames](https://github.com/heygen-com/hyperframes) is HeyGen's open-source framework that renders HTML, CSS and seekable animation to MP4. The repository has 84.6k GitHub stars and an Apache-2.0 licence, and it needs Node.js 22 or later and FFmpeg. skills.sh lists 54 skills for the repository. Four of them make video:"
+      },
+      {
+        "t": "ul",
+        "items": [
+          "`hyperframes` (1.5M installs): builds videos from HTML and GSAP timelines, with captions, narration, text effects and scene transitions. It is the entry point for the other HyperFrames skills.",
+          "`product-launch-video` (539.5K): guides the agent through capturing a product, reading its brand, planning a launch video and building it frame by frame. It writes `STORYBOARD.md`, `SCRIPT.md` and one HTML file per frame into `videos/<project>/` and renders `renders/video.mp4`.",
+          "`general-video` (661.9K): the workflow for a custom composition when no specialised workflow fits, including longer and multi-scene pieces.",
+          "`motion-graphics` (514.5K): short, design-led pieces without narration, typically under about 10 seconds. It is the closest match for searches such as \"codex animation skill\"."
+        ]
+      },
+      {
+        "t": "cmd",
+        "text": "npx skills add heygen-com/hyperframes --skill hyperframes -a codex"
+      },
+      {
+        "t": "p",
+        "text": "`npx skills add heygen-com/hyperframes -a codex` opens a picker, and `--all` installs every published skill. The comparison with Remotion is in [HyperFrames vs Remotion](/guides/hyperframes-vs-remotion/)."
+      },
+      {
+        "t": "h2",
+        "text": "Remotion skill in Codex"
+      },
+      {
+        "t": "p",
+        "text": "[Remotion](https://github.com/remotion-dev/remotion) makes videos from React code and has 73.4k GitHub stars. Its team maintains [remotion-dev/skills](https://github.com/remotion-dev/skills) (7.2k stars), and the Remotion docs name Claude Code, Codex, Cursor, Kimi Code and OpenCode as supported agents. The README lists 13 skills, among them `remotion-best-practices` (827.9K installs, over 30 rule files), `remotion-create`, `remotion-render`, `remotion-captions` and `remotion-license`."
+      },
+      {
+        "t": "cmd",
+        "text": "npx skills add remotion-dev/skills -a codex"
+      },
+      {
+        "t": "p",
+        "text": "Inside an existing Remotion project, `npx remotion skills add` installs the same set. The skills repository page states no licence. Remotion itself is free for individuals, for-profit organisations with up to 3 employees and non-profits, and every other organisation needs a company licence, according to Remotion's LICENSE.md. The `remotion-license` skill answers licence questions."
+      },
+      {
+        "t": "h2",
+        "text": "Make a launch video in Codex with Motionboard"
+      },
+      {
+        "t": "p",
+        "text": "[Motionboard](https://github.com/krisyangdev/motionboard) is a free, MIT-licensed skill with 120 shot recipes taken from launch films by Apple, Linear and others. Each recipe is a film of about 10 seconds at 1920x1080, built with HyperFrames and shown next to the original clip. The skill plans a whole launch film from 4 to 6 recipes or builds a single shot, and it can port a shot to a website. The repository has 63 stars. skills.sh shows 13 installs for `motionboard` and 27 for the earlier name `motion-lexicon`."
+      },
+      {
+        "t": "ol",
+        "items": [
+          "Install the skill into your project: `npx skills add krisyangdev/motionboard -a codex`. Add `-g` to install it for every project.",
+          "Make sure Node.js 22 or later, FFmpeg and the HyperFrames CLI are on your machine. Rendering needs all three.",
+          "Start Codex in the project and ask for a launch video, for example \"Make a 30-second launch video for this app\". Codex loads the skill, picks recipes, writes the HyperFrames project and renders the MP4.",
+          "To control the shots yourself, open a recipe at [motionboard.app](https://motionboard.app), press Copy and paste it into Codex. The copied text describes that one shot, and Codex builds it in your project."
+        ]
+      },
+      {
+        "t": "p",
+        "text": "The same steps for Claude Code are in [How to make a product launch video with Claude Code](/guides/product-launch-video-with-claude-code/)."
+      },
+      {
+        "t": "h2",
+        "text": "brag in Codex"
+      },
+      {
+        "t": "p",
+        "text": "[latent-spaces/brag](https://github.com/latent-spaces/brag) has 21.6k stars and an MIT licence. Its `/brag` skill turns the project you just built into a short launch video with music, motion and share copy in one command. It plans the story, hands a brief to HyperFrames and writes a `brag-output/` folder with the plan, the composition brief, the share copy and `brag.mp4`. Voiceover is off by default and `--voice` turns it on. Requirements are Node.js 22 or later and FFmpeg. skills.sh lists `brag` at 24.4K installs."
+      },
+      {
+        "t": "cmd",
+        "text": "npx skills add latent-spaces/brag -a codex"
+      },
+      {
+        "t": "h2",
+        "text": "Third-party motion graphics sets"
+      },
+      {
+        "t": "p",
+        "text": "[charlie947/motion-graphics-skills](https://github.com/charlie947/motion-graphics-skills) (684 stars, MIT) is a set of 15 skills for Claude Code and Codex. They cover setup (`brand-intake`), planning, launch videos (`launch-video`, `apple-launch-film`), explainers, animated charts and reels. Every skill reads a `brand.md` and a `MOTION.md` that `brand-intake` creates. Animations are HTML driven by `window.seek()`, and the MP4 export uses HyperFrames (optional) or ffmpeg with Chrome."
+      },
+      {
+        "t": "p",
+        "text": "[Barty-Bart/motion-graphics](https://github.com/Barty-Bart/motion-graphics) (1.3k stars, MIT) has six skills for Claude Code, with Codex also named in its description: `motion-broll` (B-roll timed to a transcript), `object-separation`, `explainer-high-energy` (a 12 to 20 second promo with beat-locked kinetic type), `explainer-default` (a 45 to 90 second product demo), `explainer-engaging` (a 10 to 30 second one-take story) and `sound-effects`."
+      },
+      {
+        "t": "h2",
+        "text": "How to pick one"
+      },
+      {
+        "t": "ul",
+        "items": [
+          "A complete launch video from your own repository in one command: `brag`, or `product-launch-video` for a longer, step-by-step process with a storyboard and script.",
+          "One specific shot, such as a match cut, a zoom to the cursor or a logo reveal, or a launch film assembled from named shots: Motionboard.",
+          "A video inside an existing React codebase: the Remotion skill. Check the company licence rule first if your organisation has more than 3 employees.",
+          "A short branded motion piece, chart or reel: `motion-graphics` from HeyGen, or `motion-graphics-skills` for a larger set with a shared brand file.",
+          "A promo, product demo or B-roll with sound effects: the Barty-Bart set."
+        ]
+      },
+      {
+        "t": "faq",
+        "items": [
+          [
+            "Can Codex make videos?",
+            "Yes, with a skill. The skill tells Codex to write the video as code, HTML for HyperFrames or React for Remotion, and to render it to MP4 on your machine. Rendering with HyperFrames needs Node.js 22 or later and FFmpeg."
+          ],
+          [
+            "Where does Codex keep skills?",
+            "In `.agents/skills/` inside the project and in `~/.agents/skills/` for all projects. The Codex docs no longer mention `~/.codex/skills`. Cursor, Gemini CLI, GitHub Copilot and OpenCode read the same folders."
+          ],
+          [
+            "How do I install a skill in Codex?",
+            "Run `npx skills add <owner/repo> -a codex` in your project folder. It installs into `./.agents/skills/<name>`. Add `-g` to install it globally, `--skill <name>` to take one skill from a repository, and `--list` to see what a repository contains."
+          ],
+          [
+            "Do Claude Code skills work in Codex?",
+            "Both read a skill folder with a `SKILL.md` file, so the same repositories install into either one. Use `-a codex` for Codex. The plugin commands in some READMEs, such as `claude plugin marketplace add` and `/plugin install`, run only in Claude Code. Claude Motion is a built-in Claude feature and has no Codex version."
+          ]
+        ]
+      },
+      {
+        "t": "sources",
+        "items": [
+          {
+            "label": "Codex docs: skills (locations, SKILL.md)",
+            "url": "https://learn.chatgpt.com/docs/build-skills",
+            "checked": "2026-12-07"
+          },
+          {
+            "label": "GitHub: vercel-labs/skills (the `skills` CLI, `-a` and `-g` flags)",
+            "url": "https://github.com/vercel-labs/skills",
+            "checked": "2026-12-07"
+          },
+          {
+            "label": "skills.sh: heygen-com/hyperframes (54 skills, install counts)",
+            "url": "https://skills.sh/heygen-com/hyperframes",
+            "checked": "2026-11-16"
+          },
+          {
+            "label": "skills.sh: product-launch-video",
+            "url": "https://skills.sh/heygen-com/hyperframes/product-launch-video",
+            "checked": "2026-11-16"
+          },
+          {
+            "label": "skills.sh: general-video",
+            "url": "https://skills.sh/heygen-com/hyperframes/general-video",
+            "checked": "2026-11-16"
+          },
+          {
+            "label": "skills.sh: motion-graphics",
+            "url": "https://skills.sh/heygen-com/hyperframes/motion-graphics",
+            "checked": "2026-11-16"
+          },
+          {
+            "label": "skills.sh: hyperframes",
+            "url": "https://skills.sh/heygen-com/hyperframes/hyperframes",
+            "checked": "2026-11-16"
+          },
+          {
+            "label": "GitHub: heygen-com/hyperframes (stars, Apache-2.0, Node 22+, FFmpeg, install commands)",
+            "url": "https://github.com/heygen-com/hyperframes",
+            "checked": "2026-11-16"
+          },
+          {
+            "label": "skills.sh: remotion-dev/skills",
+            "url": "https://skills.sh/remotion-dev/skills",
+            "checked": "2026-11-16"
+          },
+          {
+            "label": "skills.sh: remotion-best-practices",
+            "url": "https://skills.sh/remotion-dev/skills/remotion-best-practices",
+            "checked": "2026-11-16"
+          },
+          {
+            "label": "Remotion docs: agent skills",
+            "url": "https://www.remotion.dev/docs/ai/skills",
+            "checked": "2026-11-16"
+          },
+          {
+            "label": "GitHub: remotion-dev/skills",
+            "url": "https://github.com/remotion-dev/skills",
+            "checked": "2026-11-16"
+          },
+          {
+            "label": "GitHub: remotion-dev/remotion",
+            "url": "https://github.com/remotion-dev/remotion",
+            "checked": "2026-11-16"
+          },
+          {
+            "label": "Remotion LICENSE.md (who needs a company license)",
+            "url": "https://raw.githubusercontent.com/remotion-dev/remotion/main/LICENSE.md",
+            "checked": "2026-11-16"
+          },
+          {
+            "label": "GitHub: krisyangdev/motionboard",
+            "url": "https://github.com/krisyangdev/motionboard",
+            "checked": "2026-11-16"
+          },
+          {
+            "label": "skills.sh: krisyangdev/motionboard search results (motionboard 13, motion-lexicon 27)",
+            "url": "https://skills.sh/krisyangdev/motionboard",
+            "checked": "2026-11-16"
+          },
+          {
+            "label": "GitHub: latent-spaces/brag",
+            "url": "https://github.com/latent-spaces/brag",
+            "checked": "2026-11-16"
+          },
+          {
+            "label": "skills.sh: latent-spaces/brag",
+            "url": "https://skills.sh/latent-spaces/brag",
+            "checked": "2026-11-16"
+          },
+          {
+            "label": "GitHub: charlie947/motion-graphics-skills",
+            "url": "https://github.com/charlie947/motion-graphics-skills",
+            "checked": "2026-11-16"
+          },
+          {
+            "label": "skills.sh: charlie947/motion-graphics-skills",
+            "url": "https://skills.sh/charlie947/motion-graphics-skills",
+            "checked": "2026-11-16"
+          },
+          {
+            "label": "GitHub: Barty-Bart/motion-graphics",
+            "url": "https://github.com/Barty-Bart/motion-graphics",
+            "checked": "2026-11-16"
+          },
+          {
+            "label": "skills.sh: barty-bart/motion-graphics",
+            "url": "https://skills.sh/barty-bart/motion-graphics",
+            "checked": "2026-11-16"
+          }
+        ]
+      }
+    ]
+  },
+  "zh": {
+    "title": "Codex 视频 Skills：Remotion、HyperFrames、Motionboard",
+    "description": "Codex 视频 skills 清单：HyperFrames、Remotion、Motionboard、brag 等，含 `-a codex` 安装命令。",
+    "h1": "Codex 视频 Skills 清单（2026）",
+    "lede": "Codex 视频 skill 是一个 Agent Skill，也就是带 `SKILL.md` 的文件夹，Codex 读取它之后，会把视频写成 HTML 或 React 代码并渲染成 MP4。截至 2026 年 11 月 16 日，主要选择有 HeyGen 的 HyperFrames skills、Remotion 官方 skill、Motionboard、brag，以及两套第三方技能（motion-graphics-skills 和 motion-graphics）。它们都能用 `npx skills add <owner/repo> -a codex` 装进 Codex。",
+    "blocks": [
+      {
+        "t": "h2",
+        "text": "Codex 从哪里读取 skills"
+      },
+      {
+        "t": "p",
+        "text": "Codex 从项目里的 `.agents/skills/` 和用户目录下的 `~/.agents/skills/` 读取 skills。最新的 [Codex skills 文档](https://learn.chatgpt.com/docs/build-skills)只写了这两个位置，不再提 `~/.codex/skills`。[vercel-labs/skills](https://github.com/vercel-labs/skills) 提供的 `skills` 命令加上 `-a codex` 就会写入这两个位置。我们实际运行过，它会创建 `./.agents/skills/<name>`。加 `-g` 安装到用户级别，所有项目共用。"
+      },
+      {
+        "t": "cmd",
+        "text": "npx skills add krisyangdev/motionboard -a codex"
+      },
+      {
+        "t": "p",
+        "text": "`.agents/skills/` 是多个工具共用的目录，Cursor、Gemini CLI、GitHub Copilot 和 OpenCode 也读取它，装一次这些 agent 都能用。Claude Code 的 skills 放在另一个文件夹，对应清单见 [Claude Code 视频 Skills](/guides/claude-code-video-skills/)。"
+      },
+      {
+        "t": "h2",
+        "text": "清单总览"
+      },
+      {
+        "t": "p",
+        "text": "安装量来自 skills.sh，星标来自 GitHub，均为 2026 年 11 月 16 日读取。skills.sh 按单个 skill 统计安装量，一个仓库包含多个 skill 时会显示多个数字。"
+      },
+      {
+        "t": "table",
+        "head": [
+          "Skill",
+          "产出",
+          "许可证",
+          "安装量",
+          "Codex 安装命令"
+        ],
+        "rows": [
+          [
+            "[hyperframes](https://skills.sh/heygen-com/hyperframes/hyperframes)",
+            "用 HTML 和 GSAP 做任意视频；其他 HyperFrames skills 的入口",
+            "Apache-2.0（仓库）",
+            "1.5M",
+            "`npx skills add heygen-com/hyperframes --skill hyperframes -a codex`"
+          ],
+          [
+            "[product-launch-video](https://skills.sh/heygen-com/hyperframes/product-launch-video)",
+            "带分镜、脚本和逐帧文件的产品发布视频",
+            "Apache-2.0（仓库）",
+            "539.5K",
+            "`npx skills add heygen-com/hyperframes --skill product-launch-video -a codex`"
+          ],
+          [
+            "[general-video](https://skills.sh/heygen-com/hyperframes/general-video)",
+            "自定义的较长或多场景视频",
+            "Apache-2.0（仓库）",
+            "661.9K",
+            "`npx skills add heygen-com/hyperframes --skill general-video -a codex`"
+          ],
+          [
+            "[motion-graphics](https://skills.sh/heygen-com/hyperframes/motion-graphics)",
+            "无旁白的短动态图形，约 10 秒以内",
+            "Apache-2.0（仓库）",
+            "514.5K",
+            "`npx skills add heygen-com/hyperframes --skill motion-graphics -a codex`"
+          ],
+          [
+            "[remotion-best-practices](https://skills.sh/remotion-dev/skills/remotion-best-practices)",
+            "在 Remotion（React）项目里做视频",
+            "Remotion 许可证；超过 3 名员工的营利组织需要公司许可证",
+            "827.9K",
+            "`npx skills add remotion-dev/skills -a codex`"
+          ],
+          [
+            "[Motionboard](https://github.com/krisyangdev/motionboard)",
+            "120 个发布片镜头配方，或整支发布片",
+            "MIT",
+            "13（另有旧名 motion-lexicon 的 27）",
+            "`npx skills add krisyangdev/motionboard -a codex`"
+          ],
+          [
+            "[brag](https://github.com/latent-spaces/brag)",
+            "给刚做完的项目生成短发布视频",
+            "MIT",
+            "24.4K",
+            "`npx skills add latent-spaces/brag -a codex`"
+          ],
+          [
+            "[motion-graphics-skills](https://github.com/charlie947/motion-graphics-skills)",
+            "发布视频、图表、Reels 和讲解视频（15 个 skill），README 有 Codex 说明",
+            "MIT",
+            "15 个 skill 合计 46.2K",
+            "`npx skills add charlie947/motion-graphics-skills -a codex`"
+          ],
+          [
+            "[motion-graphics（Barty-Bart）](https://github.com/Barty-Bart/motion-graphics)",
+            "动态 B-roll、宣传片、产品演示、音效（6 个 skill），描述里提到 Codex",
+            "MIT",
+            "6 个 skill 合计 17.7K",
+            "`npx skills add Barty-Bart/motion-graphics -a codex`"
+          ]
+        ]
+      },
+      {
+        "t": "h2",
+        "text": "在 Codex 里用 HyperFrames skills"
+      },
+      {
+        "t": "p",
+        "text": "[HyperFrames](https://github.com/heygen-com/hyperframes) 是 HeyGen 的开源框架，把 HTML、CSS 和可定位的动画渲染成 MP4。仓库有 84.6k 个 GitHub 星标，许可证为 Apache-2.0，需要 Node.js 22 或更高版本和 FFmpeg。skills.sh 为这个仓库列出 54 个 skill，其中四个用来做视频："
+      },
+      {
+        "t": "ul",
+        "items": [
+          "`hyperframes`（1.5M 次安装）：用 HTML 和 GSAP 时间线做视频，支持字幕、旁白、文字效果和转场。它是其他 HyperFrames skills 的入口。",
+          "`product-launch-video`（539.5K）：带 agent 完成采集产品、读取品牌、规划发布视频、逐帧搭建。它把 `STORYBOARD.md`、`SCRIPT.md` 和每一帧的 HTML 文件写入 `videos/<project>/`，并渲染出 `renders/video.mp4`。",
+          "`general-video`（661.9K）：没有合适的专用流程时，用来搭建自定义合成，包括较长和多场景的作品。",
+          "`motion-graphics`（514.5K）：以设计为主、无旁白的短片，通常在约 10 秒以内。想在 Codex 里做动画，它最对口。"
+        ]
+      },
+      {
+        "t": "cmd",
+        "text": "npx skills add heygen-com/hyperframes --skill hyperframes -a codex"
+      },
+      {
+        "t": "p",
+        "text": "`npx skills add heygen-com/hyperframes -a codex` 会打开选择器，`--all` 安装全部已发布的 skill。与 Remotion 的对比见 [HyperFrames 与 Remotion 对比](/guides/hyperframes-vs-remotion/)。"
+      },
+      {
+        "t": "h2",
+        "text": "在 Codex 里用 Remotion skill"
+      },
+      {
+        "t": "p",
+        "text": "[Remotion](https://github.com/remotion-dev/remotion) 用 React 代码做视频，有 73.4k 个 GitHub 星标。团队维护 [remotion-dev/skills](https://github.com/remotion-dev/skills)（7.2k 星标），Remotion 文档把 Claude Code、Codex、Cursor、Kimi Code 和 OpenCode 列为支持的 agent。README 列出 13 个 skill，包括 `remotion-best-practices`（827.9K 次安装，30 多个规则文件）、`remotion-create`、`remotion-render`、`remotion-captions` 和 `remotion-license`。"
+      },
+      {
+        "t": "cmd",
+        "text": "npx skills add remotion-dev/skills -a codex"
+      },
+      {
+        "t": "p",
+        "text": "在已有的 Remotion 项目里，`npx remotion skills add` 会安装同一套。skills 仓库页面没有标明许可证。根据 Remotion 的 LICENSE.md，个人、最多 3 名员工的营利组织和非营利组织可以免费使用，其他组织需要公司许可证。`remotion-license` skill 可以回答许可证问题。"
+      },
+      {
+        "t": "h2",
+        "text": "在 Codex 里用 Motionboard 做发布视频"
+      },
+      {
+        "t": "p",
+        "text": "[Motionboard](https://github.com/krisyangdev/motionboard) 是免费的 MIT 许可 skill，包含 120 个镜头配方，取自 Apple、Linear 等公司的发布片。每个配方是一支约 10 秒、1920x1080 的短片，用 HyperFrames 制作，并与原片并排展示。这个 skill 能用 4 到 6 个配方规划整支发布片，也能单独做一个镜头，还能把镜头移植到网站。仓库有 63 个星标。skills.sh 显示 `motionboard` 有 13 次安装，旧名 `motion-lexicon` 有 27 次。"
+      },
+      {
+        "t": "ol",
+        "items": [
+          "把 skill 装进项目：`npx skills add krisyangdev/motionboard -a codex`。加 `-g` 则所有项目都能用。",
+          "确认电脑上有 Node.js 22 或更高版本、FFmpeg 和 HyperFrames CLI，渲染这三样都要用到。",
+          "在项目里启动 Codex，直接说想要的视频，例如“给这个应用做一支 30 秒的发布视频”。Codex 会加载 skill，选配方，写出 HyperFrames 项目并渲染 MP4。",
+          "想自己控制镜头，就在 [motionboard.app](https://motionboard.app) 打开某个配方，点 Copy，粘贴进 Codex。复制的文字描述的是那一个镜头，Codex 会在你的项目里把它做出来。"
+        ]
+      },
+      {
+        "t": "p",
+        "text": "Claude Code 上的同样步骤见[用 Claude Code 制作产品发布视频](/guides/product-launch-video-with-claude-code/)。"
+      },
+      {
+        "t": "h2",
+        "text": "在 Codex 里用 brag"
+      },
+      {
+        "t": "p",
+        "text": "[latent-spaces/brag](https://github.com/latent-spaces/brag) 有 21.6k 个星标，许可证为 MIT。它的 `/brag` skill 用一条命令把刚做完的项目做成带音乐、动效和分享文案的短发布视频。它先规划故事，再把 brief 交给 HyperFrames，输出 `brag-output/` 文件夹，里面有计划、合成 brief、分享文案和 `brag.mp4`。旁白默认关闭，加 `--voice` 开启。运行需要 Node.js 22 或更高版本和 FFmpeg。skills.sh 上 `brag` 有 24.4K 次安装。"
+      },
+      {
+        "t": "cmd",
+        "text": "npx skills add latent-spaces/brag -a codex"
+      },
+      {
+        "t": "h2",
+        "text": "第三方动态图形技能集"
+      },
+      {
+        "t": "p",
+        "text": "[charlie947/motion-graphics-skills](https://github.com/charlie947/motion-graphics-skills)（684 星标，MIT）有 15 个 skill，面向 Claude Code 和 Codex。内容涵盖初始设置（`brand-intake`）、规划、发布视频（`launch-video`、`apple-launch-film`）、讲解视频、动画图表和 Reels。每个 skill 都会先读取 `brand-intake` 生成的 `brand.md` 和 `MOTION.md`。动画是由 `window.seek()` 驱动的 HTML，MP4 导出使用 HyperFrames（可选）或 ffmpeg 加 Chrome。"
+      },
+      {
+        "t": "p",
+        "text": "[Barty-Bart/motion-graphics](https://github.com/Barty-Bart/motion-graphics)（1.3k 星标，MIT）有六个 skill，面向 Claude Code，描述里也提到 Codex：`motion-broll`（按字幕时间点生成 B-roll）、`object-separation`、`explainer-high-energy`（12 到 20 秒、节拍对齐的动态文字宣传片）、`explainer-default`（45 到 90 秒的产品演示）、`explainer-engaging`（10 到 30 秒的一镜到底故事）和 `sound-effects`。"
+      },
+      {
+        "t": "h2",
+        "text": "如何选择"
+      },
+      {
+        "t": "ul",
+        "items": [
+          "用一条命令从自己的仓库生成完整发布视频：`brag`；需要分镜和脚本的分步流程，选 `product-launch-video`。",
+          "单个具体镜头，如 Match Cut、推近到光标或 logo 揭示，或者用指定镜头拼成发布片：Motionboard。",
+          "在已有的 React 代码库里做视频：Remotion skill。组织超过 3 名员工时，先确认公司许可证规则。",
+          "品牌化的短动态片段、图表或 Reels：HeyGen 的 `motion-graphics`，或带统一品牌文件、规模更大的 `motion-graphics-skills`。",
+          "带音效的宣传片、产品演示或 B-roll：Barty-Bart 这一套。"
+        ]
+      },
+      {
+        "t": "faq",
+        "items": [
+          [
+            "Codex 能做视频吗？",
+            "装上 skill 就能。skill 会让 Codex 把视频写成代码（HyperFrames 用 HTML，Remotion 用 React），并在你的电脑上渲染成 MP4。用 HyperFrames 渲染需要 Node.js 22 或更高版本和 FFmpeg。"
+          ],
+          [
+            "Codex 的 skills 放在哪里？",
+            "项目内放在 `.agents/skills/`，所有项目共用的放在 `~/.agents/skills/`。Codex 文档已经不再提 `~/.codex/skills`。Cursor、Gemini CLI、GitHub Copilot 和 OpenCode 读取同样的文件夹。"
+          ],
+          [
+            "怎么在 Codex 里安装 skill？",
+            "在项目文件夹里运行 `npx skills add <owner/repo> -a codex`，它会装到 `./.agents/skills/<name>`。加 `-g` 装到全局，加 `--skill <name>` 只装仓库里的某一个，加 `--list` 查看仓库包含哪些 skill。"
+          ],
+          [
+            "Claude Code 的 skill 能在 Codex 里用吗？",
+            "两边都读取带 `SKILL.md` 的 skill 文件夹，所以同一个仓库可以装进任意一个，装进 Codex 时加 `-a codex`。有些 README 里的插件命令，如 `claude plugin marketplace add` 和 `/plugin install`，只能在 Claude Code 里运行。Claude Motion 是 Claude 的内置功能，没有 Codex 版本。"
+          ]
+        ]
+      },
+      {
+        "t": "sources",
+        "items": [
+          {
+            "label": "Codex docs: skills (locations, SKILL.md)",
+            "url": "https://learn.chatgpt.com/docs/build-skills",
+            "checked": "2026-12-07"
+          },
+          {
+            "label": "GitHub: vercel-labs/skills (the `skills` CLI, `-a` and `-g` flags)",
+            "url": "https://github.com/vercel-labs/skills",
+            "checked": "2026-12-07"
+          },
+          {
+            "label": "skills.sh: heygen-com/hyperframes (54 skills, install counts)",
+            "url": "https://skills.sh/heygen-com/hyperframes",
+            "checked": "2026-11-16"
+          },
+          {
+            "label": "skills.sh: product-launch-video",
+            "url": "https://skills.sh/heygen-com/hyperframes/product-launch-video",
+            "checked": "2026-11-16"
+          },
+          {
+            "label": "skills.sh: general-video",
+            "url": "https://skills.sh/heygen-com/hyperframes/general-video",
+            "checked": "2026-11-16"
+          },
+          {
+            "label": "skills.sh: motion-graphics",
+            "url": "https://skills.sh/heygen-com/hyperframes/motion-graphics",
+            "checked": "2026-11-16"
+          },
+          {
+            "label": "skills.sh: hyperframes",
+            "url": "https://skills.sh/heygen-com/hyperframes/hyperframes",
+            "checked": "2026-11-16"
+          },
+          {
+            "label": "GitHub: heygen-com/hyperframes (stars, Apache-2.0, Node 22+, FFmpeg, install commands)",
+            "url": "https://github.com/heygen-com/hyperframes",
+            "checked": "2026-11-16"
+          },
+          {
+            "label": "skills.sh: remotion-dev/skills",
+            "url": "https://skills.sh/remotion-dev/skills",
+            "checked": "2026-11-16"
+          },
+          {
+            "label": "skills.sh: remotion-best-practices",
+            "url": "https://skills.sh/remotion-dev/skills/remotion-best-practices",
+            "checked": "2026-11-16"
+          },
+          {
+            "label": "Remotion docs: agent skills",
+            "url": "https://www.remotion.dev/docs/ai/skills",
+            "checked": "2026-11-16"
+          },
+          {
+            "label": "GitHub: remotion-dev/skills",
+            "url": "https://github.com/remotion-dev/skills",
+            "checked": "2026-11-16"
+          },
+          {
+            "label": "GitHub: remotion-dev/remotion",
+            "url": "https://github.com/remotion-dev/remotion",
+            "checked": "2026-11-16"
+          },
+          {
+            "label": "Remotion LICENSE.md (who needs a company license)",
+            "url": "https://raw.githubusercontent.com/remotion-dev/remotion/main/LICENSE.md",
+            "checked": "2026-11-16"
+          },
+          {
+            "label": "GitHub: krisyangdev/motionboard",
+            "url": "https://github.com/krisyangdev/motionboard",
+            "checked": "2026-11-16"
+          },
+          {
+            "label": "skills.sh: krisyangdev/motionboard search results (motionboard 13, motion-lexicon 27)",
+            "url": "https://skills.sh/krisyangdev/motionboard",
+            "checked": "2026-11-16"
+          },
+          {
+            "label": "GitHub: latent-spaces/brag",
+            "url": "https://github.com/latent-spaces/brag",
+            "checked": "2026-11-16"
+          },
+          {
+            "label": "skills.sh: latent-spaces/brag",
+            "url": "https://skills.sh/latent-spaces/brag",
+            "checked": "2026-11-16"
+          },
+          {
+            "label": "GitHub: charlie947/motion-graphics-skills",
+            "url": "https://github.com/charlie947/motion-graphics-skills",
+            "checked": "2026-11-16"
+          },
+          {
+            "label": "skills.sh: charlie947/motion-graphics-skills",
+            "url": "https://skills.sh/charlie947/motion-graphics-skills",
+            "checked": "2026-11-16"
+          },
+          {
+            "label": "GitHub: Barty-Bart/motion-graphics",
+            "url": "https://github.com/Barty-Bart/motion-graphics",
+            "checked": "2026-11-16"
+          },
+          {
+            "label": "skills.sh: barty-bart/motion-graphics",
+            "url": "https://skills.sh/barty-bart/motion-graphics",
+            "checked": "2026-11-16"
+          }
+        ]
+      }
+    ]
+  }
+}

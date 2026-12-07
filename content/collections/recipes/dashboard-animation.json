@@ -138,14 +138,14 @@
       "checked": "2026-11-26"
     },
     "title": "Dashboard Animation: Example and Code Recipe",
-    "description": "Floating dashboard cards orbit a loading label, snap into a bento grid, then fill with counts, lines and bars. Make it with Claude Code or Codex.",
+    "description": "Floating dashboard cards orbit a loading label, snap into a bento grid, then fill with counts, lines and bars. Make it with Claude Code, Codex or Cursor.",
     "lede": "Seven dashboard cards drift in a slow orbit around a Loading analytics… label, then fly one after another into a bento grid. Numbers count up, a line chart draws, bars grow and a donut sweeps, and the grid clears for the Plinth lockup.",
     "name": "Dashboard Animation",
     "ownName": "Bento Assemble",
     "body": [
       {
-        "h2": "How to make a Dashboard Animation with Claude Code or Codex",
-        "body": "Make the cards first and put all state in one render(t) function. Seven white cards with 24px corners: active users, a two-column line chart, retention, signups, a tall region card, an events table and a conversion card. For the orbit, put each card on an ellipse around the label at (960, 540) with radii 700x330 times a factor of 0.9–1.05, advancing 22° per second, with depth scales of 0.6–0.85 and a small bob and tilt. In the orbit show only titles, axes, row names and zero values.\n\nFor the snap, give each card a slot in a 1600x880 grid at (160, 100) with 12px gaps. Start the line chart at 3.0s and one card every 0.12s after it. Each flight lasts 1.15s and blends the live orbit position, tilt and scale into the slot with power3.inOut over its first 86%, then a 2.2% overshoot that settles on a smoothstep. The label fades out at 2.95–3.4s and the last card lands at 4.87s.\n\nFor the fill, start each card about 0.3s after it lands, from 4.45s. Count the numbers with power3.out (24,318, +18.4%, 68%, 4.8%), draw the lines with power2.inOut and a head dot, grow the signup bars 0.06s apart and sweep the donut to 68%. Finish by 6.2s so the dashboard holds for 1.45s. At 7.65s scale the grid to 0.9 and fade it over 0.5s, then bring in the mark, the word Plinth and the tagline Know what moved. from 8.15s.\n\nPress the copy button to send this recipe to Claude Code or Codex, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the cards, the orbit and the flight blend. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
+        "h2": "How to make a Dashboard Animation with an AI coding agent",
+        "body": "Make the cards first and put all state in one render(t) function. Seven white cards with 24px corners: active users, a two-column line chart, retention, signups, a tall region card, an events table and a conversion card. For the orbit, put each card on an ellipse around the label at (960, 540) with radii 700x330 times a factor of 0.9–1.05, advancing 22° per second, with depth scales of 0.6–0.85 and a small bob and tilt. In the orbit show only titles, axes, row names and zero values.\n\nFor the snap, give each card a slot in a 1600x880 grid at (160, 100) with 12px gaps. Start the line chart at 3.0s and one card every 0.12s after it. Each flight lasts 1.15s and blends the live orbit position, tilt and scale into the slot with power3.inOut over its first 86%, then a 2.2% overshoot that settles on a smoothstep. The label fades out at 2.95–3.4s and the last card lands at 4.87s.\n\nFor the fill, start each card about 0.3s after it lands, from 4.45s. Count the numbers with power3.out (24,318, +18.4%, 68%, 4.8%), draw the lines with power2.inOut and a head dot, grow the signup bars 0.06s apart and sweep the donut to 68%. Finish by 6.2s so the dashboard holds for 1.45s. At 7.65s scale the grid to 0.9 and fade it over 0.5s, then bring in the mark, the word Plinth and the tagline Know what moved. from 8.15s.\n\nPress the copy button to send this recipe to Claude Code, Codex, Cursor or any coding agent, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the cards, the orbit and the flight blend. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
       }
     ],
     "alt": "Seven white dashboard cards in a bento grid: active users 24,318, a line chart, 68% retention, bars, a map and a table.",
@@ -172,14 +172,14 @@
       "checked": "2026-12-03"
     },
     "title": "仪表盘动画：示例与代码配方",
-    "description": "仪表盘卡片围着加载文字绕转，随后一张张吸进 bento 网格，数字、折线和柱状图依次填满。用 Claude Code 或 Codex 按免费配方做出来。",
+    "description": "仪表盘卡片围着加载文字绕转，随后一张张吸进 bento 网格，数字、折线和柱状图依次填满。用 Claude Code、Codex 或 Cursor 按免费配方做出来。",
     "lede": "七张仪表盘卡片绕着 Loading analytics… 文字缓缓旋转，然后依次飞进 bento 网格。数字滚动，折线图画出，柱子长高，环形图扫过，网格清走后出现 Plinth 字标。",
     "name": "仪表盘动画",
     "ownName": "Bento 仪表盘动画",
     "body": [
       {
-        "h2": "用 Claude Code 或 Codex 做仪表盘动画",
-        "body": "先做卡片，并把所有状态放进一个 render(t) 函数。七张白色卡片，24px 圆角：活跃用户、占两列的折线图、留存、注册量、一张高的区域卡、事件表和转化率卡。轨道部分：每张卡片放在以文字为中心 (960, 540) 的椭圆上，半径 700x330 乘 0.9–1.05 的系数，每秒转 22°，深度缩放 0.6–0.85，再加小幅浮动和倾斜。轨道上只显示标题、坐标轴、行名和 0 值。\n\n吸附部分：给每张卡片在 160, 100 起、1600x880 的网格里一个槽位，间隔 12px。折线图 3.0s 起飞，之后每隔 0.12s 起飞一张。每次飞行 1.15s，把轨道上的实时位置、倾斜和缩放混合到槽位，前 86% 用 power3.inOut，再有 2.2% 的过冲并用 smoothstep 回落。文字 2.95–3.4s 淡出，最后一张卡片 4.87s 落位。\n\n填充部分：每张卡片落地约 0.3s 后开始，从 4.45s 起。数字用 power3.out 滚动（24,318、+18.4%、68%、4.8%），折线用 power2.inOut 画出并带头部圆点，注册柱子间隔 0.06s 长高，环形图扫到 68%。6.2s 前全部完成，让仪表盘保持 1.45s。7.65s 把网格缩到 0.9，并在 0.5s 内淡出，8.15s 起进入 Logo 方块、Plinth 文字和标语 Know what moved.。\n\n点击复制按钮，把配方发给 Claude Code 或 Codex，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会做出卡片、轨道和飞行混合。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
+        "h2": "用 AI 编程 agent 做仪表盘动画",
+        "body": "先做卡片，并把所有状态放进一个 render(t) 函数。七张白色卡片，24px 圆角：活跃用户、占两列的折线图、留存、注册量、一张高的区域卡、事件表和转化率卡。轨道部分：每张卡片放在以文字为中心 (960, 540) 的椭圆上，半径 700x330 乘 0.9–1.05 的系数，每秒转 22°，深度缩放 0.6–0.85，再加小幅浮动和倾斜。轨道上只显示标题、坐标轴、行名和 0 值。\n\n吸附部分：给每张卡片在 160, 100 起、1600x880 的网格里一个槽位，间隔 12px。折线图 3.0s 起飞，之后每隔 0.12s 起飞一张。每次飞行 1.15s，把轨道上的实时位置、倾斜和缩放混合到槽位，前 86% 用 power3.inOut，再有 2.2% 的过冲并用 smoothstep 回落。文字 2.95–3.4s 淡出，最后一张卡片 4.87s 落位。\n\n填充部分：每张卡片落地约 0.3s 后开始，从 4.45s 起。数字用 power3.out 滚动（24,318、+18.4%、68%、4.8%），折线用 power2.inOut 画出并带头部圆点，注册柱子间隔 0.06s 长高，环形图扫到 68%。6.2s 前全部完成，让仪表盘保持 1.45s。7.65s 把网格缩到 0.9，并在 0.5s 内淡出，8.15s 起进入 Logo 方块、Plinth 文字和标语 Know what moved.。\n\n点击复制按钮，把配方发给 Claude Code、Codex、Cursor 等编程 agent，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会做出卡片、轨道和飞行混合。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
       }
     ],
     "alt": "七张白色仪表盘卡片排成 bento 网格：活跃用户 24,318、折线图、68% 留存、柱状图、地图和表格。",

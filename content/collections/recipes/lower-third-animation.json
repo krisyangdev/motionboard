@@ -144,14 +144,14 @@
       "checked": "2026-12-05"
     },
     "title": "Lower Third Animation: Example and Code Recipe",
-    "description": "A name strap and a topic pill animate over founder footage: a bar grows, the name masks in, the title rises. Make it with Claude Code or Codex.",
+    "description": "A name strap and a topic pill animate over founder footage: a bar grows, the name masks in, the title rises. Make it with Claude Code, Codex or Cursor.",
     "lede": "A founder talks to camera in a studio. A coral bar grows at the bottom left, the name Maya Lindqvist reveals from behind a mask and the title Founder & CEO, Tessel rises under it. The strap leaves, a white topic pill slides in at the bottom right, and the footage dims behind the Tessel lockup.",
     "name": "Lower Third Animation",
     "ownName": "Name Strap",
     "body": [
       {
-        "h2": "How to make a Lower Third Animation with Claude Code or Codex",
-        "body": "Place the strap in the bottom-left corner at x 150px, 128px tall, over footage with a dark radial gradient behind it (1300x640px, 90% to 0% black, fading in 0.3–0.9s) so white text reads on a bright wall. Build it in order: a coral bar 8x128px grows upward (0.5–0.85s), the name at 76px reveals left to right behind a clip-path mask while its text slides in 90px (0.65–1.35s), a 2px white rule draws under it (0.95–1.45s) and the title at 38px rises 20px (1.15–1.75s). Use power3.out for the build and power3.in for the exit, which runs the same steps backwards over 4.1–4.7s.\n\nKeep the strap fully readable for about 2.35s (1.75–4.1s). A name and a title need that long, and the viewer still has time to watch the speaker. The second strap is a different shape for a topic: a white pill 88px tall at the bottom right with a 22px coral dot and 36px text, sliding in from the right over 4.75–5.45s with a back.out(1.25) overshoot, holding about 1.4s and sliding out by 7.3s. Add a slow push-in from 1.00 to 1.06 under both straps so the photo is not frozen.\n\nPress the copy button to send this recipe to Claude Code or Codex, or install the skill once with npx skills add krisyangdev/motionboard. Tell the agent to use your own interview footage or a photo in place of the studio plate, and your own names and product. Dim and blur the plate (blur 14px, brightness 0.45 over 7.0–8.2s) and settle the lockup by 8.7s so it holds still for the last 2.3s. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
+        "h2": "How to make a Lower Third Animation with an AI coding agent",
+        "body": "Place the strap in the bottom-left corner at x 150px, 128px tall, over footage with a dark radial gradient behind it (1300x640px, 90% to 0% black, fading in 0.3–0.9s) so white text reads on a bright wall. Build it in order: a coral bar 8x128px grows upward (0.5–0.85s), the name at 76px reveals left to right behind a clip-path mask while its text slides in 90px (0.65–1.35s), a 2px white rule draws under it (0.95–1.45s) and the title at 38px rises 20px (1.15–1.75s). Use power3.out for the build and power3.in for the exit, which runs the same steps backwards over 4.1–4.7s.\n\nKeep the strap fully readable for about 2.35s (1.75–4.1s). A name and a title need that long, and the viewer still has time to watch the speaker. The second strap is a different shape for a topic: a white pill 88px tall at the bottom right with a 22px coral dot and 36px text, sliding in from the right over 4.75–5.45s with a back.out(1.25) overshoot, holding about 1.4s and sliding out by 7.3s. Add a slow push-in from 1.00 to 1.06 under both straps so the photo is not frozen.\n\nPress the copy button to send this recipe to Claude Code, Codex, Cursor or any coding agent, or install the skill once with npx skills add krisyangdev/motionboard. Tell the agent to use your own interview footage or a photo in place of the studio plate, and your own names and product. Dim and blur the plate (blur 14px, brightness 0.45 over 7.0–8.2s) and settle the lockup by 8.7s so it holds still for the last 2.3s. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
       }
     ],
     "alt": "A founder in a green sweater talks in a studio; a coral bar, the name Maya Lindqvist and a title sit at the bottom left.",
@@ -178,14 +178,14 @@
       "checked": "2026-12-06"
     },
     "title": "人名条动画：示例与代码配方",
-    "description": "访谈画面左下角，色条升起、姓名从遮罩里展开、职位上滑，接着右下角滑入话题条。用 Claude Code 或 Codex 按免费配方做出这个人名条动画。",
+    "description": "访谈画面左下角，色条升起、姓名从遮罩里展开、职位上滑，接着右下角滑入话题条。用 Claude Code、Codex 或 Cursor 按免费配方做出这个人名条动画。",
     "lede": "创始人在摄影棚里对着镜头讲话。左下角一根珊瑚色竖条长出，姓名 Maya Lindqvist 从遮罩后面展开，职位 Founder & CEO, Tessel 从下面升起。人名条退出后，右下角滑入一条白色话题药丸，画面变暗，落下 Tessel 字标。",
     "name": "人名条动画",
     "ownName": "人名条",
     "body": [
       {
-        "h2": "用 Claude Code 或 Codex 做人名条动画",
-        "body": "把人名条放在左下角，x 150px，高 128px，后面垫一个深色径向渐变（1300x640px，黑色 90% 到 0%，0.3–0.9s 淡入），让白字在亮墙上也能读。按顺序做：珊瑚色竖条 8x128px 向上长出（0.5–0.85s），76px 的姓名躲在 clip-path 遮罩后面从左向右展开，同时文字滑入 90px（0.65–1.35s），下面画出一条 2px 白色细线（0.95–1.45s），38px 的职位上滑 20px（1.15–1.75s）。出现用 power3.out，退出用 power3.in，退出是同样的步骤在 4.1–4.7s 倒着走一遍。\n\n人名条完整可读保持约 2.35s（1.75–4.1s）。读完姓名和职位需要这么久，观众还有时间看讲话者。第二条是写话题的另一种形状：右下角高 88px 的白色药丸，带 22px 珊瑚色圆点和 36px 文字，4.75–5.45s 从右侧滑入，带 back.out(1.25) 的过冲，保持约 1.4s，7.3s 前滑出。两条下面都加一个从 1.00 到 1.06 的缓慢推进，让照片不是静止的。\n\n点击复制按钮，把配方发给 Claude Code 或 Codex，也可以用 npx skills add krisyangdev/motionboard 安装 skill。告诉 agent 用你自己的访谈视频或照片替换摄影棚底图，并换成你自己的姓名和产品。底图在 7.0–8.2s 变暗变虚（虚化 14px，亮度 0.45），字标组 8.7s 前落定，在最后 2.3s 里保持不动。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
+        "h2": "用 AI 编程 agent 做人名条动画",
+        "body": "把人名条放在左下角，x 150px，高 128px，后面垫一个深色径向渐变（1300x640px，黑色 90% 到 0%，0.3–0.9s 淡入），让白字在亮墙上也能读。按顺序做：珊瑚色竖条 8x128px 向上长出（0.5–0.85s），76px 的姓名躲在 clip-path 遮罩后面从左向右展开，同时文字滑入 90px（0.65–1.35s），下面画出一条 2px 白色细线（0.95–1.45s），38px 的职位上滑 20px（1.15–1.75s）。出现用 power3.out，退出用 power3.in，退出是同样的步骤在 4.1–4.7s 倒着走一遍。\n\n人名条完整可读保持约 2.35s（1.75–4.1s）。读完姓名和职位需要这么久，观众还有时间看讲话者。第二条是写话题的另一种形状：右下角高 88px 的白色药丸，带 22px 珊瑚色圆点和 36px 文字，4.75–5.45s 从右侧滑入，带 back.out(1.25) 的过冲，保持约 1.4s，7.3s 前滑出。两条下面都加一个从 1.00 到 1.06 的缓慢推进，让照片不是静止的。\n\n点击复制按钮，把配方发给 Claude Code、Codex、Cursor 等编程 agent，也可以用 npx skills add krisyangdev/motionboard 安装 skill。告诉 agent 用你自己的访谈视频或照片替换摄影棚底图，并换成你自己的姓名和产品。底图在 7.0–8.2s 变暗变虚（虚化 14px，亮度 0.45），字标组 8.7s 前落定，在最后 2.3s 里保持不动。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
       }
     ],
     "alt": "穿绿色毛衣的创始人在摄影棚讲话，左下角有珊瑚色竖条、姓名 Maya Lindqvist 和职位。",

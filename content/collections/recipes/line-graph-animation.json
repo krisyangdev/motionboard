@@ -138,14 +138,14 @@
       "checked": "2026-11-26"
     },
     "title": "Line Graph Animation: Example and Code Recipe",
-    "description": "A bar chart whose bars shrink to dots, then a line draws through them with an area fill and a final value label. Make it with Claude Code or Codex.",
+    "description": "A bar chart whose bars shrink to dots, then a line draws through them with an area fill and a final value label. Make it with Claude Code, Codex or Cursor.",
     "lede": "A white revenue chart grows twelve bars from the baseline. Each bar shrinks to a dot at its top, a line draws left to right through the dots with a soft fill behind the pen, and a bubble over the last point counts up to $184.2k with a +38% chip.",
     "name": "Line Graph Animation",
     "ownName": "Bars to Line",
     "body": [
       {
-        "h2": "How to make a Line Graph Animation with Claude Code or Codex",
-        "body": "Keep one set of twelve values for the whole move. The 1500x870px card holds a 1300x540px plot with a $0–$240k scale; each bar is 60px wide and value / 240 × 540px high. Bars grow from 1.25s, 0.065s apart, 0.95s each with power3.out. At 3.5s every bar shrinks to a 26px dot centred on its own top over 0.8s with power3.inOut: height to 26px, bottom to the bar height minus 13px, all four radii to 13px, colour to the accent #3b5bfd, and a 5px white ring around it.\n\nDraw the line as one SVG path through the dot centres, 7px with round caps, using stroke-dasharray equal to the path length. From 4.5s to 5.9s one proxy tween with power2.inOut sets the dash offset, the clip width of a gradient area under the line (30% to 2% accent) and the position of a 10px pen dot, all from the same progress value. Scale each dot up to 1.5x while the pen is within 150px past it. Hide the line, the area and the pen in CSS until 4.5s, because a round cap paints a dot at the path start even at full dash offset.\n\nPress the copy button to send this recipe to Claude Code or Codex, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the card, the axes and the path. At 5.95s a dark 500x112px bubble pops over the last point with back.out(1.5), $184.2k counts up at 78px from 6.0s to 6.75s and a +38% chip lands at 6.55s. The card clears at 7.2s and the lockup holds from 8.75s. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
+        "h2": "How to make a Line Graph Animation with an AI coding agent",
+        "body": "Keep one set of twelve values for the whole move. The 1500x870px card holds a 1300x540px plot with a $0–$240k scale; each bar is 60px wide and value / 240 × 540px high. Bars grow from 1.25s, 0.065s apart, 0.95s each with power3.out. At 3.5s every bar shrinks to a 26px dot centred on its own top over 0.8s with power3.inOut: height to 26px, bottom to the bar height minus 13px, all four radii to 13px, colour to the accent #3b5bfd, and a 5px white ring around it.\n\nDraw the line as one SVG path through the dot centres, 7px with round caps, using stroke-dasharray equal to the path length. From 4.5s to 5.9s one proxy tween with power2.inOut sets the dash offset, the clip width of a gradient area under the line (30% to 2% accent) and the position of a 10px pen dot, all from the same progress value. Scale each dot up to 1.5x while the pen is within 150px past it. Hide the line, the area and the pen in CSS until 4.5s, because a round cap paints a dot at the path start even at full dash offset.\n\nPress the copy button to send this recipe to Claude Code, Codex, Cursor or any coding agent, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the card, the axes and the path. At 5.95s a dark 500x112px bubble pops over the last point with back.out(1.5), $184.2k counts up at 78px from 6.0s to 6.75s and a +38% chip lands at 6.55s. The card clears at 7.2s and the lockup holds from 8.75s. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
       }
     ],
     "alt": "A white revenue chart with a blue line over twelve months ending in a $184.2k bubble and a +38% chip.",
@@ -172,14 +172,14 @@
       "checked": "2026-12-01"
     },
     "title": "折线图动画：示例与代码配方",
-    "description": "柱状图的柱子缩成圆点，一条折线从点中间画过，带渐变面积和最后的数值标签。用 Claude Code 或 Codex 按免费配方做出这个折线图动画。",
+    "description": "柱状图的柱子缩成圆点，一条折线从点中间画过，带渐变面积和最后的数值标签。用 Claude Code、Codex 或 Cursor 按免费配方做出这个折线图动画。",
     "lede": "白色营收图表里十二根柱子从基线长出。每根柱子在顶端缩成一个点，一条折线从左到右穿过各点，笔尖后面有柔和的填充，最后一个点上方的气泡数到 $184.2k，旁边弹出 +38% 标签。",
     "name": "折线图动画",
     "ownName": "柱变折线",
     "body": [
       {
-        "h2": "用 Claude Code 或 Codex 做折线图动画",
-        "body": "整个变形过程只用同一组十二个数值。1500x870px 的卡片里有一块 1300x540px 的绘图区，刻度 $0–$240k，每根柱子宽 60px，高 数值 / 240 × 540px。柱子 1.25s 起生长，间隔 0.065s，每根 0.95s，缓动 power3.out。3.5s 每根柱子用 0.8s、power3.inOut 收缩成以自己顶端为中心的 26px 圆点：height 到 26px，bottom 到柱高减 13px，四个圆角都到 13px，颜色到强调色 #3b5bfd，外面再有一圈 5px 白环。\n\n折线是一条穿过各圆点中心的 SVG 路径，7px，圆头，stroke-dasharray 等于路径长度。4.5s 到 5.9s 用一个 power2.inOut 的代理 tween，从同一个进度值同时设置 dash 偏移、折线下渐变面积（强调色 30% 到 2%）的裁切宽度和 10px 笔尖的位置。笔尖越过某个点 150px 以内时把该点放大到 1.5 倍。折线、面积和笔尖在 CSS 里先隐藏到 4.5s，因为圆头线帽即使 dash 偏移是满的，也会在路径起点画出一个点。\n\n点击复制按钮，把配方发给 Claude Code 或 Codex，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会做出卡片、坐标轴和路径。5.95s 一个 500x112px 的深色气泡用 back.out(1.5) 弹在最后一个点上方，$184.2k 用 78px 从 6.0s 数到 6.75s，+38% 标签 6.55s 落下。卡片 7.2s 离开，字标从 8.75s 起保持。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
+        "h2": "用 AI 编程 agent 做折线图动画",
+        "body": "整个变形过程只用同一组十二个数值。1500x870px 的卡片里有一块 1300x540px 的绘图区，刻度 $0–$240k，每根柱子宽 60px，高 数值 / 240 × 540px。柱子 1.25s 起生长，间隔 0.065s，每根 0.95s，缓动 power3.out。3.5s 每根柱子用 0.8s、power3.inOut 收缩成以自己顶端为中心的 26px 圆点：height 到 26px，bottom 到柱高减 13px，四个圆角都到 13px，颜色到强调色 #3b5bfd，外面再有一圈 5px 白环。\n\n折线是一条穿过各圆点中心的 SVG 路径，7px，圆头，stroke-dasharray 等于路径长度。4.5s 到 5.9s 用一个 power2.inOut 的代理 tween，从同一个进度值同时设置 dash 偏移、折线下渐变面积（强调色 30% 到 2%）的裁切宽度和 10px 笔尖的位置。笔尖越过某个点 150px 以内时把该点放大到 1.5 倍。折线、面积和笔尖在 CSS 里先隐藏到 4.5s，因为圆头线帽即使 dash 偏移是满的，也会在路径起点画出一个点。\n\n点击复制按钮，把配方发给 Claude Code、Codex、Cursor 等编程 agent，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会做出卡片、坐标轴和路径。5.95s 一个 500x112px 的深色气泡用 back.out(1.5) 弹在最后一个点上方，$184.2k 用 78px 从 6.0s 数到 6.75s，+38% 标签 6.55s 落下。卡片 7.2s 离开，字标从 8.75s 起保持。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
       }
     ],
     "alt": "白色营收图表，十二个月的蓝色折线终点是 $184.2k 气泡和 +38% 标签。",

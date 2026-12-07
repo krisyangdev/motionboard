@@ -138,14 +138,14 @@
       "checked": "2026-12-03"
     },
     "title": "Split Text Effect: Example and Code Recipe",
-    "description": "A heavy word splits open, a stack of image cards rises in the gap and bursts into a collage. Make it with Claude Code or Codex.",
+    "description": "A heavy word splits open, a stack of image cards rises in the gap and bursts into a collage. Make it with Claude Code, Codex or Cursor.",
     "lede": "A huge black word, IMAGINE, fills a white frame, then splits in the middle. A fanned stack of five image cards rises into the gap, the top card lifts away four times, and the stack bursts into a ten-card collage above and below the word. The halves close, the word becomes Imagine anything., and the Tint lockup follows.",
     "name": "Split Text Effect",
     "ownName": "Split Word Collage",
     "body": [
       {
-        "h2": "How to make a Split Text Effect with Claude Code or Codex",
-        "body": "Build the word from two absolutely positioned halves at 310px, weight 800: IMAG right-aligned to end at x 1101 and INE left-aligned to start there. Show the whole word at frame 0 and settle its scale from 1.07 to 1 over 1.0s. Split it at 1.1s: IMAG moves −200px and INE +200px over 0.8s with power3.inOut, which leaves a 400px gap centred at x 1101.\n\nDraw ten cards as SVG scenes at 360x460px with 24px corners: sunset, portrait, neon city, flower, sea, aurora, dunes, forest, gradient mesh and arch. Five go into the gap at scale 0.9, fanned from −6° to 6°, rising from 780px below at 1.65s with expo.out. From 2.8s lift the top card 300px and drop it behind the stack four times, 0.35s each. At 4.4s send all ten out, up or down first and sideways 0.25s later, so no card crosses the word's band (y 400–680). Close the halves at 4.85s (0.7s), fade the word at 5.6s and bring in Imagine anything. at 120px at 5.75s, with anything. in violet #5b3dff.\n\nPress the copy button to send this recipe to Claude Code or Codex, or install the skill once with npx skills add krisyangdev/motionboard. The agent draws the cards and the timeline. Replace the word with your product's one-word claim and the card scenes with your own outputs or screens. Clear the collage at 7.55s and start the lockup at 8.22s with the mark, the word Tint and a tagline. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
+        "h2": "How to make a Split Text Effect with an AI coding agent",
+        "body": "Build the word from two absolutely positioned halves at 310px, weight 800: IMAG right-aligned to end at x 1101 and INE left-aligned to start there. Show the whole word at frame 0 and settle its scale from 1.07 to 1 over 1.0s. Split it at 1.1s: IMAG moves −200px and INE +200px over 0.8s with power3.inOut, which leaves a 400px gap centred at x 1101.\n\nDraw ten cards as SVG scenes at 360x460px with 24px corners: sunset, portrait, neon city, flower, sea, aurora, dunes, forest, gradient mesh and arch. Five go into the gap at scale 0.9, fanned from −6° to 6°, rising from 780px below at 1.65s with expo.out. From 2.8s lift the top card 300px and drop it behind the stack four times, 0.35s each. At 4.4s send all ten out, up or down first and sideways 0.25s later, so no card crosses the word's band (y 400–680). Close the halves at 4.85s (0.7s), fade the word at 5.6s and bring in Imagine anything. at 120px at 5.75s, with anything. in violet #5b3dff.\n\nPress the copy button to send this recipe to Claude Code, Codex, Cursor or any coding agent, or install the skill once with npx skills add krisyangdev/motionboard. The agent draws the cards and the timeline. Replace the word with your product's one-word claim and the card scenes with your own outputs or screens. Clear the collage at 7.55s and start the lockup at 8.22s with the mark, the word Tint and a tagline. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
       }
     ],
     "alt": "The word IMAGINE split in two with a fanned stack of five colourful image cards between the halves, on white.",
@@ -172,14 +172,14 @@
       "checked": "2026-12-03"
     },
     "title": "文字分割效果：示例与代码配方",
-    "description": "一个大字从中间裂开，一叠图片卡片从缝里升起，再炸开成拼贴。用 Claude Code 或 Codex 按免费配方做出这个文字分割效果。",
+    "description": "一个大字从中间裂开，一叠图片卡片从缝里升起，再炸开成拼贴。用 Claude Code、Codex 或 Cursor 按免费配方做出这个文字分割效果。",
     "lede": "白色画面里一个巨大的黑色单词 IMAGINE 从中间裂开；5 张图片卡片扇形叠起，从缝里升起，最上面一张被翻开 4 次，随后牌堆炸开，10 张卡片散落在单词上方和下方；两半合拢，单词变成 Imagine anything.，接着是 Tint 字标。",
     "name": "文字分割效果",
     "ownName": "裂字拼贴",
     "body": [
       {
-        "h2": "用 Claude Code 或 Codex 做文字分割效果",
-        "body": "把单词写成两个绝对定位的半边，310px，字重 800：IMAG 右对齐，右边缘落在 x 1101；INE 左对齐，从 x 1101 开始。第 0 帧就显示完整的词，1.0s 内缩放从 1.07 落定到 1。1.1s 分开：IMAG 向左 −200px，INE 向右 +200px，0.8s，power3.inOut，在 x 1101 处留出 400px 的缝。\n\n用 SVG 画 10 张 360x460px 的卡片，圆角 24px：日落、人像、霓虹城市、花朵、大海、极光、沙丘、森林、渐变网格和拱门。其中 5 张按 0.9 倍放进缝里，从 −6° 到 6° 扇形排开，1.65s 起从下方 780px 升起，expo.out。2.8s 起把最上面的卡片抬起 300px 再放到牌堆后面，共 4 次，每次 0.35s。4.4s 把 10 张全部送出去，先竖直向上或向下，0.25s 后再向两侧，这样没有卡片经过单词所在的横带（y 400–680）。4.85s 两半合拢（0.7s），5.6s 单词淡出，5.75s 进入 120px 的 Imagine anything.，anything. 用紫色 #5b3dff。\n\n点击复制按钮，把配方发给 Claude Code 或 Codex，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会画出卡片并写好时间线。把单词换成你的产品的一字口号，把卡片场景换成你自己的产出或界面。7.55s 清掉拼贴，8.22s 开始字标：Logo、Tint 字样和一行标语。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
+        "h2": "用 AI 编程 agent 做文字分割效果",
+        "body": "把单词写成两个绝对定位的半边，310px，字重 800：IMAG 右对齐，右边缘落在 x 1101；INE 左对齐，从 x 1101 开始。第 0 帧就显示完整的词，1.0s 内缩放从 1.07 落定到 1。1.1s 分开：IMAG 向左 −200px，INE 向右 +200px，0.8s，power3.inOut，在 x 1101 处留出 400px 的缝。\n\n用 SVG 画 10 张 360x460px 的卡片，圆角 24px：日落、人像、霓虹城市、花朵、大海、极光、沙丘、森林、渐变网格和拱门。其中 5 张按 0.9 倍放进缝里，从 −6° 到 6° 扇形排开，1.65s 起从下方 780px 升起，expo.out。2.8s 起把最上面的卡片抬起 300px 再放到牌堆后面，共 4 次，每次 0.35s。4.4s 把 10 张全部送出去，先竖直向上或向下，0.25s 后再向两侧，这样没有卡片经过单词所在的横带（y 400–680）。4.85s 两半合拢（0.7s），5.6s 单词淡出，5.75s 进入 120px 的 Imagine anything.，anything. 用紫色 #5b3dff。\n\n点击复制按钮，把配方发给 Claude Code、Codex、Cursor 等编程 agent，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会画出卡片并写好时间线。把单词换成你的产品的一字口号，把卡片场景换成你自己的产出或界面。7.55s 清掉拼贴，8.22s 开始字标：Logo、Tint 字样和一行标语。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
       }
     ],
     "alt": "单词 IMAGINE 从中间裂开，缝里叠着五张扇形排开的彩色图片卡片，白色背景。",

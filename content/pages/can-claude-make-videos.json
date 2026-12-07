@@ -7,7 +7,7 @@
     "title": "Can Claude Make Videos? Claude Motion vs Skills (2026)",
     "description": "Claude makes video by writing code. Compare Claude Motion, HyperFrames skills and Remotion skills by plan, output, files and licence, as of November 2026.",
     "h1": "Can Claude make videos?",
-    "lede": "Yes. Claude makes video by writing code that a renderer turns into an MP4 file, and Anthropic's Claude Motion article says the feature uses no video generation model. As of November 2026 there are three routes: Claude Motion on Team and Enterprise plans, HyperFrames skills in Claude Code or Codex, and Remotion skills. This page compares them and shows real output.",
+    "lede": "Yes. Claude makes video by writing code that a renderer turns into an MP4 file, and Anthropic's Claude Motion article says the feature uses no video generation model. As of November 2026 there are three routes: Claude Motion on Team and Enterprise plans, HyperFrames skills in Claude Code, Codex or Cursor, and Remotion skills. This page compares them and shows real output.",
     "blocks": [
       {
         "t": "h2",
@@ -86,7 +86,7 @@
       },
       {
         "t": "h2",
-        "text": "HyperFrames skills in Claude Code or Codex"
+        "text": "HyperFrames skills in Claude Code, Codex or Cursor"
       },
       {
         "t": "p",
@@ -110,7 +110,7 @@
       },
       {
         "t": "p",
-        "text": "Motionboard is a free, MIT-licensed site and skill with 120 shot recipes taken from launch films by Apple, Linear and others. Each recipe is a film of about 10 seconds at 1920x1080, made in code with HyperFrames and shown next to the original clip. The skill runs in Claude Code and Codex with Node.js 22+ and FFmpeg installed, on whatever plan or account those agents use. The files are plain HTML in your project folder and render on your own computer."
+        "text": "Motionboard is a free, MIT-licensed site and skill with 120 shot recipes taken from launch films by Apple, Linear and others. Each recipe is a film of about 10 seconds at 1920x1080, made in code with HyperFrames and shown next to the original clip. The skill runs in Claude Code, Codex, Cursor and other agents that read Agent Skills, with Node.js 22+ and FFmpeg installed, on whatever plan or account your agent uses. The files are plain HTML in your project folder and render on your own computer."
       },
       {
         "t": "h2",
@@ -135,11 +135,29 @@
       },
       {
         "t": "p",
-        "text": "Run this in your video project folder, then ask Claude Code or Codex for a recipe by its effect name, such as a match cut transition or a typing animation."
+        "text": "Run this in your video project folder, then ask your agent for a recipe by its effect name, such as a match cut transition or a typing animation."
       },
       {
         "t": "cmd",
         "text": "npx skills add krisyangdev/motionboard"
+      },
+      {
+        "t": "h2",
+        "text": "Also works in Codex, Cursor, Gemini CLI and Copilot"
+      },
+      {
+        "t": "p",
+        "text": "The Motionboard skill is a plain Agent Skills folder, so any coding agent that reads Agent Skills can use it. `npx skills add` detects the agents on your machine, and `-a` picks one directly. Each command below installs into `.agents/skills/motionboard`."
+      },
+      {
+        "t": "ul",
+        "items": [
+          "Codex: `npx skills add krisyangdev/motionboard -a codex`",
+          "Cursor: `npx skills add krisyangdev/motionboard -a cursor`",
+          "Gemini CLI: `npx skills add krisyangdev/motionboard -a gemini-cli`",
+          "GitHub Copilot: `npx skills add krisyangdev/motionboard -a github-copilot`",
+          "OpenCode: `npx skills add krisyangdev/motionboard -a opencode`"
+        ]
       },
       {
         "t": "h2",
@@ -231,7 +249,7 @@
     "title": "Claude 能做视频吗？Claude Motion 与技能对比（2026）",
     "description": "Claude 靠写代码做视频。对比 Claude Motion、HyperFrames 与 Remotion 技能的套餐、输出和许可证（2026 年 11 月）。",
     "h1": "Claude 能做视频吗？",
-    "lede": "能。Claude 通过写代码做视频，由渲染器把代码变成 MP4 文件，Anthropic 的 Claude Motion 说明文章也写明该功能没有使用视频生成模型。截至 2026 年 11 月有三条路线：Team 和 Enterprise 套餐里的 Claude Motion、Claude Code 或 Codex 里的 HyperFrames 技能，以及 Remotion 技能。本文逐项对比，并展示真实成片。",
+    "lede": "能。Claude 通过写代码做视频，由渲染器把代码变成 MP4 文件，Anthropic 的 Claude Motion 说明文章也写明该功能没有使用视频生成模型。截至 2026 年 11 月有三条路线：Team 和 Enterprise 套餐里的 Claude Motion、Claude Code、Codex 或 Cursor 里的 HyperFrames 技能，以及 Remotion 技能。本文逐项对比，并展示真实成片。",
     "blocks": [
       {
         "t": "h2",
@@ -310,7 +328,7 @@
       },
       {
         "t": "h2",
-        "text": "Claude Code 或 Codex 里的 HyperFrames 技能"
+        "text": "Claude Code、Codex 或 Cursor 里的 HyperFrames 技能"
       },
       {
         "t": "p",
@@ -334,7 +352,7 @@
       },
       {
         "t": "p",
-        "text": "Motionboard 是免费、MIT 许可的站点和技能，收录 120 个取自 Apple、Linear 等发布会影片的镜头配方。每个配方是一支约 10 秒、1920x1080 的影片，用 HyperFrames 以代码制作，并与原片并排展示。技能在 Claude Code 和 Codex 里运行，装好 Node.js 22+ 和 FFmpeg 即可，套餐取决于这些 agent 所用的账号。文件是项目文件夹里的普通 HTML，在你自己的电脑上渲染。"
+        "text": "Motionboard 是免费、MIT 许可的站点和技能，收录 120 个取自 Apple、Linear 等发布会影片的镜头配方。每个配方是一支约 10 秒、1920x1080 的影片，用 HyperFrames 以代码制作，并与原片并排展示。技能可以在 Claude Code、Codex、Cursor 等支持 Agent Skills 的 agent 里运行，装好 Node.js 22+ 和 FFmpeg 即可，套餐取决于你的 agent 所用的账号。文件是项目文件夹里的普通 HTML，在你自己的电脑上渲染。"
       },
       {
         "t": "h2",
@@ -359,11 +377,29 @@
       },
       {
         "t": "p",
-        "text": "在你的视频项目文件夹里运行下面的命令，然后让 Claude Code 或 Codex 按效果名称生成配方，例如匹配剪辑转场或打字动画。"
+        "text": "在你的视频项目文件夹里运行下面的命令，然后让你的 agent 按效果名称生成配方，例如匹配剪辑转场或打字动画。"
       },
       {
         "t": "cmd",
         "text": "npx skills add krisyangdev/motionboard"
+      },
+      {
+        "t": "h2",
+        "text": "在 Codex、Cursor、Gemini CLI 和 Copilot 里也能用"
+      },
+      {
+        "t": "p",
+        "text": "Motionboard skill 是一个普通的 Agent Skills 文件夹，任何支持 Agent Skills 的 AI 编程 agent 都能使用。`npx skills add` 会检测你电脑上的 agent，`-a` 可以直接指定一个。下面每条命令都会安装到 `.agents/skills/motionboard`。"
+      },
+      {
+        "t": "ul",
+        "items": [
+          "Codex：`npx skills add krisyangdev/motionboard -a codex`",
+          "Cursor：`npx skills add krisyangdev/motionboard -a cursor`",
+          "Gemini CLI：`npx skills add krisyangdev/motionboard -a gemini-cli`",
+          "GitHub Copilot：`npx skills add krisyangdev/motionboard -a github-copilot`",
+          "OpenCode：`npx skills add krisyangdev/motionboard -a opencode`"
+        ]
       },
       {
         "t": "h2",

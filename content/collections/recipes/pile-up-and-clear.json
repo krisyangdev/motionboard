@@ -144,14 +144,14 @@
       "checked": "2026-11-28"
     },
     "title": "Pile-up and Clear: Inbox Zero Animation Recipe",
-    "description": "22 emails and 8 notifications pile up in a mail app, then one keypress clears it all to Inbox Zero. Make it with Claude Code or Codex from the free recipe.",
+    "description": "22 emails and 8 notifications pile up in a mail app, then one keypress clears it all to Inbox Zero. Make it with any coding agent from the free recipe.",
     "lede": "Tasks, tags, or events pile up one by one until the screen is full, then clear in one step to a single result state.",
     "name": "Pile-up and Clear",
     "ownName": "Pile-up and Clear",
     "body": [
       {
-        "h2": "How to make a Pile-up and Clear with Claude Code or Codex",
-        "body": "Land 22 emails from 0.9 s with the interval shrinking from 0.62 s to 0.05 s. Each arrival pushes the list down 52 px with expo.out, and the Inbox badge steps from 5 to 26 on the same frame. Urgent rows flash red for 0.9 s, and 8 desktop notifications stack at an 88 px pitch between 2.75 s and 5.1 s.\n\nSelect all at 5.85 s, then clear in a single frame at 6.45 s with tl.set. The list, notifications, selection bar and badge disappear while the Inbox Zero panel, a green check and a toast take over. Hold the result for about 1.95 s. The window drifts from scale 1 to 1.035 over 8.4 s so the frame is never fully still.\n\nPress the copy button on the recipe page and paste it into Claude Code or Codex, or run npx skills add krisyangdev/motionboard. The agent renders an MP4 with HyperFrames, or ports the GSAP timeline to your site with your own mail, task or alert items."
+        "h2": "How to make a Pile-up and Clear with an AI coding agent",
+        "body": "Land 22 emails from 0.9 s with the interval shrinking from 0.62 s to 0.05 s. Each arrival pushes the list down 52 px with expo.out, and the Inbox badge steps from 5 to 26 on the same frame. Urgent rows flash red for 0.9 s, and 8 desktop notifications stack at an 88 px pitch between 2.75 s and 5.1 s.\n\nSelect all at 5.85 s, then clear in a single frame at 6.45 s with tl.set. The list, notifications, selection bar and badge disappear while the Inbox Zero panel, a green check and a toast take over. Hold the result for about 1.95 s. The window drifts from scale 1 to 1.035 over 8.4 s so the frame is never fully still.\n\nPress the copy button on the recipe page and paste it into Claude Code, Codex, Cursor or any coding agent, or run npx skills add krisyangdev/motionboard. The agent renders an MP4 with HyperFrames, or ports the GSAP timeline to your site with your own mail, task or alert items."
       }
     ],
     "alt": "A full email inbox with a stack of notifications piled up on the right edge of the screen.",
@@ -178,14 +178,14 @@
       "checked": "2026-11-28"
     },
     "title": "堆积清空动画：Inbox Zero 示例与配方",
-    "description": "邮件应用里 22 封邮件和 8 条通知越堆越多，一次按键后全部清空，变成 Inbox Zero。用免费配方，让 Claude Code 或 Codex 做出来。",
+    "description": "邮件应用里 22 封邮件和 8 条通知越堆越多，一次按键后全部清空，变成 Inbox Zero。用免费配方，让 Claude Code、Codex 或 Cursor 做出来。",
     "lede": "任务、标签或事件逐个堆满画面，然后一次清空成一个结果状态。",
     "name": "堆积清空动画",
     "ownName": "堆积清空",
     "body": [
       {
-        "h2": "用 Claude Code 或 Codex 做堆积清空动画",
-        "body": "22 封邮件从 0.9 秒起落下，间隔从 0.62 秒缩短到 0.05 秒。每封到达时列表用 expo.out 下移 52px，收件箱徽标在同一帧从 5 跳到 26。紧急邮件红色闪 0.9 秒，8 条桌面通知在 2.75 到 5.1 秒之间以 88px 间距叠放。\n\n5.85 秒全选，6.45 秒用 tl.set 在一帧内清空：列表、通知、选择栏和徽标消失，Inbox Zero 面板、绿色对勾和提示条接管画面，结果停留约 1.95 秒。窗口在 8.4 秒内从 1 倍缓慢漂移到 1.035 倍，画面不会完全静止。\n\n在配方页点复制按钮，粘贴给 Claude Code 或 Codex，也可以运行 npx skills add krisyangdev/motionboard 安装技能。智能体会用 HyperFrames 渲染 MP4，或者把 GSAP 时间线移植到你的网站，内容换成你自己的邮件、任务或提醒。"
+        "h2": "用 AI 编程 agent 做堆积清空动画",
+        "body": "22 封邮件从 0.9 秒起落下，间隔从 0.62 秒缩短到 0.05 秒。每封到达时列表用 expo.out 下移 52px，收件箱徽标在同一帧从 5 跳到 26。紧急邮件红色闪 0.9 秒，8 条桌面通知在 2.75 到 5.1 秒之间以 88px 间距叠放。\n\n5.85 秒全选，6.45 秒用 tl.set 在一帧内清空：列表、通知、选择栏和徽标消失，Inbox Zero 面板、绿色对勾和提示条接管画面，结果停留约 1.95 秒。窗口在 8.4 秒内从 1 倍缓慢漂移到 1.035 倍，画面不会完全静止。\n\n在配方页点复制按钮，粘贴给 Claude Code、Codex、Cursor 等编程 agent，也可以运行 npx skills add krisyangdev/motionboard 安装技能。智能体会用 HyperFrames 渲染 MP4，或者把 GSAP 时间线移植到你的网站，内容换成你自己的邮件、任务或提醒。"
       }
     ],
     "alt": "塞满的邮件收件箱，屏幕右侧堆着一摞通知。",

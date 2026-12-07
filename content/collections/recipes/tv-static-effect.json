@@ -131,14 +131,14 @@
       "checked": "2026-12-05"
     },
     "title": "TV Static Effect: Example and Code Recipe",
-    "description": "A CRT changes channel to full-screen snow, the camera pushes into the screen and the picture rolls into a clean app. Make it with Claude Code or Codex.",
+    "description": "A CRT changes channel to full-screen snow, the camera pushes into the screen and the picture rolls into a clean app. Make it with any coding agent.",
     "lede": "A grey, frozen video call plays on an old CRT in a dim living room. The channel changes to full-screen snow, the camera pushes into the screen until the case is gone, and the picture rolls once into a colourful Relay call before the lockup.",
     "name": "TV Static Effect",
     "ownName": "Channel Change",
     "body": [
       {
-        "h2": "How to make a TV Static Effect with Claude Code or Codex",
-        "body": "Build the old picture as a dull grey video call on a CRT made in HTML and CSS: a 1100x800px wood-grain case with a 780x624px bulged screen at the frame centre, 2px scanlines and a CH 03 OSD in green #62ff82. At 3.0s change the channel. Draw the snow on a 260x208px canvas scaled 3x with image-rendering: pixelated, from a function of timeline time called in an onUpdate on the paused GSAP timeline. Seed a mulberry32 generator with the frame index (frame × 7717 + 101) so every frame has its own pattern and the film renders the same every time. Add a dark roll bar that rises at 0.42 screen heights per second and a row hum.\n\nHide the cut inside the snow. Flip the OSD to CH 04 at 3.04s, light the wall, and push the camera from 1.06x to 2.9x over 3.0–3.9s with power2.inOut until the case has left the frame. Hold full-frame snow for about 0.75s, flash at 4.45s and roll the call screen in vertically over 0.6s with power4.out, using two stacked copies of the screen with a 70px black bar between them.\n\nPress the copy button to send this recipe to Claude Code or Codex, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the call screen (four tiles, a You're live pill and a control bar) and the lockup. Fade the call screen out at 7.0s, then bring in the Relay mark, the wordmark and the tagline Every call, crystal clear. between 7.55s and 8.65s. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
+        "h2": "How to make a TV Static Effect with an AI coding agent",
+        "body": "Build the old picture as a dull grey video call on a CRT made in HTML and CSS: a 1100x800px wood-grain case with a 780x624px bulged screen at the frame centre, 2px scanlines and a CH 03 OSD in green #62ff82. At 3.0s change the channel. Draw the snow on a 260x208px canvas scaled 3x with image-rendering: pixelated, from a function of timeline time called in an onUpdate on the paused GSAP timeline. Seed a mulberry32 generator with the frame index (frame × 7717 + 101) so every frame has its own pattern and the film renders the same every time. Add a dark roll bar that rises at 0.42 screen heights per second and a row hum.\n\nHide the cut inside the snow. Flip the OSD to CH 04 at 3.04s, light the wall, and push the camera from 1.06x to 2.9x over 3.0–3.9s with power2.inOut until the case has left the frame. Hold full-frame snow for about 0.75s, flash at 4.45s and roll the call screen in vertically over 0.6s with power4.out, using two stacked copies of the screen with a 70px black bar between them.\n\nPress the copy button to send this recipe to Claude Code, Codex, Cursor or any coding agent, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the call screen (four tiles, a You're live pill and a control bar) and the lockup. Fade the call screen out at 7.0s, then bring in the Relay mark, the wordmark and the tagline Every call, crystal clear. between 7.55s and 8.65s. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
       }
     ],
     "alt": "A CRT television filled with grey-and-white snow in a dim living room, with a green CH 04 label at the top right.",
@@ -165,14 +165,14 @@
       "checked": "2026-12-06"
     },
     "title": "电视雪花屏效果：示例与代码配方",
-    "description": "老式电视换台后整屏变成雪花，镜头推进屏幕，画面翻滚一次落到清爽的通话界面。用 Claude Code 或 Codex 按免费配方做出这个电视雪花屏效果。",
+    "description": "老式电视换台后整屏变成雪花，镜头推进屏幕，画面翻滚一次落到清爽的通话界面。用 Claude Code、Codex 或 Cursor 按免费配方做出这个电视雪花屏效果。",
     "lede": "昏暗客厅里的老电视播着灰色、冻结的视频通话。换台后整屏变成雪花，镜头推进屏幕直到机壳消失，画面翻滚一次，落到色彩丰富的 Relay 通话界面，最后是字标。",
     "name": "电视雪花屏效果",
     "ownName": "换台",
     "body": [
       {
-        "h2": "用 Claude Code 或 Codex 做电视雪花屏效果",
-        "body": "先用 HTML 和 CSS 搭一台显像管电视，旧画面是灰色的视频通话：1100x800px 的木纹机壳，画面中心是 780x624px 带鼓出轮廓的屏幕，叠 2px 扫描线，右上角是绿色 #62ff82 的屏显 CH 03。3.0s 换台。雪花画在一块 260x208px 的画布上，放大 3 倍并设置 image-rendering: pixelated，由时间线时间算出，在暂停的 GSAP 时间线的 onUpdate 里调用绘制函数。用帧号（帧号 × 7717 + 101）给 mulberry32 当种子，每帧有自己的图案，每次渲染结果一致。再加一条每秒上移 0.42 个屏高的暗色滚动条和行间嗡鸣。\n\n把切换藏在雪花里。3.04s 屏显翻到 CH 04，墙面亮起，3.0–3.9s 用 power2.inOut 把镜头从 1.06 倍推到 2.9 倍，直到机壳离开画面。整屏雪花保持约 0.75s，4.45s 闪光，随后用 0.6s 的 power4.out 把通话界面垂直翻进来，做法是叠两份界面，中间隔一条 70px 的黑条。\n\n点击复制按钮，把配方发给 Claude Code 或 Codex，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会做出通话界面（四块画面、You're live 胶囊和控制栏）和字标。7.0s 通话界面淡出，7.55s 到 8.65s 依次出现 Relay 标志、字标和标语 Every call, crystal clear.。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
+        "h2": "用 AI 编程 agent 做电视雪花屏效果",
+        "body": "先用 HTML 和 CSS 搭一台显像管电视，旧画面是灰色的视频通话：1100x800px 的木纹机壳，画面中心是 780x624px 带鼓出轮廓的屏幕，叠 2px 扫描线，右上角是绿色 #62ff82 的屏显 CH 03。3.0s 换台。雪花画在一块 260x208px 的画布上，放大 3 倍并设置 image-rendering: pixelated，由时间线时间算出，在暂停的 GSAP 时间线的 onUpdate 里调用绘制函数。用帧号（帧号 × 7717 + 101）给 mulberry32 当种子，每帧有自己的图案，每次渲染结果一致。再加一条每秒上移 0.42 个屏高的暗色滚动条和行间嗡鸣。\n\n把切换藏在雪花里。3.04s 屏显翻到 CH 04，墙面亮起，3.0–3.9s 用 power2.inOut 把镜头从 1.06 倍推到 2.9 倍，直到机壳离开画面。整屏雪花保持约 0.75s，4.45s 闪光，随后用 0.6s 的 power4.out 把通话界面垂直翻进来，做法是叠两份界面，中间隔一条 70px 的黑条。\n\n点击复制按钮，把配方发给 Claude Code、Codex、Cursor 等编程 agent，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会做出通话界面（四块画面、You're live 胶囊和控制栏）和字标。7.0s 通话界面淡出，7.55s 到 8.65s 依次出现 Relay 标志、字标和标语 Every call, crystal clear.。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
       }
     ],
     "alt": "昏暗客厅里的一台老式电视，屏幕铺满灰白雪花，右上角有绿色的 CH 04 字样。",

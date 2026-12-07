@@ -131,14 +131,14 @@
       "checked": "2026-12-05"
     },
     "title": "Ken Burns Effect: Example and Code Recipe",
-    "description": "Ken Burns effect: a slow pan and zoom across three still photos, each dissolving into the next. Make it with Claude Code or Codex.",
+    "description": "Ken Burns effect: a slow pan and zoom across three still photos, each dissolving into the next. Make it with Claude Code, Codex or Cursor.",
     "lede": "A coastal village street at golden hour pushes in slowly toward the sea while a label names it Calla Steps. A lake with an alpine cabin pulls out and pans across the water, and a lantern market street pans upward. The last photo shrinks into the trip card of a phone beside the Wayfare lockup.",
     "name": "Ken Burns Effect",
     "ownName": "Photo Pan",
     "body": [
       {
-        "h2": "How to make a Photo Pan with Claude Code or Codex",
-        "body": "Put each 2400x1350px photo in a 1920x1080 frame with a base scale of 1.08 and move it with a constant drift: scale, x and y with ease none. Keep |x| ≤ 960 × (scale − 1) and |y| ≤ 540 × (scale − 1) at every moment so no edge shows. Give each photo its own direction: photo 1 pushes in 1.00→1.16 toward the sea at the top right over 0–3.0s, photo 2 pulls out 1.18→1.02 while panning left to right over 2.4–5.4s, and photo 3 pans upward at 1.10→1.20 toward the lanterns over 4.8–7.5s.\n\nCross-dissolve the photos over 0.6s (2.4–3.0s and 4.8–5.4s) with sine.inOut, and let every move keep running through the dissolve. Add a white caption label at the bottom left of each photo: the place name at 40px and a line such as Day 1 · 3 nights at 28px. Each label enters in 0.5s and leaves 0.25s before the next enters, so two labels never show at once. Use your own photos and name the places after them.\n\nPress the copy button to send this recipe to Claude Code or Codex, or install the skill once with npx skills add krisyangdev/motionboard. At 7.0s a 460x940px phone rises under photo 3, and from 7.1–8.05s the photo scales down into the 396x344px hero slot of a trip card. Settle the lockup beside the phone by 8.7s with a 108px mark, Wayfare at 124px and a 40px tagline, then hold still to 11s. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
+        "h2": "How to make a Photo Pan with an AI coding agent",
+        "body": "Put each 2400x1350px photo in a 1920x1080 frame with a base scale of 1.08 and move it with a constant drift: scale, x and y with ease none. Keep |x| ≤ 960 × (scale − 1) and |y| ≤ 540 × (scale − 1) at every moment so no edge shows. Give each photo its own direction: photo 1 pushes in 1.00→1.16 toward the sea at the top right over 0–3.0s, photo 2 pulls out 1.18→1.02 while panning left to right over 2.4–5.4s, and photo 3 pans upward at 1.10→1.20 toward the lanterns over 4.8–7.5s.\n\nCross-dissolve the photos over 0.6s (2.4–3.0s and 4.8–5.4s) with sine.inOut, and let every move keep running through the dissolve. Add a white caption label at the bottom left of each photo: the place name at 40px and a line such as Day 1 · 3 nights at 28px. Each label enters in 0.5s and leaves 0.25s before the next enters, so two labels never show at once. Use your own photos and name the places after them.\n\nPress the copy button to send this recipe to Claude Code, Codex, Cursor or any coding agent, or install the skill once with npx skills add krisyangdev/motionboard. At 7.0s a 460x940px phone rises under photo 3, and from 7.1–8.05s the photo scales down into the 396x344px hero slot of a trip card. Settle the lockup beside the phone by 8.7s with a 108px mark, Wayfare at 124px and a 40px tagline, then hold still to 11s. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
       }
     ],
     "alt": "A golden-hour coastal village street with a white label reading Calla Steps, Day 1 · 3 nights, at the bottom left.",
@@ -165,14 +165,14 @@
       "checked": "2026-12-06"
     },
     "title": "Ken Burns 效果：示例与代码配方",
-    "description": "照片上缓慢推拉和平移的 Ken Burns 效果：三张静态照片依次交叉溶解，最后缩进手机屏幕。用 Claude Code 或 Codex 按免费配方做出来。",
+    "description": "照片上缓慢推拉和平移的 Ken Burns 效果：三张静态照片依次交叉溶解，最后缩进手机屏幕。用 Claude Code、Codex 或 Cursor 按免费配方做出来。",
     "lede": "黄昏的海边村庄街道缓缓推向海面，左下角的标签写着 Calla Steps；高山湖边的木屋一边拉远一边掠过湖面；灯笼夜市的街道向上摇。最后一张照片缩进手机的行程卡片，旁边是 Wayfare 字标。",
     "name": "Ken Burns 效果",
     "ownName": "照片推拉",
     "body": [
       {
-        "h2": "用 Claude Code 或 Codex 做照片推拉",
-        "body": "把每张 2400x1350px 的照片放进 1920x1080 的画框，基础缩放 1.08，用匀速漂移让它运动：scale、x、y 都用 ease none。任何时刻都保证 |x| ≤ 960 × (scale − 1)、|y| ≤ 540 × (scale − 1)，不露边。每张照片给一个不同的方向：照片 1 在 0–3.0s 以 1.00→1.16 朝右上角的海面推近，照片 2 在 2.4–5.4s 以 1.18→1.02 一边拉远一边从左向右平移，照片 3 在 4.8–7.5s 以 1.10→1.20 向灯笼上摇。\n\n照片之间用 sine.inOut 做 0.6s 的交叉溶解（2.4–3.0s 和 4.8–5.4s），溶解期间每个运动继续。每张照片左下角放一张白色标签：地名 40px，一行 Day 1 · 3 nights 28px。每张标签 0.5s 进入，在下一张进入前 0.25s 离开，两张标签不会同时出现。用你自己的照片，地名按照片内容起。\n\n点击复制按钮，把配方发给 Claude Code 或 Codex，也可以用 npx skills add krisyangdev/motionboard 安装 skill。7.0s 一部 460x940px 的手机从照片 3 下方升起，7.1–8.05s 照片缩小到行程卡片 396x344px 的主图位置。8.7s 前让字标落定在手机旁边：108px 标志、124px 的 Wayfare 和 40px 的标语，再静止到 11s。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
+        "h2": "用 AI 编程 agent 做照片推拉",
+        "body": "把每张 2400x1350px 的照片放进 1920x1080 的画框，基础缩放 1.08，用匀速漂移让它运动：scale、x、y 都用 ease none。任何时刻都保证 |x| ≤ 960 × (scale − 1)、|y| ≤ 540 × (scale − 1)，不露边。每张照片给一个不同的方向：照片 1 在 0–3.0s 以 1.00→1.16 朝右上角的海面推近，照片 2 在 2.4–5.4s 以 1.18→1.02 一边拉远一边从左向右平移，照片 3 在 4.8–7.5s 以 1.10→1.20 向灯笼上摇。\n\n照片之间用 sine.inOut 做 0.6s 的交叉溶解（2.4–3.0s 和 4.8–5.4s），溶解期间每个运动继续。每张照片左下角放一张白色标签：地名 40px，一行 Day 1 · 3 nights 28px。每张标签 0.5s 进入，在下一张进入前 0.25s 离开，两张标签不会同时出现。用你自己的照片，地名按照片内容起。\n\n点击复制按钮，把配方发给 Claude Code、Codex、Cursor 等编程 agent，也可以用 npx skills add krisyangdev/motionboard 安装 skill。7.0s 一部 460x940px 的手机从照片 3 下方升起，7.1–8.05s 照片缩小到行程卡片 396x344px 的主图位置。8.7s 前让字标落定在手机旁边：108px 标志、124px 的 Wayfare 和 40px 的标语，再静止到 11s。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
       }
     ],
     "alt": "黄昏的海边村庄街道，左下角白色标签写着 Calla Steps，Day 1 · 3 nights。",

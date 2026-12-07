@@ -210,7 +210,7 @@
           "Open a terminal in your project folder.",
           "Run `npx skills add <owner>/<repo>`, for example `npx skills add krisyangdev/motionboard`. Add `--skill <name>` to install one skill from a repository, or `--list` to see what it contains.",
           "Add `-g` to install at user level, so every project can use the skill. Without it the skill is installed for the current project only. `-y` skips the confirmation prompts.",
-          "Start Claude Code or Codex and describe the video you want. The agent loads the skill when the request matches its description."
+          "Start your agent (Claude Code, Codex, Cursor) and describe the video you want. The agent loads the skill when the request matches its description."
         ]
       },
       {
@@ -226,6 +226,24 @@
           "A short branded motion piece, chart or reel: `motion-graphics` from HeyGen, or `motion-graphics-skills` for a larger set with a shared brand file.",
           "A promo, product demo or B-roll with sound effects: the Barty-Bart set.",
           "No terminal and a Team or Enterprise plan: Claude Motion."
+        ]
+      },
+      {
+        "t": "h2",
+        "text": "Also works in Codex, Cursor, Gemini CLI and Copilot"
+      },
+      {
+        "t": "p",
+        "text": "The Motionboard skill is a plain Agent Skills folder, so any coding agent that reads Agent Skills can use it. `npx skills add` detects the agents on your machine, and `-a` picks one directly. Each command below installs into `.agents/skills/motionboard`. Setup steps for Codex are in [Codex video skills](/guides/codex-video-skills/)."
+      },
+      {
+        "t": "ul",
+        "items": [
+          "Codex: `npx skills add krisyangdev/motionboard -a codex`",
+          "Cursor: `npx skills add krisyangdev/motionboard -a cursor`",
+          "Gemini CLI: `npx skills add krisyangdev/motionboard -a gemini-cli`",
+          "GitHub Copilot: `npx skills add krisyangdev/motionboard -a github-copilot`",
+          "OpenCode: `npx skills add krisyangdev/motionboard -a opencode`"
         ]
       },
       {
@@ -245,7 +263,7 @@
           ],
           [
             "Do these skills work in Codex?",
-            "The Remotion docs name Codex as a supported agent, charlie947/motion-graphics-skills documents a Codex install path, and Barty-Bart's description names Codex. Motionboard installs into Claude Code and Codex with the same command. All of them install with `npx skills add`."
+            "The Remotion docs name Codex as a supported agent, charlie947/motion-graphics-skills documents a Codex install path, and Barty-Bart's description names Codex. Motionboard installs into Claude Code, Codex, Cursor, Gemini CLI and GitHub Copilot with the same command, and `-a codex` picks one agent. All of them install with `npx skills add`."
           ],
           [
             "Are the video skills free?",
@@ -586,7 +604,7 @@
           "在项目文件夹里打开终端。",
           "运行 `npx skills add <owner>/<repo>`，例如 `npx skills add krisyangdev/motionboard`。加 `--skill <name>` 只安装仓库里的某一个 skill，加 `--list` 查看仓库包含哪些 skill。",
           "加 `-g` 安装到用户级别，所有项目都能使用；不加则只安装到当前项目。`-y` 跳过确认提示。",
-          "启动 Claude Code 或 Codex，描述想要的视频。请求与 skill 的描述匹配时，agent 会加载它。"
+          "启动你的 agent（Claude Code、Codex、Cursor 等），描述想要的视频。请求与 skill 的描述匹配时，agent 会加载它。"
         ]
       },
       {
@@ -602,6 +620,24 @@
           "品牌化的短动态片段、图表或 Reels：HeyGen 的 `motion-graphics`，或带统一品牌文件、规模更大的 `motion-graphics-skills`。",
           "带音效的宣传片、产品演示或 B-roll：Barty-Bart 这一套。",
           "不想用终端，且使用 Team 或 Enterprise 套餐：Claude Motion。"
+        ]
+      },
+      {
+        "t": "h2",
+        "text": "在 Codex、Cursor、Gemini CLI 和 Copilot 里也能用"
+      },
+      {
+        "t": "p",
+        "text": "Motionboard skill 是一个普通的 Agent Skills 文件夹，任何支持 Agent Skills 的 AI 编程 agent 都能使用。`npx skills add` 会检测你电脑上的 agent，`-a` 可以直接指定一个。下面每条命令都会安装到 `.agents/skills/motionboard`。Codex 的安装步骤见 [Codex 视频技能](/guides/codex-video-skills/)。"
+      },
+      {
+        "t": "ul",
+        "items": [
+          "Codex：`npx skills add krisyangdev/motionboard -a codex`",
+          "Cursor：`npx skills add krisyangdev/motionboard -a cursor`",
+          "Gemini CLI：`npx skills add krisyangdev/motionboard -a gemini-cli`",
+          "GitHub Copilot：`npx skills add krisyangdev/motionboard -a github-copilot`",
+          "OpenCode：`npx skills add krisyangdev/motionboard -a opencode`"
         ]
       },
       {
@@ -621,7 +657,7 @@
           ],
           [
             "这些 skill 能在 Codex 里用吗？",
-            "Remotion 文档把 Codex 列为支持的 agent，charlie947/motion-graphics-skills 写明了 Codex 的安装路径，Barty-Bart 的描述也提到 Codex。Motionboard 用同一条命令安装到 Claude Code 和 Codex。它们都通过 `npx skills add` 安装。"
+            "Remotion 文档把 Codex 列为支持的 agent，charlie947/motion-graphics-skills 写明了 Codex 的安装路径，Barty-Bart 的描述也提到 Codex。Motionboard 用同一条命令安装到 Claude Code、Codex、Cursor、Gemini CLI 和 GitHub Copilot，`-a codex` 可以指定其中一个。它们都通过 `npx skills add` 安装。"
           ],
           [
             "这些视频 skill 免费吗？",

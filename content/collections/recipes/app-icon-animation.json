@@ -138,14 +138,14 @@
       "checked": "2026-11-26"
     },
     "title": "App Icon Animation: Example and Code Recipe",
-    "description": "A glossy 3D app icon rises into frame cropped by the left edge, then slides to centre and becomes the lockup mark. Make it with Claude Code or Codex.",
+    "description": "A glossy 3D app icon rises into frame cropped by the left edge, then slides to centre and becomes the lockup mark. Make it with any coding agent.",
     "lede": "A large glossy calculator icon rises from below and settles with a third of it cropped by the left edge, drifting slowly while a light band sweeps its face. A kicker and a two-line title fade in beside it, then the icon slides to centre and shrinks into the Tally lockup.",
     "name": "App Icon Animation",
     "ownName": "Cropped App Icon",
     "body": [
       {
-        "h2": "How to make an App Icon Animation with Claude Code or Codex",
-        "body": "Build the icon as stacked layers in a 760px box with perspective 1800px: eight slabs 6px apart for thickness, a rim, a body inset 14px, a keys layer 26px in front of it, a reflection band and a top gloss 732x330px. Put the display (1,280 in 84px with a mint cursor) and a 3x3 grid of 170x130px keys on the keys layer, with a mint = key spanning two columns. Crop it by placing its centre at (165, 540), so 215px (28%) is off the left edge.\n\nRise the icon from below at 0.1s over 2.0s with expo.out, from rotateZ -16°, rotateX 30° and rotateY -32° to -4°, -5° and -17°, then drift the tilt linearly to 3°, 4° and -9° by 4.4s. Sweep a 230px specular band across the face at 1.5–2.9s and 3.2–4.4s. Bring in the kicker at 1.5s and the 124px title in two steps at 1.75s and 1.95s, and hold the title for about 2.4s before the copy fades out at 4.3s.\n\nSlide the icon to the centre and level it over 1.2s with power3.inOut, then at 5.7s move it to (682, 470) at scale 0.342 over 1.3s with expo.out. Uncover the 230px wordmark with a clip edge that follows the mark's right edge from 301px to -56px, and raise the tagline at 6.6s. Press the copy button to send this recipe to Claude Code or Codex, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the layers, the keys and the timeline. Hold the lockup still from 7.9s to the end, and render an MP4 with HyperFrames or port the GSAP timeline to your website."
+        "h2": "How to make an App Icon Animation with an AI coding agent",
+        "body": "Build the icon as stacked layers in a 760px box with perspective 1800px: eight slabs 6px apart for thickness, a rim, a body inset 14px, a keys layer 26px in front of it, a reflection band and a top gloss 732x330px. Put the display (1,280 in 84px with a mint cursor) and a 3x3 grid of 170x130px keys on the keys layer, with a mint = key spanning two columns. Crop it by placing its centre at (165, 540), so 215px (28%) is off the left edge.\n\nRise the icon from below at 0.1s over 2.0s with expo.out, from rotateZ -16°, rotateX 30° and rotateY -32° to -4°, -5° and -17°, then drift the tilt linearly to 3°, 4° and -9° by 4.4s. Sweep a 230px specular band across the face at 1.5–2.9s and 3.2–4.4s. Bring in the kicker at 1.5s and the 124px title in two steps at 1.75s and 1.95s, and hold the title for about 2.4s before the copy fades out at 4.3s.\n\nSlide the icon to the centre and level it over 1.2s with power3.inOut, then at 5.7s move it to (682, 470) at scale 0.342 over 1.3s with expo.out. Uncover the 230px wordmark with a clip edge that follows the mark's right edge from 301px to -56px, and raise the tagline at 6.6s. Press the copy button to send this recipe to Claude Code, Codex, Cursor or any coding agent, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the layers, the keys and the timeline. Hold the lockup still from 7.9s to the end, and render an MP4 with HyperFrames or port the GSAP timeline to your website."
       }
     ],
     "alt": "A glossy indigo calculator app icon cropped by the left edge, with a title in white beside it.",
@@ -172,14 +172,14 @@
       "checked": "2026-12-02"
     },
     "title": "应用图标动画：示例与代码配方",
-    "description": "一个有立体层次的光泽应用图标从下方升起，左侧被画面边缘裁掉一截，随后滑到中央变成字标里的标志。用 Claude Code 或 Codex 按免费配方做出来。",
+    "description": "一个有立体层次的光泽应用图标从下方升起，左侧被画面边缘裁掉一截，随后滑到中央变成字标里的标志。用 Claude Code、Codex 或 Cursor 按免费配方做出来。",
     "lede": "一个很大的光泽计算器图标从下方升起，落稳时左边被画面裁掉三分之一，缓慢漂移，一道光带扫过图标表面。小标题和两行标题在它旁边淡入，然后图标滑到中央，缩小成 Tally 字标里的标志。",
     "name": "应用图标动画",
     "ownName": "裁切应用图标",
     "body": [
       {
-        "h2": "用 Claude Code 或 Codex 做应用图标动画",
-        "body": "图标用叠层做，放在 760px 的盒子里，透视 1800px：八片间隔 6px 的薄片做厚度，一层边框，内缩 14px 的本体，本体前 26px 的按键层，一条反光带和 732x330px 的顶部高光。显示屏（84px 的 1,280，带青绿光标）和 3x3 的 170x130px 按键放在按键层上，等号键是青绿色、跨两列。把图标中心放在 (165, 540) 来裁切，左边有 215px（28%）在画面外。\n\n图标 0.1s 从下方升起，用 2.0s、expo.out，倾斜从 rotateZ −16°、rotateX 30°、rotateY −32° 落到 −4°、−5°、−17°，到 4.4s 线性漂到 3°、4°、−9°。230px 的高光带在 1.5–2.9s 和 3.2–4.4s 各扫过一次。小标题 1.5s 进入，124px 的标题分两步在 1.75s 和 1.95s 进入，4.3s 文字淡出之前标题停留约 2.4s。\n\n图标用 1.2s、power3.inOut 滑到中央并回正，5.7s 再用 1.3s、expo.out 移到 (682, 470)，缩放 0.342。230px 的字标用一条跟着标志右边缘的裁切边露出，范围从 301px 到 −56px，标语 6.6s 升起。点击复制按钮，把配方发给 Claude Code 或 Codex，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会做出图层、按键和时间线。字标从 7.9s 起保持静止到片尾，可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
+        "h2": "用 AI 编程 agent 做应用图标动画",
+        "body": "图标用叠层做，放在 760px 的盒子里，透视 1800px：八片间隔 6px 的薄片做厚度，一层边框，内缩 14px 的本体，本体前 26px 的按键层，一条反光带和 732x330px 的顶部高光。显示屏（84px 的 1,280，带青绿光标）和 3x3 的 170x130px 按键放在按键层上，等号键是青绿色、跨两列。把图标中心放在 (165, 540) 来裁切，左边有 215px（28%）在画面外。\n\n图标 0.1s 从下方升起，用 2.0s、expo.out，倾斜从 rotateZ −16°、rotateX 30°、rotateY −32° 落到 −4°、−5°、−17°，到 4.4s 线性漂到 3°、4°、−9°。230px 的高光带在 1.5–2.9s 和 3.2–4.4s 各扫过一次。小标题 1.5s 进入，124px 的标题分两步在 1.75s 和 1.95s 进入，4.3s 文字淡出之前标题停留约 2.4s。\n\n图标用 1.2s、power3.inOut 滑到中央并回正，5.7s 再用 1.3s、expo.out 移到 (682, 470)，缩放 0.342。230px 的字标用一条跟着标志右边缘的裁切边露出，范围从 301px 到 −56px，标语 6.6s 升起。点击复制按钮，把配方发给 Claude Code、Codex、Cursor 等编程 agent，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会做出图层、按键和时间线。字标从 7.9s 起保持静止到片尾，可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
       }
     ],
     "alt": "一个有光泽的靛蓝计算器应用图标被左边缘裁掉一截，旁边是白色标题。",

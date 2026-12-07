@@ -138,14 +138,14 @@
       "checked": "2026-11-26"
     },
     "title": "Aurora Background: Example and Code Recipe",
-    "description": "A flowing pink and violet aurora behind one big white word per cut, brightening on the brand word. Make it with Claude Code or Codex.",
+    "description": "A flowing pink and violet aurora behind one big white word per cut, brightening on the brand word. Make it with Claude Code, Codex or Cursor.",
     "lede": "A full-frame pink, violet and blue aurora drifts on a near-black background while the words Build, your, next, idea and with cut in one at a time, each in white at 250px. The word Bloom arrives with the aurora at its brightest and clears, and then a flower mark, the wordmark and a tagline settle over the calmer aurora.",
     "name": "Aurora Background",
     "ownName": "Aurora Words",
     "body": [
       {
-        "h2": "How to make an Aurora Background with Claude Code or Codex",
-        "body": "Draw the aurora on a 1920x1080 canvas 2D from timeline time: 4 ribbons of 19 soft gradient blots each (radius 170–270px) on two-sine centrelines, plus 3 edge blobs of 380–470px, source-over only so the colours stay saturated. Put a dark scrim (ellipse 1050x430px, 50% alpha) behind the words and fade the aurora in over 1.5s. Cut one white Inter 800 word every 0.7s (250px: Build, your, next, idea, with), each entering with an 18px blur that settles in 0.18s, and add a brightness pulse of the aurora on every cut that decays in about 0.12s.\n\nGive the brand word the one big change. Bloom runs 3.5–5.6s at 300px with its letters rising in at a 0.05s stagger, while the aurora brightens 3.4–4.4s (alpha gain 0.85 to 1.35, radii +20%, colours mixed toward hotter pink, violet, cyan and gold) and relaxes to 35% of that by 7.0s. Clear the word at 5.25–5.55s before the lockup starts at 5.6s so nothing overlaps.\n\nPress the copy button to send this recipe to Claude Code or Codex, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the canvas aurora, the beat pulses and the lockup (a 190px flower mark, the Bloom wordmark at 184px and the tagline at 38px), which holds still from 7.3s to 10.0s. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
+        "h2": "How to make an Aurora Background with an AI coding agent",
+        "body": "Draw the aurora on a 1920x1080 canvas 2D from timeline time: 4 ribbons of 19 soft gradient blots each (radius 170–270px) on two-sine centrelines, plus 3 edge blobs of 380–470px, source-over only so the colours stay saturated. Put a dark scrim (ellipse 1050x430px, 50% alpha) behind the words and fade the aurora in over 1.5s. Cut one white Inter 800 word every 0.7s (250px: Build, your, next, idea, with), each entering with an 18px blur that settles in 0.18s, and add a brightness pulse of the aurora on every cut that decays in about 0.12s.\n\nGive the brand word the one big change. Bloom runs 3.5–5.6s at 300px with its letters rising in at a 0.05s stagger, while the aurora brightens 3.4–4.4s (alpha gain 0.85 to 1.35, radii +20%, colours mixed toward hotter pink, violet, cyan and gold) and relaxes to 35% of that by 7.0s. Clear the word at 5.25–5.55s before the lockup starts at 5.6s so nothing overlaps.\n\nPress the copy button to send this recipe to Claude Code, Codex, Cursor or any coding agent, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the canvas aurora, the beat pulses and the lockup (a 190px flower mark, the Bloom wordmark at 184px and the tagline at 38px), which holds still from 7.3s to 10.0s. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
       }
     ],
     "alt": "The white word Bloom centred over a bright pink, violet and blue aurora filling a dark frame.",
@@ -172,14 +172,14 @@
       "checked": "2026-12-01"
     },
     "title": "极光背景：示例与代码配方",
-    "description": "一片流动的粉紫色极光背景，前面一个词一个词硬切，品牌词时极光变亮。用 Claude Code 或 Codex 按免费配方做出这个极光背景。",
+    "description": "一片流动的粉紫色极光背景，前面一个词一个词硬切，品牌词时极光变亮。用 Claude Code、Codex 或 Cursor 按免费配方做出这个极光背景。",
     "lede": "近黑背景上，一整屏粉色、紫色和蓝色的极光缓缓漂移，Build、your、next、idea、with 这几个词用 250px 的白字一个一个切进来。Bloom 出现时极光最亮，随后这个词退场，花形标志、字标和标语落在变平静的极光上。",
     "name": "极光背景效果",
     "ownName": "极光逐词",
     "body": [
       {
-        "h2": "用 Claude Code 或 Codex 做极光背景",
-        "body": "在 1920x1080 的 canvas 2D 上按时间线时间画极光：4 条彩带，每条 19 个柔和渐变光点（半径 170–270px），中心线由两条正弦叠成；再加 3 团 380–470px 的边缘光斑；只用 source-over，颜色才会保持饱和。文字后面放一层暗色渐变（椭圆 1050x430px，50% 透明度），极光 1.5s 内淡入。每 0.7s 硬切一个白色 Inter 800 单词（250px：Build、your、next、idea、with），入场带 18px 虚化，0.18s 内回到清晰，每次切词给极光一个亮度脉冲，约 0.12s 衰减。\n\n全片只给品牌词一次大变化。Bloom 在 3.5–5.6s，300px，字母间隔 0.05s 逐个升起；同时极光 3.4–4.4s 变亮（透明度增益 0.85 到 1.35，半径 +20%，颜色向偏热的粉、紫、青、金混合），到 7.0s 回落到这个变化的 35%。字标层 5.6s 开始，所以 Bloom 在 5.25–5.55s 先退场，画面上不会有重叠。\n\n点击复制按钮，把配方发给 Claude Code 或 Codex，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会做出 canvas 极光、节拍脉冲和字标版面（190px 的花形标志、184px 的 Bloom 字标和 38px 的标语），字标版面从 7.3s 到 10.0s 保持静止。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
+        "h2": "用 AI 编程 agent 做极光背景",
+        "body": "在 1920x1080 的 canvas 2D 上按时间线时间画极光：4 条彩带，每条 19 个柔和渐变光点（半径 170–270px），中心线由两条正弦叠成；再加 3 团 380–470px 的边缘光斑；只用 source-over，颜色才会保持饱和。文字后面放一层暗色渐变（椭圆 1050x430px，50% 透明度），极光 1.5s 内淡入。每 0.7s 硬切一个白色 Inter 800 单词（250px：Build、your、next、idea、with），入场带 18px 虚化，0.18s 内回到清晰，每次切词给极光一个亮度脉冲，约 0.12s 衰减。\n\n全片只给品牌词一次大变化。Bloom 在 3.5–5.6s，300px，字母间隔 0.05s 逐个升起；同时极光 3.4–4.4s 变亮（透明度增益 0.85 到 1.35，半径 +20%，颜色向偏热的粉、紫、青、金混合），到 7.0s 回落到这个变化的 35%。字标层 5.6s 开始，所以 Bloom 在 5.25–5.55s 先退场，画面上不会有重叠。\n\n点击复制按钮，把配方发给 Claude Code、Codex、Cursor 等编程 agent，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会做出 canvas 极光、节拍脉冲和字标版面（190px 的花形标志、184px 的 Bloom 字标和 38px 的标语），字标版面从 7.3s 到 10.0s 保持静止。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
       }
     ],
     "alt": "近黑画面中央是白色单词 Bloom，后面是铺满画面的亮粉、紫和蓝色极光。",

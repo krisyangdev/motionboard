@@ -144,14 +144,14 @@
       "checked": "2026-11-26"
     },
     "title": "Process Animation: Example and Code Recipe",
-    "description": "A dot travels a four-step ring while a UI card pops out at each stop, then the ring closes in the accent colour. Make it with Claude Code or Codex.",
+    "description": "A dot travels a four-step ring while a UI card pops out at each stop, then the ring closes in the accent colour. Make it with Claude Code, Codex or Cursor.",
     "lede": "A large ring has four labels at its quarter points: Draft, Segment, Send and Measure. A dot with a short trail travels from step to step, and at each stop a card pops out: a draft email, an audience filter, a scheduled send, an open rate. After the last card the ring closes in the accent colour, then the Relay lockup.",
     "name": "Process Animation",
     "ownName": "Step Ring",
     "body": [
       {
-        "h2": "How to make a Process Animation with Claude Code or Codex",
-        "body": "Draw the ring and the dot on a canvas redrawn from the timeline time. The ring is 640px across with a 4px #cdd1dd stroke and four nodes at 12, 3, 6 and 9 o'clock. The dot lands on Draft at 0.3s, Segment at 2.2s, Send at 4.1s and Measure at 6.0s, and each 90° leg takes 0.45s with a quad ease-in-out. Make the trail from the dot's own history: draw the arc between the dot and the position it held 0.12s earlier in 32 segments from 3px to 14px wide, so the trail is long mid-leg and gone when the dot lands. At each landing, light the label, fill the node and fire a 0.7s ripple.\n\nPop one card per step. Each card is 480px wide and sits in the next clockwise corner (top right, bottom right, bottom left, top left), so it never touches the ring. It starts 0.1s before the dot lands, scales from 0.6 to 1 over 0.42s with expo.out from the corner nearest the ring, and collapses over 0.24s, 0.25s into the next leg. The four cards are a draft email whose body types in at 0.5s, an audience of six filter chips with a count falling from 12,480 to 8,420, a Schedule send button pressed at 4.72s that flips to Scheduled, and a 48.2% open rate counting up from 6.1s. Keep every card text at 26px or larger so it reads in a short hold.\n\nPress the copy button to send this recipe to Claude Code or Codex, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the canvas, the four cards and the timing. From 7.6s turn the whole ring solid accent #5a4df4, turn the four labels the same colour from 7.9s and clear the group by 8.4s. Rise the lockup at 8.4s with the ring mark, the word Relay and a tagline, and hold it for 2.2s. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
+        "h2": "How to make a Process Animation with an AI coding agent",
+        "body": "Draw the ring and the dot on a canvas redrawn from the timeline time. The ring is 640px across with a 4px #cdd1dd stroke and four nodes at 12, 3, 6 and 9 o'clock. The dot lands on Draft at 0.3s, Segment at 2.2s, Send at 4.1s and Measure at 6.0s, and each 90° leg takes 0.45s with a quad ease-in-out. Make the trail from the dot's own history: draw the arc between the dot and the position it held 0.12s earlier in 32 segments from 3px to 14px wide, so the trail is long mid-leg and gone when the dot lands. At each landing, light the label, fill the node and fire a 0.7s ripple.\n\nPop one card per step. Each card is 480px wide and sits in the next clockwise corner (top right, bottom right, bottom left, top left), so it never touches the ring. It starts 0.1s before the dot lands, scales from 0.6 to 1 over 0.42s with expo.out from the corner nearest the ring, and collapses over 0.24s, 0.25s into the next leg. The four cards are a draft email whose body types in at 0.5s, an audience of six filter chips with a count falling from 12,480 to 8,420, a Schedule send button pressed at 4.72s that flips to Scheduled, and a 48.2% open rate counting up from 6.1s. Keep every card text at 26px or larger so it reads in a short hold.\n\nPress the copy button to send this recipe to Claude Code, Codex, Cursor or any coding agent, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the canvas, the four cards and the timing. From 7.6s turn the whole ring solid accent #5a4df4, turn the four labels the same colour from 7.9s and clear the group by 8.4s. Rise the lockup at 8.4s with the ring mark, the word Relay and a tagline, and hold it for 2.2s. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
       }
     ],
     "alt": "A ring of four steps with the dot at Measure and a results card reading 48.2% opened, up 6.1 points.",
@@ -178,14 +178,14 @@
       "checked": "2026-12-01"
     },
     "title": "流程动画：示例与代码配方",
-    "description": "圆点沿四步圆环依次停靠，每一站弹出一张界面卡片，最后圆环用强调色合拢。用 Claude Code 或 Codex 按免费配方做出这个流程动画。",
+    "description": "圆点沿四步圆环依次停靠，每一站弹出一张界面卡片，最后圆环用强调色合拢。用 Claude Code、Codex 或 Cursor 按免费配方做出这个流程动画。",
     "lede": "一个大圆环的四个方位各有一个标签：Draft、Segment、Send、Measure。带短尾巴的圆点一站一站地走，每到一站弹出一张卡片：草稿邮件、受众筛选、定时发送、打开率。最后一张卡片收起后圆环用强调色合拢，接着是 Relay 字标。",
     "name": "流程动画",
     "ownName": "步骤环",
     "body": [
       {
-        "h2": "用 Claude Code 或 Codex 做流程动画",
-        "body": "用 canvas 画圆环和圆点，每一帧按时间线时间重画。圆环直径 640px，描边 4px #cdd1dd，12、3、6、9 点方向各有一个站点。圆点 0.3s 落到 Draft，2.2s 落到 Segment，4.1s 落到 Send，6.0s 落到 Measure，每段 90° 路程 0.45s，用二次曲线先慢后快再慢。彗尾用圆点自己的历史位置来画：取圆点和它 0.12s 之前位置之间的弧，分成 32 段，宽 3px 到 14px，所以一段路程中间尾巴最长，圆点落下时尾巴消失。每次落下时，让标签变亮、站点填色，并放一个 0.7s 的涟漪。\n\n每一步弹出一张卡片。卡片宽 480px，放在顺时针方向的下一个角落（右上、右下、左下、左上），不碰圆环。卡片在圆点落下前 0.1s 开始，从离圆环最近的角起用 0.42s、expo.out 从 0.6 倍放大到 1，进入下一段路程 0.25s 后用 0.24s 收起。四张卡片依次是：0.5s 起正文逐行打出的草稿邮件，6 个筛选标签加一个从 12,480 降到 8,420 的计数，4.72s 被按下并翻成 Scheduled 的 Schedule send 按钮，以及 6.1s 起上升到 48.2% 的打开率。卡片上所有文字不小于 26px，停留很短也能读清。\n\n点击复制按钮把这份配方发给 Claude Code 或 Codex，也可以先安装一次 skill：npx skills add krisyangdev/motionboard。智能体会搭好 canvas、四张卡片和时间。7.6s 起把整个圆环变成实心强调色 #5a4df4，7.9s 起四个标签变成同一个颜色，8.4s 前清空这一组。8.4s 让字标上升，包含圆环标志、Relay 字样和一句标语，保持 2.2s。用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到你的网站。"
+        "h2": "用 AI 编程 agent 做流程动画",
+        "body": "用 canvas 画圆环和圆点，每一帧按时间线时间重画。圆环直径 640px，描边 4px #cdd1dd，12、3、6、9 点方向各有一个站点。圆点 0.3s 落到 Draft，2.2s 落到 Segment，4.1s 落到 Send，6.0s 落到 Measure，每段 90° 路程 0.45s，用二次曲线先慢后快再慢。彗尾用圆点自己的历史位置来画：取圆点和它 0.12s 之前位置之间的弧，分成 32 段，宽 3px 到 14px，所以一段路程中间尾巴最长，圆点落下时尾巴消失。每次落下时，让标签变亮、站点填色，并放一个 0.7s 的涟漪。\n\n每一步弹出一张卡片。卡片宽 480px，放在顺时针方向的下一个角落（右上、右下、左下、左上），不碰圆环。卡片在圆点落下前 0.1s 开始，从离圆环最近的角起用 0.42s、expo.out 从 0.6 倍放大到 1，进入下一段路程 0.25s 后用 0.24s 收起。四张卡片依次是：0.5s 起正文逐行打出的草稿邮件，6 个筛选标签加一个从 12,480 降到 8,420 的计数，4.72s 被按下并翻成 Scheduled 的 Schedule send 按钮，以及 6.1s 起上升到 48.2% 的打开率。卡片上所有文字不小于 26px，停留很短也能读清。\n\n点击复制按钮把这份配方发给 Claude Code、Codex、Cursor 等编程 agent，也可以先安装一次 skill：npx skills add krisyangdev/motionboard。智能体会搭好 canvas、四张卡片和时间。7.6s 起把整个圆环变成实心强调色 #5a4df4，7.9s 起四个标签变成同一个颜色，8.4s 前清空这一组。8.4s 让字标上升，包含圆环标志、Relay 字样和一句标语，保持 2.2s。用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到你的网站。"
       }
     ],
     "alt": "圆环上的四个步骤，圆点停在 Measure，旁边的结果卡片显示 48.2% 已打开，比上次高 6.1 个百分点。",

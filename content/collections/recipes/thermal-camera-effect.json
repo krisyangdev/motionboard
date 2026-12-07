@@ -144,14 +144,14 @@
       "checked": "2026-12-02"
     },
     "title": "Thermal Camera Effect: Example and Code Recipe",
-    "description": "A thermal camera effect on a phone: a hot spot spreads across the chamber, the peak drops, then it wipes to the render. Make it with Claude Code or Codex.",
+    "description": "A thermal camera effect on a phone: a hot spot spreads across the chamber, the peak drops, then it wipes to the render. Make it with any coding agent.",
     "lede": "A phone seen from the back at a slight angle glows in false colour: a white-hot spot at the chip spreads through the cooling chamber while a large readout falls from about 46°C to about 40°C. The heat layer wipes away top to bottom, the plain phone slides right, the caption Cooler under load. appears, and the Ember lockup follows.",
     "name": "Thermal Camera Effect",
     "ownName": "Thermal Scan",
     "body": [
       {
-        "h2": "How to make a Thermal Camera Effect with Claude Code or Codex",
-        "body": "Draw the phone back in DOM and CSS 3D: a 436x900px face with a 76px corner radius, 16 slabs 1.8px apart behind it for the edge and a 190x190px camera plateau. Turn it slowly at perspective 2400px, rotationY −20° to −10° over 0.1–6.0s. Put a 872x1800px canvas over the face, clipped to the outline, and each frame compute a 146x300 temperature field from timeline time. The chip hot spot (13.2°C, σ 34px) rises over 0.7–2.4s; from 2.4s a front travels through an L-shaped vapour chamber and builds a 9°C plateau while the chip term falls 88% and widens to σ 104px. Map the field through an 8-stop palette over 28–46°C (navy, blue, cyan, green, yellow, orange, red, white-hot) and upscale it with bilinear smoothing, which keeps the gradients free of banding and noise.\n\nTie every readout to the same computed peak. The 128px number goes from 28.3°C to about 46°C at 2.4s and back to about 40°C, coloured from the palette, and a marker on the 26x580px scale bar follows it. Add a 28px THERMAL label and a 32px status line that changes at 0.95s, 2.6s and 4.4s. At 5.6–6.4s wipe the canvas away top to bottom with a thin scan line to show the plain phone while it slides 250px right. Bring the caption Cooler under load. in at 6.15s at 124px, after the phone has cleared the left half, and keep it readable until 8.0s.\n\nPress the copy button to send this recipe to Claude Code or Codex, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the phone, the heat model and the scale. Start the lockup at 8.3s with the mark, the word Ember and a tagline, and hold it still to 11s. Render an MP4 with HyperFrames, or port the GSAP timeline and the canvas function to your website."
+        "h2": "How to make a Thermal Camera Effect with an AI coding agent",
+        "body": "Draw the phone back in DOM and CSS 3D: a 436x900px face with a 76px corner radius, 16 slabs 1.8px apart behind it for the edge and a 190x190px camera plateau. Turn it slowly at perspective 2400px, rotationY −20° to −10° over 0.1–6.0s. Put a 872x1800px canvas over the face, clipped to the outline, and each frame compute a 146x300 temperature field from timeline time. The chip hot spot (13.2°C, σ 34px) rises over 0.7–2.4s; from 2.4s a front travels through an L-shaped vapour chamber and builds a 9°C plateau while the chip term falls 88% and widens to σ 104px. Map the field through an 8-stop palette over 28–46°C (navy, blue, cyan, green, yellow, orange, red, white-hot) and upscale it with bilinear smoothing, which keeps the gradients free of banding and noise.\n\nTie every readout to the same computed peak. The 128px number goes from 28.3°C to about 46°C at 2.4s and back to about 40°C, coloured from the palette, and a marker on the 26x580px scale bar follows it. Add a 28px THERMAL label and a 32px status line that changes at 0.95s, 2.6s and 4.4s. At 5.6–6.4s wipe the canvas away top to bottom with a thin scan line to show the plain phone while it slides 250px right. Bring the caption Cooler under load. in at 6.15s at 124px, after the phone has cleared the left half, and keep it readable until 8.0s.\n\nPress the copy button to send this recipe to Claude Code, Codex, Cursor or any coding agent, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the phone, the heat model and the scale. Start the lockup at 8.3s with the mark, the word Ember and a tagline, and hold it still to 11s. Render an MP4 with HyperFrames, or port the GSAP timeline and the canvas function to your website."
       }
     ],
     "alt": "A phone back covered by a false-colour heat map with a hot spot at the chip, a 46°C readout and a temperature scale.",
@@ -178,14 +178,14 @@
       "checked": "2026-12-02"
     },
     "title": "热成像效果：示例与代码配方",
-    "description": "手机上的热成像效果：伪彩色热点扩散到整块均热板，峰值回落，再擦回普通渲染。用 Claude Code 或 Codex 按免费配方做出来。",
+    "description": "手机上的热成像效果：伪彩色热点扩散到整块均热板，峰值回落，再擦回普通渲染。用 Claude Code、Codex 或 Cursor 按免费配方做出来。",
     "lede": "从背面略带角度看的手机亮起伪彩色：芯片处一个白热的热点扩散到整块均热板，大号读数从约 46°C 降到约 40°C。热成像层从上到下擦掉，普通手机滑向右侧，字幕 Cooler under load. 出现，接着是 Ember 字标。",
     "name": "热成像效果",
     "ownName": "热成像扫描",
     "body": [
       {
-        "h2": "用 Claude Code 或 Codex 做热成像效果",
-        "body": "手机背面用 DOM 和 CSS 3D 画：436x900px 的面板，圆角 76px，后面叠 16 层间隔 1.8px 的厚板做边缘，再加一个 190x190px 的相机凸台。透视 2400px 下缓慢转动，0.1–6.0s 内 rotationY 从 −20° 到 −10°。面板上盖一块 872x1800px 的画布，裁在轮廓内，每一帧按时间轴时间算一个 146x300 的温度场。芯片热点（13.2°C，σ 34px）0.7–2.4s 升起；2.4s 起一个前沿穿过 L 形均热板，形成 9°C 的平台，同时芯片项下降 88%，σ 扩到 104px。把温度场按 28–46°C 的 8 档色阶（海军蓝、蓝、青、绿、黄、橙、红、白热）映射，再用双线性放大，这样渐变平滑，没有色带和噪点。\n\n所有读数都来自同一个算出的峰值。128px 的数字从 28.3°C 升到 2.4s 的约 46°C，再降到约 40°C，颜色取自色阶，26x580px 色标上的游标跟着它走。再加一个 28px 的 THERMAL 标签和一行 32px 的状态行，在 0.95s、2.6s、4.4s 切换。5.6–6.4s 把画布从上到下擦掉，带一条细扫描线，露出普通手机，同时手机向右滑 250px。字幕 Cooler under load. 在 6.15s、手机让出左半边之后以 124px 进入，保持可读到 8.0s。\n\n点击复制按钮，把配方发给 Claude Code 或 Codex，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会做出手机、热力模型和色标。8.3s 开始字标：图形、Ember 文字和一行标语，静止保持到 11s。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线和画布函数移植到网站上。"
+        "h2": "用 AI 编程 agent 做热成像效果",
+        "body": "手机背面用 DOM 和 CSS 3D 画：436x900px 的面板，圆角 76px，后面叠 16 层间隔 1.8px 的厚板做边缘，再加一个 190x190px 的相机凸台。透视 2400px 下缓慢转动，0.1–6.0s 内 rotationY 从 −20° 到 −10°。面板上盖一块 872x1800px 的画布，裁在轮廓内，每一帧按时间轴时间算一个 146x300 的温度场。芯片热点（13.2°C，σ 34px）0.7–2.4s 升起；2.4s 起一个前沿穿过 L 形均热板，形成 9°C 的平台，同时芯片项下降 88%，σ 扩到 104px。把温度场按 28–46°C 的 8 档色阶（海军蓝、蓝、青、绿、黄、橙、红、白热）映射，再用双线性放大，这样渐变平滑，没有色带和噪点。\n\n所有读数都来自同一个算出的峰值。128px 的数字从 28.3°C 升到 2.4s 的约 46°C，再降到约 40°C，颜色取自色阶，26x580px 色标上的游标跟着它走。再加一个 28px 的 THERMAL 标签和一行 32px 的状态行，在 0.95s、2.6s、4.4s 切换。5.6–6.4s 把画布从上到下擦掉，带一条细扫描线，露出普通手机，同时手机向右滑 250px。字幕 Cooler under load. 在 6.15s、手机让出左半边之后以 124px 进入，保持可读到 8.0s。\n\n点击复制按钮，把配方发给 Claude Code、Codex、Cursor 等编程 agent，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会做出手机、热力模型和色标。8.3s 开始字标：图形、Ember 文字和一行标语，静止保持到 11s。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线和画布函数移植到网站上。"
       }
     ],
     "alt": "手机背面盖着伪彩色热图，芯片处有热点，旁边是 46°C 读数和温度色标。",

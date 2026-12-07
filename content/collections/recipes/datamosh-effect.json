@@ -131,14 +131,14 @@
       "checked": "2026-12-05"
     },
     "title": "Datamosh Effect: Example and Code Recipe",
-    "description": "A datamosh effect: an editor frame smears along a moving orb's motion until a clean teal shot cuts in. Make it with Claude Code or Codex.",
+    "description": "A datamosh effect: an editor frame smears along a moving orb's motion until a clean teal shot cuts in. Make it with Claude Code, Codex or Cursor.",
     "lede": "A dark Spool editor with a sunset preview and a colourful timeline drops to coarse blocks while a large orange-pink orb sweeps in from the left. The editor's pixels melt and stream along the orb's path in coloured trails until a clean teal frame cuts in, the orb settles under the headline Make it move., and the Spool lockup follows.",
     "name": "Datamosh Effect",
     "ownName": "Mosh Smear",
     "body": [
       {
-        "h2": "How to make a Mosh Smear with Claude Code or Codex",
-        "body": "A datamosh is block motion compensation without a new keyframe, so compute it and never fade between the scenes. Keep scene A's last clean frame (3.2s) as a 480x270 buffer, split into 8x8 blocks (60x34). For frame k after 3.2s, apply k steps from that buffer: in each step every block copies from the previous buffer at (x − vx, y − vy). Where the orb is, the vector is its velocity for that step (weight 1 inside a 65px radius, smoothstep to 0 at 1.9 radii); elsewhere it is a drift of 0.35 + 0.35 × sin(row × 0.45 + step × 0.21) px in x with a swirl of 0.5 + 0.12 × speed px. Round the vectors with a seeded hash, and draw the buffer at 4x with smoothing off so the blocks stay square.\n\nThe orb is a 520px glossy orange-pink sphere on a teal gradient that sweeps with x = −150 + 1650 × sin(u·π/2) over 3.2–5.4s. Blend its colour into its footprint with alpha 0.06 + 0.34 × (step / 66)^1.4 so its silhouette shows through, and tint the frame toward teal by up to 16%. Run 66 steps (2.2s at 30 fps), then hard-cut at 5.4s to the clean scene B and let the orb return to the centre over 1.1s with cubic in-out. Recompute from the start for each frame, or continue from the cached previous frame, so any frame can be rendered alone.\n\nPress the copy button to send this recipe to Claude Code or Codex, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the editor screen, the orb and the block simulation. Bring in the headline at 5.6s, draw the orb into the mark spot at 7.45–7.8s and start the lockup at 7.85s with the mark, the word Spool and a tagline, still from 8.6s to the end. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
+        "h2": "How to make a Mosh Smear with an AI coding agent",
+        "body": "A datamosh is block motion compensation without a new keyframe, so compute it and never fade between the scenes. Keep scene A's last clean frame (3.2s) as a 480x270 buffer, split into 8x8 blocks (60x34). For frame k after 3.2s, apply k steps from that buffer: in each step every block copies from the previous buffer at (x − vx, y − vy). Where the orb is, the vector is its velocity for that step (weight 1 inside a 65px radius, smoothstep to 0 at 1.9 radii); elsewhere it is a drift of 0.35 + 0.35 × sin(row × 0.45 + step × 0.21) px in x with a swirl of 0.5 + 0.12 × speed px. Round the vectors with a seeded hash, and draw the buffer at 4x with smoothing off so the blocks stay square.\n\nThe orb is a 520px glossy orange-pink sphere on a teal gradient that sweeps with x = −150 + 1650 × sin(u·π/2) over 3.2–5.4s. Blend its colour into its footprint with alpha 0.06 + 0.34 × (step / 66)^1.4 so its silhouette shows through, and tint the frame toward teal by up to 16%. Run 66 steps (2.2s at 30 fps), then hard-cut at 5.4s to the clean scene B and let the orb return to the centre over 1.1s with cubic in-out. Recompute from the start for each frame, or continue from the cached previous frame, so any frame can be rendered alone.\n\nPress the copy button to send this recipe to Claude Code, Codex, Cursor or any coding agent, or install the skill once with npx skills add krisyangdev/motionboard. The agent builds the editor screen, the orb and the block simulation. Bring in the headline at 5.6s, draw the orb into the mark spot at 7.45–7.8s and start the lockup at 7.85s with the mark, the word Spool and a tagline, still from 8.6s to the end. Render an MP4 with HyperFrames, or port the GSAP timeline to your website."
       }
     ],
     "alt": "A teal frame with a glossy orange-pink orb carrying a play mark above the headline Make it move.",
@@ -165,14 +165,14 @@
       "checked": "2026-12-06"
     },
     "title": "Datamosh 效果：示例与代码配方",
-    "description": "编辑器画面被一颗移动的光球沿运动方向拖成色块拖影，再切到干净的青绿色镜头。用 Claude Code 或 Codex 按免费配方做出这个 Datamosh 效果。",
+    "description": "编辑器画面被一颗移动的光球沿运动方向拖成色块拖影，再切到干净的青绿色镜头。用 Claude Code、Codex 或 Cursor 按免费配方做出这个 Datamosh 效果。",
     "lede": "深色的 Spool 编辑器里有日落预览和彩色时间线，画面降成粗糙的色块，同时一颗橙粉色大光球从左边扫进来。编辑器的像素沿着光球的路线融化、流成彩色拖影，直到干净的青绿色画面切进来，光球落在标题 Make it move. 上方，接着是 Spool 字标。",
     "name": "Datamosh 效果",
     "ownName": "运动矢量拖影",
     "body": [
       {
-        "h2": "用 Claude Code 或 Codex 做运动矢量拖影",
-        "body": "Datamosh 就是没有新关键帧的块运动补偿，所以要靠计算，场景之间不做淡化。把场景 A 的最后一帧干净画面（3.2s）存成 480x270 的缓冲区，切成 8x8 的块（60x34）。3.2s 之后的第 k 帧，从这份缓冲区出发做 k 步：每一步里每个块都从上一份缓冲区的 (x − vx, y − vy) 复制。光球所在的位置，矢量就是它这一步的速度（65px 半径内权重为 1，用 smoothstep 在 1.9 倍半径处降到 0）；其他位置是漂移，x 方向 0.35 + 0.35 × sin(行 × 0.45 + 步 × 0.21) px，再加 0.5 + 0.12 × 速度 px 的旋涡。矢量用固定种子的哈希取整，缓冲区以 4 倍、关闭平滑画出，让方块保持方正。\n\n光球是青绿渐变背景上直径 520px 的橙粉色光泽球体，3.2–5.4s 按 x = −150 + 1650 × sin(u·π/2) 横扫过去。把它的颜色以 0.06 + 0.34 × (步 / 66)^1.4 的透明度混进它覆盖的范围，让轮廓从拖影里透出来，再把整帧向青绿色偏最多 16%。共做 66 步（30fps 下 2.2s），5.4s 硬切到干净的场景 B，光球用三次 in-out 在 1.1s 内回到中心。每一帧从头重算，或接着缓存的上一帧继续，这样任何一帧都可以单独渲染。\n\n点击复制按钮，把配方发给 Claude Code 或 Codex，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会做出编辑器画面、光球和块模拟。5.6s 带出标题，7.45–7.8s 把光球吸进标志的位置，7.85s 开始字标：标志、Spool 文字和一行标语，8.6s 起保持静止到片尾。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
+        "h2": "用 AI 编程 agent 做运动矢量拖影",
+        "body": "Datamosh 就是没有新关键帧的块运动补偿，所以要靠计算，场景之间不做淡化。把场景 A 的最后一帧干净画面（3.2s）存成 480x270 的缓冲区，切成 8x8 的块（60x34）。3.2s 之后的第 k 帧，从这份缓冲区出发做 k 步：每一步里每个块都从上一份缓冲区的 (x − vx, y − vy) 复制。光球所在的位置，矢量就是它这一步的速度（65px 半径内权重为 1，用 smoothstep 在 1.9 倍半径处降到 0）；其他位置是漂移，x 方向 0.35 + 0.35 × sin(行 × 0.45 + 步 × 0.21) px，再加 0.5 + 0.12 × 速度 px 的旋涡。矢量用固定种子的哈希取整，缓冲区以 4 倍、关闭平滑画出，让方块保持方正。\n\n光球是青绿渐变背景上直径 520px 的橙粉色光泽球体，3.2–5.4s 按 x = −150 + 1650 × sin(u·π/2) 横扫过去。把它的颜色以 0.06 + 0.34 × (步 / 66)^1.4 的透明度混进它覆盖的范围，让轮廓从拖影里透出来，再把整帧向青绿色偏最多 16%。共做 66 步（30fps 下 2.2s），5.4s 硬切到干净的场景 B，光球用三次 in-out 在 1.1s 内回到中心。每一帧从头重算，或接着缓存的上一帧继续，这样任何一帧都可以单独渲染。\n\n点击复制按钮，把配方发给 Claude Code、Codex、Cursor 等编程 agent，也可以用 npx skills add krisyangdev/motionboard 安装 skill。agent 会做出编辑器画面、光球和块模拟。5.6s 带出标题，7.45–7.8s 把光球吸进标志的位置，7.85s 开始字标：标志、Spool 文字和一行标语，8.6s 起保持静止到片尾。可以用 HyperFrames 渲染成 MP4，也可以把 GSAP 时间线移植到网站上。"
       }
     ],
     "alt": "青绿色画面里一颗带播放标志的橙粉色光泽球体，下方是标题 Make it move.",

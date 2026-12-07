@@ -16,7 +16,7 @@ const en = {
   hero: {
     shots: 'Shots in the film',
     all: 'All',
-    how: 'Copy → paste into Claude Code or Codex → get the shot',
+    how: 'Copy → paste into Claude Code, Codex, Cursor, Gemini CLI or Copilot → get the shot',
   },
   shelves: {
     label: 'Recipe positions',
@@ -37,10 +37,10 @@ const en = {
     'hand-drawn-animation': 'Hand-drawn',
   },
   actions: {
-    copy: 'Copy for Claude Code / Codex',
+    copy: 'Copy for your agent',
     copyShort: 'Copy',
     copied: 'Copied',
-    pasteHint: 'Copied. Paste it into Claude Code or Codex.',
+    pasteHint: 'Copied. Paste it into Claude Code, Codex, Cursor or any coding agent.',
     like: 'Like',
     unlike: 'Unlike',
     save: 'Save',
@@ -57,7 +57,7 @@ const en = {
     seenIn: 'Seen in real launch films',
     filmLength: (n: number) => `${n}s film`,
     shot: (name: string) => `${BRAND.name} shot: ${name}`,
-    pasteLine: 'Copy the recipe above and paste it into Claude Code or Codex. The agent installs the skill and builds the shot.',
+    pasteLine: 'Copy the recipe above and paste it into Claude Code, Codex, Cursor, Gemini CLI, Copilot or any coding agent that reads skills. The agent installs the skill and builds the shot.',
     built: "How it's built",
     faq: 'FAQ',
     more: (position: string) => `More ${position}`,
@@ -98,7 +98,7 @@ const zh: Strings = {
   hero: {
     shots: '影片中的镜头',
     all: '全部',
-    how: '复制 → 粘贴到 Claude Code 或 Codex → 得到同款镜头',
+    how: '复制 → 粘贴到 Claude Code、Codex、Cursor、Gemini CLI 或 Copilot → 得到同款镜头',
   },
   shelves: {
     label: '配方分类',
@@ -119,10 +119,10 @@ const zh: Strings = {
     'hand-drawn-animation': '手绘',
   },
   actions: {
-    copy: '复制到 Claude Code / Codex',
+    copy: '复制给 agent',
     copyShort: '复制',
     copied: '已复制',
-    pasteHint: '已复制，粘贴到 Claude Code 或 Codex 即可。',
+    pasteHint: '已复制，粘贴到 Claude Code、Codex、Cursor 等编程 agent 即可。',
     like: '点赞',
     unlike: '取消点赞',
     save: '收藏',
@@ -139,7 +139,7 @@ const zh: Strings = {
     seenIn: '真实宣传片里的原片',
     filmLength: (n) => `${n} 秒影片`,
     shot: (name) => `${BRAND.name} 镜头名：${name}`,
-    pasteLine: '复制上面的配方，粘贴到 Claude Code 或 Codex，Agent 会装好 skill 并做出这个镜头。',
+    pasteLine: '复制上面的配方，粘贴到 Claude Code、Codex、Cursor、Gemini CLI、Copilot 等能读 skill 的编程 agent，agent 会装好 skill 并做出这个镜头。',
     built: '具体做法',
     faq: '常见问题',
     more: (position) => `更多「${position}」`,

@@ -4,7 +4,8 @@ import { SearchBar } from '@/site/components/home/SearchBar'
 import { BRAND } from '@/site/config'
 
 // The hero: one headline line, the search as the hero action and the hub chips. The effects grid starts right below it.
-const HIGHLIGHT = 'Claude Code'
+// The highlighted words of the headline, one per locale.
+const HIGHLIGHTS = ['coding agent', 'AI 编程 agent']
 const UNDERLINE = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 10' preserveAspectRatio='none'%3E%3Cpath d='M2 7 Q 50 1 100 6 T 198 4' fill='none' stroke='black' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E")`
 
 // Hyphenated words (launch-film) stay on one line.
@@ -12,8 +13,9 @@ const keepHyphens = (t: string) =>
   t.split(/(\S+-\S+)/).map((part, k) => (k % 2 ? <span key={k} className="whitespace-nowrap">{part}</span> : part))
 
 function Headline({ text }: { text: string }) {
+  const HIGHLIGHT = HIGHLIGHTS.find((h) => text.includes(h))
+  if (!HIGHLIGHT) return <>{keepHyphens(text)}</>
   const i = text.indexOf(HIGHLIGHT)
-  if (i < 0) return <>{keepHyphens(text)}</>
   return (
     <>
       {keepHyphens(text.slice(0, i))}
