@@ -2,7 +2,7 @@
   "id": "product-launch-video-with-claude-code",
   "kind": "guide",
   "path": "/guides/product-launch-video-with-claude-code/",
-  "updated": "2026-12-06",
+  "updated": "2026-12-07",
   "en": {
     "title": "Make a Product Launch Video with Claude Code (GitHub Skill)",
     "description": "Make a product launch video with Claude Code or Codex: install the free Motionboard skill from GitHub and render a 6-shot, 15.8 s film. Commands and prompt.",

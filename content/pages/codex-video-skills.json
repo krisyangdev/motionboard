@@ -5,7 +5,7 @@
   "updated": "2026-12-07",
   "en": {
     "title": "Codex Video Skills 2026: Remotion, HyperFrames, Motionboard",
-    "description": "Codex video skills compared: HyperFrames, Remotion, Motionboard, brag and more, with `-a codex` install commands, licences and install counts.",
+    "description": "Codex video skills compared: HyperFrames, Remotion, Motionboard, brag and more, with -a codex install commands, licences and install counts.",
     "h1": "Codex Video Skills: The 2026 List",
     "lede": "A Codex video skill is an Agent Skill, a folder with a `SKILL.md` file that Codex reads, which tells it how to write a video as HTML or React code and render it to MP4. As of 16 November 2026 the main options are HeyGen's HyperFrames skills, Remotion's official skill, Motionboard, brag, and two third-party sets (motion-graphics-skills and motion-graphics). Each one installs into Codex with `npx skills add <owner/repo> -a codex`.",
     "blocks": [
@@ -348,7 +348,7 @@
   },
   "zh": {
     "title": "Codex 视频 Skills：Remotion、HyperFrames、Motionboard",
-    "description": "Codex 视频 skills 清单：HyperFrames、Remotion、Motionboard、brag 等，含 `-a codex` 安装命令。",
+    "description": "Codex 视频 skills 清单：HyperFrames、Remotion、Motionboard、brag 等，含 -a codex 安装命令。",
     "h1": "Codex 视频 Skills 清单（2026）",
     "lede": "Codex 视频 skill 是一个 Agent Skill，也就是带 `SKILL.md` 的文件夹，Codex 读取它之后，会把视频写成 HTML 或 React 代码并渲染成 MP4。截至 2026 年 11 月 16 日，主要选择有 HeyGen 的 HyperFrames skills、Remotion 官方 skill、Motionboard、brag，以及两套第三方技能（motion-graphics-skills 和 motion-graphics）。它们都能用 `npx skills add <owner/repo> -a codex` 装进 Codex。",
     "blocks": [
