@@ -59,7 +59,7 @@
     "cf": "^1.0.0-rc.6",
     "chrome-launcher": "^1.2.3",
     "drizzle-kit": "^0.31.11",
-    "lighthouse": "^13.6.0",
+    "lighthouse": "^13.9.1",
     "remark-frontmatter": "^5.0.0",
     "remark-gfm": "^4.0.1",
     "remark-mdx-frontmatter": "^6.0.0",
